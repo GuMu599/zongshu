@@ -58,6 +58,11 @@ def _args():
     rv.add_argument("--out", default="", help="产物目录，默认 litreview_out/review/")
     rv.add_argument("--check", action="store_true",
                     help="只对已装配成稿做逐字回查，不重新读切片")
+    pl = sub.add_parser("plan", help="按研究计划联网检索新主题并预取全文（要花额度与时间，先 --dry）")
+    pl.add_argument("--file", default="", help="计划 JSON，见 litreview_out/plans/*.json")
+    pl.add_argument("--dry", action="store_true", help="只校验计划与预估成本，绝不发请求")
+    pl.add_argument("--no-fetch", action="store_true", help="只下检索切片，不下载全文")
+    pl.add_argument("--plantest", action="store_true", help="plan 模块离线自检")
     return ap
 
 
@@ -116,6 +121,30 @@ def main(argv=None):
         print("结论：%s" % ("真语料上注入的坏引文全部检出，真实片段零误报" if ok
                           else "未通过：漏报 %s，误报 %s" % (res["missed"], res["false_positives"])))
         return 0 if ok else 1
+    if a.cmd == "plan":
+        from . import plan
+        if a.plantest:
+            from . import test_plan
+            res = test_plan.run(quiet=True)
+            print(json.dumps(res, ensure_ascii=False, indent=1))
+            print("结论：%s" % ("plan 自检通过：校验、预估、续跑、熔断、切片同构全部对上"
+                              if not res["failed"] else "未通过 %d 项" % res["failed"]))
+            return 1 if res["failed"] else 0
+        try:
+            if not a.file:
+                raise plan.PlanError("要执行必须给 --file <计划.json>（--plantest 跑离线自检）")
+            out = plan.run(a.file, dry=a.dry, do_grab=not a.no_fetch)
+        except plan.PlanError as e:
+            print("计划被拒绝：%s" % e, file=sys.stderr)
+            return 1
+        f = out.get("fetch") or {}
+        got = lambda k: f.get(k, "—")
+        print("结论：%s｜检索 %d 条 ｜ 去重后 %s 篇 ｜ 闸门放行可下载 %s 篇 ｜ 已核验可用全文 %s 篇 ｜ 花费 $%.4f" % (
+            "仅预估（未联网）" if a.dry else "已执行",
+            sum(m.get("n_returned", 0) for m in out.get("metas", [])),
+            got("pool"), got("gate_pdf_candidates"), got("usable_fulltext"),
+            float(f.get("spend_usd") or 0.0)))
+        return 0
     if a.cmd == "reviewtest":
         from . import test_review
         res = test_review.run(quiet=True)
