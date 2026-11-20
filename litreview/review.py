@@ -19,6 +19,7 @@ import json
 import os
 import re
 import unicodedata
+from collections import OrderedDict
 
 from . import config as C
 from . import evidence
@@ -146,14 +147,36 @@ def tier_of(rec):
     return "metadata"
 
 
-def select(pool, limit=40):
-    """取样：闸门先放行，全文档按被引降序优先，再按被引补齐摘要/元数据档。"""
+def merge_intent(metas):
+    """把多份切片的检索意图并成一个方向；没有计划文件时返回 None（退回通用偏好抽句）。"""
+    terms, slots, avoid = [], [], []
+    for m in (metas or {}).values():
+        it = m.get("intent") or {}
+        terms += list(it.get("terms") or [])
+        slots += list(it.get("slots") or [])
+        avoid += list(it.get("avoid") or [])
+    uniq = lambda xs: list(OrderedDict.fromkeys(str(x) for x in xs))
+    if not (terms or slots or avoid):
+        return None
+    return {"terms": uniq(terms), "slots": uniq(slots), "avoid": uniq(avoid)}
+
+
+def doc_relevance(rec, want):
+    """篇级方向命中：标题命中比摘要命中值钱，完全不沾方向的排到最后但不丢弃。"""
+    if not want["terms"]:
+        return 0
+    title, abst = _clean(rec.get("title") or ""), _clean(rec.get("abstract") or "")
+    return sum(3 * (t.lower() in title.lower()) + (t.lower() in abst.lower()) for t in want["terms"])
+
+
+def select(pool, limit=40, intent=None):
+    """取样：闸门先放行，有方向先按方向命中排，其次被引降序，再用摘要/元数据档补齐。"""
+    want = intent_of({"title": ""}, intent)
     judged = [judge(w) for w in (e["work"] for e in pool.values())]
     kept = [r for r in judged if r["tier_gate"] != "skip"]
-    full = sorted([r for r in kept if tier_of(r) == "fulltext"],
-                  key=lambda r: (-r["cited"], -r["year"], r["work"]))
-    rest = sorted([r for r in kept if tier_of(r) != "fulltext"],
-                  key=lambda r: (-r["cited"], -r["year"], r["work"]))
+    key = lambda r: (-doc_relevance(r, want), -r["cited"], -r["year"], r["work"])
+    full = sorted([r for r in kept if tier_of(r) == "fulltext"], key=key)
+    rest = sorted([r for r in kept if tier_of(r) != "fulltext"], key=key)
     if len(full) >= limit:
         return full[:limit], judged, kept
     return full + rest[: limit - len(full)], judged, kept
@@ -168,9 +191,21 @@ _AFFIL_RE = re.compile(r"(?i)^(\s*(\d+[,\.]|\[\d+\])\s*)?"
                       r"(department|school|institute|college|laborator|center|centre|"
                       r"university|universit|affiliation|correspondence|keywords?|abstract"
                       r"|license|doi|arxiv|received|accepted|copyright|how to cite)")
-_REF_RE = re.compile(r"\[\d+\]\s*\S|\[[JCMEA]\]\.|\[C\]//|doi\s*:")
+_REF_RE = re.compile(r"(?i)\[\d+\]\s*\S|\[[JCMEA]\]\.|\[C\]//|doi\s*:"
+                     r"|\[(CrossRef|PubMed|Google Scholar|HTML|xml)\]"
+                     r"|\bissn\b|\bisbn\b")
+# 「年, 卷, 页.」只认出现在行尾：正文里 "in 2023, 7 sites, 59 interviews" 不该被误杀
+_MDPI_REF_RE = re.compile(r"\b(?:1[89]|20)\d{2}\s*,\s*\d{1,3}\s*,\s*\d{1,5}(?:[–\-—]\d+)?\.\s*$")
+# ACS/化学式参考条目：作者缩写连排 + 「出版方: 城市, 年.」收尾，正文句极少长这样
+_ACS_REF_RE = re.compile(r"^[A-Z][\w'’\-]{2,},\s*(?:[A-Z]\.)+[,;\s]"
+                         r"|\b[A-Z][a-z]+,\s*[A-Z]\.\s+[A-Z][a-z]+[,;.]")
+# 「Li, F.; Wei, Y. …」这类姓氏+缩写连排：单个可能是正文同位语，两个以上就是作者表
+_ACS_AUTHOR_RUN_RE = re.compile(r"\b[A-Z][\w'’\-]{1,},\s*[A-Z]\.(?:\s*[A-Z]\.)*")
+_YEAR_END_RE = re.compile(r"[,;:]\s*(?:1[89]|20)\d{2}\)?\s*[.。]\s*$")
+_PUBLISHER_LOC_RE = re.compile(r"(?i)(universit\w*|institute|college|school|academy|press"
+                               r"|center|centre|polytech\w*)\s*[:,]\s*[A-Z][a-z]+")
 _CAPTION_RE = re.compile(r"(?i)^\s*(fig\.?|figure|tab\.?|table|scheme|chart|algorithm"
-                         r"|listing|panel)\s*[\d\.:]|^\s*(图|表)\s*\d|\s\|\s")
+                         r"|listing|panel|step\s*\d)\s*[\d\.:]|^\s*(图|表)\s*\d|\s\|\s")
 _BIBLIO_RE = re.compile(r"(?i)vol\.\s*\d|no\.\s*\d|pp\.\s*\d|et al\.?|;\s*\d{4}"
                         r"|\(\d{4}\)\s*[.;]|\(\d+\)\s*[A-Z][a-z]+,")
 _CN_AFFIL_RE = re.compile(r"(大学|学院|研究院|研究所|中心)[^,，;；]{0,20}[,，;，]?"
@@ -195,6 +230,11 @@ def _junk_line(t):
         return True
     if _CAPTION_RE.search(t) or _BIBLIO_RE.search(t):
         return True
+    # 「Larsen, A. …; Technical University of Denmark: Kogens Lyngby, Denmark, 2000.」
+    # 这类参考条目又长又带数字，实测会顶掉真句子，必须和 [4]/[J] 一样先踢掉
+    if _ACS_REF_RE.search(t) or (_PUBLISHER_LOC_RE.search(t) and _YEAR_END_RE.search(t))\
+            or _MDPI_REF_RE.search(t) or len(_ACS_AUTHOR_RUN_RE.findall(t)) >= 2:
+        return True
     low = t.lower()
     if any(h in low for h in _NOISE_HINTS):
         return True
@@ -212,6 +252,17 @@ def _starts_clean(t):
 
 _TERM_RE = re.compile(r"[.。!！?；;]\s*$")
 _MIN_SENT = 24
+# 24 个字符是按拉丁词算的（约 4~5 个词）。汉字密度高，「航程由320km优化至96km」整句才 18 字，
+# 用同一个门槛会把中文里最完整的结果句整批丢掉。
+_MIN_SENT_CJK = 14
+
+
+def sent_min_len(t):
+    """这一句至少要多少字符才算说了件事——按句子是汉字为主还是拉丁为主分别定。
+
+    「汉字为主」的判据只有一处（`evidence.is_cjk_text`），免得两条链路各算一套。
+    """
+    return _MIN_SENT_CJK if evidence.is_cjk_text(t) else _MIN_SENT
 
 
 def _page_lines(doc, pg):
@@ -244,7 +295,7 @@ def as_sentence(doc, pg, line, max_len=300):
     k = idx - 1
     while k >= 0 and len(cur) < max_len and not _TERM_RE.search(cur):
         prev = _clean(lines[k])
-        if len(prev) < 8:
+        if len(prev) < 8 or _junk_line(prev):
             break
         parts.insert(0, prev)
         cur = _join(prev, cur)
@@ -265,47 +316,121 @@ def as_sentence(doc, pg, line, max_len=300):
     return _clean(cur), pg
 
 
-def best_span(rec, doc, min_len=_MIN_SENT, want_numbers=False):
-    """从已核验全文里挑一条能逐字定位的正文句；页码取全部命中页的首个。
+SLOT_HINT = {
+    "number": None,
+    "method": re.compile(r"(?i)\b(method|approach|model|algorithm|framework|architecture"
+                         r"|we propose|we design|formulat\w+)\b|方法|模型|算法|架构|提出|设计|建模"),
+    "dataset": re.compile(r"(?i)\b(dataset|datasets|corpus|corpora|benchmark|instances"
+                          r"|samples?|participants?|questionnaire)\b|数据集|语料|样本|问卷|实例"),
+    "baseline": re.compile(r"(?i)\b(baseline|baselines|versus|vs\.?|state-of-the-art"
+                           r"|compared? (?:with|to)|control(?:led)? group)\b|对照|对比|相比|优于|低于"),
+    "limitation": re.compile(r"(?i)\b(limitation|drawback|fails? to|cannot|unable|error"
+                             r"|worse|degrad\w*|remains? challenging|future work)\b"
+                             r"|局限|不足|无法|误差|挑战|未来工作"),
+    "cost": re.compile(r"(?i)\b(cost|costs|latency|runtime|time|seconds?|minutes?|hours?"
+                       r"|gpu|energy|power)\b|成本|耗时|时延|功耗|能耗|小时"),
+    "gain": re.compile(r"(?i)\b(improv\w+|reduc\w+|increas\w+|outperform\w*|gain|achieves?"
+                       r"|reaches?)\b|提高|降低|达到|超过|改善|提升|减少"),
+}
+SLOT_ZH = {"number": "数值", "method": "方法", "dataset": "数据与样本", "baseline": "对照与基准",
+           "limitation": "局限与失败", "cost": "成本与能耗", "gain": "收益幅度"}
+_STOP = set(("the of and a to in for on with by that is are as we our it its this these from at "
+             "be which can using used use study paper results result new based their its").split())
+
+
+def intent_of(rec, intent=None):
+    """方向优先取计划里的检索意图；没计划就退回这篇的标题词——至少不是无差别抽句。"""
+    it = intent or {}
+    terms = [t for t in (it.get("terms") or []) if len(str(t)) >= 2]
+    src = "plan"
+    if not terms:
+        terms = [t for t in re.findall(r"[A-Za-z]{5,}|[一-鿿]{2,}", _clean(rec.get("title") or ""))
+                 if t.lower() not in _STOP]
+        src = "title"
+    return {"terms": terms,
+            "slots": [s for s in (it.get("slots") or []) if s in SLOT_HINT],
+            "avoid": [str(a) for a in (it.get("avoid") or []) if a],
+            "source": src}
+
+
+def span_score(t, want, hits0=1):
+    """以意图为主的打分：方向命中必须压过「行长+数字」这类通用偏好，否则换方向不会换证据。"""
+    low = t.lower()
+    nums = _has_numbers(t)
+    s = evidence.line_score(t)
+    if nums:
+        s += 40
+    if _PROSE_HINT.search(t):
+        s += 30
+    if hits0 >= 2:
+        s += 20
+    if t[-1] in _SENT_END:
+        s += 20
+    matched = [slot for slot in want["slots"]
+               if (SLOT_HINT[slot].search(t) if SLOT_HINT[slot] else nums)]
+    thits = sum(1 for term in want["terms"] if str(term).lower() in low)
+    if matched:
+        s += 260 * len(matched)
+    if thits:
+        s += 300 if want["source"] == "plan" else 90
+        s += 60 * min(2, thits - 1)
+    if any(a.lower() in low for a in want["avoid"]):
+        s -= 10 ** 6
+    return s, matched, thits
+
+
+def slots_of(t, want):
+    return span_score(t, want)[1]
+
+
+def best_span(rec, doc, min_len=None, want_numbers=False, intent=None, exclude=()):
+    """从已核验全文里挑一条支撑当前方向的正文句；页码取全部命中页的首个。
 
     偏好顺序来自实测：剔掉单位行/图注/参考文献，优先带叙述词和数字的整句，
-    正文页（第 2 页起）让位给首页的标题区不算证据，句末带标点的整句优先于断行。
+    正文页（第 2 页起）让位给首页的标题区不算证据，句末带标点的整句优先于断行；
+    计划给了方向时，两句不沾方向就不算这个方向的证据（宁缺毋滥）。
     """
+    want = intent_of(rec, intent)
+    ex = [e for e in (_clean(x) for x in exclude) if e]
     cands = []
     for pg, line in evidence.body_lines(doc.pages):
         t = _clean(line)
-        if len(t) < min_len or len(t) > 300 or _junk_line(t) or not _starts_clean(t):
+        need = min_len if min_len is not None else sent_min_len(t)
+        if len(t) < need or len(t) > 300 or _junk_line(t) or not _starts_clean(t):
             continue
-        if t.endswith("-"):        # 断词行本身就支撑不了论点：宁可换一句
+        # 断词行本身就支撑不了论点；已经引过的句子（含被它接成的整句）所在的行也不再引
+        if t.endswith("-") or any(t in e or e in t for e in ex):
             continue
-        nums = _has_numbers(t)
-        if want_numbers and not nums:
+        if any(a.lower() in t.lower() for a in want["avoid"]):
+            continue          # 作者点名不要的方向，命中即整句不作为证据，不只是降分
+        if want_numbers and not _has_numbers(t):
             continue
         hits, _how = doc.locs(t)
         if not hits:
             continue
-        score = evidence.line_score(t)
-        if nums:
-            score += 120
-        if _PROSE_HINT.search(t):
-            score += 160
-        if hits[0] >= 2:
-            score += 60
-        if t[-1] in _SENT_END:
-            score += 40
+        score, matched, thits = span_score(t, want, hits[0])
+        if want["source"] == "plan" and not matched and not thits:
+            continue
         cands.append((score, t, hits[0]))
     if not cands:
         if want_numbers:
-            return best_span(rec, doc, min_len, want_numbers=False)
+            return best_span(rec, doc, min_len, False, intent, exclude)
         return "", 0, []
     cands.sort(key=lambda x: (-x[0], x[2]))
-    out = []
-    for _score, t, pg in cands[:4]:
+    tight, loose = [], []
+    for _score, t, pg in cands[:12]:
         sent, spg = as_sentence(doc, pg, t)
-        out.append((sent, spg))
-    quote, page = out[0]
+        cs = _clean(sent)
+        if any(cs in e or e in cs for e in ex):
+            continue
+        # 接不成整句的残行只在全篇都找不到句末时才用：半截话进综述就是事故
+        (tight if _TERM_RE.search(cs) else loose).append((sent, spg))
+    picked = tight or loose
+    if not picked:
+        return "", 0, []
+    quote, page = picked[0]
     alts = []
-    for q, p in out[1:]:
+    for q, p in picked[1:4]:
         if _clean(q) == _clean(quote):
             continue
         hits, how = doc.locs(q)
@@ -314,39 +439,49 @@ def best_span(rec, doc, min_len=_MIN_SENT, want_numbers=False):
     return quote, page, alts
 
 
-def claims_from(records, docs):
-    """装配论点集：全文档出 detail 论点（逐字片段 + 页码），摘要档只出 conclusion，元数据档只出 reference。"""
+def claims_from(records, docs, intent=None, per_doc=3):
+    """装配论点集：全文档按方向抽多点证据（逐字片段 + 页码），摘要档只出 conclusion，元数据档只出 reference。"""
     claims, dropped = [], []
     for r in records:
         tier = tier_of(r)
         if tier == "fulltext":
             doc = docs[r["work"]]
-            quote, page, alts = best_span(r, doc, want_numbers=True)
-            if not quote:
-                dropped.append((r["work"], "span_not_found", "全文里抽不出可逐字定位的正文行"))
+            want = intent_of(r, intent)
+            rounds, used = [], set()
+            q, p, alts = best_span(r, doc, want_numbers=True, intent=intent)
+            if q:
+                rounds.append((q, p, alts))
+                used.add(_clean(q))
+            while len(rounds) < max(1, per_doc):
+                q2, p2, alts2 = best_span(r, doc, intent=intent, exclude=used)
+                if not q2:
+                    break
+                rounds.append((q2, p2, alts2))
+                used.add(_clean(q2))
+            if not rounds:
+                why = ("方向命中的句子抽不出来（计划 terms/slots 太窄）"
+                       if intent and intent_of(r, intent)["source"] == "plan"
+                       else "全文里抽不出可逐字定位的正文行")
+                dropped.append((r["work"], "span_not_found", why))
                 continue
-            claims.append({"text": quote, "source": r["work"], "need": "detail",
-                           "quote": quote, "page": page, "tier": tier,
-                           "family": family_of(r), "year": r["year"], "title": r["title"],
-                           "alt_spans": []})
-            q2, p2, alts2 = best_span(r, doc)
-            if q2 and _clean(q2) != _clean(quote):
-                claims.append({"text": q2, "source": r["work"],
-                               "need": "detail" if _has_numbers(q2) else "conclusion",
-                               "quote": q2, "page": p2, "tier": tier,
+            for i, (q, p, alts) in enumerate(rounds):
+                claims.append({"text": q, "source": r["work"],
+                               "need": "detail" if _has_numbers(q) else "conclusion",
+                               "quote": q, "page": p, "tier": tier,
                                "family": family_of(r), "year": r["year"], "title": r["title"],
-                               "alt_spans": alts2})
+                               "slots": slots_of(q, want), "rank": i + 1,
+                               "alt_spans": alts if i == 0 else []})
         elif tier == "abstract":
             snip = _short(r["abstract"], 200)
             claims.append({"text": snip, "source": r["work"], "need": "conclusion",
                            "quote": snip, "page": 0, "tier": tier,
                            "family": family_of(r), "year": r["year"], "title": r["title"],
-                           "alt_spans": []})
+                           "slots": [], "rank": 1, "alt_spans": []})
         else:
             claims.append({"text": r["title"], "source": r["work"], "need": "reference",
                            "quote": "", "page": 0, "tier": tier,
                            "family": family_of(r), "year": r["year"], "title": r["title"],
-                           "alt_spans": []})
+                           "slots": [], "rank": 1, "alt_spans": []})
     return claims, dropped
 
 
@@ -371,10 +506,24 @@ def parse_cites(md_text):
     return out
 
 
-def render_draft(records, claims, meta, cell, sort_label, since):
+def intent_line(sig):
+    """把「这次是按什么方向抽的证据」写成一行：换方向必须肉眼可见，否则看不出是不是同一批句子。"""
+    it = sig.get("intent")
+    per = sig.get("per_doc", 3)
+    if not it:
+        return "方向：无计划 intent，按通用偏好抽句（每篇最多取 %d 条）" % per
+    return "方向：intent terms=%s ｜ slots=%s ｜ avoid=%s（每篇最多取 %d 条）" % (
+        "、".join(it["terms"]) or "无",
+        "、".join(SLOT_ZH.get(s, s) for s in it["slots"]) or "无",
+        "、".join(it["avoid"]) or "无", per)
+
+
+def render_draft(records, claims, meta, cell, sort_label, since, direction=""):
     L = ["# 综述骨架（自动装配，未润色）", ""]
     L.append("- 口径：cell=`%s` ｜ sort=`%s` ｜ since=`%s` ｜ 候选池 %d 条" % (
         cell or "全部切片", sort_label, since, meta.get("pool", 0)))
+    if direction:
+        L.append("- %s" % direction)
     L.append("- 取样 %d 条：全文档 %d ｜ 摘要档 %d ｜ 元数据档 %d" % (
         len(records),
         sum(1 for r in records if tier_of(r) == "fulltext"),
@@ -407,7 +556,10 @@ def render_draft(records, claims, meta, cell, sort_label, since):
                 head = "细节论点（全文档 + 页码）"
             else:
                 head = "全文档结论级论点"
-            L.append("- %s ｜ %s ｜ `%s`" % (head, c["title"], c["family"]))
+            slots = c.get("slots") or []
+            tag = (" ｜ 命中方向：" + "、".join(SLOT_ZH.get(s, s) for s in slots)) if slots else ""
+            rank = (" ｜ 本篇第 %d 条" % c["rank"]) if c.get("rank", 1) > 1 else ""
+            L.append("- %s ｜ %s ｜ `%s`%s%s" % (head, c["title"], c["family"], tag, rank))
             L.append('  <cite id="%s" page="%d" tier="%s">%s</cite>' % (
                 c["source"], c["page"], c["tier"], c["quote"]))
             if c.get("alt_spans"):
@@ -501,6 +653,7 @@ def render_html(ledger):
              esc(sig.get("cell") or "全部切片"), esc(",".join(sig.get("sort", []))),
              esc(",".join(sig.get("since", []))), esc(sig.get("impl", "")),
              esc(str(cnt["sampled"])), esc(str(sig.get("pool", "")))),
+         '<p class="sig">%s</p>' % esc(intent_line(sig)),
          '<div class="stats">']
     stats = [("论点", cnt["claims"]), ("可逐字回溯", cnt["clean"]),
              ("违规", cnt["violations"]), ("抽样内无法成句", cnt["dropped"])]
@@ -521,6 +674,12 @@ def render_html(ledger):
         L.append('<span class="page">%s</span>' % ("第 %d 页" % c["page"] if c["page"] else "无页码"))
         L.append('<span class="badge need">%s</span><span class="badge">%s</span>' % (
             esc(NEED_ZH.get(c["need"], c["need"])), esc(TIER_ZH.get(c.get("tier"), c.get("tier")))))
+        slots = c.get("slots") or []
+        if slots:
+            L.append('<span class="badge">%s</span>' % esc(
+                "方向：" + "、".join(SLOT_ZH.get(s, s) for s in slots)))
+        if c.get("rank", 1) > 1:
+            L.append('<span class="badge">本篇第 %d 条</span>' % c["rank"])
         L.append('<span class="q">%s</span></summary><div class="ev">' % esc(_short(c["text"], 120)))
         L.append('<p class="alt">%s</p>' % (
             "逐字片段（detail 级论点就是原文句子本身，不改写）" if c["quote"] == c["text"]
@@ -549,27 +708,37 @@ def render_html(ledger):
     return "\n".join(L)
 
 
-def coverage_gaps(records, claims, judged, kept):
+def coverage_gaps(records, claims, judged, kept, intent=None):
     fams = {c["family"] for c in claims}
     miss = sorted({n for n, _ in FAMILIES} - fams)
     tiers = {t: sum(1 for r in records if tier_of(r) == t)
              for t in ("fulltext", "abstract", "metadata")}
     n = len(records) or 1
     detail = sum(1 for c in claims if c["need"] == "detail")
-    return {
+    ft = [c for c in claims if c.get("tier") == "fulltext"]
+    hit = sum(1 for c in ft if c.get("slots"))
+    g = {
         "全文占取样": "%d/%d = %.1f%%" % (tiers["fulltext"], len(records),
                                         100.0 * tiers["fulltext"] / n),
-        "detail级论点占取样": "%d/%d = %.1f%%" % (detail, len(records),
-                                                100.0 * detail / n),
+        "detail级论点": "%d 条（占论点 %.1f%%，取样 %d 篇）" % (
+            detail, 100.0 * detail / (len(claims) or 1), len(records)),
         "方法族缺口": "、".join(miss) if miss else "无（四类方法族都有条目）",
         "闸门拦截": "%d 条被闸门跳过（已知 403 主机 / pdf_url 实为 HTML / 低信号中文站）" % (
             len(judged) - len(kept)),
         "缓存缺口": "%d 条闸门判为可下载但本机没有全文缓存" % sum(
             1 for r in judged if r["tier_gate"] == "fulltext" and r["verdict"] == "not_cached"),
     }
+    if intent:
+        g["方向意图"] = "计划 intent：terms %d 个 ｜ slots %s ｜ avoid %d 个 ｜ 全文档论点命中方向槽位 %d/%d 条" % (
+            len(intent["terms"]),
+            "、".join(SLOT_ZH.get(s, s) for s in intent["slots"]) or "无",
+            len(intent["avoid"]), hit, len(ft))
+    else:
+        g["方向意图"] = "无计划 intent：按通用偏好抽句，换方向不会换证据（要在 plan.json 里写 intent）"
+    return g
 
 
-def run(cell="", limit=40, out_dir="", rdir=None, quiet=False):
+def run(cell="", limit=40, out_dir="", rdir=None, quiet=False, per_doc=3):
     rdir = rdir or rows_dir_default()
     out_dir = out_dir or os.path.join(C.OUT, "review")
     os.makedirs(out_dir, exist_ok=True)
@@ -577,19 +746,23 @@ def run(cell="", limit=40, out_dir="", rdir=None, quiet=False):
     pool, metas = pool_from_rows(rdir, cell)
     sort_label = sorted({m.get("sort", "") for m in metas.values()} - {""})
     since_label = sorted({str(m.get("since", "")) for m in metas.values()} - {""})
-    records, judged, kept = select(pool, limit)
+    intent = merge_intent(metas)
+    records, judged, kept = select(pool, limit, intent)
     docs = {r["work"]: evidence.load(
         {"path": r["path"], "route": r["route"]}, r["title"]) for r in records
         if tier_of(r) == "fulltext"}
-    claims, dropped = claims_from(records, docs)
-    uncov = coverage_gaps(records, claims, judged, kept)
+    claims, dropped = claims_from(records, docs, intent, per_doc)
+    uncov = coverage_gaps(records, claims, judged, kept, intent)
 
     cor = verify.corpus_from_row({"samples": records})
     rep = verify.audit([verify.Claim(c["text"], c["source"], c["need"], c["quote"], c["page"])
                         for c in claims], cor)
 
+    sig = {"cell": cell, "sort": sort_label, "since": since_label,
+           "impl": fetch.IMPL, "limit": limit, "pool": len(pool),
+           "intent": intent, "per_doc": per_doc}
     md = render_draft(records, claims, {"pool": len(pool)}, cell,
-                      ",".join(sort_label), ",".join(since_label))
+                      ",".join(sort_label), ",".join(since_label), intent_line(sig))
     audit_md = render_audit(rep, claims, records, dropped, uncov, cell,
                             ",".join(sort_label), ",".join(since_label))
 
@@ -603,8 +776,7 @@ def run(cell="", limit=40, out_dir="", rdir=None, quiet=False):
         f.write(md)
     with open(files["audit"], "w", encoding="utf-8") as f:
         f.write(audit_md)
-    ledger = {"signature": {"cell": cell, "sort": sort_label, "since": since_label,
-                            "impl": fetch.IMPL, "limit": limit, "pool": len(pool)},
+    ledger = {"signature": sig,
               "counts": {"sampled": len(records), "claims": rep.total, "clean": rep.clean,
                          "violations": len(rep.findings), "dropped": len(dropped)},
               "verdicts": _count(r["verdict"] for r in judged),

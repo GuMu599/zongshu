@@ -9,6 +9,9 @@
   python -m litreview review --cell 计算机    # 离线装配骨架 + 引文审计 + 单页证据链（不联网）
   python -m litreview review --check         # 对已装配成稿做逐字回查
   python -m litreview reviewtest             # review 模块离线自检（坏引文必须全数检出）
+  python -m litreview analyze --cell 主题-X        # 离线分析 extract.json：簇/时间/方法×指标/冲突/缺口（不联网）
+  python -m litreview dossier --cell 主题-X        # 装配写作素材包：锚点池 + 契约 + 草稿格式（不联网）
+  python -m litreview dossier --draft draft.json   # 对成稿草稿做契约校验（引用结构、档位、缺口声明）
   python -m litreview audit [--full]        # 把任务书每条硬性要求跑成磁盘证据检查（只读复算）
 """
 
@@ -56,13 +59,41 @@ def _args():
     rv.add_argument("--cell", default="", help="限定切片，如 计算机/AI")
     rv.add_argument("--limit", type=int, default=40, help="成稿取多少条（全文档优先）")
     rv.add_argument("--out", default="", help="产物目录，默认 litreview_out/review/")
+    rv.add_argument("--per-doc", dest="per_doc", type=int, default=3,
+                    help="每篇全文最多抽几条逐字证据（方向不同抽的就不同）")
     rv.add_argument("--check", action="store_true",
                     help="只对已装配成稿做逐字回查，不重新读切片")
+    sub.add_parser("extracttest", help="extract 模块离线自检：字段字面子串、数值回读、页码定位、注入违规必抓")
+    ex = sub.add_parser("extract", help="离线结构化抽取：方法×数据×指标×数值×样本量（不联网、零花费）")
+    ex.add_argument("--cell", default="", help="限定切片，如 主题-无人机配送")
+    ex.add_argument("--limit", type=int, default=40, help="参与抽取的文献条数（全文档优先）")
+    ex.add_argument("--per-doc", dest="per_doc", type=int, default=4, help="每篇最多留几条结果记录")
+    ex.add_argument("--out", default="", help="产物目录，默认 litreview_out/extract/")
+    ex.add_argument("--quiet", action="store_true")
+    sub.add_parser("analyzetest",
+                   help="analysis 模块离线自检：簇名可回读、引用查得到、冲突只在同量纲之间比")
+    an = sub.add_parser("analyze",
+                        help="离线分析 extract.json：主题归纳/时间演进/方法×指标对照/冲突/缺口（不联网、零花费）")
+    an.add_argument("--cell", default="", help="限定切片，同时决定读哪个 rows/ 的意图与年份窗口")
+    an.add_argument("--src", default="", help="extract.json 路径，默认 litreview_out/extract/extract.json")
+    an.add_argument("--out", default="", help="产物目录，默认 litreview_out/analysis/")
+    an.add_argument("--quiet", action="store_true")
     pl = sub.add_parser("plan", help="按研究计划联网检索新主题并预取全文（要花额度与时间，先 --dry）")
     pl.add_argument("--file", default="", help="计划 JSON，见 litreview_out/plans/*.json")
     pl.add_argument("--dry", action="store_true", help="只校验计划与预估成本，绝不发请求")
     pl.add_argument("--no-fetch", action="store_true", help="只下检索切片，不下载全文")
     pl.add_argument("--plantest", action="store_true", help="plan 模块离线自检")
+    sub.add_parser("dossiertest",
+                   help="dossier 层离线自检：锚点可回查、编号稳定、注入的坏草稿全被抓出")
+    do = sub.add_parser("dossier",
+                        help="装配写作素材包（锚点池+契约+draft 格式），或给草稿做契约校验（不联网、零花费）")
+    do.add_argument("--cell", default="", help="限定切片，如 主题-无人机配送")
+    do.add_argument("--out", default="", help="产物目录，默认 litreview_out/dossier[-<cell>]/")
+    do.add_argument("--review-dir", dest="review_dir", default="", help="指定 review 产物目录")
+    do.add_argument("--extract-src", dest="extract_src", default="", help="指定 extract.json")
+    do.add_argument("--analysis-src", dest="analysis_src", default="", help="指定 analysis.json")
+    do.add_argument("--draft", default="", help="草稿 draft.json：给了就只做契约校验，不重新装配")
+    do.add_argument("--quiet", action="store_true")
     return ap
 
 
@@ -158,10 +189,77 @@ def main(argv=None):
             res = review.check(a.out)
             bad = res["violations"]
         else:
-            res = review.run(cell=a.cell, limit=a.limit, out_dir=a.out)
+            res = review.run(cell=a.cell, limit=a.limit, out_dir=a.out, per_doc=a.per_doc)
             bad = res["counts"]["violations"]
         print("结论：%s" % ("成稿引文全部可回溯" if not bad
                           else "有 %d 处引文对不上原文，见 review_audit.md" % len(bad)))
+        return 1 if bad else 0
+    if a.cmd == "extracttest":
+        from . import test_extract
+        res = test_extract.run(quiet=True)
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        print("结论：%s" % ("extract 自检通过：字段字面可回读、记录可定位、注入的假字段全被抓出"
+                          if not res["failed"] else "未通过 %d 项" % res["failed"]))
+        return 1 if res["failed"] else 0
+    if a.cmd == "extract":
+        from . import extract
+        out = extract.run(cell=a.cell, limit=a.limit, per_doc=a.per_doc,
+                          out_dir=a.out, quiet=a.quiet)
+        bad = out["problems"]
+        print("结论：%s（记录 %d 条，自证问题 %d 条）" % (
+            "抽取记录全部逐字可回溯" if not bad else "抽取层自证未通过",
+            out["signature"]["records"], len(bad)))
+        return 1 if bad else 0
+    if a.cmd == "analyzetest":
+        from . import test_analysis
+        res = test_analysis.run(quiet=True)
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        print("结论：%s" % ("analysis 自检通过：簇名来自语料、引用可回查、冲突只在同量纲之间比、缺口不靠猜"
+                          if not res["failed"] else "未通过 %d 项" % res["failed"]))
+        return 1 if res["failed"] else 0
+    if a.cmd == "analyze":
+        from . import analysis
+        out = analysis.run(cell=a.cell, src=a.src, out_dir=a.out, quiet=a.quiet)
+        bad = out["problems"]
+        print("结论：%s（簇 %d 个、冲突 %d 组、缺口 %d 条、自证问题 %d 条）" % (
+            "分析结果每条都能回查 extract.json" if not bad else "分析层自证未通过",
+            out["signature"]["clusters"], len(out["analysis"]["conflicts"]),
+            len(out["analysis"]["gaps"]), len(bad)))
+        return 1 if bad else 0
+    if a.cmd == "dossiertest":
+        from . import test_dossier
+        res = test_dossier.run(quiet=True)
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        print("结论：%s" % ("dossier 自检通过：锚点可回查、编号稳定、坏草稿全被抓出、好草稿零违规"
+                          if not res["failed"] else "未通过 %d 项" % res["failed"]))
+        return 1 if res["failed"] else 0
+    if a.cmd == "dossier":
+        from . import dossier
+        if a.draft:
+            rep = dossier.check(a.draft, a.out)
+            bad = rep["violations"]
+            print("结论：%s（句子 %d ｜ 违规 %d ｜ 报告 %s%s）" % (
+                "草稿引用结构全部对得上" if not bad else "草稿有引用结构问题，见报告",
+                rep["counts"]["sentences"], len(bad), rep["file"],
+                (" ｜ 交付稿 %s" % rep["article"]) if rep.get("article") else ""))
+            for x in bad[:10]:
+                print("  - `%s` ｜ %s ｜ %s" % (x["code"], x["where"], x["detail"]))
+            return 1 if bad else 0
+        try:
+            out = dossier.build(cell=a.cell, out_dir=a.out, review_dir=a.review_dir,
+                                extract_src=a.extract_src, analysis_src=a.analysis_src,
+                                quiet=a.quiet)
+        except dossier.DossierError as e:
+            print("素材包装配被拒绝：%s" % e, file=sys.stderr)
+            return 2
+        bad = out["problems"]
+        s = out["signature"]
+        print("结论：%s（锚点 %d 条=论点 %d+数值 %d ｜ 分节 %d ｜ 文献池 %d 篇 ｜ 装配期自证问题 %d 条）" % (
+            "素材包可用" if not bad else "锚点池本身有问题，先修上游",
+            s["anchors"], s["quote_anchors"], s["number_anchors"],
+            s["sections"], s["works"], len(bad)))
+        for p in bad[:10]:
+            print("  - %s" % p)
         return 1 if bad else 0
     if a.cmd == "sweep":
         discs = D.select(a.only)

@@ -1,0 +1,3208 @@
+{
+ "rules": "2026-11-20c",
+ "cell": "主题-无人机配送",
+ "sources": {
+  "review": "E:\\Qoder\\黑客松作品\\litreview_out\\review\\review_ledger.json",
+  "extract": "E:\\Qoder\\黑客松作品\\litreview_out\\extract\\extract.json",
+  "analysis": "E:\\Qoder\\黑客松作品\\litreview_out\\analysis\\analysis.json"
+ },
+ "signatures": {
+  "review": {
+   "cell": "主题-无人机配送",
+   "sort": [
+    "relevance_score:desc"
+   ],
+   "since": [
+    "2023"
+   ],
+   "impl": "2026-11-19b",
+   "limit": 40,
+   "pool": 400,
+   "intent": {
+    "terms": [
+     "uav",
+     "drone",
+     "delivery",
+     "routing",
+     "dispatch",
+     "路径规划",
+     "调度",
+     "无人机配送",
+     "低空物流"
+    ],
+    "slots": [
+     "number",
+     "method",
+     "dataset",
+     "baseline",
+     "limitation"
+    ],
+    "avoid": [
+     "综述以外的科普与政策解读"
+    ]
+   },
+   "per_doc": 3
+  },
+  "extract": {
+   "cell": "主题-无人机配送",
+   "impl": "2026-11-19b",
+   "rules": "2026-11-20a",
+   "limit": 40,
+   "per_doc": 4,
+   "pool": 400,
+   "fulltext": 15,
+   "records": 13,
+   "with_metric": 13,
+   "with_model": 0,
+   "with_dataset": 0,
+   "with_n": 1,
+   "with_delta": 2,
+   "problems": 0,
+   "intent_terms": 9
+  },
+  "analysis": {
+   "cell": "主题-无人机配送",
+   "rules": "2026-11-20c",
+   "bg_ratio": 0.6,
+   "min_spread": 0.25,
+   "records": 13,
+   "works": 5,
+   "clusters": 4,
+   "angles": 9,
+   "intent_terms": 9,
+   "since": 2023,
+   "extract": {
+    "cell": "主题-无人机配送",
+    "impl": "2026-11-19b",
+    "rules": "2026-11-20a",
+    "limit": 40,
+    "per_doc": 4,
+    "pool": 400,
+    "fulltext": 15,
+    "records": 13,
+    "with_metric": 13,
+    "with_model": 0,
+    "with_dataset": 0,
+    "with_n": 1,
+    "with_delta": 2,
+    "problems": 0,
+    "intent_terms": 9
+   },
+   "problems": 0
+  }
+ },
+ "intent": {
+  "terms": [
+   "uav",
+   "drone",
+   "delivery",
+   "routing",
+   "dispatch",
+   "路径规划",
+   "调度",
+   "无人机配送",
+   "低空物流"
+  ],
+  "slots": [
+   "number",
+   "method",
+   "dataset",
+   "baseline",
+   "limitation"
+  ],
+  "avoid": [
+   "综述以外的科普与政策解读"
+  ]
+ },
+ "requirement": null,
+ "strengths": [
+  "detail",
+  "conclusion"
+ ],
+ "sections": [
+  {
+   "id": "S1",
+   "kind": "theme",
+   "basis": "cluster:cost",
+   "title": "指标 cost（2 篇文献）",
+   "metrics": [
+    "cost"
+   ],
+   "works": [
+    "https://openalex.org/W4407748640",
+    "https://openalex.org/W7165837744"
+   ],
+   "years": [
+    "2025",
+    "2026"
+   ],
+   "zh_records": 0,
+   "anchors": [
+    "S0019",
+    "S0020",
+    "S0021",
+    "S0053",
+    "S0054",
+    "S0055",
+    "N0007",
+    "N0008",
+    "N0010",
+    "N0011",
+    "N0012",
+    "N0013"
+   ],
+   "min_cites": 1,
+   "rules": [
+    "跨篇比较只在本簇内的同指标、同量纲之间做",
+    "簇内只有 1 篇时写成个案，不写成『研究表明』"
+   ]
+  },
+  {
+   "id": "S2",
+   "kind": "theme",
+   "basis": "cluster:cost+error rate",
+   "title": "指标 cost+error rate（1 篇文献）",
+   "metrics": [
+    "cost",
+    "error rate"
+   ],
+   "works": [
+    "https://openalex.org/W4389432372"
+   ],
+   "years": [
+    "2023"
+   ],
+   "zh_records": 0,
+   "anchors": [
+    "S0006",
+    "S0007",
+    "S0008",
+    "N0001",
+    "N0002",
+    "N0003",
+    "N0004"
+   ],
+   "min_cites": 1,
+   "rules": [
+    "跨篇比较只在本簇内的同指标、同量纲之间做",
+    "簇内只有 1 篇时写成个案，不写成『研究表明』"
+   ]
+  },
+  {
+   "id": "S3",
+   "kind": "theme",
+   "basis": "cluster:delivery time+travel distance",
+   "title": "指标 delivery time+travel distance（1 篇文献）",
+   "metrics": [
+    "delivery time",
+    "travel distance"
+   ],
+   "works": [
+    "https://openalex.org/W4403753861"
+   ],
+   "years": [
+    "2024"
+   ],
+   "zh_records": 0,
+   "anchors": [
+    "S0015",
+    "S0016",
+    "S0017",
+    "N0005",
+    "N0006"
+   ],
+   "min_cites": 1,
+   "rules": [
+    "跨篇比较只在本簇内的同指标、同量纲之间做",
+    "簇内只有 1 篇时写成个案，不写成『研究表明』"
+   ]
+  },
+  {
+   "id": "S4",
+   "kind": "theme",
+   "basis": "cluster:latency",
+   "title": "指标 latency（1 篇文献）",
+   "metrics": [
+    "latency"
+   ],
+   "works": [
+    "https://openalex.org/W4414190838"
+   ],
+   "years": [
+    "2025"
+   ],
+   "zh_records": 1,
+   "anchors": [
+    "S0032",
+    "S0033",
+    "S0034",
+    "N0009"
+   ],
+   "min_cites": 1,
+   "rules": [
+    "跨篇比较只在本簇内的同指标、同量纲之间做",
+    "簇内只有 1 篇时写成个案，不写成『研究表明』"
+   ]
+  },
+  {
+   "id": "X1",
+   "kind": "comparison",
+   "basis": "conflicts",
+   "title": "跨篇分歧与口径",
+   "works": [
+    "https://openalex.org/W4407748640",
+    "https://openalex.org/W7165837744"
+   ],
+   "anchors": [
+    "N0007",
+    "N0008",
+    "N0011"
+   ],
+   "min_cites": 1,
+   "rules": [
+    "分歧只能写成『口径未对齐』或『条件不同』，除非同一指标同量纲同条件下方向相反",
+    "每组分歧都要给出两侧锚点编号"
+   ]
+  },
+  {
+   "id": "B1",
+   "kind": "corpus",
+   "basis": "tier:abstract",
+   "title": "摘要档文献（只能结论级转述）",
+   "works": [
+    "https://openalex.org/W4318464221",
+    "https://openalex.org/W4362583780",
+    "https://openalex.org/W4383894985",
+    "https://openalex.org/W4385462098",
+    "https://openalex.org/W4386053882",
+    "https://openalex.org/W4393870602",
+    "https://openalex.org/W4400119952",
+    "https://openalex.org/W4402521215",
+    "https://openalex.org/W4405787520",
+    "https://openalex.org/W4409710710",
+    "https://openalex.org/W4414988478",
+    "https://openalex.org/W4415611735",
+    "https://openalex.org/W7123242867",
+    "https://openalex.org/W7133412880",
+    "https://openalex.org/W7137217880",
+    "https://openalex.org/W7141574873",
+    "https://openalex.org/W7153195319",
+    "https://openalex.org/W7160852048",
+    "https://openalex.org/W7165040616",
+    "https://openalex.org/W7165747665",
+    "https://openalex.org/W7166804027",
+    "https://openalex.org/W7166821108",
+    "https://openalex.org/W7172418196",
+    "https://openalex.org/W7221748926",
+    "https://openalex.org/W7222916883"
+   ],
+   "anchors": [
+    "S0001",
+    "S0002",
+    "S0003",
+    "S0004",
+    "S0005",
+    "S0009",
+    "S0013",
+    "S0014",
+    "S0018",
+    "S0022",
+    "S0035",
+    "S0039",
+    "S0045",
+    "S0046",
+    "S0047",
+    "S0048",
+    "S0049",
+    "S0050",
+    "S0051",
+    "S0052",
+    "S0059",
+    "S0060",
+    "S0061",
+    "S0065",
+    "S0069"
+   ],
+   "min_cites": 1,
+   "rules": [
+    "摘要档锚点只支撑结论级转述，写页码或数值细节即违规",
+    "综述与建模类文献只用于交代研究版图，不当作本主题的实验证据"
+   ]
+  },
+  {
+   "id": "Z1",
+   "kind": "corpus",
+   "basis": "language",
+   "title": "中文侧证据",
+   "works": [
+    "https://openalex.org/W4411781210",
+    "https://openalex.org/W4412681869",
+    "https://openalex.org/W4414190838",
+    "https://openalex.org/W4415464799",
+    "https://openalex.org/W4416838015",
+    "https://openalex.org/W4416943609",
+    "https://openalex.org/W7166102547",
+    "https://openalex.org/W7213294892",
+    "https://openalex.org/W7222453958"
+   ],
+   "anchors": [
+    "S0026",
+    "S0027",
+    "S0028",
+    "S0029",
+    "S0030",
+    "S0031",
+    "S0032",
+    "S0033",
+    "S0034",
+    "S0036",
+    "S0037",
+    "S0038",
+    "S0040",
+    "S0041",
+    "S0042",
+    "S0043",
+    "S0044",
+    "S0056",
+    "S0057",
+    "S0058",
+    "S0062",
+    "S0063",
+    "S0064",
+    "S0066",
+    "S0067",
+    "S0068",
+    "N0009"
+   ],
+   "min_cites": 1,
+   "rules": [
+    "中文侧条数少就显式说明，不拿英文结论冒充中文文献结论"
+   ]
+  },
+  {
+   "id": "G1",
+   "kind": "gap",
+   "basis": "gaps",
+   "title": "局限与证据缺口",
+   "works": [],
+   "anchors": [],
+   "min_cites": 0,
+   "must_state_gaps": [
+    "g2",
+    "g3",
+    "g5",
+    "g6",
+    "g7",
+    "g8",
+    "g9",
+    "g12",
+    "g13"
+   ],
+   "gap_notes": {
+    "g1": "`number`：有 13 处证据",
+    "g2": "`method`：0 处证据（成稿只能写成『未见报告』）",
+    "g3": "`dataset`：0 处证据（成稿只能写成『未见报告』）",
+    "g4": "`baseline`：有 2 处证据",
+    "g5": "`limitation`：0 处证据（成稿只能写成『未见报告』）",
+    "g6": "指标 `delivery time` 只有 1 篇全文数值支撑（https://openalex.org/W4403753861 第 1 页）",
+    "g7": "指标 `error rate` 只有 1 篇全文数值支撑（https://openalex.org/W4389432372 第 19 页）",
+    "g8": "指标 `latency` 只有 1 篇全文数值支撑（https://openalex.org/W4414190838 第 2 页）",
+    "g9": "指标 `travel distance` 只有 1 篇全文数值支撑（https://openalex.org/W4403753861 第 11 页）",
+    "g10": "检索意图里 6 个词在可见原文（标题+片段）里一次都没出现：dispatch、uav、低空物流、无人机配送、调度、路径规划",
+    "g11": "3 个意图词命中率≥60%，只能当背景词：delivery、drone、routing",
+    "g12": "13/13 条记录没有论文点名的方法名，方法×指标只能按文献列",
+    "g13": "中文侧数值记录 1/13 条"
+   },
+   "rules": [
+    "这一节不许省略、不许留空；没证据的维度写『未见报告』，孤证写成个案",
+    "draft 里必须用 `gaps` 字段逐条对上编号"
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "S0001",
+   "kind": "quote",
+   "work": "https://openalex.org/W4318464221",
+   "short": "W4318464221",
+   "title": "Drone Routing for Drone-Based Delivery Systems: A Review of Trajectory Planning, Charging, and Security",
+   "year": 2023,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "Recently, owing to the high mobility and low cost of drones, drone-based delivery systems have shown considerable potential for ensuring flexible and reliable parcel delivery. Several crucial design i…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "综述/述评",
+   "alt_spans": []
+  },
+  {
+   "id": "S0002",
+   "kind": "quote",
+   "work": "https://openalex.org/W4362583780",
+   "short": "W4362583780",
+   "title": "A Comparative Review of Air Drones (UAVs) and Delivery Bots (SUGVs) for Automated Last Mile Home Delivery",
+   "year": 2023,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "Background: UAVs (Unmanned Aerial Vehicles) and SUGVs (Sidewalk Unmanned Ground Vehicles) are two prominent options to revolutionize last mile home delivery. However, there is no literature yet addres…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "综述/述评",
+   "alt_spans": []
+  },
+  {
+   "id": "S0003",
+   "kind": "quote",
+   "work": "https://openalex.org/W4383894985",
+   "short": "W4383894985",
+   "title": "Last mile delivery Optimisation model for drone-enabled Vehicle Routing Problem",
+   "year": 2023,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "In light of e-commerce's exponential growth trajectory over recent years, it has never been more critical to evaluate the last-mile delivery segment for its efficiency and cost-effectiveness. Autonomo…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "基准与数据集",
+   "alt_spans": []
+  },
+  {
+   "id": "S0004",
+   "kind": "quote",
+   "work": "https://openalex.org/W4385462098",
+   "short": "W4385462098",
+   "title": "A new hybrid distribution paradigm: Integrating drones in medicines delivery",
+   "year": 2023,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "This paper analyses a new hybrid paradigm resulting from the integration of unmanned aerial vehicles (UAV), commonly referred to as drones, in logistics and distribution processes. This work is motiva…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0005",
+   "kind": "quote",
+   "work": "https://openalex.org/W4386053882",
+   "short": "W4386053882",
+   "title": "Multivisit Drone-Vehicle Routing Problem with Simultaneous Pickup and Delivery considering No-Fly Zones",
+   "year": 2023,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "The employment of drones for the distribution of goods represents a significant avenue for addressing logistical challenges at the end of the supply chain. The truck-drone cooperative delivery model o…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0006",
+   "kind": "quote",
+   "work": "https://openalex.org/W4389432372",
+   "short": "W4389432372",
+   "title": "Vehicle Routing Problem with Drones Considering Time Windows and Dynamic Demand",
+   "year": 2023,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 4,
+   "literal": "TSPD, and designed a heuristic algorithm to handle medium and large-scale instances.",
+   "tokens": [],
+   "zh": false,
+   "slots": [
+    "method",
+    "dataset"
+   ],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0007",
+   "kind": "quote",
+   "work": "https://openalex.org/W4389432372",
+   "short": "W4389432372",
+   "title": "Vehicle Routing Problem with Drones Considering Time Windows and Dynamic Demand",
+   "year": 2023,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 6,
+   "literal": "In this paper, VRPDTWDD is assumed to be explored in two-dimensional (2D) space.",
+   "tokens": [
+    "2"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "family": "模型与方法",
+   "alt_spans": [
+    "Objective function 1 indicates that the total distribution cost is minimized. The first part is the delivery cost of the truck, and the second part is the delivery cost of the drone.",
+    "Formulas (35)–(37). If pc > pm, then use the OX operation to update the attacker’s position."
+   ]
+  },
+  {
+   "id": "S0008",
+   "kind": "quote",
+   "work": "https://openalex.org/W4389432372",
+   "short": "W4389432372",
+   "title": "Vehicle Routing Problem with Drones Considering Time Windows and Dynamic Demand",
+   "year": 2023,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 6,
+   "literal": "The truck and drone both maintain a constant speed during the delivery process, and the drone needs to replace the battery immediately after merging to ensure the next flight.",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0009",
+   "kind": "quote",
+   "work": "https://openalex.org/W4393870602",
+   "short": "W4393870602",
+   "title": "Order Distribution and Routing Optimization for Takeout Delivery under Drone–Rider Joint Delivery Mode",
+   "year": 2024,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "Order distribution and routing optimization of takeout delivery is a challenging research topic in the field of e-commerce. In this paper, we propose a drone–rider joint delivery mode with multi-distr…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0010",
+   "kind": "quote",
+   "work": "https://openalex.org/W4394867680",
+   "short": "W4394867680",
+   "title": "VRPD-DT: Vehicle Routing Problem with Drones Under Dynamically Changing Traffic Conditions",
+   "year": 2024,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 6,
+   "literal": "Windows 11. All codes were developed in Python 3.10.",
+   "tokens": [
+    "11",
+    "3.10"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "family": "模型与方法",
+   "alt_spans": [
+    "Dang, Minh Ho`ang H`a, and Minh-Trien Pham. The min- cost parallel drone scheduling vehicle routing problem. European Journal of Operational Research, 299(3):910– 930, 2022.",
+    "Bruce Golden. The vehicle routing problem with drones: Extended models and connections. Networks, 70(1):34– 43, 2017.",
+    "Liu, and Zhong Liu. A hierarchical solution evaluation method and a hybrid algorithm for the vehicle routing problem with drones and multiple visits. Transportation Research Part C: Emerging Technologies, 141:103733, 2022."
+   ]
+  },
+  {
+   "id": "S0011",
+   "kind": "quote",
+   "work": "https://openalex.org/W4394867680",
+   "short": "W4394867680",
+   "title": "VRPD-DT: Vehicle Routing Problem with Drones Under Dynamically Changing Traffic Conditions",
+   "year": 2024,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 9,
+   "literal": "Bruce Golden. The vehicle routing problem with drones: Extended models and connections. Networks, 70(1):34– 43, 2017.",
+   "tokens": [
+    "70",
+    "1",
+    "34",
+    "- 43",
+    "2017"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0012",
+   "kind": "quote",
+   "work": "https://openalex.org/W4394867680",
+   "short": "W4394867680",
+   "title": "VRPD-DT: Vehicle Routing Problem with Drones Under Dynamically Changing Traffic Conditions",
+   "year": 2024,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 9,
+   "literal": "Drone Delivery: What it is and what it means for retailers — insiderintelligence.com.",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0013",
+   "kind": "quote",
+   "work": "https://openalex.org/W4400119952",
+   "short": "W4400119952",
+   "title": "Collaborative Truck/Drone Routing Problem: An Application to Disaster Logistics",
+   "year": 2024,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "This study focuses on collaborative UAV/UGV routing problem in emergency logistics aiming to optimize the coordinated delivery efforts of both vehicles during disaster situations. By using a mixed int…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0014",
+   "kind": "quote",
+   "work": "https://openalex.org/W4402521215",
+   "short": "W4402521215",
+   "title": "Vehicle-UAV Integrated Routing Optimization Problem for Emergency Delivery of Medical Supplies",
+   "year": 2024,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "In recent years, the delivery of medical supplies has faced significant challenges due to natural disasters and recurrent public health emergencies. Addressing the need for improved logistics operatio…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0015",
+   "kind": "quote",
+   "work": "https://openalex.org/W4403753861",
+   "short": "W4403753861",
+   "title": "An Evolutionary Algorithm For the Vehicle Routing Problem with Drones with Interceptions",
+   "year": 2024,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 11,
+   "literal": "The algorithm developed in this paper outperforms the NNHis SaNSDE I algorithm in datasets with 50 and 100 nodes.",
+   "tokens": [
+    "50",
+    "100"
+   ],
+   "zh": false,
+   "slots": [
+    "number",
+    "method",
+    "dataset"
+   ],
+   "family": "基准与数据集",
+   "alt_spans": [
+    "P.M. (2023b). A framework for the analysis of metaheuristics for the travelling salesman problem with drone with interceptions. In International Conference on Computational Science and Its Applications, 351–368, Springer.",
+    "Science and Its Applications, 147–162, Springer.",
+    "Research Part C: Emerging Technologies, 102, 289–315."
+   ]
+  },
+  {
+   "id": "S0016",
+   "kind": "quote",
+   "work": "https://openalex.org/W4403753861",
+   "short": "W4403753861",
+   "title": "An Evolutionary Algorithm For the Vehicle Routing Problem with Drones with Interceptions",
+   "year": 2024,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 12,
+   "literal": "P.M. (2023b). A framework for the analysis of metaheuristics for the travelling salesman problem with drone with interceptions. In International Conference on Computational Science and Its Applications, 351–368, Springer.",
+   "tokens": [
+    "2023",
+    "351",
+    "-368"
+   ],
+   "zh": false,
+   "slots": [
+    "number",
+    "method"
+   ],
+   "family": "基准与数据集",
+   "alt_spans": []
+  },
+  {
+   "id": "S0017",
+   "kind": "quote",
+   "work": "https://openalex.org/W4403753861",
+   "short": "W4403753861",
+   "title": "An Evolutionary Algorithm For the Vehicle Routing Problem with Drones with Interceptions",
+   "year": 2024,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 12,
+   "literal": "Recent dynamic vehicle routing problems: A survey.",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "基准与数据集",
+   "alt_spans": []
+  },
+  {
+   "id": "S0018",
+   "kind": "quote",
+   "work": "https://openalex.org/W4405787520",
+   "short": "W4405787520",
+   "title": "SmartPathfinder: Pushing the Limits of Heuristic Solutions for Vehicle Routing Problem with Drones Using Reinforcement Learning",
+   "year": 2024,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "The Vehicle Routing Problem with Drones (VRPD) seeks to optimize the routing paths for both trucks and drones, where the trucks are responsible for delivering parcels to customer locations, and the dr…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0019",
+   "kind": "quote",
+   "work": "https://openalex.org/W4407748640",
+   "short": "W4407748640",
+   "title": "Time-Dependent Vehicle Routing Problem with Drones Under Vehicle Restricted Zones and No-Fly Zones",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 8,
+   "literal": "Equation (9) represents the objective function, which minimizes the total delivery cost. The first term corresponds to the vehicle dispatch cost, the second term represents the vehicle energy consumption cost, and the third term accounts for the drone energy consumption cost.",
+   "tokens": [
+    "9"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "family": "模型与方法",
+   "alt_spans": [
+    "International Conference on Control and Computer Vision, ICCCV 2019, Jeju Island, Republic of Korea, 15–18 June 2019;"
+   ]
+  },
+  {
+   "id": "S0020",
+   "kind": "quote",
+   "work": "https://openalex.org/W4407748640",
+   "short": "W4407748640",
+   "title": "Time-Dependent Vehicle Routing Problem with Drones Under Vehicle Restricted Zones and No-Fly Zones",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 16,
+   "literal": "C is the total delivery cost, in CNY. C1 is the delivery cost for vehicles, in CNY. C2 is the",
+   "tokens": [
+    "1",
+    "2"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0021",
+   "kind": "quote",
+   "work": "https://openalex.org/W4407748640",
+   "short": "W4407748640",
+   "title": "Time-Dependent Vehicle Routing Problem with Drones Under Vehicle Restricted Zones and No-Fly Zones",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 20,
+   "literal": "International Conference on Control and Computer Vision, ICCCV 2019, Jeju Island, Republic of Korea, 15–18 June 2019;",
+   "tokens": [
+    "2019",
+    "15",
+    "-18",
+    "2019"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0022",
+   "kind": "quote",
+   "work": "https://openalex.org/W4409710710",
+   "short": "W4409710710",
+   "title": "Integrating Autonomous Vehicles and Drones for Last-Mile Delivery: A Routing Problem with Two Types of Drones and Multiple Visits",
+   "year": 2025,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "With the growing demand for delivery services and the escalating labor costs, much effort has been made to achieve faster and cost-efficient delivery. A promising emerging strategy involves the integr…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0023",
+   "kind": "quote",
+   "work": "https://openalex.org/W4411550704",
+   "short": "W4411550704",
+   "title": "Hybrid Memetic Search for Electric Vehicle Routing With Time Windows, Simultaneous Pickup-Delivery, and Partial Recharges",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 3,
+   "literal": "Constraint (5d) ensures that the delivery and pickup demands",
+   "tokens": [
+    "5"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "family": "基准与数据集",
+   "alt_spans": []
+  },
+  {
+   "id": "S0024",
+   "kind": "quote",
+   "work": "https://openalex.org/W4411550704",
+   "short": "W4411550704",
+   "title": "Hybrid Memetic Search for Electric Vehicle Routing With Time Windows, Simultaneous Pickup-Delivery, and Partial Recharges",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 7,
+   "literal": "i=1 (xi, yi), where (xi, yi) is the Cartesian plane coordinate of node ni. For each subproblem Gi, the same MS is applied (lines 9– 19). After all MS procedures are finished, the solutions from all subproblems are assembled to construct a complete solution S′ for the original problem.",
+   "tokens": [
+    "1",
+    "9",
+    "- 19"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "family": "基准与数据集",
+   "alt_spans": []
+  },
+  {
+   "id": "S0025",
+   "kind": "quote",
+   "work": "https://openalex.org/W4411550704",
+   "short": "W4411550704",
+   "title": "Hybrid Memetic Search for Electric Vehicle Routing With Time Windows, Simultaneous Pickup-Delivery, and Partial Recharges",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 14,
+   "literal": "A case study on capacitated vehicle routing problem,” IEEE Trans.",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "基准与数据集",
+   "alt_spans": []
+  },
+  {
+   "id": "S0026",
+   "kind": "quote",
+   "work": "https://openalex.org/W4411781210",
+   "short": "W4411781210",
+   "title": "通信受限条件下多无人机协同环境覆盖路径规划",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 1,
+   "literal": "要:通过探讨通信受限条件下多无人机协同环境覆盖路径规划的问题。针对无人机在复杂环境中的协同作业 需求,提出一种基于分布式协同机制和有限通信能力的路径规划算法。该算法通过优化无人机之间的信息交换和路径 选择,实现了在通信受限条件下的高效环境覆盖。实验结果表明,该算法能够显著提高多无人机协同作业的效率和准 确性,为无人机在复杂环境中的协同应用提供了新的思路和方法。",
+   "tokens": [],
+   "zh": true,
+   "slots": [
+    "method"
+   ],
+   "family": "模型与方法",
+   "alt_spans": [
+    "基于启发式搜索的路径规划方法,它利用启发式信息来 引导搜索过程,从而加速找到最优解或近似最优解。这 类方法包括遗传算法、蚁群算法、粒子群算法等,它们 具有全局搜索能力强、易于并行化等优点,但在处理大 规模问题时可能面临计算量大、收敛速度慢等挑战。还 有一些基于模型预测控制(MPC)的路径规划方法,它 们通过预测未来状态并优化当前决策来实现路径规划。",
+    "本文研究了通信受限条件下多无人机协同环境覆盖 路径规划的关键问题,提出了一种有效的解决方案。通 过理论分析和实验验证,证明了该算法在复杂环境中的 可行性和优越性。未来,将继续深化相关研究,优化算 法性能,拓展应用场景,为无人机技术的发展和应用做 出更大的贡献。",
+    "基于启发式搜索的路径规划方法,它利用启发式信息来 引导搜索过程,从而加速找到最优解或近似最优解。这 类方法包括遗传算法、蚁群算法、粒子群算法等,它们 具有全局搜索能力强、易于并行化等优点,但在处理大 规模问题时可能面临计算量大、收敛速度慢等挑战。还 有一些基于模型预测控制(MPC)的路径规划方法,它 们通过预测未来状态并优化当前决策来实现路径规划。"
+   ]
+  },
+  {
+   "id": "S0027",
+   "kind": "quote",
+   "work": "https://openalex.org/W4411781210",
+   "short": "W4411781210",
+   "title": "通信受限条件下多无人机协同环境覆盖路径规划",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 2,
+   "literal": "基于启发式搜索的路径规划方法,它利用启发式信息来 引导搜索过程,从而加速找到最优解或近似最优解。这 类方法包括遗传算法、蚁群算法、粒子群算法等,它们 具有全局搜索能力强、易于并行化等优点,但在处理大 规模问题时可能面临计算量大、收敛速度慢等挑战。还 有一些基于模型预测控制(MPC)的路径规划方法,它 们通过预测未来状态并优化当前决策来实现路径规划。",
+   "tokens": [],
+   "zh": true,
+   "slots": [
+    "method",
+    "limitation"
+   ],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0028",
+   "kind": "quote",
+   "work": "https://openalex.org/W4411781210",
+   "short": "W4411781210",
+   "title": "通信受限条件下多无人机协同环境覆盖路径规划",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 3,
+   "literal": "本文研究了通信受限条件下多无人机协同环境覆盖 路径规划的关键问题,提出了一种有效的解决方案。通 过理论分析和实验验证,证明了该算法在复杂环境中的 可行性和优越性。未来,将继续深化相关研究,优化算 法性能,拓展应用场景,为无人机技术的发展和应用做 出更大的贡献。",
+   "tokens": [],
+   "zh": true,
+   "slots": [
+    "method"
+   ],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0029",
+   "kind": "quote",
+   "work": "https://openalex.org/W4412681869",
+   "short": "W4412681869",
+   "title": "“多规合一”下国土空间规划中实用性村庄规划技术分析",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 1,
+   "literal": "[摘要]“多规合一”是新时代国土空间规划体系改革的重要方向,其实践路径与村庄规划的实用性需求相结合,成为乡村振兴 与城乡融合发展的关键抓手。文中综合运用文献研究、案例分析与实地调研等方法,基于“多规合一”政策框架,系统梳理 实用性村庄规划的技术体系与实施路径,重点探讨规划编制、数据整合、生态修复及村民参与等核心环节。研究证实,数据协 同平台可使规划审批效率提升30%以上,参与式设计工具将村民满意度提高至85%。通过对比浙江、福建等典型案例的技术应 用成效,提出强化纵向传导机制、完善弹性留白等政策建议,为村庄规划的科学性与可操作性提供理论支撑与实践参考。",
+   "tokens": [
+    "30",
+    "85"
+   ],
+   "zh": true,
+   "slots": [
+    "number",
+    "method",
+    "baseline"
+   ],
+   "family": "系统/框架",
+   "alt_spans": [
+    "村庄提供技术指导,累计解决规划冲突问题2300 余件。",
+    "城市建设与规划·2025 第2卷 第3期 Urban Construction and Planning.2025,2(3) 48 Copyright © 2025 by authors and Viser Technology Pte. Ltd. 省西江千户苗寨创新“非遗工坊+旅游体验”模式,将苗绣、 银饰制作等技艺展示嵌入游客游览路线,并设立“非遗传承 人工作室”,由村民直接参与技艺教学与产品销售,年接待 游客超百万人次,带动户均增收2 万元。产业布局需立足资 源禀赋,构建“一村一品、一域一特”的差异化发展格局。"
+   ]
+  },
+  {
+   "id": "S0030",
+   "kind": "quote",
+   "work": "https://openalex.org/W4412681869",
+   "short": "W4412681869",
+   "title": "“多规合一”下国土空间规划中实用性村庄规划技术分析",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 3,
+   "literal": "城市建设与规划·2025 第2卷 第3期 Urban Construction and Planning.2025,2(3) 48 Copyright © 2025 by authors and Viser Technology Pte. Ltd. 省西江千户苗寨创新“非遗工坊+旅游体验”模式,将苗绣、 银饰制作等技艺展示嵌入游客游览路线,并设立“非遗传承 人工作室”,由村民直接参与技艺教学与产品销售,年接待 游客超百万人次,带动户均增收2 万元。产业布局需立足资 源禀赋,构建“一村一品、一域一特”的差异化发展格局。",
+   "tokens": [
+    "2025",
+    "2",
+    "3",
+    "2025",
+    "2",
+    "3",
+    "48",
+    "2025",
+    "2"
+   ],
+   "zh": true,
+   "slots": [
+    "number"
+   ],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0031",
+   "kind": "quote",
+   "work": "https://openalex.org/W4412681869",
+   "short": "W4412681869",
+   "title": "“多规合一”下国土空间规划中实用性村庄规划技术分析",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 3,
+   "literal": "村庄提供技术指导,累计解决规划冲突问题2300 余件。",
+   "tokens": [
+    "2300"
+   ],
+   "zh": true,
+   "slots": [
+    "number"
+   ],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0032",
+   "kind": "quote",
+   "work": "https://openalex.org/W4414190838",
+   "short": "W4414190838",
+   "title": "消防机器人路径智能规划系统优化方法研究",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 1,
+   "literal": "从算法、感知、协同等方面给出优化策略以提升路径规划的智能化、实时性和抗干扰能力,给实战部署提供可靠的技术支撑。",
+   "tokens": [],
+   "zh": true,
+   "slots": [
+    "method"
+   ],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0033",
+   "kind": "quote",
+   "work": "https://openalex.org/W4414190838",
+   "short": "W4414190838",
+   "title": "消防机器人路径智能规划系统优化方法研究",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 3,
+   "literal": "北京工业大学,2024. 作者简介:陈虎(1981.4—),单位名称:胜利油田应急 救援中心滨州综合应急救援站,毕业学校:中国石油大学 (华东)。",
+   "tokens": [
+    "2024",
+    "1981.4"
+   ],
+   "zh": true,
+   "slots": [
+    "number"
+   ],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0034",
+   "kind": "quote",
+   "work": "https://openalex.org/W4414190838",
+   "short": "W4414190838",
+   "title": "消防机器人路径智能规划系统优化方法研究",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 3,
+   "literal": "智能城市应用·2025 第8卷 第7期 Smart City Application.2025,8(7) 118 Copyright © 2025 by authors and Viser Technology Pte. Ltd. 距。优先级调度可按照任务紧急程度、路径长度、能耗水 平和角色分工分配执行优先级,高优先级机器人有路径优 先通行权,低优先级机器人要避让,相对静态任务区域可 设固定优先级,动态任务场景则引入动态优先级调整机制 根据实时反馈动态排序,引入中央协调控制节点或者基于 分布式协调算法的共识机制能进一步保证调度决策的全 局一致性和快速响应能力以增强系统稳定性和容错性。",
+   "tokens": [
+    "2025",
+    "8",
+    "7",
+    "2025",
+    "8",
+    "7",
+    "118",
+    "2025"
+   ],
+   "zh": true,
+   "slots": [
+    "number",
+    "method"
+   ],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0035",
+   "kind": "quote",
+   "work": "https://openalex.org/W4414988478",
+   "short": "W4414988478",
+   "title": "A Branch-Cut-and-Price algorithm for the Truck-based Drone Delivery Routing Problem with Time Windows",
+   "year": 2025,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "We address the Truck-based Drone Delivery Routing Problem with Time Windows, a generalization of the Vehicle Routing Problem with Drones that allows drones to serve multiple customers per flight under…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "基准与数据集",
+   "alt_spans": []
+  },
+  {
+   "id": "S0036",
+   "kind": "quote",
+   "work": "https://openalex.org/W4415464799",
+   "short": "W4415464799",
+   "title": "智能建造背景下建筑施工机器人的路径规划与效率优化",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 1,
+   "literal": "石家庄创享科技产业服务有限公司,河北石家庄050000 摘要:智能建造背景下,建筑施工机器人的路径规划与效率优化是提升施工自动化水平的关键。通过融合环境感 知、路径算法与任务调度技术,可实现机器人在复杂施工场景中的自主导航与作业流程优化。路径规划需结合三 维建模与实时障碍物识别,生成无碰撞最优路径;效率优化则通过任务拆分与资源调配,减少机器人闲置与重复 作业。两者协同作用能显著提升施工精度与进度,降低人工成本,为建筑施工的智能化转型提供技术支撑。",
+   "tokens": [
+    "050000"
+   ],
+   "zh": true,
+   "slots": [
+    "number",
+    "method"
+   ],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0037",
+   "kind": "quote",
+   "work": "https://openalex.org/W4415464799",
+   "short": "W4415464799",
+   "title": "智能建造背景下建筑施工机器人的路径规划与效率优化",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 2,
+   "literal": "2025 年第7 期 术,弥补GPS 信号缺失的影响。路径设计需避开地质 薄弱区域,结合超前地质预报数据,在可能发生坍塌 的区域预设绕行路径。针对狭窄空间作业场景,开发 紧凑型路径规划模式,通过机器人本体尺寸与作业空 间的几何匹配分析,生成最小转弯半径的优化路径, 提升空间利用率。路径适配技术还需包含能耗优化模 块,根据路径坡度与负载变化调整机器人运行参数, 在保证作业效率的同时减少能源消耗,延长续航时间。",
+   "tokens": [
+    "2025",
+    "7"
+   ],
+   "zh": true,
+   "slots": [
+    "number",
+    "method"
+   ],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0038",
+   "kind": "quote",
+   "work": "https://openalex.org/W4415464799",
+   "short": "W4415464799",
+   "title": "智能建造背景下建筑施工机器人的路径规划与效率优化",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 2,
+   "literal": "依托5G 通信网络构建机器人状态感知网络,网络节",
+   "tokens": [
+    "5"
+   ],
+   "zh": true,
+   "slots": [
+    "number"
+   ],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0039",
+   "kind": "quote",
+   "work": "https://openalex.org/W4415611735",
+   "short": "W4415611735",
+   "title": "Drone–Rider Joint Delivery Routing with Arc Obstacle Avoidance",
+   "year": 2025,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "Drone delivery has gained significant traction in e-commerce, particularly for parcel and food delivery. However, existing systems face challenges such as limited delivery range, low efficiency, high…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "基准与数据集",
+   "alt_spans": []
+  },
+  {
+   "id": "S0040",
+   "kind": "quote",
+   "work": "https://openalex.org/W4416838015",
+   "short": "W4416838015",
+   "title": "机场防范无人机侵入策略研究",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 1,
+   "literal": "通过对国内外发生的无人机威胁事件进行梳理汇 总,自2023 年以来,全国范围内共发生有据可查的机 场无人机非法侵入事件超过120 起。部分事件,如2024 年9 月天津滨海机场发生的无人机侵入事件,造成进 出港航班大量延误、雷达信号干扰。更令人担忧的是, 随着俄乌战场、巴以冲突等军事领域利用无人机、穿 越机等实施侦察、干扰、攻击等非对称手段运用,可 能被非合作势力掌握,对我机场造成现实威胁,需紧 前开展无人机威胁多维场景分析研究。",
+   "tokens": [
+    "2023",
+    "120",
+    "2024",
+    "9"
+   ],
+   "zh": true,
+   "slots": [
+    "number"
+   ],
+   "family": "其他/未归类",
+   "alt_spans": []
+  },
+  {
+   "id": "S0041",
+   "kind": "quote",
+   "work": "https://openalex.org/W4416838015",
+   "short": "W4416838015",
+   "title": "机场防范无人机侵入策略研究",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 2,
+   "literal": "2.1 法规机制不健全造成的顶层设计缺位 一是国家层面缺乏反无人机专项法律规范。《暂 行条例》虽明确了飞行分类与审批流程,但对“非法入 侵保护禁区”“攻击或破坏设施”等行为的法律责任界 定模糊,缺乏明确的刑事追责条款。特别是在非战时 或紧急状态下,如何依法授权机场管理机构采取强制 拦截措施,尚无法律依据。另外,虽然国家出台相关 的法律条文明确规定所有无人机都需进行实名注册, 但仍有部分商家为赚取利益非法私自售卖无人机,更 有甚者为节省成本,生产安全技术和质量有问题的无 人机。据数据显示,我国国内大约有2 万架无人机仍 处于“黑飞”状态。",
+   "tokens": [
+    "2.1",
+    "2"
+   ],
+   "zh": true,
+   "slots": [
+    "number",
+    "method",
+    "limitation"
+   ],
+   "family": "其他/未归类",
+   "alt_spans": [
+    "通过对国内外发生的无人机威胁事件进行梳理汇 总,自2023 年以来,全国范围内共发生有据可查的机 场无人机非法侵入事件超过120 起。部分事件,如2024 年9 月天津滨海机场发生的无人机侵入事件,造成进 出港航班大量延误、雷达信号干扰。更令人担忧的是, 随着俄乌战场、巴以冲突等军事领域利用无人机、穿 越机等实施侦察、干扰、攻击等非对称手段运用,可 能被非合作势力掌握,对我机场造成现实威胁,需紧 前开展无人机威胁多维场景分析研究。",
+    "2025 年第8 期 等部门,但该平台监管对象仅为登记在册的正规厂商 无人机,且需要无人机具备4G 通信模块,才能实时发 现监控,发生违规情况多属于前节提到的“无意黑飞”, 对等级更高的具有破坏和敌对意图的威胁无法有效监 控监管。",
+    "三是蓝色预警区(发现区)。位监视区外15 公里, 用于发现和识别目标。在该区域不采取反制措施,但 通过国家平台向注册飞手发送告警信息,提示远离核 心区,实现分级的人性化管理。"
+   ]
+  },
+  {
+   "id": "S0042",
+   "kind": "quote",
+   "work": "https://openalex.org/W4416838015",
+   "short": "W4416838015",
+   "title": "机场防范无人机侵入策略研究",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 3,
+   "literal": "2025 年第8 期 等部门,但该平台监管对象仅为登记在册的正规厂商 无人机,且需要无人机具备4G 通信模块,才能实时发 现监控,发生违规情况多属于前节提到的“无意黑飞”, 对等级更高的具有破坏和敌对意图的威胁无法有效监 控监管。",
+   "tokens": [
+    "2025",
+    "8",
+    "4"
+   ],
+   "zh": true,
+   "slots": [
+    "number",
+    "limitation"
+   ],
+   "family": "其他/未归类",
+   "alt_spans": []
+  },
+  {
+   "id": "S0043",
+   "kind": "quote",
+   "work": "https://openalex.org/W4416943609",
+   "short": "W4416943609",
+   "title": "城市复杂建筑群无人机配送中动态障碍物实时识别与避障算法研究",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 1,
+   "literal": "摘要:城市复杂建筑群的无人机配送,动态障碍物实时识别与避障是关键挑战。城市化进程加速,建筑群密集度 和飞行环境复杂性增加,无人机配送系统面临显著飞行安全风险。传统避障算法针对静态障碍物,难以应对城市 环境中频繁变化的动态障碍物。本文提出基于实时感知的动态障碍物识别与避障算法,结合视觉传感器和深度学 习技术,提升飞行路径安全性与可靠性。实验结果显示,复杂建筑群中该算法能高效识别障碍物,增强无人机避 障能力,为城市配送系统安全性和实用性提供有效保障。",
+   "tokens": [],
+   "zh": true,
+   "slots": [
+    "method",
+    "limitation"
+   ],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0044",
+   "kind": "quote",
+   "work": "https://openalex.org/W4416943609",
+   "short": "W4416943609",
+   "title": "城市复杂建筑群无人机配送中动态障碍物实时识别与避障算法研究",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 4,
+   "literal": "2025 年第9 期 5.3 无人机配送系统与智能城市的深度融合发展 未来,无人机配送系统将会与智能城市的各项基 础设施和系统深度融合,智能城市的建设工作,为无 人机提供了更加精准的导航服务和飞行路径规划能力, 智能交通、物联网技术等也能为无人机提供更为丰富 的实时环境数据,通过与智能城市系统的协同工作, 无人机能够在飞行过程中获取到更多的动态信息,从 而实时调整自身的飞行路径。未来,无人机配送系统 不仅能够提高物流的整体效率,还能够为城市居民带 来更安全、高效的配送服务,随着技术的不断创新发 展,无人机配送系统与智能城市的融合发展,将为未 来城市的智能化运输系统提供重要支撑。",
+   "tokens": [
+    "2025",
+    "9",
+    "5.3"
+   ],
+   "zh": true,
+   "slots": [
+    "number"
+   ],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0045",
+   "kind": "quote",
+   "work": "https://openalex.org/W7123242867",
+   "short": "W7123242867",
+   "title": "Drone For Urban Last-mile Delivery",
+   "year": 2025,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "Introduction This thesis explores how a modular conceptual framework can support UAV-based last-mile delivery for logistics SMEs operating in regulated urban environments. As urban traffic and environ…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "基准与数据集",
+   "alt_spans": []
+  },
+  {
+   "id": "S0046",
+   "kind": "quote",
+   "work": "https://openalex.org/W7133412880",
+   "short": "W7133412880",
+   "title": "Solution to the multi-echelon vehicle routing problem considering time windows and drones in the last mile delivery for the management of humanitarian operations",
+   "year": 2023,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "Este documento presenta un modelo matemático basado en el problema de ruteo de vehículos con drones, considerando el estudio de dos escalones y ventanas de tiempo, conocido en la literatura como el 2E…",
+   "tokens": [
+    "2"
+   ],
+   "zh": false,
+   "slots": [],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0047",
+   "kind": "quote",
+   "work": "https://openalex.org/W7137217880",
+   "short": "W7137217880",
+   "title": "A Literature Review of Vehicle and Drone Delivery Routing Problems in Different Synchronization Level Scenarios",
+   "year": 2026,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "The increasing demand for efficient last-mile delivery has spurred interest in optimizing vehicle and drone routing. This review presents a novel classification of synchronization levels: (i) non-sync…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "综述/述评",
+   "alt_spans": []
+  },
+  {
+   "id": "S0048",
+   "kind": "quote",
+   "work": "https://openalex.org/W7141574873",
+   "short": "W7141574873",
+   "title": "Employing in-context learning prompts with large language models for drone routing in delivery services",
+   "year": 2026,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "Autonomous Aerial Vehicles (AAVs) - known as drones - employment in delivery services is one of the promising transformative technologies. The AAV industry has taken significant steps to develop drone…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0049",
+   "kind": "quote",
+   "work": "https://openalex.org/W7153195319",
+   "short": "W7153195319",
+   "title": "Energy-Efficient Drone Logistics for Last-Mile Delivery: Implications of Payload-Dependent Routing Strategies",
+   "year": 2026,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "Drone delivery is rapidly emerging as a cost-effective and energy efficient alternative for last-mile delivery. Unlike ground vehicles, a drone's energy consumption depends on its payload in addition…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "其他/未归类",
+   "alt_spans": []
+  },
+  {
+   "id": "S0050",
+   "kind": "quote",
+   "work": "https://openalex.org/W7160852048",
+   "short": "W7160852048",
+   "title": "A Multi-Objective Drone Routing Problem for On-Demand Delivery Considering Hybrid Delivery Modes",
+   "year": 2026,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "This paper investigates the multi-objective drone routing problem for on-demand delivery considering hybrid delivery modes. Unlike previous studies that assume a single delivery strategy or statically…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0051",
+   "kind": "quote",
+   "work": "https://openalex.org/W7165040616",
+   "short": "W7165040616",
+   "title": "Time-Efficient Routing and Speed Control for Truck Drone Delivery Under Non-Linear Energy Constraints",
+   "year": 2026,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "Existing truck–drone collaborative routing models predominantly assume fixed flight speeds, overlooking the non-linear coupling among speed, payload, and energy consumption, which limits urban deliver…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "基准与数据集",
+   "alt_spans": []
+  },
+  {
+   "id": "S0052",
+   "kind": "quote",
+   "work": "https://openalex.org/W7165747665",
+   "short": "W7165747665",
+   "title": "An Optimized Collaborative Routing Model for Trucks and Heterogeneous Drones in Delivery and Pickup Services",
+   "year": 2026,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "Addressing the “last mile” logistics challenge, this paper proposes a truck and heterogeneous drones collaborative routing problem (HCRP-DP) to efficiently meet the growing customer demands for delive…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0053",
+   "kind": "quote",
+   "work": "https://openalex.org/W7165837744",
+   "short": "W7165837744",
+   "title": "Time Dependent Truck–Drone Green Vehicle Routing Problem with Pickup and Delivery in Large Cities",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 5,
+   "literal": "The symbols and definitions of the parameters and variables are presented in Table 1.",
+   "tokens": [
+    "1"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0054",
+   "kind": "quote",
+   "work": "https://openalex.org/W7165837744",
+   "short": "W7165837744",
+   "title": "Time Dependent Truck–Drone Green Vehicle Routing Problem with Pickup and Delivery in Large Cities",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 14,
+   "literal": "The detailed procedure is summarized in Algorithm 1 below.",
+   "tokens": [
+    "1"
+   ],
+   "zh": false,
+   "slots": [
+    "number",
+    "method"
+   ],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0055",
+   "kind": "quote",
+   "work": "https://openalex.org/W7165837744",
+   "short": "W7165837744",
+   "title": "Time Dependent Truck–Drone Green Vehicle Routing Problem with Pickup and Delivery in Large Cities",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 21,
+   "literal": "As shown in Table 8, as the drone’s maximum payload capacity increases from 5 kg to 15 kg, the total operational cost Z decreases gradually. For the 50-customer case, the total cost decreases from 2721.92 to 2697.17. For the 100-customer case, the total cost decreases from 4773.24 to 4723.62.",
+   "tokens": [
+    "8",
+    "5",
+    "15",
+    "50",
+    "2721.92",
+    "2697.17",
+    "100",
+    "4773.24",
+    "4723.62"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "family": "模型与方法",
+   "alt_spans": [
+    "The detailed procedure is summarized in Algorithm 1 below.",
+    "The symbols and definitions of the parameters and variables are presented in Table 1."
+   ]
+  },
+  {
+   "id": "S0056",
+   "kind": "quote",
+   "work": "https://openalex.org/W7166102547",
+   "short": "W7166102547",
+   "title": "冶金铁路无人调车机械系统的路径规划与控制研究",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 1,
+   "literal": "河南钢铁集团安阳钢铁股份公司运输作业部\u0012 河南\u0012 安阳\u0012 455004 摘\u0012 要:冶金铁路无人调车系统需适应短距离、低速、复杂轨道环境。系统构建包括:分析调车作业环境特征, 构建路径规划技术体系,涵盖全局路径规划与局部路径优化;设计运动控制系统,涉及车辆动力学建模与轨迹跟踪控 制策略;通过硬件在环仿真平台模拟实际环境进行系统集成,并构建性能评估指标体系,从路径规划效率、轨迹跟踪 精度、系统鲁棒性等维度全面验证系统运行效果。",
+   "tokens": [
+    "455004"
+   ],
+   "zh": true,
+   "slots": [
+    "number",
+    "method"
+   ],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0057",
+   "kind": "quote",
+   "work": "https://openalex.org/W7166102547",
+   "short": "W7166102547",
+   "title": "冶金铁路无人调车机械系统的路径规划与控制研究",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 3,
+   "literal": "时间直接反映路径规划算法的响应速度与运行效率,路径",
+   "tokens": [],
+   "zh": true,
+   "slots": [
+    "method"
+   ],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0058",
+   "kind": "quote",
+   "work": "https://openalex.org/W7166102547",
+   "short": "W7166102547",
+   "title": "冶金铁路无人调车机械系统的路径规划与控制研究",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 3,
+   "literal": "有强鲁棒性。轨迹跟踪中,滑模面可设计为位置与速度 误差线性组合,确保状态有限时间收敛。针对非线性特 性,需采用高阶或终端滑模设计消除抖振。结合边界层 方法或饱和函数替代符号函数,降低控制输入高频切换 对执行机构冲击,提升实际可行性。调车作业中车辆负 载变化导致动力学参数时变,影响跟踪精度。自适应控 制通过在线估计参数变化并调整控制律应对此问题。设计 可采用模型参考自适应控制,以理想轨迹为参考模型,通 过调整控制器参数使实际输出跟踪参考;或采用自抗扰控 制,将参数变化视为扩展状态,通过非线性组合实现扰 动补偿。自适应律设计需满足稳定性条件,避免参数估 计发散。",
+   "tokens": [],
+   "zh": true,
+   "slots": [
+    "method",
+    "limitation"
+   ],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0059",
+   "kind": "quote",
+   "work": "https://openalex.org/W7166804027",
+   "short": "W7166804027",
+   "title": "Locker-based Truck-Drone Routing with Integrated Considerations of Pickups, Deliveries, and No-Fly Zones",
+   "year": 2026,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "Truck-drone delivery is an emerging last-mile logistics mode combining the long-haul capacity of trucks with the flexible service capability of drones. In locker-based operations, smart lockers serve…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "基准与数据集",
+   "alt_spans": []
+  },
+  {
+   "id": "S0060",
+   "kind": "quote",
+   "work": "https://openalex.org/W7166821108",
+   "short": "W7166821108",
+   "title": "A Study on Drone Logistics Delivery Based on Multi-Center Routing",
+   "year": 2026,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "With the rapid growth in e-commerce demand, increasing pressure on same-day delivery, and rising last-mile logistics costs, UAV-based logistics systems have emerged as a promising solution for efficie…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0061",
+   "kind": "quote",
+   "work": "https://openalex.org/W7172418196",
+   "short": "W7172418196",
+   "title": "Research on Route Optimization for Truck–Drone Delivery Considering En Route Synchronization",
+   "year": 2026,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "Truck–UAV collaborative delivery can improve last-mile logistics efficiency, but fixed-node rendezvous often causes waiting loss and service delay. To address this problem, this paper proposes a route…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0062",
+   "kind": "quote",
+   "work": "https://openalex.org/W7213294892",
+   "short": "W7213294892",
+   "title": "面向山地景区无人机物资运输任务协同规划的研究",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 1,
+   "literal": "算法优化及仿真验证工作。实验表明,任务分配效果和路径规划质量提升,有效解决了山区复杂环境下无人机协同运输难题。",
+   "tokens": [],
+   "zh": true,
+   "slots": [
+    "method"
+   ],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0063",
+   "kind": "quote",
+   "work": "https://openalex.org/W7213294892",
+   "short": "W7213294892",
+   "title": "面向山地景区无人机物资运输任务协同规划的研究",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 3,
+   "literal": "资运输效率,综合环境适配性显著优于传统路径规划算法。",
+   "tokens": [],
+   "zh": true,
+   "slots": [
+    "method",
+    "baseline"
+   ],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0064",
+   "kind": "quote",
+   "work": "https://openalex.org/W7213294892",
+   "short": "W7213294892",
+   "title": "面向山地景区无人机物资运输任务协同规划的研究",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 5,
+   "literal": "∞, dk< Rk < dk< S (9) Fs 为飞行安全性函数,空域内存在中心坐标为Ok, 半径为Rk,的障碍物K,无人机的飞行节点与障碍物的 法向距离dk 应大于安全距离阈值S=100m。 通过试飞验证所有飞行路径方案的可靠性,包括通信 可靠性、气象可靠性等。实施分级飞行管控制度,严格按 照法规执行运输任务。例如当风速超过5 级、能见度低于 500m 时暂停运输,从制度层面杜绝安全隐患。",
+   "tokens": [
+    "9",
+    "100",
+    "5",
+    "500"
+   ],
+   "zh": true,
+   "slots": [
+    "number",
+    "baseline"
+   ],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "S0065",
+   "kind": "quote",
+   "work": "https://openalex.org/W7221748926",
+   "short": "W7221748926",
+   "title": "An Exact Branch-Price-and-Cut Algorithm for a Truck-as-Hub Vehicle Routing Problem with Drones",
+   "year": 2026,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "Rural last-mile logistics remains challenging because of sparse demand, limited road infrastructure, and long travel distances. We study a Truck-as-Hub Vehicle Routing Problem with Drones in Rural Are…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0066",
+   "kind": "quote",
+   "work": "https://openalex.org/W7222453958",
+   "short": "W7222453958",
+   "title": "无人机遥感技术在林业调查规划设计中的应用研究",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 1,
+   "literal": "摘\u0018 要:林业调查规划设计对野外勘测精度与作业效率有着较高要求,传统人工作业模式难以适配复杂林区的精 细化作业需求。本文系统梳理无人机遥感技术的完整作业体系与野外作业特征,结合林业调查、地形勘测、规划设计 的实际技术诉求,阐释该技术在林业多项场景中的具体应用形式,结合林区复杂环境与设备运行实况,梳理技术落地 过程中存在的各类应用短板,依托林业作业实际场景提出针对性的优化改进思路,可为现代林业勘测与规划工作提质 增效提供技术参考。",
+   "tokens": [],
+   "zh": true,
+   "slots": [
+    "method"
+   ],
+   "family": "系统/框架",
+   "alt_spans": [
+    "数据基础,为后续地形分析与规划设计提供详实依据。"
+   ]
+  },
+  {
+   "id": "S0067",
+   "kind": "quote",
+   "work": "https://openalex.org/W7222453958",
+   "short": "W7222453958",
+   "title": "无人机遥感技术在林业调查规划设计中的应用研究",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 2,
+   "literal": "数据基础,为后续地形分析与规划设计提供详实依据。",
+   "tokens": [],
+   "zh": true,
+   "slots": [
+    "method"
+   ],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0068",
+   "kind": "quote",
+   "work": "https://openalex.org/W7222453958",
+   "short": "W7222453958",
+   "title": "无人机遥感技术在林业调查规划设计中的应用研究",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "conclusion",
+   "page": 3,
+   "literal": "通过梳理无人机遥感技术的体系构成与作业优势, 结合林业调查规划设计的工作内容与技术需求,明确该 技术在资源摸排、地形勘测、空间规划中的应用价值。",
+   "tokens": [],
+   "zh": true,
+   "slots": [
+    "method"
+   ],
+   "family": "系统/框架",
+   "alt_spans": []
+  },
+  {
+   "id": "S0069",
+   "kind": "quote",
+   "work": "https://openalex.org/W7222916883",
+   "short": "W7222916883",
+   "title": "OPTIMIZATION OF MIXED VEHICLE-DRONE ROUTING WITH TIME WINDOWS FOR LAST-MILE DELIVERY",
+   "year": 2026,
+   "tier": "abstract",
+   "need": "conclusion",
+   "page": 0,
+   "literal": "The growth of e-commerce and the demand for ever shorter delivery lead times put considerable pressure on last-mile logistics operators. This article proposes a unified mixed-integer linear programmin…",
+   "tokens": [],
+   "zh": false,
+   "slots": [],
+   "family": "模型与方法",
+   "alt_spans": []
+  },
+  {
+   "id": "N0001",
+   "kind": "number",
+   "work": "https://openalex.org/W4389432372",
+   "short": "W4389432372",
+   "title": "Vehicle Routing Problem with Drones Considering Time Windows and Dynamic Demand",
+   "year": 2023,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 19,
+   "literal": "342.3882, and the average error rate relative to the minimum value is 1.37%. The maximum",
+   "tokens": [
+    "342.3882",
+    "1.37"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "fields": {
+    "metric": {
+     "t": "error rate",
+     "i": 26,
+     "j": 36,
+     "num": null,
+     "which": "error rate"
+    },
+    "value": {
+     "t": "1.37",
+     "i": 70,
+     "j": 74,
+     "num": 1.37
+    },
+    "unit": {
+     "t": "%",
+     "i": 74,
+     "j": 75,
+     "num": null
+    }
+   },
+   "family": "",
+   "metric": "error rate",
+   "value": 1.37,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": ""
+  },
+  {
+   "id": "N0002",
+   "kind": "number",
+   "work": "https://openalex.org/W4389432372",
+   "short": "W4389432372",
+   "title": "Vehicle Routing Problem with Drones Considering Time Windows and Dynamic Demand",
+   "year": 2023,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 19,
+   "literal": "value is 516.1252, and the average error rate relative to the minimum value is 1.73%. The",
+   "tokens": [
+    "516.1252",
+    "1.73"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "fields": {
+    "metric": {
+     "t": "error rate",
+     "i": 35,
+     "j": 45,
+     "num": null,
+     "which": "error rate"
+    },
+    "value": {
+     "t": "1.73",
+     "i": 79,
+     "j": 83,
+     "num": 1.73
+    },
+    "unit": {
+     "t": "%",
+     "i": 83,
+     "j": 84,
+     "num": null
+    }
+   },
+   "family": "",
+   "metric": "error rate",
+   "value": 1.73,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": ""
+  },
+  {
+   "id": "N0003",
+   "kind": "number",
+   "work": "https://openalex.org/W4389432372",
+   "short": "W4389432372",
+   "title": "Vehicle Routing Problem with Drones Considering Time Windows and Dynamic Demand",
+   "year": 2023,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 19,
+   "literal": "the average error rate relative to the minimum value is 2.69%. The maximum value of",
+   "tokens": [
+    "2.69"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "fields": {
+    "metric": {
+     "t": "error rate",
+     "i": 12,
+     "j": 22,
+     "num": null,
+     "which": "error rate"
+    },
+    "value": {
+     "t": "2.69",
+     "i": 56,
+     "j": 60,
+     "num": 2.69
+    },
+    "unit": {
+     "t": "%",
+     "i": 60,
+     "j": 61,
+     "num": null
+    }
+   },
+   "family": "",
+   "metric": "error rate",
+   "value": 2.69,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": ""
+  },
+  {
+   "id": "N0004",
+   "kind": "number",
+   "work": "https://openalex.org/W4389432372",
+   "short": "W4389432372",
+   "title": "Vehicle Routing Problem with Drones Considering Time Windows and Dynamic Demand",
+   "year": 2023,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 20,
+   "literal": "provide delivery services to all customers, at a total delivery cost of $232.1869. Figure 11",
+   "tokens": [
+    "232.1869",
+    "11"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "fields": {
+    "metric": {
+     "t": "cost",
+     "i": 64,
+     "j": 68,
+     "num": null,
+     "which": "cost"
+    },
+    "value": {
+     "t": "232.1869",
+     "i": 73,
+     "j": 81,
+     "num": 232.1869
+    },
+    "unit": {
+     "t": "$",
+     "i": 72,
+     "j": 73,
+     "num": null
+    }
+   },
+   "family": "",
+   "metric": "cost",
+   "value": 232.1869,
+   "unit": "$",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": ""
+  },
+  {
+   "id": "N0005",
+   "kind": "number",
+   "work": "https://openalex.org/W4403753861",
+   "short": "W4403753861",
+   "title": "An Evolutionary Algorithm For the Vehicle Routing Problem with Drones with Interceptions",
+   "year": 2024,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 1,
+   "literal": "(2015), and the performance of the algorithm was compared by benchmarking the results of the VRPDi against the results of the VRP of the same dataset. This comparison showed improvements in total delivery time between 39% and 60%.",
+   "tokens": [
+    "2015",
+    "39",
+    "60",
+    "39.0"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "fields": {
+    "metric": {
+     "t": "delivery time",
+     "i": 196,
+     "j": 209,
+     "num": null,
+     "which": "delivery time"
+    },
+    "value": {
+     "t": "39",
+     "i": 218,
+     "j": 220,
+     "num": 39.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 220,
+     "j": 221,
+     "num": null
+    }
+   },
+   "family": "",
+   "metric": "delivery time",
+   "value": 39.0,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": ""
+  },
+  {
+   "id": "N0006",
+   "kind": "number",
+   "work": "https://openalex.org/W4403753861",
+   "short": "W4403753861",
+   "title": "An Evolutionary Algorithm For the Vehicle Routing Problem with Drones with Interceptions",
+   "year": 2024,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 11,
+   "literal": "total distance was between 7% and 69%, from VRP to",
+   "tokens": [
+    "7",
+    "69",
+    "7.0"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "fields": {
+    "metric": {
+     "t": "total distance",
+     "i": 0,
+     "j": 14,
+     "num": null,
+     "which": "travel distance"
+    },
+    "value": {
+     "t": "7",
+     "i": 27,
+     "j": 28,
+     "num": 7.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 28,
+     "j": 29,
+     "num": null
+    }
+   },
+   "family": "",
+   "metric": "travel distance",
+   "value": 7.0,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": ""
+  },
+  {
+   "id": "N0007",
+   "kind": "number",
+   "work": "https://openalex.org/W4407748640",
+   "short": "W4407748640",
+   "title": "Time-Dependent Vehicle Routing Problem with Drones Under Vehicle Restricted Zones and No-Fly Zones",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 18,
+   "literal": "are reduced. The average delivery cost deviation between case 1 and case 3 is 10.1%, with a",
+   "tokens": [
+    "1",
+    "3",
+    "10.1"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "fields": {
+    "metric": {
+     "t": "cost",
+     "i": 34,
+     "j": 38,
+     "num": null,
+     "which": "cost"
+    },
+    "value": {
+     "t": "10.1",
+     "i": 78,
+     "j": 82,
+     "num": 10.1
+    },
+    "unit": {
+     "t": "%",
+     "i": 82,
+     "j": 83,
+     "num": null
+    }
+   },
+   "family": "",
+   "metric": "cost",
+   "value": 10.1,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": ""
+  },
+  {
+   "id": "N0008",
+   "kind": "number",
+   "work": "https://openalex.org/W4407748640",
+   "short": "W4407748640",
+   "title": "Time-Dependent Vehicle Routing Problem with Drones Under Vehicle Restricted Zones and No-Fly Zones",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 18,
+   "literal": "reduced. The average delivery cost deviation between case 1 and case 3 is 10.1%, with a",
+   "tokens": [
+    "1",
+    "3",
+    "10.1"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "fields": {
+    "metric": {
+     "t": "cost",
+     "i": 30,
+     "j": 34,
+     "num": null,
+     "which": "cost"
+    },
+    "value": {
+     "t": "10.1",
+     "i": 74,
+     "j": 78,
+     "num": 10.1
+    },
+    "unit": {
+     "t": "%",
+     "i": 78,
+     "j": 79,
+     "num": null
+    }
+   },
+   "family": "",
+   "metric": "cost",
+   "value": 10.1,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": ""
+  },
+  {
+   "id": "N0009",
+   "kind": "number",
+   "work": "https://openalex.org/W4414190838",
+   "short": "W4414190838",
+   "title": "消防机器人路径智能规划系统优化方法研究",
+   "year": 2025,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 2,
+   "literal": "只有57%且平均路径调整还延迟超2.3s,由于火场环境不",
+   "tokens": [
+    "57",
+    "2.3"
+   ],
+   "zh": true,
+   "slots": [
+    "number"
+   ],
+   "fields": {
+    "metric": {
+     "t": "延迟",
+     "i": 13,
+     "j": 15,
+     "num": null,
+     "which": "latency"
+    },
+    "value": {
+     "t": "2.3",
+     "i": 16,
+     "j": 19,
+     "num": 2.3
+    },
+    "unit": {
+     "t": "s",
+     "i": 19,
+     "j": 20,
+     "num": null
+    }
+   },
+   "family": "",
+   "metric": "latency",
+   "value": 2.3,
+   "unit": "s",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": ""
+  },
+  {
+   "id": "N0010",
+   "kind": "number",
+   "work": "https://openalex.org/W7165837744",
+   "short": "W7165837744",
+   "title": "Time Dependent Truck–Drone Green Vehicle Routing Problem with Pickup and Delivery in Large Cities",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 19,
+   "literal": "with savings ranging from 1.43% to 11.43%. Compared with the WOA, the average cost",
+   "tokens": [
+    "1.43",
+    "11.43"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "fields": {
+    "metric": {
+     "t": "cost",
+     "i": 78,
+     "j": 82,
+     "num": null,
+     "which": "cost"
+    },
+    "value": {
+     "t": "11.43",
+     "i": 35,
+     "j": 40,
+     "num": 11.43
+    },
+    "unit": {
+     "t": "%",
+     "i": 40,
+     "j": 41,
+     "num": null
+    },
+    "delta": {
+     "t": "from 1.43% to 11.43",
+     "i": 21,
+     "j": 40,
+     "num": [
+      1.43,
+      11.43
+     ]
+    },
+    "dir": {
+     "t": "savings",
+     "i": 5,
+     "j": 12,
+     "num": null,
+     "which": "down"
+    }
+   },
+   "family": "",
+   "metric": "cost",
+   "value": 11.43,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": [
+    1.43,
+    11.43
+   ],
+   "dir": "down"
+  },
+  {
+   "id": "N0011",
+   "kind": "number",
+   "work": "https://openalex.org/W7165837744",
+   "short": "W7165837744",
+   "title": "Time Dependent Truck–Drone Green Vehicle Routing Problem with Pickup and Delivery in Large Cities",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 19,
+   "literal": "the IWOA reduces the total distribution cost by an average of 6.17% compared with VNS,",
+   "tokens": [
+    "6.17"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "fields": {
+    "metric": {
+     "t": "cost",
+     "i": 40,
+     "j": 44,
+     "num": null,
+     "which": "cost"
+    },
+    "value": {
+     "t": "6.17",
+     "i": 62,
+     "j": 66,
+     "num": 6.17
+    },
+    "unit": {
+     "t": "%",
+     "i": 66,
+     "j": 67,
+     "num": null
+    }
+   },
+   "family": "",
+   "metric": "cost",
+   "value": 6.17,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": ""
+  },
+  {
+   "id": "N0012",
+   "kind": "number",
+   "work": "https://openalex.org/W7165837744",
+   "short": "W7165837744",
+   "title": "Time Dependent Truck–Drone Green Vehicle Routing Problem with Pickup and Delivery in Large Cities",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 19,
+   "literal": "100 customer points, the IWOA achieves an average cost reduction of 8.29% relative to",
+   "tokens": [
+    "100",
+    "8.29",
+    "100.0"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "fields": {
+    "metric": {
+     "t": "cost",
+     "i": 50,
+     "j": 54,
+     "num": null,
+     "which": "cost"
+    },
+    "value": {
+     "t": "8.29",
+     "i": 68,
+     "j": 72,
+     "num": 8.29
+    },
+    "unit": {
+     "t": "%",
+     "i": 72,
+     "j": 73,
+     "num": null
+    },
+    "n": {
+     "t": "100",
+     "i": 0,
+     "j": 3,
+     "num": 100.0
+    },
+    "dir": {
+     "t": "reduction",
+     "i": 55,
+     "j": 64,
+     "num": null,
+     "which": "down"
+    }
+   },
+   "family": "",
+   "metric": "cost",
+   "value": 8.29,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": 100.0,
+   "delta": null,
+   "dir": "down"
+  },
+  {
+   "id": "N0013",
+   "kind": "number",
+   "work": "https://openalex.org/W7165837744",
+   "short": "W7165837744",
+   "title": "Time Dependent Truck–Drone Green Vehicle Routing Problem with Pickup and Delivery in Large Cities",
+   "year": 2026,
+   "tier": "fulltext",
+   "need": "detail",
+   "page": 20,
+   "literal": "increases from 2 to 6, the total cost decreases from 4777.05 to 4723.62.",
+   "tokens": [
+    "2",
+    "6",
+    "4777.05",
+    "4723.62"
+   ],
+   "zh": false,
+   "slots": [
+    "number"
+   ],
+   "fields": {
+    "metric": {
+     "t": "cost",
+     "i": 33,
+     "j": 37,
+     "num": null,
+     "which": "cost"
+    },
+    "value": {
+     "t": "4723.62",
+     "i": 64,
+     "j": 71,
+     "num": 4723.62
+    },
+    "delta": {
+     "t": "from 4777.05 to 4723.62",
+     "i": 48,
+     "j": 71,
+     "num": [
+      4777.05,
+      4723.62
+     ]
+    },
+    "dir": {
+     "t": "decreases",
+     "i": 38,
+     "j": 47,
+     "num": null,
+     "which": "down"
+    }
+   },
+   "family": "",
+   "metric": "cost",
+   "value": 4723.62,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": [
+    4777.05,
+    4723.62
+   ],
+   "dir": "down"
+  }
+ ],
+ "references": [
+  {
+   "work": "https://openalex.org/W4318464221",
+   "short": "W4318464221",
+   "tier": "abstract",
+   "title": "Drone Routing for Drone-Based Delivery Systems: A Review of Trajectory Planning, Charging, and Security",
+   "doi": "https://doi.org/10.3390/s23031463",
+   "year": 2023,
+   "host": "www.mdpi.com",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0001"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4362583780",
+   "short": "W4362583780",
+   "tier": "abstract",
+   "title": "A Comparative Review of Air Drones (UAVs) and Delivery Bots (SUGVs) for Automated Last Mile Home Delivery",
+   "doi": "https://doi.org/10.3390/logistics7020021",
+   "year": 2023,
+   "host": "www.mdpi.com",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0002"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4383894985",
+   "short": "W4383894985",
+   "tier": "abstract",
+   "title": "Last mile delivery Optimisation model for drone-enabled Vehicle Routing Problem",
+   "doi": "https://doi.org/10.59973/emjsr.11",
+   "year": 2023,
+   "host": "ipipublishing.org",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0003"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4385462098",
+   "short": "W4385462098",
+   "tier": "abstract",
+   "title": "A new hybrid distribution paradigm: Integrating drones in medicines delivery",
+   "doi": "https://doi.org/10.1016/j.eswa.2023.120992",
+   "year": 2023,
+   "host": "",
+   "verdict": "no_fulltext",
+   "anchors": [
+    "S0004"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4386053882",
+   "short": "W4386053882",
+   "tier": "abstract",
+   "title": "Multivisit Drone-Vehicle Routing Problem with Simultaneous Pickup and Delivery considering No-Fly Zones",
+   "doi": "https://doi.org/10.1155/2023/1183764",
+   "year": 2023,
+   "host": "downloads.hindawi.com",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0005"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4389432372",
+   "short": "W4389432372",
+   "tier": "fulltext",
+   "title": "Vehicle Routing Problem with Drones Considering Time Windows and Dynamic Demand",
+   "doi": "https://doi.org/10.3390/app132413086",
+   "year": 2023,
+   "host": "www.mdpi.com",
+   "verdict": "ok",
+   "anchors": [
+    "N0001",
+    "N0002",
+    "N0003",
+    "N0004",
+    "S0006",
+    "S0007",
+    "S0008"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4393870602",
+   "short": "W4393870602",
+   "tier": "abstract",
+   "title": "Order Distribution and Routing Optimization for Takeout Delivery under Drone–Rider Joint Delivery Mode",
+   "doi": "https://doi.org/10.3390/jtaer19020041",
+   "year": 2024,
+   "host": "www.mdpi.com",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0009"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4394867680",
+   "short": "W4394867680",
+   "tier": "fulltext",
+   "title": "VRPD-DT: Vehicle Routing Problem with Drones Under Dynamically Changing Traffic Conditions",
+   "doi": "https://doi.org/10.48550/arxiv.2404.09065",
+   "year": 2024,
+   "host": "arxiv.org",
+   "verdict": "ok",
+   "anchors": [
+    "S0010",
+    "S0011",
+    "S0012"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4400119952",
+   "short": "W4400119952",
+   "tier": "abstract",
+   "title": "Collaborative Truck/Drone Routing Problem: An Application to Disaster Logistics",
+   "doi": "https://doi.org/10.52693/jsas.1474515",
+   "year": 2024,
+   "host": "dergipark.org.tr",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0013"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4402521215",
+   "short": "W4402521215",
+   "tier": "abstract",
+   "title": "Vehicle-UAV Integrated Routing Optimization Problem for Emergency Delivery of Medical Supplies",
+   "doi": "https://doi.org/10.3390/electronics13183650",
+   "year": 2024,
+   "host": "www.mdpi.com",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0014"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4403753861",
+   "short": "W4403753861",
+   "tier": "fulltext",
+   "title": "An Evolutionary Algorithm For the Vehicle Routing Problem with Drones with Interceptions",
+   "doi": "https://doi.org/10.48550/arxiv.2409.14173",
+   "year": 2024,
+   "host": "arxiv.org",
+   "verdict": "ok",
+   "anchors": [
+    "N0005",
+    "N0006",
+    "S0015",
+    "S0016",
+    "S0017"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4405787520",
+   "short": "W4405787520",
+   "tier": "abstract",
+   "title": "SmartPathfinder: Pushing the Limits of Heuristic Solutions for Vehicle Routing Problem with Drones Using Reinforcement Learning",
+   "doi": "https://doi.org/10.1109/iros58592.2024.10801949",
+   "year": 2024,
+   "host": "arxiv.org",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0018"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4407748640",
+   "short": "W4407748640",
+   "tier": "fulltext",
+   "title": "Time-Dependent Vehicle Routing Problem with Drones Under Vehicle Restricted Zones and No-Fly Zones",
+   "doi": "https://doi.org/10.3390/app15042207",
+   "year": 2025,
+   "host": "www.mdpi.com",
+   "verdict": "ok",
+   "anchors": [
+    "N0007",
+    "N0008",
+    "S0019",
+    "S0020",
+    "S0021"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4409710710",
+   "short": "W4409710710",
+   "tier": "abstract",
+   "title": "Integrating Autonomous Vehicles and Drones for Last-Mile Delivery: A Routing Problem with Two Types of Drones and Multiple Visits",
+   "doi": "https://doi.org/10.3390/drones9040280",
+   "year": 2025,
+   "host": "www.mdpi.com",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0022"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4411550704",
+   "short": "W4411550704",
+   "tier": "fulltext",
+   "title": "Hybrid Memetic Search for Electric Vehicle Routing With Time Windows, Simultaneous Pickup-Delivery, and Partial Recharges",
+   "doi": "https://doi.org/10.1109/tetci.2025.3579302",
+   "year": 2025,
+   "host": "arxiv.org",
+   "verdict": "ok",
+   "anchors": [
+    "S0023",
+    "S0024",
+    "S0025"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4411781210",
+   "short": "W4411781210",
+   "tier": "fulltext",
+   "title": "通信受限条件下多无人机协同环境覆盖路径规划",
+   "doi": "https://doi.org/10.37155/2717-5170-0702-30",
+   "year": 2025,
+   "host": "ojs.omniscient.sg",
+   "verdict": "ok",
+   "anchors": [
+    "S0026",
+    "S0027",
+    "S0028"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4412681869",
+   "short": "W4412681869",
+   "tier": "fulltext",
+   "title": "“多规合一”下国土空间规划中实用性村庄规划技术分析",
+   "doi": "https://doi.org/10.33142/ucp.v2i3.16745",
+   "year": 2025,
+   "host": "journals.viserdata.com",
+   "verdict": "ok",
+   "anchors": [
+    "S0029",
+    "S0030",
+    "S0031"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4414190838",
+   "short": "W4414190838",
+   "tier": "fulltext",
+   "title": "消防机器人路径智能规划系统优化方法研究",
+   "doi": "https://doi.org/10.33142/sca.v8i7.17151",
+   "year": 2025,
+   "host": "journals.viserdata.com",
+   "verdict": "ok",
+   "anchors": [
+    "N0009",
+    "S0032",
+    "S0033",
+    "S0034"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4414988478",
+   "short": "W4414988478",
+   "tier": "abstract",
+   "title": "A Branch-Cut-and-Price algorithm for the Truck-based Drone Delivery Routing Problem with Time Windows",
+   "doi": "",
+   "year": 2025,
+   "host": "hal.science",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0035"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4415464799",
+   "short": "W4415464799",
+   "tier": "fulltext",
+   "title": "智能建造背景下建筑施工机器人的路径规划与效率优化",
+   "doi": "https://doi.org/10.63887/fet.2025.1.7.72",
+   "year": 2025,
+   "host": "www.sci-open.net",
+   "verdict": "ok",
+   "anchors": [
+    "S0036",
+    "S0037",
+    "S0038"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4415611735",
+   "short": "W4415611735",
+   "tier": "abstract",
+   "title": "Drone–Rider Joint Delivery Routing with Arc Obstacle Avoidance",
+   "doi": "https://doi.org/10.3390/app152111469",
+   "year": 2025,
+   "host": "www.mdpi.com",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0039"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4416838015",
+   "short": "W4416838015",
+   "tier": "fulltext",
+   "title": "机场防范无人机侵入策略研究",
+   "doi": "https://doi.org/10.63887/jeti.2025.1.8.55",
+   "year": 2025,
+   "host": "www.sci-open.net",
+   "verdict": "ok",
+   "anchors": [
+    "S0040",
+    "S0041",
+    "S0042"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W4416943609",
+   "short": "W4416943609",
+   "tier": "fulltext",
+   "title": "城市复杂建筑群无人机配送中动态障碍物实时识别与避障算法研究",
+   "doi": "https://doi.org/10.63887/jerp.2025.1.9.51",
+   "year": 2025,
+   "host": "www.sci-open.net",
+   "verdict": "ok",
+   "anchors": [
+    "S0043",
+    "S0044"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7123242867",
+   "short": "W7123242867",
+   "tier": "abstract",
+   "title": "Drone For Urban Last-mile Delivery",
+   "doi": "",
+   "year": 2025,
+   "host": "su.diva-portal.org",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0045"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7133412880",
+   "short": "W7133412880",
+   "tier": "abstract",
+   "title": "Solution to the multi-echelon vehicle routing problem considering time windows and drones in the last mile delivery for the management of humanitarian operations",
+   "doi": "",
+   "year": 2023,
+   "host": "noesis.uis.edu.co",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0046"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7137217880",
+   "short": "W7137217880",
+   "tier": "abstract",
+   "title": "A Literature Review of Vehicle and Drone Delivery Routing Problems in Different Synchronization Level Scenarios",
+   "doi": "https://doi.org/10.3390/drones10030206",
+   "year": 2026,
+   "host": "www.mdpi.com",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0047"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7141574873",
+   "short": "W7141574873",
+   "tier": "abstract",
+   "title": "Employing in-context learning prompts with large language models for drone routing in delivery services",
+   "doi": "https://doi.org/10.1371/journal.pone.0321917",
+   "year": 2026,
+   "host": "journals.plos.org",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0048"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7153195319",
+   "short": "W7153195319",
+   "tier": "abstract",
+   "title": "Energy-Efficient Drone Logistics for Last-Mile Delivery: Implications of Payload-Dependent Routing Strategies",
+   "doi": "https://doi.org/10.48550/arxiv.2604.07514",
+   "year": 2026,
+   "host": "arxiv.org",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0049"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7160852048",
+   "short": "W7160852048",
+   "tier": "abstract",
+   "title": "A Multi-Objective Drone Routing Problem for On-Demand Delivery Considering Hybrid Delivery Modes",
+   "doi": "https://doi.org/10.3390/math14101589",
+   "year": 2026,
+   "host": "www.mdpi.com",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0050"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7165040616",
+   "short": "W7165040616",
+   "tier": "abstract",
+   "title": "Time-Efficient Routing and Speed Control for Truck Drone Delivery Under Non-Linear Energy Constraints",
+   "doi": "https://doi.org/10.3390/drones10060466",
+   "year": 2026,
+   "host": "www.mdpi.com",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0051"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7165747665",
+   "short": "W7165747665",
+   "tier": "abstract",
+   "title": "An Optimized Collaborative Routing Model for Trucks and Heterogeneous Drones in Delivery and Pickup Services",
+   "doi": "https://doi.org/10.1109/tits.2026.3704201",
+   "year": 2026,
+   "host": "erepo.uef.fi",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0052"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7165837744",
+   "short": "W7165837744",
+   "tier": "fulltext",
+   "title": "Time Dependent Truck–Drone Green Vehicle Routing Problem with Pickup and Delivery in Large Cities",
+   "doi": "https://doi.org/10.3390/electronics15132781",
+   "year": 2026,
+   "host": "www.mdpi.com",
+   "verdict": "ok",
+   "anchors": [
+    "N0010",
+    "N0011",
+    "N0012",
+    "N0013",
+    "S0053",
+    "S0054",
+    "S0055"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7166102547",
+   "short": "W7166102547",
+   "tier": "fulltext",
+   "title": "冶金铁路无人调车机械系统的路径规划与控制研究",
+   "doi": "https://doi.org/10.37155/2717-5197-0810-64",
+   "year": 2026,
+   "host": "ojs.omniscient.sg",
+   "verdict": "ok",
+   "anchors": [
+    "S0056",
+    "S0057",
+    "S0058"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7166804027",
+   "short": "W7166804027",
+   "tier": "abstract",
+   "title": "Locker-based Truck-Drone Routing with Integrated Considerations of Pickups, Deliveries, and No-Fly Zones",
+   "doi": "https://doi.org/10.48550/arxiv.2606.30680",
+   "year": 2026,
+   "host": "arxiv.org",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0059"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7166821108",
+   "short": "W7166821108",
+   "tier": "abstract",
+   "title": "A Study on Drone Logistics Delivery Based on Multi-Center Routing",
+   "doi": "https://doi.org/10.3390/drones10070502",
+   "year": 2026,
+   "host": "www.mdpi.com",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0060"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7172418196",
+   "short": "W7172418196",
+   "tier": "abstract",
+   "title": "Research on Route Optimization for Truck–Drone Delivery Considering En Route Synchronization",
+   "doi": "https://doi.org/10.3390/app16157751",
+   "year": 2026,
+   "host": "www.mdpi.com",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0061"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7213294892",
+   "short": "W7213294892",
+   "tier": "fulltext",
+   "title": "面向山地景区无人机物资运输任务协同规划的研究",
+   "doi": "https://doi.org/10.33142/sca.v9i9.20372",
+   "year": 2026,
+   "host": "journals.viserdata.com",
+   "verdict": "ok",
+   "anchors": [
+    "S0062",
+    "S0063",
+    "S0064"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7221748926",
+   "short": "W7221748926",
+   "tier": "abstract",
+   "title": "An Exact Branch-Price-and-Cut Algorithm for a Truck-as-Hub Vehicle Routing Problem with Drones",
+   "doi": "https://doi.org/10.48550/arxiv.2610.15016",
+   "year": 2026,
+   "host": "arxiv.org",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0065"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7222453958",
+   "short": "W7222453958",
+   "tier": "fulltext",
+   "title": "无人机遥感技术在林业调查规划设计中的应用研究",
+   "doi": "https://doi.org/10.37155/2717-5162-0804-25",
+   "year": 2026,
+   "host": "ojs.omniscient.sg",
+   "verdict": "ok",
+   "anchors": [
+    "S0066",
+    "S0067",
+    "S0068"
+   ]
+  },
+  {
+   "work": "https://openalex.org/W7222916883",
+   "short": "W7222916883",
+   "tier": "abstract",
+   "title": "OPTIMIZATION OF MIXED VEHICLE-DRONE ROUTING WITH TIME WINDOWS FOR LAST-MILE DELIVERY",
+   "doi": "https://doi.org/10.21474/ijar01/24329",
+   "year": 2026,
+   "host": "www.journalijar.com",
+   "verdict": "not_cached",
+   "anchors": [
+    "S0069"
+   ]
+  }
+ ],
+ "forbidden": [
+  {
+   "what": "dispatch",
+   "why": "只存在于检索式，可见原文里 0 次命中（g10）",
+   "allow": "只在描述检索范围时出现，不能用来分节或当论文内容表述"
+  },
+  {
+   "what": "uav",
+   "why": "只存在于检索式，可见原文里 0 次命中（g10）",
+   "allow": "只在描述检索范围时出现，不能用来分节或当论文内容表述"
+  },
+  {
+   "what": "低空物流",
+   "why": "只存在于检索式，可见原文里 0 次命中（g10）",
+   "allow": "只在描述检索范围时出现，不能用来分节或当论文内容表述"
+  },
+  {
+   "what": "无人机配送",
+   "why": "只存在于检索式，可见原文里 0 次命中（g10）",
+   "allow": "只在描述检索范围时出现，不能用来分节或当论文内容表述"
+  },
+  {
+   "what": "调度",
+   "why": "只存在于检索式，可见原文里 0 次命中（g10）",
+   "allow": "只在描述检索范围时出现，不能用来分节或当论文内容表述"
+  },
+  {
+   "what": "路径规划",
+   "why": "只存在于检索式，可见原文里 0 次命中（g10）",
+   "allow": "只在描述检索范围时出现，不能用来分节或当论文内容表述"
+  },
+  {
+   "what": "delivery",
+   "why": "命中率≥60%，是背景词（g11）",
+   "allow": "可以叙述总体背景，不能用来给文献分节"
+  },
+  {
+   "what": "drone",
+   "why": "命中率≥60%，是背景词（g11）",
+   "allow": "可以叙述总体背景，不能用来给文献分节"
+  },
+  {
+   "what": "routing",
+   "why": "命中率≥60%，是背景词（g11）",
+   "allow": "可以叙述总体背景，不能用来给文献分节"
+  },
+  {
+   "what": "「W4389432372」当作方法名",
+   "why": "该文献全文没点名方法，W4389432372 是文献编号不是方法",
+   "allow": "按文献成行叙述，写『方法未点名』"
+  },
+  {
+   "what": "「W7165837744」当作方法名",
+   "why": "该文献全文没点名方法，W7165837744 是文献编号不是方法",
+   "allow": "按文献成行叙述，写『方法未点名』"
+  },
+  {
+   "what": "「W4403753861」当作方法名",
+   "why": "该文献全文没点名方法，W4403753861 是文献编号不是方法",
+   "allow": "按文献成行叙述，写『方法未点名』"
+  },
+  {
+   "what": "「W4407748640」当作方法名",
+   "why": "该文献全文没点名方法，W4407748640 是文献编号不是方法",
+   "allow": "按文献成行叙述，写『方法未点名』"
+  },
+  {
+   "what": "「W4414190838」当作方法名",
+   "why": "该文献全文没点名方法，W4414190838 是文献编号不是方法",
+   "allow": "按文献成行叙述，写『方法未点名』"
+  }
+ ],
+ "methods_not_named": [
+  "W4389432372",
+  "W7165837744",
+  "W4403753861",
+  "W4407748640",
+  "W4414190838"
+ ],
+ "countable": {
+  "anchors": 82,
+  "quote_anchors": 69,
+  "number_anchors": 13,
+  "works": 40,
+  "sections": 8,
+  "must_state_gaps": 9,
+  "forbidden_terms": 14
+ },
+ "draft_codes": [
+  "stale_contract",
+  "section_missing",
+  "section_empty",
+  "no_evidence",
+  "anchor_unknown",
+  "detail_on_abstract",
+  "work_not_in_pool",
+  "reference_not_in_pool",
+  "reference_uncited",
+  "gap_not_stated",
+  "bad_strength",
+  "number_not_anchored",
+  "section_under_cited",
+  "forbidden_term"
+ ],
+ "invariants": [
+  "正文句子的每个数字都必须能在所引锚点的字面串里读回（数字逐字回读由 verify 层复算）",
+  "detail 档只能引 tier=fulltext 的锚点；摘要档锚点只支撑 conclusion 级转述",
+  "参考文献池外的文献不许出现；池里挂名却没被正文引用的条目要删掉",
+  "缺口节必须显式声明 must_state 的每条缺口，不许用措辞掩盖",
+  "未点名方法的文献不许在正文里被安上方法名（见 methods_not_named）"
+ ]
+}

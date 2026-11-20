@@ -1,122 +1,94 @@
 ---
 name: litreview-evidence
-description: 用 litreview 包做「可验证证据链」文献综述的数据层：检索 OpenAlex、下载前质量闸门、全文四重校验获取、span 级证据定位、引文一致性审计，以及各学科实测覆盖率矩阵的产出与解读。当用户要求生成综述、核对某学科能不能拿到全文、判断引用档位、或复现/扩展覆盖率数字时使用。
+description: litreview 包的入口与总纲——「可验证证据链」综述管线的命令地图、模块职责、以及唯一权威的 19 条硬规则（都是实测换来的教训），并把具体工作路由到九个子技能：主题检索计划、全文闸门与失败分类、意图选句与成稿装配、结构化数值抽取、语料分析与可比性、写作契约与成稿校验、引文一致性审计、覆盖率矩阵与目标验收、OpenAlex 成本与熔断。当用户提「litreview」「证据链综述」「这套东西怎么跑」整体架构、要判断该用哪条链路/哪个子命令，或改代码前需要核对硬规则编号时使用。具体的检索式写法/闸门判定/选句档位/数值判别/可比性口径/契约草稿/违规修法/矩阵口径/额度估算请走对应子技能，不在本总纲重复（避免两处真相）。
 ---
 
-# litreview：证据分级的文献综述管线
+# litreview：证据分级的文献综述管线（总纲 / 路由）
 
-产品定位不是「AI 写综述」，而是**每一句话都能回溯到已核验的原文**。所有结论必须落在
-`evidence.py` 能定位到页的片段上；拿不到全文就降档，不许编细节。
+产品定位不是「AI 写综述」，而是**每一句话都能回溯到已核验的原文**：结论必须落在 `evidence.py` 能定位到页的片段上，拿不到全文就降档，不许编细节。
 
-## 目录与命令
+改任何 `litreview/*.py` 之前先读下面的硬规则；改完至少跑 `fetchtest`（碰下载判定逻辑）、`reviewtest`/`selftest`（碰选句、审计逻辑）、`extracttest`（碰抽取判定 `_labelish`/量纲表/区间正则，硬规则 17）、`analyzetest`（碰聚类、可比性与缺口口径，硬规则 18）或 `dossiertest`（碰锚点编号、草稿校验与渲染，硬规则 19）。
 
-工作目录 `E:/Qoder/黑客松作品`（Windows，Git Bash）。控制台是 GBK，**任何跑 Python 的命令都要带
-`PYTHONIOENCODING=utf-8`**，否则中文日志会抛 `UnicodeEncodeError`。
+## 环境
 
-```bash
-PYTHONIOENCODING=utf-8 python -m litreview selftest   # 校验器自检（构造坏引文必须 100% 检出）
-PYTHONIOENCODING=utf-8 python -m litreview fetchtest  # 离线自证四重校验与四类不合并（12 例：文件侧含真页栅格化扫描件）
-PYTHONIOENCODING=utf-8 python -m litreview audit --full  # 验收：把任务书每条硬性要求跑成磁盘证据检查
-PYTHONIOENCODING=utf-8 python -m litreview key        # 确认 OpenAlex key 已激活 + 剩余额度
-PYTHONIOENCODING=utf-8 python -m litreview sweep --only 计算机   # 单学科冒烟
-PYTHONIOENCODING=utf-8 python -m litreview sweep       # 40 个学科 × 中英，逐科落盘可续跑
-PYTHONIOENCODING=utf-8 python -m litreview sweep --from-rows --force  # 判定逻辑改版后统一复判全部格子（零检索花费；必须等在线扫描退出后单独跑，别并发写状态）
-PYTHONIOENCODING=utf-8 python -m litreview report      # 只重画矩阵表
-PYTHONIOENCODING=utf-8 python -m litreview check --cell 材料|zh  # 真语料审计（可加 --live 现跑一科）
-PYTHONIOENCODING=utf-8 python -m litreview plan --file litreview_out/plans/<主题>.plan.json --dry  # 只校验计划与预估，绝不发请求
-PYTHONIOENCODING=utf-8 python -m litreview plan --file litreview_out/plans/<主题>.plan.json        # 新主题：检索落盘 + 预取全文（花额度、花时间）
-PYTHONIOENCODING=utf-8 python -m litreview plan --plantest       # plan 模块离线自检（桩替换 search/fetch，零真实请求）
-PYTHONIOENCODING=utf-8 python -m litreview review --cell 计算机    # 离线装配骨架 + 引文审计 + 单页证据链
-PYTHONIOENCODING=utf-8 python -m litreview review --check        # 对已装配成稿做逐字回查
-PYTHONIOENCODING=utf-8 python -m litreview reviewtest            # review 模块离线自检
-```
+工作目录 `E:/Qoder/黑客松作品`（Windows + Git Bash）。控制台是 GBK，**任何跑 Python 的命令都要带 `PYTHONIOENCODING=utf-8`**，否则中文日志抛 `UnicodeEncodeError`。凭证只从环境变量读：`OPENALEX_API_KEY`、`OPENALEX_MAILTO`（键名，值不入库、不进演示稿）。
 
-产物：`litreview_out/sweep_state.json`（机器可读，含每科每侧全部明细、signature 与抽样样本清单）、
-`litreview_out/coverage_matrix.txt`（矩阵）、`litreview_out/sweep_log.txt`（时间线）、
-`litreview_out/host_reputation.json`（主机信誉，由实测回灌闸门）、
-`litreview_out/rows/<学科>__<侧>.json`（原始检索结果，数字可离线复算）、
-`litreview_cache/`（只存**完整**文件；截断文件另存为 `*.trunc`，永不进缓存）。
+## 命令地图
+
+| 命令 | 联网 | 用途 | 归口子技能 |
+| --- | --- | --- | --- |
+| `selftest` | 否 | 九类坏引文必须 100% 检出且零误报 | citation-audit |
+| `fetchtest` | 否 | 四重校验 + 六类互不合并（12 例合成，含真页栅格化扫描件） | fulltext-gate |
+| `reviewtest` | 否 | 档位、抽句、坏引文注入、端到端产物 | intent-claims |
+| `plan --plantest` | 否 | 检索计划层自检（桩替换 search/fetch） | topic-plan |
+| `key` | 1 次极便宜 | 确认 key 已激活 + 当前窗口额度余量 | openalex-cost |
+| `plan --file … --dry` | 否 | 校验检索式并预估美元/秒 | topic-plan |
+| `plan --file …` | 是 | 新主题：检索切片落盘 + 闸门后预取全文 | topic-plan |
+| `review --cell X [--per-doc 3]` | 否 | 离线装配骨架 + 引文审计 + 单页证据链 HTML | intent-claims |
+| `review --check` | 否 | 对已装配成稿逐字回查 | citation-audit |
+| `extract --cell X [--limit 40] [--per-doc 4]` | 否 | 已核验全文 → 指标×数值结构化对照表 | structured-extract |
+| `extracttest` | 否 | 抽取层自证（字面回读、标号剔除、注入假字段） | structured-extract |
+| `analyze --cell X [--src …]` | 否 | extract.json → 切面命中率/指标组合簇/时间演进/跨篇分歧/缺口 | corpus-analysis |
+| `analyzetest` | 否 | 分析层自证（引用可回查、可比条件、注入假簇假冲突必抓） | corpus-analysis |
+| `dossier --cell X` | 否 | 四份产物 → 写作素材包：锚点池 + 契约 + draft 格式 | dossier |
+| `dossier --draft draft.json` | 否 | 草稿契约校验；过检后同时渲染 `article.md` | dossier |
+| `dossiertest` | 否 | 契约层自证（编号稳定、坏草稿逐条抓、渲染可复算） | dossier |
+| `check --cell 材料\|zh` | 可选 `--live` | 真语料引文基线 | citation-audit |
+| `sweep [--only …]` / `--from-rows --force` | 是 / 否 | 40 学科矩阵扫描 / 离线复判存量 | coverage-sweep |
+| `report` | 否 | 只重画矩阵表 | coverage-sweep |
+| `audit [--full]` | 否 | 目标验收十条（只读复算磁盘证据） | coverage-sweep |
+
+产物：`litreview_out/sweep_state.json`、`coverage_matrix.txt`、`sweep_log.txt`、`host_reputation.json`、`rows/`（原始检索切片，数字可离线复算）、`plans/`、`review/`（成稿 md + HTML + `verify.json`）、`extract/`、`analysis/`（分析 json/md，引用可回查 extract.json）、`dossier[-<cell>]/`（`contract.json` 契约、`anchors.json` 锚点池、`dossier.md` 素材包、`draft.json`→`article.md` 成稿与 `draft_audit.md`）；`litreview_cache/` 只存**完整**文件，截断另存 `*.trunc` 永不进缓存。
 
 ## 模块职责
 
 | 模块 | 职责 |
 | --- | --- |
-| `config.py` | 凭证（env / `.env`，键名 `OPENALEX_API_KEY`、`OPENALEX_MAILTO`）、路径、`FetchPolicy`、`Budget` |
-| `disciplines.py` | 40 个学科的 en/zh 检索式与年份窗口；`validated=True` 标记已双层实测过的学科 |
-| `search.py` | OpenAlex `/works`；记账、退避、401/403 不重试、排序口径随结果落盘 |
-| `gate.py` | 下载前闸门：已知 403 主机不排队、`pdf_url` 实为 HTML 的改道或降档、低信号中文 OA 出版商标记、主机信誉快照 |
-| `fetch.py` | 流式下载 + `%PDF` 魔数 / `%%EOF` / 页数 / 正文字数四重校验；六类判定；Europe PMC XML 通道 |
-| `fetchtest.py` | 离线自证四类失败互不合并：文件侧 6 例（完整/截断/HTML 冒充/手绘无文本层/**真论文页栅格化扫描件**/仅头 16 字节）走 `inspect_file`，网络侧 6 例（403/404/503/线程异常/XML 成与败）走 `classify`——两条路必须同构 |
-| `evidence.py` | 完整全文 → 页级文本 + 归一化索引 → `Doc.find(quote)` 返回页码与命中方式 |
-| `verify.py` | 引文一致性审计（9 类）：`selftest()` 合成语料、`corpus_from_row()` + `realtest()` 真语料 |
-| `sweep.py` | 全学科扫描、抽样、span 探针、主机信誉回灌、原始检索落盘、矩阵渲染 |
-| `audit.py` | 验收审计：把每条硬性要求复算成 PASS/FAIL 表（重验 ok 文件、闸门黑名单求交、凭证扫描） |
-| `review.py` | 离线成稿装配：档位定表述强度 → 抽逐字片段 + 页码 → 审计 + 单页证据链 HTML；`--check` 回查成稿 |
-| `plan.py` | 研究计划层：校验作者写的检索计划 → 按实测单价预估钱与秒 → 下检索切片（与 `rows/` 同构、可续跑）→ 闸门后按主机轮转预取全文；语义解析不在此，检索式由作者/agent 写 |
+| `config.py` | 凭证、路径、`FetchPolicy`、`Budget`（pacing / 退避 / 熔断地板） |
+| `disciplines.py` | 40 个学科的 en/zh 检索式与年份窗口；`validated=True` 标记已实测复核的学科 |
+| `search.py` | OpenAlex `/works`：记账、限流分类、401/403 不重试、排序口径随结果落盘 |
+| `gate.py` | 下载前闸门：已知 403 主机、`pdf_url` 实为 HTML、低信号中文 OA 出版商、主机信誉快照 |
+| `fetch.py` | 流式下载 + 四重校验（`%PDF`/`%%EOF`/页数/正文字数）+ 六类判定 + Europe PMC XML 通道；`IMPL` 判定版本号 |
+| `fetchtest.py` | 离线自证：文件侧 6 例走 `inspect_file`、网络侧 6 例走 `classify`，两条路必须同构 |
+| `evidence.py` | 完整全文 → 页级文本 + 归一化索引 → `Doc.find/locs` 返回命中页与命中方式 |
+| `verify.py` | 引文一致性审计（9 类）：`selftest()` 合成、`corpus_from_row()`+`realtest()` 真语料 |
+| `sweep.py` | 全学科扫描、抽样、span 探针、信誉回灌、矩阵渲染 |
+| `audit.py` | 目标验收：把每条硬性要求复算成 PASS/FAIL 表 |
+| `plan.py` | 研究计划层：校验计划 → 预估钱与秒 → 检索切片（与 `rows/` 同构、可续跑）→ 按主机轮转预取全文。**语义解析不在此**，检索式与 `intent` 由 agent 写 |
+| `review.py` | 离线成稿装配：意图条件化选句 → 档位定表述强度 → 审计 → 覆盖缺口表 + 单页证据链 HTML |
+| `extract.py` | 结构化抽取：正文行 → 指标/数值/单位/方法/数据集/样本量/变化区间，字段只存字面子串+偏移；`verify_records` 复算三类证据 |
+| `test_extract.py` | 抽取层离线自检（113 条断言，含真语料同构行与端到端产物） |
+| `analysis.py` | 分析层：只吃 extract.json + rows 的 meta → 切面命中率、指标组合簇、时间演进、跨篇分歧、缺口；`check()` 复算每条引用 |
+| `test_analysis.py` | 分析层离线自检（74 条断言，含注入假簇/假切面/假冲突与端到端产物） |
+| `dossier.py` | 写作契约层：四份产物 → `S####`/`N####` 锚点池 + 契约 + 草稿校验 + 交付稿渲染；不写正文（硬规则 16） |
+| `test_dossier.py` | 契约层离线自检（72 条断言：编号稳定、14 类违规逐条抓、数字回读、渲染引用顺序） |
 
-## 一个新主题要花多少（2026-11-20 keyed 实测）
+## 硬规则（唯一权威编号表，子技能按编号引用）
 
-- 检索：带 `search=` 的查询 **$0.001/次、约 3 秒**（纯 filter $0.0001）；`per_page` 200 一条查询即够铺面。
-- 中文侧的 `is_oa`/`pdf_url` 比例严重虚高：`低空经济 无人机 物流` 100 条里 89 条有 pdf_url、95 条 is_oa，
-  但 45 条集中在 `ojs.omniscient.sg` 一类低信号主机——**必须过闸门，不能拿名义 OA 率说话**。
-  同主题英文侧 100 条只有 35 条有 pdf_url，但主机质量高得多。
-- 全文：`hosts=5 × per_host=3 = 15 篇`，8 并发 42 秒全部四重校验通过（新主题第一次就能凑够一节的证据）。
-- 「无人机配送」全链路实测：3 条检索式 = **$0.003**、去重 400 篇、闸门放行 323 篇、15 篇可用全文、
-  成稿 12 条论点逐字可回溯、违规 0。
-- 额度是**滚动窗口**（`X-RateLimit-Limit-USD: 1`、`Limit: 10000` 请求），不是充值余额；
-  所以真正的约束是并发与秒数，不是钱。`plan.py` 的 `budget.max_secs` 就是为这个存在的。
-
-## 硬规则（都是实测换来的，别绕）
-
-1. **闸门前置于下载。** 中文 zh+OA 池里 PDF 名义覆盖 75–99%，但零被引占 40–88%，多数学科的
-   中文第一 PDF 主机是灌水出版商。先放行再下载，预取预算会全花在水刊上。
-2. **四类失败绝不合并。** `blocked`(403) / `not_pdf`(返回 HTML) / `partial`(截断) / `scanned`(无文本层)
-   的可修性完全不同：`partial` 是预算问题，`blocked` 是版权墙。把 `partial` 记成"不可得"会低估覆盖率。
-2b. **四重校验按通道两套口径，不能拿 PDF 的标准去判 XML。** Europe PMC 的 `fullTextXML` 没有 `%PDF`
-    头也没有"页"，它的等价四项是：整篇收完 / 能解析出可定位的节 / 正文字数达标。用 PDF 标准会造出
-    假失败（实测 3 条 PMC 全文被判 `magic=False pages=0`，实际是完整可定位的正文）。
-3. **每个数字带口径。** `sort=relevance_score:desc` 与 `cited_by_count:desc` 的 pdf% 差约 2 倍；
-   矩阵表头的 `signature` 必须和引用数字一起给出。缓存命中要单独说明——`sampled_fresh` 才是本轮实测。
-4. **档位决定表述强度。** `metadata` 只进参考文献；`abstract` 只支撑结论级转述（`need=conclusion`）；
-   `detail`（数值/样本量/方法）必须有 `verdict=ok` 的全文 + 可定位 `quote`。审计器会抓下 9 类违规。
-5. **页码只允许出现在全文档。** 摘要档写"第 12 页"即 `truncated_as_fulltext`；摘要档给的片段要和
-   **存下来的摘要正文**逐字比对，比不中就是 `span_not_found`——"反正没全文"不是放过编造的理由。
-6. **闸门名单由实测回灌。** sweep 每跑完一科就把主机级判定写进 `host_reputation.json`；某主机抽样
-   ≥2 条且零成功且全为同一失败类型时，下一轮在下载前就被踢掉（实测例：`ojs.aaai.org` 2/2 返回 HTML）。
-   一次运行只在开始时读入快照，跑完再写，避免同一张矩阵前后口径不一致。
+1. **闸门前置于下载。** 中文 zh+OA 池里 PDF 名义覆盖 75–99%，但零被引占 40–88%，多数学科的中文第一 PDF 主机是灌水出版商。先放行再下载，否则预取预算全花在水刊上。
+2. **失败四类绝不合并。** `blocked`(403) / `not_pdf`(返回 HTML) / `partial`(截断) / `scanned`(无文本层) 可修性完全不同：`partial` 是预算问题，`blocked` 是版权墙。把 `partial` 记成"不可得"会低估覆盖率。
+2b. **四重校验按通道两套口径。** Europe PMC `fullTextXML` 没有 `%PDF` 头也没有"页"，等价四项是：整篇收完 / 能解析出可定位的节 / 正文字数达标。用 PDF 标准会造假失败（实测 3 条 PMC 全文被判 `magic=False pages=0`）。
+3. **每个数字带口径。** `sort=relevance_score:desc` 与 `cited_by_count:desc` 的 pdf% 差约 2 倍；矩阵 `signature` 必须和引用数字一起给出；缓存命中另算，`sampled_fresh` 才是本轮实测。
+4. **档位决定表述强度。** `metadata` 只进参考文献；`abstract` 只支撑结论级转述；`detail`（数值/样本量/方法）必须有 `verdict=ok` 的全文 + 可定位 `quote` + 页码。
+5. **页码只允许出现在全文档。** 摘要档写页码即 `truncated_as_fulltext`；摘要档的片段要和存下来的摘要正文逐字比对，比不中就是 `span_not_found`——"反正没全文"不是放过编造的理由。
+6. **闸门名单由实测回灌，一轮内固定。** 某主机抽样 ≥2 条且零成功且全为同一失败类型时，下一轮下载前即踢掉（实测例：`ojs.aaai.org` 2/2 返回 HTML）。一次运行只在开始时读入快照、跑完再写，避免同一张矩阵前后口径不一致；因此不要并发跑两个写状态的命令。
 7. **中文判定不信 `language` 字段。** 用标题 CJK 计数；`language:zh` 会把英文文献标成 zh。
-8. **慢站要放宽读超时。** `timeout=(10,30)` 曾让 `sci-open.net` 从 8/16 假阴成"半数不可得"；
-   现默认读超时 60s、慢站重试 120s、`max_bytes` 24–32MB（11.7MB 的大综述很常见）。
-9. **全文抓取只能离线并发预取。** 8 worker 下 arXiv 单流约 11kB/s，100 篇英文要 40–60 分钟，
-   绝不能放进现场演示的同步路径。现场用预置结果 + 缓存兜底。
-10. **凭证不外泄。** `litreview_out/*` 与 `litreview_cache/*` 不进 git，演示稿不出现 key 与邮箱。
-11. **取行阈值对中文另算。** 中文一行 30 字上下就换行：按拉丁 40/60 字符筛，zh 短文候选 0 条，
-    span 探针只能命中英文摘要行（实测 计算机/AI|zh 探针 0/2）。一律走 `evidence.body_lines`。
-12. **页码要按"全部命中页"判。** 页眉与重复摘要会让同一行出现在多页，`claim.page ∈ doc.locs()` 才算
-    对上；只比第一个命中页会在中文 PDF 上造出假 `page_mismatch`（实测 材料|zh 的一条页脚行）。
-13. **复判不重跑检索。** `sweep --from-rows` 复用 `rows/` 里首次落盘的切片：零检索花费，也不会把
-    `relevance_score` 排序抖动误读成覆盖率变化。改了判定逻辑必须用它统一重跑，否则矩阵混两套 `impl`。
+8. **慢站要放宽读超时。** `timeout=(10,30)` 曾让 `sci-open.net` 从 8/16 假阴成"半数不可得"；现默认读超时 60s、重试 120s、`max_bytes` 32MB（11.7MB 的大综述很常见）。
+9. **全文抓取只能离线并发预取。** 8 worker 下 arXiv 单流约 11kB/s，100 篇英文要 40–60 分钟，绝不能放进现场演示的同步路径。现场用预置结果 + 缓存兜底。
+10. **凭证不外泄。** `litreview_out/*`、`litreview_cache/*`、`probe/`、`*/.env` 不进 git；演示稿与任何产物不出现 key 与邮箱；打印配置时只打键名/是否配置。
+11. **按字符数定的阈值一律对中文另算。** 中文一行 30 字上下就换行，按拉丁 40/60 字符筛会让 zh 候选 0 条（实测 计算机/AI|zh 探针 0/2）；同样地，"短于 24 字符不值得一句"会把 `总成本由4777.05元降至4723.62元。` 这种完整中文结果句丢掉，而 `(?<![\w.])` 这类顾断言（Python 的 `\w` 含汉字）会把 `成本降低11.43%` 全判成标识符。取行走 `evidence.body_lines`，句子门槛走 `review.sent_min_len`，**"是不是汉字为主"只允许 `evidence.is_cjk_text` 一处判据**。
+12. **页码按"全部命中页"判。** 页眉与重复摘要会让同一行出现在多页，`claim.page ∈ doc.locs()` 才算对上；只比首命中页会造假 `page_mismatch`。
+13. **复判不重跑检索。** `sweep --from-rows` 复用 `rows/` 首次落盘的切片：零检索花费，也不会把 `relevance_score` 排序抖动误读成覆盖率变化。改了判定逻辑必须用它统一重跑，否则矩阵混两套 `impl`。
+14. **验收只认 `audit --full`。** 它不复述矩阵数字，而是重新打开每个 `verdict=ok` 文件跑四重校验、把已下载 URL 主机与**整个缓存目录文件名**同黑名单求交、现跑 `fetchtest`/`selftest`/真语料 `realtest`、再扫产物凭证。任何"已经做到"的说法都要能在这张表里对上号。
+15. **span 探针按 `impl` 分组判定。** 只要求**当前判定版本**的行取词页==命中页全中；旧版本存量单列为"待复判"。既不会因存量未重跑而误报通过，也不会因存量而误报失败。
+16. **写作由 agent 完成，不引入第二个模型 API。** 本管线只负责「证据 ↔ 表述强度」的代码判定，成文措辞由 agent 在 dossier（切片 + 已核验全文 + 论点集）上手写；缺哪句的证据就补检索或降表述，不许用生成器糊过去，也不许为省事把审计结论当文案模板。
 
-14. **验收只认 `audit --full`。** 它不复述矩阵数字，而是重新打开每个 `verdict=ok` 的样本文件跑一遍四重
-    校验、把全部已下载 URL 主机**以及整个缓存目录的文件名**与闸门黑名单求交集（缓存名是 URL 脱敏形式，
-    主机名原样保留，所以历史上偷下载过一次就会留痕）、现跑 `fetchtest`/`selftest`/真语料 `realtest`，
-    再扫产物里有没有 api_key/邮箱——扫描含 `sweep_state.json` 与缓存文件名，不只含人读的表。
-    任何"已经做到"的说法都要能在这张审计表里对上号。
-15. **span 探针按 `impl` 分组判定。** 审计只要求**当前判定版本**的行取词页==命中页全中；旧版本存量单列
-    为"待复判"。这样改判定逻辑后不会因为存量行没重跑而误报通过，也不会因为存量而误报失败。
+17. **抽取层不产生原文之外的任何字符串，标号数字不是测量值。** 结构化字段只允许存 span 的字面子串 + 可复算偏移，数值要能从同一字面串读回，抽不出就留空不推断。表号/图号/公式号/章节标题号/算例编号/条目号/比值两端/复合修饰语/符号下标/括号里的定义域/裸 0-1/与指标量纲不配的单位，全部不是取值；`from…to`（中文 `由…至…`）紧邻指标的那个数字是**改进前**，结果取区间右端、负号留在字面串里、区间必须包住所选数值。判别放松一条就要有断言收紧一条来兜——实测同一份语料从 23 条含 `cost = 1`、`cost = 30 km/h` 的假记录收敛到 13 条零自证问题。详见 `litreview-structured-extract`。
 
-## 读矩阵
+18. **分析层不比不可比的东西，也不给没来路的名字。** 跨篇数值只在「同指标 + 同量纲（`canon_unit` 折算后）+ 不同文献」之间比；没带单位的记录一律不进比较；同一篇里既有升又有降是它报告了两种情形，不算跨篇矛盾；数据集/方法名没对上就写「口径未对齐」，不写成"结论冲突"。主题簇按**指标组合**归，意图词命中率 ≥60% 只能算背景词、不能拿来分节，命中率 0% 的词（实测 无人机配送/路径规划/调度 在 5 篇有数值记录的文献里一次都没出现）只存在于检索式而不存在于证据句。**切面命中率的分母是有数值记录的文献，不是整个文献池**——写缺口时必须把分母写出来，否则会把「13 条数值记录里没命中」误读成「40 篇文献里都没出现」。方法列只认论文点名的 `model` 字面串，没点名就按文献成行并标「方法未点名」——拿主题名顶替方法名是假归因。详见 `litreview-corpus-analysis`。
 
-- `名义pdf%`：有 `pdf_url` 的条数 / 检索返回条数 —— 只是"看起来可得"。
-- `剔除%`：闸门在下载前踢掉的比例（分母是"有 pdf_url 的条数"）。
-- `可及率%`：Σ(主机份额 × 该主机 ok 率) / 抽样覆盖份额 —— **主机级**，抽样每主机仅 2 条时是量级估计。
-- `可核验%`：同分母，但只算通过四重校验且抽出正文 ≥400 字的。
-- `全文占检索%`：分母换成"检索返回条数"，这是可以对外引用的学科绝对下界。
-- `摘要档%`：只能支撑结论级引用的比例——它不是失败，是降档空间。
-- `span探针`：真取一句原文再回查定位的成功次数/探针数，证明 span 级证据成立（不只是文件下载成功）。
+19. **写作契约层只验引用关系，不写正文；池是备料不是配额。** `dossier` 把 review/extract/analysis 装配成 `S####`（论点句）/`N####`（数值）锚点池与契约，正文由 agent 写（硬规则 16）。锚点编号只由（文献, 页码, 字面串）决定，重跑不跳号。草稿只允许 `detail`（必须引 `tier=fulltext` 锚点）与 `conclusion`（摘要档只能到这一档）两种表述强度，14 类违规码逐条可复算：正文里的每个数字必须能在**所引锚点**的字面串里读回（`4,777.05` 与 `4777.05` 同值放行，锚点字面一个字不改；年份由锚点 `year` 背书，但 `2025 次` 这种计数不许靠年份蒙混），`min_cites` 按**本簇文献**计，`reference_uncited` 只查草稿**列进参考文献**却没被正文引用的条目（素材池里没引的条目不是违规），禁用词只在主题/对照节判（Z1/B1/G1 允许交代检索范围）。过检后 `check()` 直接渲染 `article.md`：引用编号按参考文献顺序、一句多锚点合并成一个编号、缺口逐条落成文字——渲染只做映射，不改写句子。
 
 ## 已知不能回答的问题
 
-中文真核心（CSSCI 2025-2026 674+261、CSCD 1646）大多不在 OpenAlex 的 OA 池里，本管线**测不到**
-其全文可及性。名单只部分带 ISSN，匹配要靠规范化中文刊名。报告里这一格留空并注明原因，
-不许用水刊数字顶替。
+中文真核心（CSSCI 2025-2026 674+261、CSCD 1646）大多不在 OpenAlex 的 OA 池里，本管线**测不到**其全文可及性。名单只部分带 ISSN，匹配要靠规范化中文刊名。报告里这一格留空并注明原因，不许用水刊数字顶替。

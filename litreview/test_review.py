@@ -26,6 +26,21 @@ DOC = evidence.Doc([
     "Fig. 3: an illustration of the pipeline stages and their connections in the figure.",
 ], "pdf", "", "Test Doc")
 
+# 一篇「多个方向都能引」的全文：成本/能耗、人群接受度、算法各自有独立正文句
+UAV_DOC = evidence.Doc([
+    "Journal of Low-Altitude Logistics, editorial board, subscription and copyright notices.",
+    "The routing cost grows 18.6 percent when the payload exceeds 5 kilograms on the 12 km corridor.",
+    "Prior work ignores energy use, so we report flight time in minutes for each baseline.",
+    "A questionnaire of 312 respondents shows that residents accept night flights only below 42 decibels.",
+    "本文提出一种改进遗传算法，在 8 组配送算例上将总航程缩短 14.2%。",
+    "Fig. 2: a map of the study area with the roads and the weather stations.",
+], "pdf", "", "UAV Doc")
+
+INTENT_COST = {"terms": ["cost", "kilograms", "payload", "energy", "flight"],
+               "slots": ["cost", "number"], "avoid": []}
+INTENT_PEOPLE = {"terms": ["questionnaire", "respondents", "residents", "decibels"],
+                 "slots": ["dataset", "number"], "avoid": []}
+
 
 def _rec(wid="W1", **kw):
     """一条已复核完毕的取样记录（字段与 review.judge 的产物同构）。"""
@@ -121,6 +136,137 @@ def cjk_span_selectable():
             ("抽出的片段可定位", bool(quote) and page > 0),
             ("标注页码在全部命中页里", page in hits),
             ("同篇其它候选片段一并留档", len(alts) >= 1)]
+
+
+@case
+def intent_changes_the_quote():
+    """综述方向调整必须真的换证据：同一篇文献，两种意图抽出不同句子，命中不了就不给证据。"""
+    rec = _rec("W1", title="Energy-aware routing for cargo drones")
+    q_cost, p_cost, _a = review.best_span(rec, UAV_DOC, intent=INTENT_COST)
+    q_ppl, p_ppl, _b = review.best_span(rec, UAV_DOC, intent=INTENT_PEOPLE)
+    q_plain, _pc, _c = review.best_span(rec, UAV_DOC)
+    q_avoid, _pa, _aa = review.best_span(rec, UAV_DOC,
+                                         intent=dict(INTENT_PEOPLE, avoid=["decibels"]))
+    narrow = {"terms": ["quantum cryptography"], "slots": [], "avoid": []}
+    q_narrow, pn, an = review.best_span(rec, UAV_DOC, intent=narrow)
+    w_cost = review.intent_of(rec, INTENT_COST)
+    w_ppl = review.intent_of(rec, INTENT_PEOPLE)
+    return [("同一篇换意图就换片段", q_cost and q_ppl and q_cost != q_ppl),
+            ("成本方向落到能耗句", "18.6 percent" in q_cost),
+            ("人群方向落到问卷句", "312 respondents" in q_ppl),
+            ("两个方向都可逐字定位", bool(UAV_DOC.locs(q_cost)[0]) and bool(UAV_DOC.locs(q_ppl)[0])),
+            ("标注页码都在全部命中页里", p_cost in UAV_DOC.locs(q_cost)[0]
+             and p_ppl in UAV_DOC.locs(q_ppl)[0]),
+            ("槽位标注随方向变", "cost" in review.slots_of(q_cost, w_cost)
+             and "dataset" in review.slots_of(q_ppl, w_ppl)),
+            ("avoid 命中即不作该方向证据", q_avoid != q_ppl and "decibels" not in q_avoid),
+            ("方向太窄时宁缺毋滥", q_narrow == "" and pn == 0 and an == []),
+            ("无计划意图时仍按通用偏好抽句", bool(q_plain) and bool(UAV_DOC.locs(q_plain)[0])),
+            ("无计划意图取自标题词", review.intent_of(rec)["source"] == "title"
+             and review.intent_of(rec, INTENT_COST)["source"] == "plan")]
+
+
+@case
+def per_doc_multi_claims_are_distinct():
+    """一篇只引一句会低估证据：多篇多点抽取，但同篇内不得重复引同一句。"""
+    rec = _rec("W1", title="Energy-aware route planning for cargo drone delivery")
+    docs = {"https://openalex.org/W1": UAV_DOC}
+    one, _d1 = review.claims_from([rec], docs, per_doc=1)
+    three, _d2 = review.claims_from([rec], docs, per_doc=3)
+    q3 = [c["quote"] for c in three]
+    cor = _corpus([rec], docs)
+    rep = verify.audit([verify.Claim(c["text"], c["source"], c["need"], c["quote"], c["page"])
+                       for c in three], cor)
+    return [("per_doc=1 只出一条", len(one) == 1),
+            ("per_doc=3 抽出多条", len(three) > len(one)),
+            ("同篇片段互不重复", len(set(q3)) == len(q3)),
+            ("每条都带连续 rank", sorted(c["rank"] for c in three) == list(range(1, len(three) + 1))),
+            ("每条都能逐字定位", all(UAV_DOC.locs(q)[0] for q in q3)),
+            ("多点抽取仍零违规", not rep.findings and rep.clean == rep.total)]
+
+
+@case
+def intent_decides_sampling_order():
+    """取样顺序：有方向时方向命中压过被引数，没方向时才退回被引降序。"""
+    def work(wid, title, cited, url):
+        return {"id": "https://openalex.org/" + wid, "doi": "", "title": title,
+                "display_name": title, "cited_by_count": cited, "publication_year": 2024,
+                "type": "article", "language": "en",
+                "primary_location": {"pdf_url": url, "landing_page_url": url}}
+    pool = {
+        "https://openalex.org/U1": {"work": work(
+            "U1", "Energy-aware route planning for cargo drone delivery", 1,
+            "https://arxiv.org/pdf/2401.00001.pdf"), "sides": {"en"}},
+        "https://openalex.org/U2": {"work": work(
+            "U2", "Graph neural networks for protein folding prediction", 999,
+            "https://arxiv.org/pdf/2401.00002.pdf"), "sides": {"en"}}}
+    intent = review.merge_intent({"c__en": {"intent": {
+        "terms": ["drone", "cargo", "routing"], "slots": ["cost"], "avoid": []}}})
+    hot, _j, _k = review.select(pool, 2, intent)
+    cold, _j2, _k2 = review.select(pool, 2, None)
+    return [("计划 intent 被并出来", bool(intent) and "drone" in intent["terms"]),
+            ("按方向命中排到前面", hot[0]["title"].startswith("Energy-aware")),
+            ("无方向时按被引排", cold[0]["title"].startswith("Graph neural")),
+            ("没有 intent 的切片返回 None", review.merge_intent({"c__en": {"sort": "x"}}) is None),
+            ("多切片 intent 合并去重", review.merge_intent({
+                "a__en": {"intent": {"terms": ["drone", "routing"], "slots": ["cost"], "avoid": []}},
+                "b__zh": {"intent": {"terms": ["routing", "无人机"], "slots": ["cost", "gain"],
+                                     "avoid": ["综述"]}}}) == {
+                "terms": ["drone", "routing", "无人机"], "slots": ["cost", "gain"],
+                "avoid": ["综述"]})]
+
+
+@case
+def reference_entries_and_steps_rejected():
+    """ACS 式参考条目、「出版方: 城市, 年.」与算法步骤行不算正文（真语料里实测漏进来过）。"""
+    lines = [
+        "Intro paragraph that ends with a normal sentence.",
+        "Larsen, A. The Dynamic Vehicle Routing Problem; Technical University of Denmark:"
+        " Kogens Lyngby, Denmark, 2000.",
+        "Poikonen, S.; Wang, X.; Golden, B. The vehicle routing problem with drones:"
+        " Extended models and connections.",
+        "Technical Report Midwest Transportation Center; Institute for Transportation"
+        " Iowa State University: Ames, IA, 2019.",
+        "Step 2: Check whether the vehicle's capacity and battery status requirements are met.",
+        "《工程与技术创新》 ISSN 3058-4353 2025 年第8 期 等部门,但该平台监管对象仅为登记在册的",
+        "Dantzig, G.B.; Ramser, J.H. The truck dispatching problem. Manag. Sci. 1959, 6, 80–91."
+        " [CrossRef]",
+        "Our dispatcher cuts total travel cost by 9.4 percent over the greedy baseline on 25 instances.",
+        "Li, F.; Wei, Y. Hybrid Genetic Algorithm for Capacitated Vehicle Routing Problem"
+        " with Stochastic Travel Times.",
+    ]
+    junked = [bool(review._junk_line(t)) for t in lines[1:5]]
+    junked += [bool(review._junk_line(t)) for t in lines[5:7]]
+    d = evidence.Doc(lines, "pdf", "", "Ref Doc")
+    q, pg, _ = review.best_span(_rec("W1", title="Drone delivery cost optimisation"), d,
+                                want_numbers=True)
+    mix = evidence.Doc([
+        "Title block of the manuscript with the journal name and the submission date.",
+        "We used a 3 x 3 design with four repeated trials of the",
+        "The total delivery cost drops 7.5 percent when the drone fleet size is set to 6.",
+    ], "pdf", "", "Mix Doc")
+    qm, _pm, _ = review.best_span(_rec("W1", title="drone delivery cost"), mix, want_numbers=True,
+                                  intent={"terms": ["drone", "delivery", "cost"],
+                                          "slots": ["number"], "avoid": []})
+    up = evidence.Doc([
+        "Title block of the manuscript with the journal name and the submission date.",
+        "Dantzig, G.B.; Ramser, J.H. The truck dispatching problem. Manag. Sci. 1959, 6, 80–91.\n"
+        "The measured latency of the dispatch loop grows with the number of waypoints,\n"
+        "which we sample at 100 Hz on the four routes of the field trial.",
+    ], "pdf", "", "Up Doc")
+    qu, _pu, _au = review.best_span(_rec("W1", title="drone dispatch latency"), up)
+    return [("向上扩句不带进参考条目行", "Dantzig" not in qu and qu.startswith("The measured")),
+            ("向上扩句仍接成整句", qu.rstrip().endswith(".") and "100 Hz" in qu),
+            ("单人作者缩写条目判噪声", junked[0]),
+            ("多作者连排条目判噪声", junked[1]),
+            ("出版方加城市的条目判噪声", junked[2]),
+            ("算法步骤行判噪声", junked[3]),
+            ("中文期刊页眉 ISSN 行判噪声", junked[4]),
+            ("MDPI 式年卷页加 CrossRef 判噪声", junked[5]),
+            ("两字姓氏的作者连排也判噪声", bool(review._junk_line(lines[8]))),
+            ("真结果句不判噪声", not review._junk_line(lines[7])),
+            ("抽句落到真结果句", pg == 8 and "9.4 percent" in q),
+            ("接不成句的残行不当引文", qm.rstrip().endswith(".") and "trials of the" not in qm)]
 
 
 @case
@@ -240,6 +386,9 @@ def cites_roundtrip_through_draft():
     md = review.render_draft(recs, claims, {"pool": 4}, "计算机/AI",
                              "relevance_score:desc", "2018")
     parsed = review.parse_cites(md)
+    md_i = review.render_draft(recs, claims, {"pool": 4}, "计算机/AI",
+                               "relevance_score:desc", "2018",
+                               review.intent_line({"intent": INTENT_COST, "per_doc": 2}))
     ft = [c for c in parsed if c["page"]]
     cor = _corpus(recs, {"https://openalex.org/W1": DOC})
     rep = verify.audit([verify.Claim(c["text"], c["source"], c["need"], c["quote"], c["page"])
@@ -250,6 +399,8 @@ def cites_roundtrip_through_draft():
             ("非全文档锚点不升 detail", all(c["need"] != "detail" for c in parsed
                                        if c.get("tier") != "fulltext")),
             ("口径行进骨架", "relevance_score:desc" in md and "计算机/AI" in md),
+            ("方向与每篇条数进骨架", "方向：intent terms=cost" in md_i and "每篇最多取 2 条" in md_i),
+            ("加方向行不影响锚点回查", len(review.parse_cites(md_i)) == len(parsed)),
             ("锚点片段够长可审", all(len(c["quote"]) >= 12 for c in parsed))]
 
 
@@ -261,9 +412,14 @@ def coverage_gaps_are_reported():
     kept = [_rec("W1"), _abstract_rec("W2"), _abstract_rec("W2b")]
     claims, _ = review.claims_from(recs, {"https://openalex.org/W1": DOC})
     g = review.coverage_gaps(recs, claims, judged, kept)
+    gi = review.coverage_gaps(recs, claims, judged, kept, review.merge_intent(
+        {"c__en": {"intent": INTENT_COST}}))
     return [("报告全文占取样", "全文占取样" in g),
-            ("报告 detail 级论点占比", "detail级论点占取样" in g),
+            ("报告 detail 级论点条数", "detail级论点" in g),
             ("报告方法族缺口", "方法族缺口" in g),
+            ("无 intent 时说明换方向不会换证据", "无计划 intent" in g["方向意图"]),
+            ("有 intent 时报告槽位命中", "命中方向槽位" in gi["方向意图"]
+             and "数值" in gi["方向意图"]),
             ("缓存缺口数到 not_cached", g["缓存缺口"].startswith("1 条")),
             ("闸门拦截数到 skip", g["闸门拦截"].startswith("1 条"))]
 
@@ -296,7 +452,14 @@ def chain_html_is_self_contained():
     long_claim["text"] = long_claim["quote"] = "长" * 200
     h4 = review.render_html(_ledger(recs, [long_claim]))
     head = h4.split('<span class="q">')[1].split("</summary>")[0]
+    led_i = _ledger(recs, claims)
+    led_i["signature"]["intent"] = review.merge_intent({"c__en": {"intent": INTENT_COST}})
+    led_i["signature"]["per_doc"] = 5
+    h5 = review.render_html(led_i)
     return [("覆盖缺口写进页面", "全文占取样" in h),
+            ("无 intent 时页面说明方向", "无计划 intent" in h),
+            ("有 intent 时页面标出方向与每篇条数",
+             "方向：intent terms=cost" in h5 and "每篇最多取 5 条" in h5),
             ("长论点在行内截断显示", "…" in head and len(head) < 200),
             ("展开后仍是完整句子", "长" * 200 in h4),
             ("不外链样式与脚本", "<link" not in h and "<script" not in h),

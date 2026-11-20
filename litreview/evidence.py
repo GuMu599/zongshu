@@ -91,6 +91,17 @@ def line_score(s):
     return cjk_count(s) * 3 + sum(ch.isalpha() for ch in s)
 
 
+def is_cjk_text(t):
+    """汉字在这行里是否占主导（只跟拉丁字母比，数字和标点不计）。
+
+    凡按字符数定的门槛都得按这个换算：一句完整的中文结果句
+    「总成本由4777.05元降至4723.62元」才 23 个字符、8 个汉字，按 40 字符筛会被整批丢掉。
+    """
+    c = cjk_count(t)
+    a = sum(1 for ch in t if ch.isascii() and ch.isalpha())
+    return c >= 6 and c * 2 >= a * 3
+
+
 def body_lines(pages):
     """产出 (1-based 页码, 归一化后的行)，只留"像正文"的行。
 
@@ -103,7 +114,10 @@ def body_lines(pages):
             if len(t) < 16:
                 continue
             c, a = cjk_count(t), sum(ch.isalpha() for ch in t)
-            if (len(t) < 40 and c < 16) or (a + c) < len(t) * 0.55:
+            # 第二条挡的是纯数字/符号行（表体、坐标轴刻度），汉字在 a 里被重复计入，
+            # 中文正文天然过得了这条，所以只需要给第一条开中文例外。
+            if (len(t) < 40 and not (is_cjk_text(t) and line_score(t) >= 24)) \
+                    or (a + c) < len(t) * 0.55:
                 continue
             yield i + 1, t
 
