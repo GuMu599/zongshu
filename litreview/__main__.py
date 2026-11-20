@@ -6,6 +6,9 @@
   python -m litreview sweep                 # 全学科扫描（逐科落盘，可断点续跑）
   python -m litreview report                # 只重画矩阵表
   python -m litreview check --cell 材料|zh   # 真语料审计：真句子零误报 + 注入坏引文全检出
+  python -m litreview review --cell 计算机    # 离线装配成稿骨架 + 引文一致性审计（不联网）
+  python -m litreview review --check         # 对已装配成稿做逐字回查
+  python -m litreview reviewtest             # review 模块离线自检（坏引文必须全数检出）
   python -m litreview audit [--full]        # 把任务书每条硬性要求跑成磁盘证据检查（只读复算）
 """
 
@@ -48,6 +51,13 @@ def _args():
     c.add_argument("--cell", default="计算机/AI|en", help="学科|侧，如 材料|zh")
     c.add_argument("--k", type=int, default=6, help="从真全文里取几句做基线")
     c.add_argument("--live", action="store_true", help="忽略已落盘结果，现跑一科")
+    sub.add_parser("reviewtest", help="review 模块离线自检：档位、抽句、坏引文注入、端到端产物")
+    rv = sub.add_parser("review", help="离线装配成稿骨架并做引文一致性审计（不联网、零花费）")
+    rv.add_argument("--cell", default="", help="限定切片，如 计算机/AI")
+    rv.add_argument("--limit", type=int, default=40, help="成稿取多少条（全文档优先）")
+    rv.add_argument("--out", default="", help="产物目录，默认 litreview_out/review/")
+    rv.add_argument("--check", action="store_true",
+                    help="只对已装配成稿做逐字回查，不重新读切片")
     return ap
 
 
@@ -106,6 +116,24 @@ def main(argv=None):
         print("结论：%s" % ("真语料上注入的坏引文全部检出，真实片段零误报" if ok
                           else "未通过：漏报 %s，误报 %s" % (res["missed"], res["false_positives"])))
         return 0 if ok else 1
+    if a.cmd == "reviewtest":
+        from . import test_review
+        res = test_review.run(quiet=True)
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        print("结论：%s" % ("review 自检通过：档位、抽句、注入的坏引文全部对上"
+                          if not res["failed"] else "未通过 %d 项" % res["failed"]))
+        return 1 if res["failed"] else 0
+    if a.cmd == "review":
+        from . import review
+        if a.check:
+            res = review.check(a.out)
+            bad = res["violations"]
+        else:
+            res = review.run(cell=a.cell, limit=a.limit, out_dir=a.out)
+            bad = res["counts"]["violations"]
+        print("结论：%s" % ("成稿引文全部可回溯" if not bad
+                          else "有 %d 处引文对不上原文，见 review_audit.md" % len(bad)))
+        return 1 if bad else 0
     if a.cmd == "sweep":
         discs = D.select(a.only)
         if not discs:
