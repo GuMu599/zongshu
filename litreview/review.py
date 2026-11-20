@@ -4,6 +4,9 @@
     python -m litreview review --cell 计算机/AI --limit 12
     python -m litreview review --check
 
+产物：review_draft.md（骨架）/ review_audit.md（审计）/ review_ledger.json（账本）
+      / review_chain.html（自包含单页证据链，论点→逐字片段→页码→出处）。
+
 设计约束（与 .qoder/skills/litreview-evidence/SKILL.md 的硬规则一一对应）：
   * 只吃离线数据（litreview_out/rows/ 的原始切片 + 已校验全文缓存），现场零花费、零同步抓取；
   * 档位由实测决定：全文档 = 四重校验通过且抽出正文，摘要档 = 有摘要无全文，元数据档只进参考文献；
@@ -11,6 +14,7 @@
   * 骨架与审计两份产物互相核对：审计不过就不许声称完成，缺口要显式列出来而不是被措辞盖掉。
 """
 
+import html
 import json
 import os
 import re
@@ -443,6 +447,108 @@ def render_audit(rep, claims, records, dropped, uncov, cell, sort_label, since):
     return "\n".join(L) + "\n"
 
 
+TIER_ZH = {"fulltext": "全文档", "abstract": "摘要档", "metadata": "元数据档"}
+NEED_ZH = {"detail": "细节论点", "conclusion": "结论级转述", "reference": "仅进参考文献"}
+
+CSS = """
+:root{color-scheme:light dark;--fg:#1b1b1f;--mut:#6b6b76;--bd:#d8d8e0;--bg:#fff;--ok:#0a7d3c;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--fg:#e8e8ee;--mut:#9a9aa6;--bd:#3a3a46;--bg:#16161a;--ok:#4ecb80;--bad:#ff6b61}}
+body{margin:0 auto;padding:28px 20px 80px;max-width:900px;background:var(--bg);color:var(--fg);
+font:15px/1.65 -apple-system,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+h1{font-size:22px;margin:0 0 4px}
+.sig{color:var(--mut);font-size:13px;margin:0 0 20px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.stat{border:1px solid var(--bd);border-radius:8px;padding:8px 14px;min-width:96px}
+.stat b{display:block;font-size:20px}
+.stat span{color:var(--mut);font-size:12px}
+.gaps{border:1px solid var(--bd);border-radius:8px;padding:12px 16px;margin:0 0 26px;font-size:14px}
+.gaps h2,.claims h2{font-size:15px;margin:0 0 8px}
+.gaps ul{margin:0;padding-left:20px}
+details{border:1px solid var(--bd);border-left-width:4px;border-radius:8px;margin:0 0 10px;padding:0}
+details.ok{border-left-color:var(--ok)}
+details.bad{border-left-color:var(--bad);background:rgba(179,38,30,.06)}
+summary{cursor:pointer;padding:10px 14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid var(--bd);
+color:var(--mut);margin-right:6px;vertical-align:2px;white-space:nowrap}
+.badge.need{color:var(--fg);border-color:var(--fg)}
+.page{float:right;color:var(--mut);font-size:12px}
+.q{display:block;margin:6px 0 0}
+.ev{padding:0 14px 12px;font-size:14px}
+.ev blockquote{margin:6px 0;padding:8px 12px;border-left:3px solid var(--bd);color:var(--fg);
+font-family:ui-monospace,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+.ev .alt{color:var(--mut);font-size:12px;margin:4px 0 0}
+.ev .src{color:var(--mut);font-size:13px;margin:8px 0 0;overflow-wrap:anywhere}
+.ev a{color:var(--fg)}
+footer{color:var(--mut);font-size:12px;margin-top:28px;border-top:1px solid var(--bd);padding-top:12px}
+"""
+
+
+def render_html(ledger):
+    """自包含单页证据链：论点 → 逐字片段 → 页码 → 出处，全部内联，无外部资源、不靠 JS。"""
+    sig, cnt = ledger["signature"], ledger["counts"]
+    rec_by = {r["work"]: r for r in ledger["records"]}
+    by_src = {}
+    for f in ledger["findings"]:
+        by_src.setdefault(f["source"], []).append(f)
+    esc = html.escape
+    L = ['<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">',
+         '<meta name="viewport" content="width=device-width,initial-scale=1">',
+         "<title>综述证据链 ｜ %s</title>" % esc(sig.get("cell") or "全部切片"),
+         "<style>%s</style></head><body>" % CSS,
+         "<h1>综述证据链</h1>",
+         '<p class="sig">cell=`%s` ｜ sort=`%s` ｜ since=`%s` ｜ 实现 %s ｜ 取样 %s 条 / 候选池 %s 条</p>' % (
+             esc(sig.get("cell") or "全部切片"), esc(",".join(sig.get("sort", []))),
+             esc(",".join(sig.get("since", []))), esc(sig.get("impl", "")),
+             esc(str(cnt["sampled"])), esc(str(sig.get("pool", "")))),
+         '<div class="stats">']
+    stats = [("论点", cnt["claims"]), ("可逐字回溯", cnt["clean"]),
+             ("违规", cnt["violations"]), ("抽样内无法成句", cnt["dropped"])]
+    stats += [("全文档", ledger["tiers"].get("fulltext", 0)),
+              ("摘要档", ledger["tiers"].get("abstract", 0)),
+              ("元数据档", ledger["tiers"].get("metadata", 0))]
+    for k, v in stats:
+        L.append('<div class="stat"><b>%s</b><span>%s</span></div>' % (esc(str(v)), esc(k)))
+    L.append("</div>")
+    L.append('<div class="gaps"><h2>覆盖缺口（显式，不靠措辞掩盖）</h2><ul>')
+    for k, v in ledger["uncov"].items():
+        L.append("<li>%s：%s</li>" % (esc(k), esc(v)))
+    L.append("</ul></div>")
+    L.append('<div class="claims"><h2>论点 %d 条（点开看逐字片段与出处）</h2>' % cnt["claims"])
+    for c in ledger["claims"]:
+        bad = by_src.get(c["source"], [])
+        L.append('<details class="%s"><summary>' % ("bad" if bad else "ok"))
+        L.append('<span class="page">%s</span>' % ("第 %d 页" % c["page"] if c["page"] else "无页码"))
+        L.append('<span class="badge need">%s</span><span class="badge">%s</span>' % (
+            esc(NEED_ZH.get(c["need"], c["need"])), esc(TIER_ZH.get(c.get("tier"), c.get("tier")))))
+        L.append('<span class="q">%s</span></summary><div class="ev">' % esc(_short(c["text"], 120)))
+        L.append('<p class="alt">%s</p>' % (
+            "逐字片段（detail 级论点就是原文句子本身，不改写）" if c["quote"] == c["text"]
+            else "支撑本论点的逐字片段"))
+        L.append("<blockquote>%s</blockquote>" % esc(c["quote"] or "（无逐字片段：档位不允许）"))
+        for a in c.get("alt_spans") or []:
+            L.append('<p class="alt">同篇其它可定位片段 ｜ %s</p>' % esc(a))
+        for f in bad:
+            L.append('<p class="alt">违规 %s ｜ %s</p>' % (esc(f["kind"]), esc(f["detail"])))
+        r = rec_by.get(c["source"], {})
+        links = []
+        if r.get("doi"):
+            links.append('<a href="%s">DOI</a>' % esc(r["doi"]))
+        if r.get("url"):
+            links.append('<a href="%s">原文</a>' % esc(r["url"]))
+        links = " · ".join(links) or '<a href="%s">OpenAlex</a>' % esc(c["source"])
+        L.append('<p class="src">%s ｜ %s ｜ %s ｜ 本机缓存 <code>%s</code></p>' % (
+            esc(r.get("title") or c.get("title") or c["source"]), links,
+            esc(" ".join(x for x in (r.get("host", ""), c.get("family", "")) if x)),
+            esc(r.get("path") or "无（该档不声称读过全文）")))
+        L.append("</div></details>")
+    L.append("</div>")
+    L.append('<footer>由 <code>python -m litreview review</code> 离线装配：'
+             '检索切片与全文缓存在本机已核验，本页不联网取数、不重新下载。</footer>')
+    L.append("</body></html>")
+    return "\n".join(L)
+
+
 def coverage_gaps(records, claims, judged, kept):
     fams = {c["family"] for c in claims}
     miss = sorted({n for n, _ in FAMILIES} - fams)
@@ -491,6 +597,7 @@ def run(cell="", limit=40, out_dir="", rdir=None, quiet=False):
         "draft": os.path.join(out_dir, "review_draft.md"),
         "audit": os.path.join(out_dir, "review_audit.md"),
         "ledger": os.path.join(out_dir, "review_ledger.json"),
+        "chain": os.path.join(out_dir, "review_chain.html"),
     }
     with open(files["draft"], "w", encoding="utf-8") as f:
         f.write(md)
@@ -511,6 +618,8 @@ def run(cell="", limit=40, out_dir="", rdir=None, quiet=False):
                            for f in rep.findings]}
     with open(files["ledger"], "w", encoding="utf-8") as f:
         json.dump(ledger, f, ensure_ascii=False, indent=1)
+    with open(files["chain"], "w", encoding="utf-8") as f:
+        f.write(render_html(ledger))
 
     if not quiet:
         print(audit_md)

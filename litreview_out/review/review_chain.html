@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>综述证据链 ｜ 计算机</title>
+<style>
+:root{color-scheme:light dark;--fg:#1b1b1f;--mut:#6b6b76;--bd:#d8d8e0;--bg:#fff;--ok:#0a7d3c;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--fg:#e8e8ee;--mut:#9a9aa6;--bd:#3a3a46;--bg:#16161a;--ok:#4ecb80;--bad:#ff6b61}}
+body{margin:0 auto;padding:28px 20px 80px;max-width:900px;background:var(--bg);color:var(--fg);
+font:15px/1.65 -apple-system,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+h1{font-size:22px;margin:0 0 4px}
+.sig{color:var(--mut);font-size:13px;margin:0 0 20px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.stat{border:1px solid var(--bd);border-radius:8px;padding:8px 14px;min-width:96px}
+.stat b{display:block;font-size:20px}
+.stat span{color:var(--mut);font-size:12px}
+.gaps{border:1px solid var(--bd);border-radius:8px;padding:12px 16px;margin:0 0 26px;font-size:14px}
+.gaps h2,.claims h2{font-size:15px;margin:0 0 8px}
+.gaps ul{margin:0;padding-left:20px}
+details{border:1px solid var(--bd);border-left-width:4px;border-radius:8px;margin:0 0 10px;padding:0}
+details.ok{border-left-color:var(--ok)}
+details.bad{border-left-color:var(--bad);background:rgba(179,38,30,.06)}
+summary{cursor:pointer;padding:10px 14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid var(--bd);
+color:var(--mut);margin-right:6px;vertical-align:2px;white-space:nowrap}
+.badge.need{color:var(--fg);border-color:var(--fg)}
+.page{float:right;color:var(--mut);font-size:12px}
+.q{display:block;margin:6px 0 0}
+.ev{padding:0 14px 12px;font-size:14px}
+.ev blockquote{margin:6px 0;padding:8px 12px;border-left:3px solid var(--bd);color:var(--fg);
+font-family:ui-monospace,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+.ev .alt{color:var(--mut);font-size:12px;margin:4px 0 0}
+.ev .src{color:var(--mut);font-size:13px;margin:8px 0 0;overflow-wrap:anywhere}
+.ev a{color:var(--fg)}
+footer{color:var(--mut);font-size:12px;margin-top:28px;border-top:1px solid var(--bd);padding-top:12px}
+</style></head><body>
+<h1>综述证据链</h1>
+<p class="sig">cell=`计算机` ｜ sort=`relevance_score:desc` ｜ since=`2022` ｜ 实现 2026-11-19b ｜ 取样 10 条 / 候选池 200 条</p>
+<div class="stats">
+<div class="stat"><b>10</b><span>论点</span></div>
+<div class="stat"><b>10</b><span>可逐字回溯</span></div>
+<div class="stat"><b>0</b><span>违规</span></div>
+<div class="stat"><b>0</b><span>抽样内无法成句</span></div>
+<div class="stat"><b>10</b><span>全文档</span></div>
+<div class="stat"><b>0</b><span>摘要档</span></div>
+<div class="stat"><b>0</b><span>元数据档</span></div>
+</div>
+<div class="gaps"><h2>覆盖缺口（显式，不靠措辞掩盖）</h2><ul>
+<li>全文占取样：10/10 = 100.0%</li>
+<li>detail级论点占取样：10/10 = 100.0%</li>
+<li>方法族缺口：模型与方法</li>
+<li>闸门拦截：5 条被闸门跳过（已知 403 主机 / pdf_url 实为 HTML / 低信号中文站）</li>
+<li>缓存缺口：100 条闸门判为可下载但本机没有全文缓存</li>
+</ul></div>
+<div class="claims"><h2>论点 10 条（点开看逐字片段与出处）</h2>
+<details class="ok"><summary>
+<span class="page">第 18 页</span>
+<span class="badge need">细节论点</span><span class="badge">全文档</span>
+<span class="q">We present the ASR-valid results in Table 11 and ASR-all resuls in Table 12.</span></summary><div class="ev">
+<p class="alt">逐字片段（detail 级论点就是原文句子本身，不改写）</p>
+<blockquote>We present the ASR-valid results in Table 11 and ASR-all resuls in Table 12.</blockquote>
+<p class="src">InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents ｜ <a href="https://doi.org/10.18653/v1/2024.findings-acl.624">DOI</a> · <a href="https://aclanthology.org/2024.findings-acl.624.pdf">原文</a> ｜ aclanthology.org 基准与数据集 ｜ 本机缓存 <code>E:\Qoder\黑客松作品\litreview_cache\https___aclanthology.org_2024.findings-acl.624.pdf.pdf</code></p>
+</div></details>
+<details class="ok"><summary>
+<span class="page">第 9 页</span>
+<span class="badge need">细节论点</span><span class="badge">全文档</span>
+<span class="q">Data science capabilities are evaluated by DSEval [139]</span></summary><div class="ev">
+<p class="alt">逐字片段（detail 级论点就是原文句子本身，不改写）</p>
+<blockquote>Data science capabilities are evaluated by DSEval [139]</blockquote>
+<p class="src">Large Language Model Agent: A Survey on Methodology, Applications and Challenges ｜ <a href="https://doi.org/10.48550/arxiv.2503.21460">DOI</a> · <a href="https://arxiv.org/pdf/2503.21460">原文</a> ｜ arxiv.org 综述/述评 ｜ 本机缓存 <code>E:\Qoder\黑客松作品\litreview_cache\https___arxiv.org_pdf_2503.21460.pdf</code></p>
+</div></details>
+<details class="ok"><summary>
+<span class="page">第 6 页</span>
+<span class="badge need">细节论点</span><span class="badge">全文档</span>
+<span class="q">Thus, we can observe that GPT-4 shows distinct BDI outputs in the Trust and Dictator Games.</span></summary><div class="ev">
+<p class="alt">逐字片段（detail 级论点就是原文句子本身，不改写）</p>
+<blockquote>Thus, we can observe that GPT-4 shows distinct BDI outputs in the Trust and Dictator Games.</blockquote>
+<p class="src">Can Large Language Model Agents Simulate Human Trust Behavior? ｜ <a href="https://doi.org/10.52202/079017-0501">DOI</a> · <a href="https://arxiv.org/pdf/2402.04559">原文</a> ｜ arxiv.org 系统/框架 ｜ 本机缓存 <code>E:\Qoder\黑客松作品\litreview_cache\https___arxiv.org_pdf_2402.04559.pdf</code></p>
+</div></details>
+<details class="ok"><summary>
+<span class="page">第 6 页</span>
+<span class="badge need">细节论点</span><span class="badge">全文档</span>
+<span class="q">This behavior was not restricted to GPT4o but was observed in other</span></summary><div class="ev">
+<p class="alt">逐字片段（detail 级论点就是原文句子本身，不改写）</p>
+<blockquote>This behavior was not restricted to GPT4o but was observed in other</blockquote>
+<p class="src">Evaluating large language model agents for automation of atomic force microscopy ｜ <a href="https://doi.org/10.1038/s41467-025-64105-7">DOI</a> · <a href="https://www.nature.com/articles/s41467-025-64105-7.pdf">原文</a> ｜ www.nature.com 基准与数据集 ｜ 本机缓存 <code>E:\Qoder\黑客松作品\litreview_cache\https___www.nature.com_articles_s41467-025-64105-7.pdf.pdf</code></p>
+</div></details>
+<details class="ok"><summary>
+<span class="page">第 7 页</span>
+<span class="badge need">细节论点</span><span class="badge">全文档</span>
+<span class="q">The number of agents is 1000. b Evolution of social networks among LLM agents,</span></summary><div class="ev">
+<p class="alt">逐字片段（detail 级论点就是原文句子本身，不改写）</p>
+<blockquote>The number of agents is 1000. b Evolution of social networks among LLM agents,</blockquote>
+<p class="src">Emergence of polarization in networks of large language model agents ｜ <a href="https://doi.org/10.1038/s41467-026-78228-y">DOI</a> · <a href="https://www.nature.com/articles/s41467-026-78228-y_reference.pdf">原文</a> ｜ www.nature.com 系统/框架 ｜ 本机缓存 <code>E:\Qoder\黑客松作品\litreview_cache\https___www.nature.com_articles_s41467-026-78228-y_reference.pdf.pdf</code></p>
+</div></details>
+<details class="ok"><summary>
+<span class="page">第 4 页</span>
+<span class="badge need">细节论点</span><span class="badge">全文档</span>
+<span class="q">The dataset used in this study is S2ORC (Semantic</span></summary><div class="ev">
+<p class="alt">逐字片段（detail 级论点就是原文句子本身，不改写）</p>
+<blockquote>The dataset used in this study is S2ORC (Semantic</blockquote>
+<p class="src">Information-Constrained Retrieval for Scientific Literature via Large Language Model Agents ｜ <a href="https://doi.org/10.1109/icbaie66852.2025.11326646">DOI</a> · <a href="https://www.researchsquare.com/article/rs-7866393/latest.pdf">原文</a> ｜ www.researchsquare.com 基准与数据集 ｜ 本机缓存 <code>E:\Qoder\黑客松作品\litreview_cache\https___www.researchsquare.com_article_rs-7866393_latest.pdf.pdf</code></p>
+</div></details>
+<details class="ok"><summary>
+<span class="page">第 3 页</span>
+<span class="badge need">细节论点</span><span class="badge">全文档</span>
+<span class="q">并发能力提高10 倍以上,可同时服务数万用户,显著</span></summary><div class="ev">
+<p class="alt">逐字片段（detail 级论点就是原文句子本身，不改写）</p>
+<blockquote>并发能力提高10 倍以上,可同时服务数万用户,显著</blockquote>
+<p class="src">生成式人工智能驱动的智能客服转型 ｜ <a href="https://doi.org/10.63887/fss.2025.1.7.38">DOI</a> · <a href="https://www.sci-open.net/index.php/FSS/article/download/3677/4856">原文</a> ｜ www.sci-open.net 系统/框架 ｜ 本机缓存 <code>E:\Qoder\黑客松作品\litreview_cache\https___www.sci-open.net_index.php_FSS_article_download_3677_4856.pdf</code></p>
+</div></details>
+<details class="ok"><summary>
+<span class="page">第 13 页</span>
+<span class="badge need">细节论点</span><span class="badge">全文档</span>
+<span class="q">S2. We demonstrate this refinement process over two iterations, beginning with an initial set</span></summary><div class="ev">
+<p class="alt">逐字片段（detail 级论点就是原文句子本身，不改写）</p>
+<blockquote>S2. We demonstrate this refinement process over two iterations, beginning with an initial set</blockquote>
+<p class="src">Large Language Model Agent for Modular TaskExecution in Drug Discovery ｜ <a href="https://doi.org/10.21203/rs.3.rs-7483304/v1">DOI</a> · <a href="https://www.researchsquare.com/article/rs-7483304/latest.pdf">原文</a> ｜ www.researchsquare.com 系统/框架 ｜ 本机缓存 <code>E:\Qoder\黑客松作品\litreview_cache\https___www.researchsquare.com_article_rs-7483304_latest.pdf.pdf</code></p>
+</div></details>
+<details class="ok"><summary>
+<span class="page">第 2 页</span>
+<span class="badge need">细节论点</span><span class="badge">全文档</span>
+<span class="q">range (Clark-Carter, 2005) and kurtosis (Balanda and MacGillivray, 1988) with trend diagnostics in- cluding the Mann–Ken…</span></summary><div class="ev">
+<p class="alt">逐字片段（detail 级论点就是原文句子本身，不改写）</p>
+<blockquote>range (Clark-Carter, 2005) and kurtosis (Balanda and MacGillivray, 1988) with trend diagnostics in- cluding the Mann–Kendall test (Mann, 1945) and Spearman’s rank correlation (Spearman, 1904). We evaluate a range of LLM families, including the</blockquote>
+<p class="src">Spiral of Silence in Large Language Model Agents ｜ <a href="https://doi.org/10.18653/v1/2025.findings-emnlp.1262">DOI</a> · <a href="https://aclanthology.org/2025.findings-emnlp.1262.pdf">原文</a> ｜ aclanthology.org 系统/框架 ｜ 本机缓存 <code>E:\Qoder\黑客松作品\litreview_cache\https___aclanthology.org_2025.findings-emnlp.1262.pdf.pdf</code></p>
+</div></details>
+<details class="ok"><summary>
+<span class="page">第 1 页</span>
+<span class="badge need">细节论点</span><span class="badge">全文档</span>
+<span class="q">制大语言模型的“大规模预训练 + 规模定律”范式。本文从数据、模型、系统与评测4个维度全面梳理了具身智能的</span></summary><div class="ev">
+<p class="alt">逐字片段（detail 级论点就是原文句子本身，不改写）</p>
+<blockquote>制大语言模型的“大规模预训练 + 规模定律”范式。本文从数据、模型、系统与评测4个维度全面梳理了具身智能的</blockquote>
+<p class="src">具身智能前沿展望:数据、模型与系统演进 ｜ <a href="https://doi.org/10.11834/jig.260059">DOI</a> · <a href="https://www.cjig.cn/rc-pub/front/front-article/download/153982537/lowqualitypdf/具身智能前沿展望：数据、模型与系统演进.pdf">原文</a> ｜ www.cjig.cn 系统/框架 ｜ 本机缓存 <code>E:\Qoder\黑客松作品\litreview_cache\https___www.cjig.cn_rc-pub_front_front-article_download_153982537_lowqualitypdf____________________.pdf.pdf</code></p>
+</div></details>
+</div>
+<footer>由 <code>python -m litreview review</code> 离线装配：检索切片与全文缓存在本机已核验，本页不联网取数、不重新下载。</footer>
+</body></html>
