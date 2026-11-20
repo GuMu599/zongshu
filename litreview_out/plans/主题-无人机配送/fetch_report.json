@@ -1,0 +1,16 @@
+{
+ "cell": "主题-无人机配送",
+ "topic": "低空经济下无人机配送路径规划与调度",
+ "impl": "2026-11-19b",
+ "pool": 400,
+ "gate_pdf_candidates": 323,
+ "hosts_seen": 74,
+ "tried": 15,
+ "verdicts": {
+  "ok": 15
+ },
+ "usable_fulltext": 15,
+ "secs": 42.1,
+ "spend_usd": 0.003,
+ "at": "2026-11-20T11:31:22"
+}

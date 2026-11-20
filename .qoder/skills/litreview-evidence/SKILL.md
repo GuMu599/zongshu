@@ -23,6 +23,12 @@ PYTHONIOENCODING=utf-8 python -m litreview sweep       # 40 个学科 × 中英�
 PYTHONIOENCODING=utf-8 python -m litreview sweep --from-rows --force  # 判定逻辑改版后统一复判全部格子（零检索花费；必须等在线扫描退出后单独跑，别并发写状态）
 PYTHONIOENCODING=utf-8 python -m litreview report      # 只重画矩阵表
 PYTHONIOENCODING=utf-8 python -m litreview check --cell 材料|zh  # 真语料审计（可加 --live 现跑一科）
+PYTHONIOENCODING=utf-8 python -m litreview plan --file litreview_out/plans/<主题>.plan.json --dry  # 只校验计划与预估，绝不发请求
+PYTHONIOENCODING=utf-8 python -m litreview plan --file litreview_out/plans/<主题>.plan.json        # 新主题：检索落盘 + 预取全文（花额度、花时间）
+PYTHONIOENCODING=utf-8 python -m litreview plan --plantest       # plan 模块离线自检（桩替换 search/fetch，零真实请求）
+PYTHONIOENCODING=utf-8 python -m litreview review --cell 计算机    # 离线装配骨架 + 引文审计 + 单页证据链
+PYTHONIOENCODING=utf-8 python -m litreview review --check        # 对已装配成稿做逐字回查
+PYTHONIOENCODING=utf-8 python -m litreview reviewtest            # review 模块离线自检
 ```
 
 产物：`litreview_out/sweep_state.json`（机器可读，含每科每侧全部明细、signature 与抽样样本清单）、
@@ -45,6 +51,20 @@ PYTHONIOENCODING=utf-8 python -m litreview check --cell 材料|zh  # 真语料�
 | `verify.py` | 引文一致性审计（9 类）：`selftest()` 合成语料、`corpus_from_row()` + `realtest()` 真语料 |
 | `sweep.py` | 全学科扫描、抽样、span 探针、主机信誉回灌、原始检索落盘、矩阵渲染 |
 | `audit.py` | 验收审计：把每条硬性要求复算成 PASS/FAIL 表（重验 ok 文件、闸门黑名单求交、凭证扫描） |
+| `review.py` | 离线成稿装配：档位定表述强度 → 抽逐字片段 + 页码 → 审计 + 单页证据链 HTML；`--check` 回查成稿 |
+| `plan.py` | 研究计划层：校验作者写的检索计划 → 按实测单价预估钱与秒 → 下检索切片（与 `rows/` 同构、可续跑）→ 闸门后按主机轮转预取全文；语义解析不在此，检索式由作者/agent 写 |
+
+## 一个新主题要花多少（2026-11-20 keyed 实测）
+
+- 检索：带 `search=` 的查询 **$0.001/次、约 3 秒**（纯 filter $0.0001）；`per_page` 200 一条查询即够铺面。
+- 中文侧的 `is_oa`/`pdf_url` 比例严重虚高：`低空经济 无人机 物流` 100 条里 89 条有 pdf_url、95 条 is_oa，
+  但 45 条集中在 `ojs.omniscient.sg` 一类低信号主机——**必须过闸门，不能拿名义 OA 率说话**。
+  同主题英文侧 100 条只有 35 条有 pdf_url，但主机质量高得多。
+- 全文：`hosts=5 × per_host=3 = 15 篇`，8 并发 42 秒全部四重校验通过（新主题第一次就能凑够一节的证据）。
+- 「无人机配送」全链路实测：3 条检索式 = **$0.003**、去重 400 篇、闸门放行 323 篇、15 篇可用全文、
+  成稿 12 条论点逐字可回溯、违规 0。
+- 额度是**滚动窗口**（`X-RateLimit-Limit-USD: 1`、`Limit: 10000` 请求），不是充值余额；
+  所以真正的约束是并发与秒数，不是钱。`plan.py` 的 `budget.max_secs` 就是为这个存在的。
 
 ## 硬规则（都是实测换来的，别绕）
 
