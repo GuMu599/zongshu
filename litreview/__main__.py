@@ -1,0 +1,122 @@
+"""litreview CLI。
+
+  python -m litreview selftest              # 校验器自检：构造坏引文，必须全数检出
+  python -m litreview key                   # 核对 OpenAlex key 是否激活、剩余额度
+  python -m litreview sweep --only 计算机    # 单学科冒烟（检索+闸门+抽样下载+span 探针）
+  python -m litreview sweep                 # 全学科扫描（逐科落盘，可断点续跑）
+  python -m litreview report                # 只重画矩阵表
+  python -m litreview check --cell 材料|zh   # 真语料审计：真句子零误报 + 注入坏引文全检出
+  python -m litreview audit [--full]        # 把任务书每条硬性要求跑成磁盘证据检查（只读复算）
+"""
+
+import argparse
+import json
+import sys
+
+from . import config as C
+from . import disciplines as D
+from . import search
+from . import sweep
+from . import verify
+
+
+def _args():
+    ap = argparse.ArgumentParser(prog="litreview", description="跨学科文献证据管线")
+    sub = ap.add_subparsers(dest="cmd")
+    sub.add_parser("selftest")
+    sub.add_parser("fetchtest", help="离线自证四重校验与四类失败互不合并（文件侧含真页栅格化扫描件）")
+    sub.add_parser("key")
+    sub.add_parser("report")
+    p = sub.add_parser("sweep")
+    p.add_argument("--only", nargs="*", default=None, help="学科名子串，如 计算机 材料")
+    p.add_argument("--per-page", type=int, default=100)
+    p.add_argument("--hosts", type=int, default=4, help="每学科每侧抽样几个主机")
+    p.add_argument("--per-host", type=int, default=2, help="每个主机抽几条下载")
+    p.add_argument("--deadline", type=float, default=300, help="单条下载预算秒")
+    p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--sort", default="relevance_score:desc",
+                   help="relevance_score:desc（真实检索切片）或 cited_by_count:desc（头部，会虚高）")
+    p.add_argument("--span-probes", type=int, default=2, help="每科真取几句原文回查定位")
+    p.add_argument("--year", type=int, default=2026)
+    p.add_argument("--force", action="store_true", help="忽略已落盘结果重跑")
+    p.add_argument("--from-rows", action="store_true",
+                   help="复用 rows/ 里首次落盘的检索切片做离线复判（零检索花费，也避免检索排序抖动）")
+    p.add_argument("--quiet", action="store_true")
+    c = sub.add_parser("check")
+    au = sub.add_parser("audit", help="把任务书每条硬性要求跑成磁盘证据检查（只读、不联网）")
+    au.add_argument("--full", action="store_true", help="额外要求 30+ 学科中英双列全部落盘")
+    c.add_argument("--cell", default="计算机/AI|en", help="学科|侧，如 材料|zh")
+    c.add_argument("--k", type=int, default=6, help="从真全文里取几句做基线")
+    c.add_argument("--live", action="store_true", help="忽略已落盘结果，现跑一科")
+    return ap
+
+
+def cmd_key():
+    print("API_KEY=%s MAILTO=%s" % ("已配置" if C.API_KEY else "缺失", C.MAILTO or "缺失"))
+    import requests
+    p = {"per-page": "1", "filter": "type:article"}
+    if C.MAILTO:
+        p["mailto"] = C.MAILTO
+    if C.API_KEY:
+        p["api_key"] = C.API_KEY
+    r = requests.get(search.API, params=p, headers=C.UA, timeout=(15, 60))
+    print("HTTP", r.status_code)
+    for h in ("X-RateLimit-Limit-USD", "X-RateLimit-Remaining-USD", "X-RateLimit-Limit"):
+        print("  %s: %s" % (h, r.headers.get(h)))
+    if r.status_code != 200:
+        print("  响应:", r.text[:200])
+        return 1
+    return 0
+
+
+def main(argv=None):
+    ap = _args()
+    a = ap.parse_args(argv)
+    if a.cmd == "selftest":
+        rep = verify.selftest()
+        print(json.dumps(rep, ensure_ascii=False, indent=1))
+        bad = rep["missed"] or rep["false_positives"]
+        print("结论：%s" % ("通过：构造的坏引文全部检出，好引文无误报" if not bad else "未通过 %s" % bad))
+        return 1 if bad else 0
+    if a.cmd == "key":
+        return cmd_key()
+    if a.cmd == "fetchtest":
+        from . import fetchtest
+        ok, text, _n, _bad = fetchtest.run()
+        print(text)
+        return 0 if ok else 1
+    if a.cmd == "report":
+        print(sweep.render(sweep.load_state(), "已落盘口径见各行 signature"))
+        return 0
+    if a.cmd == "audit":
+        from . import audit
+        ok, text = audit.run(full=a.full)
+        print(text)
+        return 0 if ok else 1
+    if a.cmd == "check":
+        name, _, side = a.cell.partition("|")
+        side = (side or "en").strip()
+        row = sweep.load_state().get(a.cell)
+        if a.live or not row or not row.get("samples"):
+            print("现场跑一科取语料（%s|%s，下载多命中缓存）…" % (name, side))
+            row = sweep.cell_row(name, side)
+        res = verify.realtest(row, k=a.k)
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        ok = not res["missed"] and not res["false_positives"] and res["good_claims"] >= 2
+        print("结论：%s" % ("真语料上注入的坏引文全部检出，真实片段零误报" if ok
+                          else "未通过：漏报 %s，误报 %s" % (res["missed"], res["false_positives"])))
+        return 0 if ok else 1
+    if a.cmd == "sweep":
+        discs = D.select(a.only)
+        if not discs:
+            print("没有匹配的学科", file=sys.stderr)
+            return 2
+        st = sweep.run(discs, a)
+        print(sweep.render(st, sweep.signature(a)))
+        return 0
+    ap.print_help()
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,27 @@
+# 凭证（绝不入库）
+.env
+**/.env
+*.pem
+*.key
+
+# 可再生的大体量产物：四重校验通过的全文缓存（890 MB）与检索原始切片（29 MB）
+litreview_cache/
+litreview_out/rows/
+litreview_out/fetchtest/
+
+# 上游技能仓库解压副本（69 MB，技能已移植进 .qoder/skills/）与早期探测实验（120 MB）
+_vendor/
+probe/
+
+# 抽取调参中间样本、日志
+review_study/_scratch/
+*.log
+sweep_full*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Word 占用产生的临时文件
+~$*

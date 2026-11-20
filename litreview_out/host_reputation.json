@@ -1,0 +1,3408 @@
+{
+ "ojs.aaai.org": {
+  "cells": {
+   "计算机/AI|en": {
+    "not_pdf": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 2,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "计算机/AI|en"
+  ]
+ },
+ "aclanthology.org": {
+  "cells": {
+   "计算机/AI|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "计算机/AI|en"
+  ]
+ },
+ "www.nature.com": {
+  "cells": {
+   "计算机/AI|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "生物医学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "心理学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "材料|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "机械/制造|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "物理学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "化学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "能源|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "电子信息/通信|en": {
+    "ok": 1,
+    "n": 1
+   },
+   "水利工程|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "农学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "畜牧兽医|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "食品科学|en": {
+    "ok": 1,
+    "not_pdf": 1,
+    "n": 2
+   },
+   "药学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "公共卫生|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "土木建筑|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "图书情报|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 33,
+  "ok": 32,
+  "blocked": 0,
+  "not_pdf": 1,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "公共卫生|en",
+   "农学|en",
+   "化学|en",
+   "图书情报|en",
+   "土木建筑|en",
+   "心理学|en",
+   "机械/制造|en",
+   "材料|en",
+   "水利工程|en",
+   "物理学|en",
+   "生物医学|en",
+   "电子信息/通信|en",
+   "畜牧兽医|en",
+   "能源|en",
+   "药学|en",
+   "计算机/AI|en",
+   "食品科学|en"
+  ]
+ },
+ "arxiv.org": {
+  "cells": {
+   "计算机/AI|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "材料|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "机械/制造|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "数学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "物理学|en": {
+    "ok": 1,
+    "partial": 1,
+    "n": 2
+   },
+   "电气工程|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "电子信息/通信|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "测绘遥感|en": {
+    "partial": 2,
+    "n": 2
+   },
+   "艺术设计|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "图书情报|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 20,
+  "ok": 17,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 3,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "图书情报|en",
+   "数学|en",
+   "机械/制造|en",
+   "材料|en",
+   "测绘遥感|en",
+   "物理学|en",
+   "电子信息/通信|en",
+   "电气工程|en",
+   "艺术设计|en",
+   "计算机/AI|en"
+  ]
+ },
+ "www.cjig.cn": {
+  "cells": {
+   "计算机/AI|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "测绘遥感|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 4,
+  "ok": 4,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "测绘遥感|zh",
+   "计算机/AI|zh"
+  ]
+ },
+ "ojs.omniscient.sg": {
+  "cells": {
+   "计算机/AI|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "生物医学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "心理学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "机械/制造|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "经济金融|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "教育学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "法学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "社会学|zh": {
+    "error": 1,
+    "ok": 1,
+    "n": 2
+   },
+   "数学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "物理学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "化学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "能源|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "环境|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "电气工程|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "电子信息/通信|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "土木建筑|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "水利工程|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "测绘遥感|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "地理学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "航空航天|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "农学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "林学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "畜牧兽医|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "水产|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "食品科学|zh": {
+    "ok": 1,
+    "error": 1,
+    "n": 2
+   },
+   "药学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "公共卫生|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "临床医学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "护理学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "口腔医学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "政治学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "语言文学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "新闻传播|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "艺术设计|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "体育学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "工商管理|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "图书情报|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 74,
+  "ok": 28,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 46,
+  "cells_seen": [
+   "临床医学|zh",
+   "体育学|zh",
+   "公共卫生|zh",
+   "农学|zh",
+   "化学|zh",
+   "口腔医学|zh",
+   "图书情报|zh",
+   "土木建筑|zh",
+   "地理学|zh",
+   "工商管理|zh",
+   "心理学|zh",
+   "护理学|zh",
+   "政治学|zh",
+   "教育学|zh",
+   "数学|zh",
+   "新闻传播|zh",
+   "机械/制造|zh",
+   "林学|zh",
+   "水产|zh",
+   "水利工程|zh",
+   "法学|zh",
+   "测绘遥感|zh",
+   "物理学|zh",
+   "环境|zh",
+   "生物医学|zh",
+   "电子信息/通信|zh",
+   "电气工程|zh",
+   "畜牧兽医|zh",
+   "社会学|zh",
+   "经济金融|zh",
+   "能源|zh",
+   "航空航天|zh",
+   "艺术设计|zh",
+   "药学|zh",
+   "计算机/AI|zh",
+   "语言文学|zh",
+   "食品科学|zh"
+  ]
+ },
+ "cn.sgsci.org": {
+  "cells": {
+   "计算机/AI|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "语言文学|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 4,
+  "ok": 4,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "计算机/AI|zh",
+   "语言文学|zh"
+  ]
+ },
+ "www.sci-open.net": {
+  "cells": {
+   "计算机/AI|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "心理学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "经济金融|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "教育学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "法学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "社会学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "公共管理|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "数学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "能源|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "电气工程|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "电子信息/通信|zh": {
+    "ok": 1,
+    "error": 1,
+    "n": 2
+   },
+   "土木建筑|zh": {
+    "ok": 1,
+    "n": 1
+   },
+   "林学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "护理学|zh": {
+    "ok": 1,
+    "n": 1
+   },
+   "语言文学|zh": {
+    "ok": 1,
+    "blocked": 1,
+    "n": 2
+   },
+   "新闻传播|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "体育学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "工商管理|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "图书情报|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 36,
+  "ok": 26,
+  "blocked": 1,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 9,
+  "cells_seen": [
+   "体育学|zh",
+   "公共管理|zh",
+   "图书情报|zh",
+   "土木建筑|zh",
+   "工商管理|zh",
+   "心理学|zh",
+   "护理学|zh",
+   "教育学|zh",
+   "数学|zh",
+   "新闻传播|zh",
+   "林学|zh",
+   "法学|zh",
+   "电子信息/通信|zh",
+   "电气工程|zh",
+   "社会学|zh",
+   "经济金融|zh",
+   "能源|zh",
+   "计算机/AI|zh",
+   "语言文学|zh"
+  ]
+ },
+ "?": {
+  "cells": {
+   "计算机/AI|zh": {
+    "error": 1,
+    "n": 1
+   },
+   "生物医学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "心理学|zh": {
+    "error": 2,
+    "n": 2
+   }
+  },
+  "n": 5,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 5,
+  "cells_seen": [
+   "心理学|zh",
+   "生物医学|zh",
+   "计算机/AI|zh"
+  ]
+ },
+ "www.frontiersin.org": {
+  "cells": {
+   "生物医学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "心理学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "环境|en": {
+    "ok": 1,
+    "n": 1
+   },
+   "土木建筑|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "农学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "畜牧兽医|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "食品科学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "药学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "临床医学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "语言文学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "新闻传播|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "体育学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 23,
+  "ok": 23,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "临床医学|en",
+   "体育学|en",
+   "农学|en",
+   "土木建筑|en",
+   "心理学|en",
+   "新闻传播|en",
+   "环境|en",
+   "生物医学|en",
+   "畜牧兽医|en",
+   "药学|en",
+   "语言文学|en",
+   "食品科学|en"
+  ]
+ },
+ "www.mdpi.com": {
+  "cells": {
+   "生物医学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "心理学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "材料|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "机械/制造|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "社会学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "公共管理|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "化学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "能源|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "环境|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "电气工程|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "土木建筑|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "水利工程|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "测绘遥感|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "地理学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "航空航天|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "农学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "林学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "畜牧兽医|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "水产|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "食品科学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "药学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "临床医学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "护理学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "口腔医学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "艺术设计|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "体育学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "工商管理|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 54,
+  "ok": 54,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "临床医学|en",
+   "体育学|en",
+   "公共管理|en",
+   "农学|en",
+   "化学|en",
+   "口腔医学|en",
+   "土木建筑|en",
+   "地理学|en",
+   "工商管理|en",
+   "心理学|en",
+   "护理学|en",
+   "机械/制造|en",
+   "材料|en",
+   "林学|en",
+   "水产|en",
+   "水利工程|en",
+   "测绘遥感|en",
+   "环境|en",
+   "生物医学|en",
+   "电气工程|en",
+   "畜牧兽医|en",
+   "社会学|en",
+   "能源|en",
+   "航空航天|en",
+   "艺术设计|en",
+   "药学|en",
+   "食品科学|en"
+  ]
+ },
+ "discoveryjournals.org": {
+  "cells": {
+   "生物医学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "生物医学|en"
+  ]
+ },
+ "www.tcmjc.com": {
+  "cells": {
+   "生物医学|zh": {
+    "not_pdf": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 2,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "生物医学|zh"
+  ]
+ },
+ "pdf.hanspub.org": {
+  "cells": {
+   "生物医学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "经济金融|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "法学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "社会学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "社会学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "公共管理|en": {
+    "ok": 1,
+    "not_pdf": 1,
+    "n": 2
+   },
+   "航空航天|zh": {
+    "ok": 1,
+    "n": 1
+   },
+   "畜牧兽医|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "水产|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "食品科学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "药学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "公共卫生|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "临床医学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "口腔医学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "图书情报|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 29,
+  "ok": 28,
+  "blocked": 0,
+  "not_pdf": 1,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "临床医学|zh",
+   "公共卫生|zh",
+   "公共管理|en",
+   "口腔医学|zh",
+   "图书情报|zh",
+   "水产|zh",
+   "法学|zh",
+   "生物医学|zh",
+   "畜牧兽医|zh",
+   "社会学|en",
+   "社会学|zh",
+   "经济金融|zh",
+   "航空航天|zh",
+   "药学|zh",
+   "食品科学|zh"
+  ]
+ },
+ "www.sciengine.com": {
+  "cells": {
+   "生物医学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "材料|zh": {
+    "ok": 1,
+    "not_pdf": 1,
+    "n": 2
+   },
+   "物理学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "化学|zh": {
+    "ok": 1,
+    "not_pdf": 1,
+    "n": 2
+   },
+   "能源|zh": {
+    "ok": 1,
+    "not_pdf": 1,
+    "n": 2
+   },
+   "环境|zh": {
+    "not_pdf": 2,
+    "n": 2
+   },
+   "电子信息/通信|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "林学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "畜牧兽医|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "食品科学|zh": {
+    "ok": 1,
+    "not_pdf": 1,
+    "n": 2
+   },
+   "药学|zh": {
+    "ok": 1,
+    "not_pdf": 1,
+    "n": 2
+   },
+   "公共卫生|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "临床医学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "口腔医学|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 28,
+  "ok": 21,
+  "blocked": 0,
+  "not_pdf": 7,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "临床医学|zh",
+   "公共卫生|zh",
+   "化学|zh",
+   "口腔医学|zh",
+   "材料|zh",
+   "林学|zh",
+   "物理学|zh",
+   "环境|zh",
+   "生物医学|zh",
+   "电子信息/通信|zh",
+   "畜牧兽医|zh",
+   "能源|zh",
+   "药学|zh",
+   "食品科学|zh"
+  ]
+ },
+ "inplasy.com": {
+  "cells": {
+   "心理学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "心理学|en"
+  ]
+ },
+ "journal.psych.ac.cn": {
+  "cells": {
+   "心理学|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "心理学|zh"
+  ]
+ },
+ "journals.viserdata.com": {
+  "cells": {
+   "心理学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "机械/制造|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "数学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "环境|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "电气工程|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "电子信息/通信|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "土木建筑|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "水利工程|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "航空航天|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "水产|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "公共卫生|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "护理学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "地理学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "艺术设计|zh": {
+    "ok": 1,
+    "error": 1,
+    "n": 2
+   },
+   "体育学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "工商管理|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 32,
+  "ok": 31,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 1,
+  "cells_seen": [
+   "体育学|zh",
+   "公共卫生|zh",
+   "土木建筑|zh",
+   "地理学|zh",
+   "工商管理|zh",
+   "心理学|zh",
+   "护理学|zh",
+   "数学|zh",
+   "机械/制造|zh",
+   "水产|zh",
+   "水利工程|zh",
+   "环境|zh",
+   "电子信息/通信|zh",
+   "电气工程|zh",
+   "航空航天|zh",
+   "艺术设计|zh"
+  ]
+ },
+ "www.osti.gov": {
+  "cells": {
+   "材料|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "能源|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "电气工程|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 6,
+  "ok": 6,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "材料|en",
+   "电气工程|en",
+   "能源|en"
+  ]
+ },
+ "wulixb.iphy.ac.cn": {
+  "cells": {
+   "材料|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "物理学|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 4,
+  "ok": 4,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "材料|zh",
+   "物理学|zh"
+  ]
+ },
+ "sioc-journal.cn": {
+  "cells": {
+   "材料|zh": {
+    "blocked": 1,
+    "n": 1
+   },
+   "化学|zh": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 3,
+  "ok": 0,
+  "blocked": 3,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "化学|zh",
+   "材料|zh"
+  ]
+ },
+ "cjl.lightpublishing.cn": {
+  "cells": {
+   "材料|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "药学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "化学|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 6,
+  "ok": 6,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "化学|zh",
+   "材料|zh",
+   "药学|zh"
+  ]
+ },
+ "pubs.acs.org": {
+  "cells": {
+   "计算机/AI|en": {
+    "blocked": 2,
+    "n": 2
+   },
+   "化学|en": {
+    "blocked": 1,
+    "n": 1
+   },
+   "能源|en": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 5,
+  "ok": 0,
+  "blocked": 5,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "化学|en",
+   "能源|en",
+   "计算机/AI|en"
+  ]
+ },
+ "he01.tci-thaijo.org": {
+  "cells": {
+   "生物医学|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "生物医学|zh"
+  ]
+ },
+ "www.researchsquare.com": {
+  "cells": {
+   "机械/制造|en": {
+    "ok": 1,
+    "error": 1,
+    "n": 2
+   },
+   "水利工程|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "计算机/AI|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "临床医学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 8,
+  "ok": 7,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 1,
+  "cells_seen": [
+   "临床医学|en",
+   "机械/制造|en",
+   "水利工程|en",
+   "计算机/AI|en"
+  ]
+ },
+ "ope.lightpublishing.cn": {
+  "cells": {
+   "机械/制造|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "材料|zh": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 3,
+  "ok": 3,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "机械/制造|zh",
+   "材料|zh"
+  ]
+ },
+ "www.cjmenet.com.cn": {
+  "cells": {
+   "机械/制造|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "物理学|zh": {
+    "ok": 1,
+    "error": 1,
+    "n": 2
+   },
+   "能源|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 6,
+  "ok": 5,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 1,
+  "cells_seen": [
+   "机械/制造|zh",
+   "物理学|zh",
+   "能源|zh"
+  ]
+ },
+ "www.tandfonline.com": {
+  "cells": {
+   "经济金融|en": {
+    "blocked": 2,
+    "n": 2
+   },
+   "测绘遥感|en": {
+    "blocked": 1,
+    "n": 1
+   },
+   "林学|en": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 5,
+  "ok": 0,
+  "blocked": 5,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "林学|en",
+   "测绘遥感|en",
+   "经济金融|en"
+  ]
+ },
+ "francis-press.com": {
+  "cells": {
+   "经济金融|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "教育学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "法学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "社会学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 8,
+  "ok": 8,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "教育学|en",
+   "法学|en",
+   "社会学|en",
+   "经济金融|en"
+  ]
+ },
+ "ijmri.de": {
+  "cells": {
+   "经济金融|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "经济金融|en"
+  ]
+ },
+ "ijble.com": {
+  "cells": {
+   "经济金融|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "经济金融|en"
+  ]
+ },
+ "www.economics-journal.com": {
+  "cells": {
+   "经济金融|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "工商管理|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 4,
+  "ok": 4,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "工商管理|zh",
+   "经济金融|zh"
+  ]
+ },
+ "scholarsarchive.byu.edu": {
+  "cells": {
+   "教育学|en": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 2,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "教育学|en"
+  ]
+ },
+ "www.atlantis-press.com": {
+  "cells": {
+   "教育学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "新闻传播|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "工商管理|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 6,
+  "ok": 6,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "工商管理|en",
+   "教育学|en",
+   "新闻传播|en"
+  ]
+ },
+ "educationaltechnologyjournal.springeropen.com": {
+  "cells": {
+   "教育学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "教育学|en"
+  ]
+ },
+ "www.sjzyhwh.cn": {
+  "cells": {
+   "教育学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "电气工程|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "艺术设计|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 6,
+  "ok": 6,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "教育学|zh",
+   "电气工程|zh",
+   "艺术设计|zh"
+  ]
+ },
+ "www.iedu.press": {
+  "cells": {
+   "教育学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "航空航天|zh": {
+    "ok": 1,
+    "n": 1
+   },
+   "艺术设计|zh": {
+    "error": 2,
+    "n": 2
+   }
+  },
+  "n": 5,
+  "ok": 3,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 2,
+  "cells_seen": [
+   "教育学|zh",
+   "航空航天|zh",
+   "艺术设计|zh"
+  ]
+ },
+ "www.sciscanpub.com": {
+  "cells": {
+   "法学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "法学|en"
+  ]
+ },
+ "www.paradigmpress.org": {
+  "cells": {
+   "法学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "法学|en"
+  ]
+ },
+ "drpress.org": {
+  "cells": {
+   "法学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "地理学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 4,
+  "ok": 4,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "地理学|en",
+   "法学|en"
+  ]
+ },
+ "ojs.iajournals.cn": {
+  "cells": {
+   "法学|zh": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 2,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "法学|zh"
+  ]
+ },
+ "journals.um.si": {
+  "cells": {
+   "社会学|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "社会学|en"
+  ]
+ },
+ "www.ccidanpo.org": {
+  "cells": {
+   "社会学|zh": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 2,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "社会学|zh"
+  ]
+ },
+ "www.ijfmr.com": {
+  "cells": {
+   "公共管理|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "公共管理|en"
+  ]
+ },
+ "www.clausiuspress.com": {
+  "cells": {
+   "公共管理|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "语言文学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 4,
+  "ok": 4,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "公共管理|en",
+   "语言文学|en"
+  ]
+ },
+ "ojs.shiharr.com": {
+  "cells": {
+   "公共管理|zh": {
+    "ok": 1,
+    "n": 1
+   },
+   "新闻传播|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 3,
+  "ok": 3,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "公共管理|zh",
+   "新闻传播|zh"
+  ]
+ },
+ "ojs.gfpress.org": {
+  "cells": {
+   "公共管理|zh": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "公共管理|zh"
+  ]
+ },
+ "jpm.front-sci.com": {
+  "cells": {
+   "公共管理|zh": {
+    "ok": 1,
+    "n": 1
+   },
+   "土木建筑|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "农学|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 5,
+  "ok": 5,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "公共管理|zh",
+   "农学|zh",
+   "土木建筑|zh"
+  ]
+ },
+ "www.authorea.com": {
+  "cells": {
+   "数学|en": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 2,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "数学|en"
+  ]
+ },
+ "ora.ox.ac.uk": {
+  "cells": {
+   "数学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "数学|en"
+  ]
+ },
+ "www.preprints.org": {
+  "cells": {
+   "数学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "数学|en"
+  ]
+ },
+ "cn.niepublish.com": {
+  "cells": {
+   "数学|zh": {
+    "ok": 1,
+    "n": 1
+   },
+   "农学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "食品科学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "新闻传播|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 7,
+  "ok": 7,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "农学|zh",
+   "数学|zh",
+   "新闻传播|zh",
+   "食品科学|zh"
+  ]
+ },
+ "link.aps.org": {
+  "cells": {
+   "物理学|en": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 2,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "物理学|en"
+  ]
+ },
+ "thesis.library.caltech.edu": {
+  "cells": {
+   "物理学|en": {
+    "error": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 2,
+  "cells_seen": [
+   "物理学|en"
+  ]
+ },
+ "iris.polito.it": {
+  "cells": {
+   "化学|en": {
+    "blocked": 1,
+    "n": 1
+   },
+   "土木建筑|en": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 3,
+  "ok": 0,
+  "blocked": 3,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "化学|en",
+   "土木建筑|en"
+  ]
+ },
+ "cae.usp-pl.com": {
+  "cells": {
+   "化学|zh": {
+    "error": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 2,
+  "cells_seen": [
+   "化学|zh"
+  ]
+ },
+ "ars.els-cdn.com": {
+  "cells": {
+   "环境|en": {
+    "not_pdf": 1,
+    "n": 1
+   },
+   "畜牧兽医|en": {
+    "not_pdf": 2,
+    "n": 2
+   }
+  },
+  "n": 3,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 3,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "环境|en",
+   "畜牧兽医|en"
+  ]
+ },
+ "www.soilsa.com": {
+  "cells": {
+   "环境|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "环境|en"
+  ]
+ },
+ "www.ecol-env-prot.com": {
+  "cells": {
+   "环境|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "环境|zh"
+  ]
+ },
+ "hal.science": {
+  "cells": {
+   "电气工程|en": {
+    "not_pdf": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 1,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "电气工程|en"
+  ]
+ },
+ "www.techrxiv.org": {
+  "cells": {
+   "电子信息/通信|en": {
+    "blocked": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 0,
+  "blocked": 1,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "电子信息/通信|en"
+  ]
+ },
+ "ieeexplore.ieee.org": {
+  "cells": {
+   "电子信息/通信|en": {
+    "ok": 1,
+    "blocked": 1,
+    "n": 2
+   },
+   "测绘遥感|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 3,
+  "ok": 2,
+  "blocked": 1,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "测绘遥感|en",
+   "电子信息/通信|en"
+  ]
+ },
+ "downloads.hindawi.com": {
+  "cells": {
+   "土木建筑|en": {
+    "blocked": 2,
+    "n": 2
+   },
+   "口腔医学|en": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 4,
+  "ok": 0,
+  "blocked": 4,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "口腔医学|en",
+   "土木建筑|en"
+  ]
+ },
+ "api.taylorfrancis.com": {
+  "cells": {
+   "土木建筑|en": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 2,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "土木建筑|en"
+  ]
+ },
+ "czasopisma.ltn.lodz.pl": {
+  "cells": {
+   "水利工程|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "水利工程|en"
+  ]
+ },
+ "www.jlakes.org": {
+  "cells": {
+   "水利工程|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "水利工程|zh"
+  ]
+ },
+ "www.hydropower-wr.com": {
+  "cells": {
+   "水利工程|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "水利工程|zh"
+  ]
+ },
+ "www.ygxb.ac.cn": {
+  "cells": {
+   "测绘遥感|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "地理学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "林学|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 6,
+  "ok": 6,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "地理学|zh",
+   "林学|zh",
+   "测绘遥感|zh"
+  ]
+ },
+ "www.earth-science.net": {
+  "cells": {
+   "测绘遥感|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "图书情报|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 4,
+  "ok": 4,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "图书情报|zh",
+   "测绘遥感|zh"
+  ]
+ },
+ "isprs-archives.copernicus.org": {
+  "cells": {
+   "地理学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "林学|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 3,
+  "ok": 3,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "地理学|en",
+   "林学|en"
+  ]
+ },
+ "www.int-arch-photogramm-remote-sens-spatial-inf-sci.net": {
+  "cells": {
+   "地理学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "林学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 4,
+  "ok": 4,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "地理学|en",
+   "林学|en"
+  ]
+ },
+ "www.ecologica.cn": {
+  "cells": {
+   "地理学|zh": {
+    "not_pdf": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 2,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "地理学|zh"
+  ]
+ },
+ "www.progressingeography.com": {
+  "cells": {
+   "地理学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "政治学|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 4,
+  "ok": 4,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "地理学|zh",
+   "政治学|zh"
+  ]
+ },
+ "www.matec-conferences.org": {
+  "cells": {
+   "航空航天|en": {
+    "blocked": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 0,
+  "blocked": 1,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "航空航天|en"
+  ]
+ },
+ "www.ewadirect.com": {
+  "cells": {
+   "航空航天|en": {
+    "ok": 1,
+    "n": 1
+   },
+   "新闻传播|en": {
+    "not_pdf": 1,
+    "ok": 1,
+    "n": 2
+   }
+  },
+  "n": 3,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 1,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "新闻传播|en",
+   "航空航天|en"
+  ]
+ },
+ "elib.dlr.de": {
+  "cells": {
+   "航空航天|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "航空航天|en"
+  ]
+ },
+ "journals.plos.org": {
+  "cells": {
+   "农学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "公共卫生|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "体育学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 6,
+  "ok": 6,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "体育学|en",
+   "公共卫生|en",
+   "农学|en"
+  ]
+ },
+ "www.agric-sci.com": {
+  "cells": {
+   "农学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "水产|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 4,
+  "ok": 4,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "农学|zh",
+   "水产|zh"
+  ]
+ },
+ "bg.copernicus.org": {
+  "cells": {
+   "林学|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "林学|en"
+  ]
+ },
+ "academic.oup.com": {
+  "cells": {
+   "畜牧兽医|en": {
+    "blocked": 2,
+    "n": 2
+   },
+   "食品科学|zh": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 4,
+  "ok": 0,
+  "blocked": 4,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "畜牧兽医|en",
+   "食品科学|zh"
+  ]
+ },
+ "pmc.ncbi.nlm.nih.gov": {
+  "cells": {
+   "畜牧兽医|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "公共卫生|en": {
+    "ok": 1,
+    "error": 1,
+    "n": 2
+   },
+   "口腔医学|zh": {
+    "error": 2,
+    "n": 2
+   },
+   "图书情报|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 8,
+  "ok": 3,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 5,
+  "cells_seen": [
+   "公共卫生|en",
+   "口腔医学|zh",
+   "图书情报|en",
+   "畜牧兽医|zh"
+  ]
+ },
+ "backend.orbit.dtu.dk": {
+  "cells": {
+   "水产|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "水产|en"
+  ]
+ },
+ "ejabf.journals.ekb.eg": {
+  "cells": {
+   "水产|en": {
+    "error": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 2,
+  "cells_seen": [
+   "水产|en"
+  ]
+ },
+ "www.intechopen.com": {
+  "cells": {
+   "水产|en": {
+    "partial": 1,
+    "n": 1
+   },
+   "畜牧兽医|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 3,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 1,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "水产|en",
+   "畜牧兽医|en"
+  ]
+ },
+ "microbiomejournal.biomedcentral.com": {
+  "cells": {
+   "食品科学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "食品科学|en"
+  ]
+ },
+ "www.dovepress.com": {
+  "cells": {
+   "药学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "体育学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 4,
+  "ok": 4,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "体育学|en",
+   "药学|en"
+  ]
+ },
+ "ehjournal.biomedcentral.com": {
+  "cells": {
+   "公共卫生|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "公共卫生|en"
+  ]
+ },
+ "jitc.bmj.com": {
+  "cells": {
+   "临床医学|en": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 2,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "临床医学|en"
+  ]
+ },
+ "www.jto.org": {
+  "cells": {
+   "临床医学|en": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 2,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "临床医学|en"
+  ]
+ },
+ "www.bsjn.com": {
+  "cells": {
+   "临床医学|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "临床医学|zh"
+  ]
+ },
+ "www.scielo.br": {
+  "cells": {
+   "护理学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "经济金融|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 3,
+  "ok": 3,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "护理学|en",
+   "经济金融|en"
+  ]
+ },
+ "bmchealthservres.biomedcentral.com": {
+  "cells": {
+   "护理学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "护理学|en"
+  ]
+ },
+ "ijcesen.com": {
+  "cells": {
+   "护理学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "护理学|en"
+  ]
+ },
+ "journalimplantdent.springeropen.com": {
+  "cells": {
+   "口腔医学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "口腔医学|en"
+  ]
+ },
+ "hsuh.repo.nii.ac.jp": {
+  "cells": {
+   "口腔医学|en": {
+    "ok": 1,
+    "error": 1,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 1,
+  "cells_seen": [
+   "口腔医学|en"
+  ]
+ },
+ "strathprints.strath.ac.uk": {
+  "cells": {
+   "教育学|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "教育学|en"
+  ]
+ },
+ "qingpress.com": {
+  "cells": {
+   "法学|zh": {
+    "blocked": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 0,
+  "blocked": 1,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "法学|zh"
+  ]
+ },
+ "cn.front-sci.com": {
+  "cells": {
+   "社会学|zh": {
+    "ok": 2,
+    "n": 2
+   },
+   "体育学|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 4,
+  "ok": 4,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "体育学|zh",
+   "社会学|zh"
+  ]
+ },
+ "repository.kulib.kyoto-u.ac.jp": {
+  "cells": {
+   "数学|en": {
+    "error": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 1,
+  "cells_seen": [
+   "数学|en"
+  ]
+ },
+ "ruor.uottawa.ca": {
+  "cells": {
+   "物理学|en": {
+    "partial": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 1,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "物理学|en"
+  ]
+ },
+ "dr.ntu.edu.sg": {
+  "cells": {
+   "化学|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "化学|en"
+  ]
+ },
+ "f.oaecdn.com": {
+  "cells": {
+   "能源|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "能源|en"
+  ]
+ },
+ "isprs-annals.copernicus.org": {
+  "cells": {
+   "测绘遥感|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "测绘遥感|en"
+  ]
+ },
+ "ascopubs.org": {
+  "cells": {
+   "临床医学|en": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 2,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "临床医学|en"
+  ]
+ },
+ "jbumdc.bahria.edu.pk": {
+  "cells": {
+   "口腔医学|en": {
+    "blocked": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 0,
+  "blocked": 1,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "口腔医学|en"
+  ]
+ },
+ "www.cambridge.org": {
+  "cells": {
+   "政治学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "语言文学|en": {
+    "ok": 2,
+    "n": 2
+   },
+   "艺术设计|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 6,
+  "ok": 6,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "政治学|en",
+   "艺术设计|en",
+   "语言文学|en"
+  ]
+ },
+ "www.nepjol.info": {
+  "cells": {
+   "政治学|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "政治学|en"
+  ]
+ },
+ "www.jetir.org": {
+  "cells": {
+   "政治学|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "政治学|en"
+  ]
+ },
+ "publications-prairial.fr": {
+  "cells": {
+   "政治学|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "政治学|en"
+  ]
+ },
+ "gotu.wisvora.com": {
+  "cells": {
+   "政治学|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "政治学|zh"
+  ]
+ },
+ "www.jjewishstudies.com": {
+  "cells": {
+   "政治学|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "政治学|zh"
+  ]
+ },
+ "eprints.lse.ac.uk": {
+  "cells": {
+   "历史学|en": {
+    "error": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 1,
+  "cells_seen": [
+   "历史学|en"
+  ]
+ },
+ "ojs.piscomed.com": {
+  "cells": {
+   "历史学|en": {
+    "blocked": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 0,
+  "blocked": 1,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "历史学|en"
+  ]
+ },
+ "www.scholink.org": {
+  "cells": {
+   "历史学|en": {
+    "blocked": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 0,
+  "blocked": 1,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "历史学|en"
+  ]
+ },
+ "digital.library.unt.edu": {
+  "cells": {
+   "历史学|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "历史学|en"
+  ]
+ },
+ "www.igi-global.com": {
+  "cells": {
+   "语言文学|en": {
+    "error": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 1,
+  "cells_seen": [
+   "语言文学|en"
+  ]
+ },
+ "www.clt-international.org": {
+  "cells": {
+   "语言文学|zh": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "语言文学|zh"
+  ]
+ },
+ "aemps.ewapub.com": {
+  "cells": {
+   "新闻传播|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "新闻传播|en"
+  ]
+ },
+ "libeldoc.bsuir.by": {
+  "cells": {
+   "艺术设计|en": {
+    "ok": 1,
+    "blocked": 1,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 1,
+  "blocked": 1,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "艺术设计|en"
+  ]
+ },
+ "www.emerald.com": {
+  "cells": {
+   "工商管理|en": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 2,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "工商管理|en"
+  ]
+ },
+ "irjmss.com": {
+  "cells": {
+   "工商管理|en": {
+    "error": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 1,
+  "cells_seen": [
+   "工商管理|en"
+  ]
+ },
+ "www.aclweb.org": {
+  "cells": {
+   "图书情报|en": {
+    "ok": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 2,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "图书情报|en"
+  ]
+ },
+ "chemrxiv.org": {
+  "cells": {
+   "化学|en": {
+    "blocked": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 0,
+  "blocked": 1,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "化学|en"
+  ]
+ },
+ "locus.ufv.br": {
+  "cells": {
+   "环境|en": {
+    "not_pdf": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 0,
+  "blocked": 0,
+  "not_pdf": 1,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "环境|en"
+  ]
+ },
+ "hss-opus.ub.ruhr-uni-bochum.de": {
+  "cells": {
+   "土木建筑|en": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 2,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "土木建筑|en"
+  ]
+ },
+ "www.esmoopen.com": {
+  "cells": {
+   "临床医学|en": {
+    "blocked": 2,
+    "n": 2
+   }
+  },
+  "n": 2,
+  "ok": 0,
+  "blocked": 2,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "临床医学|en"
+  ]
+ },
+ "kuey.net": {
+  "cells": {
+   "工商管理|en": {
+    "ok": 1,
+    "n": 1
+   }
+  },
+  "n": 1,
+  "ok": 1,
+  "blocked": 0,
+  "not_pdf": 0,
+  "partial": 0,
+  "scanned": 0,
+  "error": 0,
+  "cells_seen": [
+   "工商管理|en"
+  ]
+ }
+}

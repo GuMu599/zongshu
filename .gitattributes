@@ -1,0 +1,12 @@
+* text=auto
+
+# Windows 上检出时保持 LF：shell 闸门脚本带 CRLF 会直接跑不起来
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+
+# 交付产物不再二次转换
+*.pdf binary
+*.docx binary
+*.png binary

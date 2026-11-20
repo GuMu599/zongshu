@@ -1,0 +1,424 @@
+
+======================================================================================================================
+各学科实测覆盖率矩阵  口径: sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片  （可及率/全文占比分母见 sweep.py 文档）
+各行口径分布: {'sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片': 80}
+实测时间区间: 2026-11-19T13:57:03 ~ 2026-11-19T14:45:24
+判定实现版本分布: {'2026-11-19b': 80}（当前版本由 fetchtest 自证四类互斥；多版本时用 sweep --force 统一重跑）
+======================================================================================================================
+学科          侧       n   名义pdf%      剔除%      抽样      新鲜      可及率%      可核验%   全文占检索%   摘要档% span探针
+----------------------------------------------------------------------------------------------------------------------
+计算机/AI      en    100     61.0      9.8       8       0     100.0     100.0       51.0   30.0 2/2
+    排序=relevance_score:desc 年份>=2022 档位={'fulltext': 55, 'abstract': 30, 'metadata': 9, 'skip': 6} 闸门剔除={'blocked_host': 1, 'reputation_html': 2, 'reputation_blocked': 2, 'html_url': 1} 失败明细={}
+    arxiv.org 份额38/抽样2 ok2 新鲜0 | aclanthology.org 份额7/抽样2 ok2 新鲜0 | www.nature.com 份额4/抽样2 ok2 新鲜0 | www.researchsquare.com 份额2/抽样2 ok2 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：security, privacy, and social impact; and ❹A
+计算机/AI      zh    100     60.0      5.0       8       0     100.0     100.0       31.0   36.0 2/2
+    排序=relevance_score:desc 年份>=2022 档位={'abstract': 36, 'fulltext': 57, 'metadata': 4, 'skip': 3} 闸门剔除={'html_url': 3} 失败明细={}
+    ojs.omniscient.sg 份额15/抽样2 ok2 新鲜0 | www.cjig.cn 份额7/抽样2 ok2 新鲜0 | cn.sgsci.org 份额5/抽样2 ok2 新鲜0 | www.sci-open.net 份额4/抽样2 ok2 新鲜0
+    探针取词：取第3页 -> 命中第3页（norm，同句重复于1页）：与边缘计算技术的结合可以将数据处理和分析能力下沉
+    注：本侧 25/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+生物医学        en    100     53.0     13.2       8       0     100.0     100.0       34.0   24.0 2/2
+    排序=relevance_score:desc 年份>=2015 档位={'metadata': 23, 'fulltext': 46, 'abstract': 24, 'skip': 7} 闸门剔除={'blocked_host': 5, 'reputation_blocked': 1, 'html_url': 1} 失败明细={}
+    www.frontiersin.org 份额18/抽样2 ok2 新鲜0 | www.mdpi.com 份额9/抽样2 ok2 新鲜0 | www.nature.com 份额5/抽样2 ok2 新鲜0 | discoveryjournals.org 份额2/抽样2 ok2 新鲜0
+    探针取词：取第8页 -> 命中第8页（norm，同句重复于1页）：↑, high abundance in people with depression;
+生物医学        zh    100     78.0     19.2       8       2     100.0     100.0       57.0   13.0 2/2
+    排序=relevance_score:desc 年份>=2015 档位={'metadata': 9, 'abstract': 13, 'fulltext': 63, 'skip': 15} 闸门剔除={'blocked_host': 1, 'reputation_html': 12, 'html_url': 2} 失败明细={}
+    pdf.hanspub.org 份额37/抽样2 ok2 新鲜0 | ojs.omniscient.sg 份额13/抽样2 ok2 新鲜2 | www.sciengine.com 份额5/抽样2 ok2 新鲜0 | he01.tci-thaijo.org 份额2/抽样2 ok2 新鲜0
+    探针取词：取第6页 -> 命中第6页（norm，同句重复于1页）：修复肠道通透性减少有害物质入血等多种途径改善抑郁情绪。但对于肠道菌群的研究结果大多来源于
+    注：本侧 53/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+心理学         en    100     37.0     18.9       8       0     100.0     100.0       15.0   39.0 2/2
+    排序=relevance_score:desc 年份>=2015 档位={'metadata': 24, 'fulltext': 30, 'abstract': 39, 'skip': 7} 闸门剔除={'blocked_host': 3, 'html_url': 3, 'reputation_blocked': 1} 失败明细={}
+    www.frontiersin.org 份额6/抽样2 ok2 新鲜0 | www.mdpi.com 份额5/抽样2 ok2 新鲜0 | www.nature.com 份额2/抽样2 ok2 新鲜0 | inplasy.com 份额2/抽样2 ok2 新鲜0
+    探针取词：取第6页 -> 命中第6页（norm，同句重复于1页）：Of Recent Stress Scale; GHQ, Goldberg and Hi
+心理学         zh    100     87.0      9.2       8       2     100.0     100.0       56.0   13.0 2/2
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 79, 'abstract': 13, 'skip': 8} 闸门剔除={'html_url': 7, 'reputation_blocked': 1} 失败明细={}
+    ojs.omniscient.sg 份额42/抽样2 ok2 新鲜2 | www.sci-open.net 份额5/抽样2 ok2 新鲜0 | journals.viserdata.com 份额5/抽样2 ok2 新鲜0 | journal.psych.ac.cn 份额4/抽样2 ok2 新鲜0
+    探针取词：取第4页 -> 命中第4页（norm，同句重复于1页）：[11]吕翠平,袁春燕,张小月.护理干预对孕早期先兆流产保胎患者焦虑情绪及睡眠质量的影响
+    注：本侧 52/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+材料          en    100     30.0     53.3       8       0     100.0     100.0       10.0   36.0 2/2
+    排序=relevance_score:desc 年份>=2018 档位={'skip': 16, 'metadata': 34, 'abstract': 36, 'fulltext': 14} 闸门剔除={'blocked_host': 13, 'reputation_blocked': 2, 'html_url': 1} 失败明细={}
+    www.nature.com 份额3/抽样2 ok2 新鲜0 | www.mdpi.com 份额3/抽样2 ok2 新鲜0 | arxiv.org 份额2/抽样2 ok2 新鲜0 | www.osti.gov 份额2/抽样2 ok2 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：perovskite solar cells illustrating differen
+材料          zh    100     69.0      8.7       7       1      86.9      86.9       53.0   10.0 2/2
+    排序=relevance_score:desc 年份>=2018 档位={'metadata': 21, 'fulltext': 63, 'skip': 6, 'abstract': 10} 闸门剔除={'html_url': 5, 'reputation_blocked': 1} 失败明细={'not_pdf': 1}
+    cjl.lightpublishing.cn 份额42/抽样2 ok2 新鲜0 | www.sciengine.com 份额16/抽样2 ok1 新鲜1 | wulixb.iphy.ac.cn 份额2/抽样2 ok2 新鲜0 | ope.lightpublishing.cn 份额1/抽样1 ok1 新鲜0
+    探针取词：取第6页 -> 命中第6页（norm，同句重复于1页）：表3 无/有埋底界面修饰的器件在不同扫描方向下的光伏参数和迟滞因子
+    注：本侧 1/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+机械/制造       en    100     38.0     23.7       8       1      89.5      89.5       17.0   24.0 2/2
+    排序=relevance_score:desc 年份>=2018 档位={'metadata': 38, 'abstract': 24, 'skip': 9, 'fulltext': 29} 闸门剔除={'blocked_host': 5, 'html_url': 3, 'reputation_blocked': 1} 失败明细={'error': 1}
+    www.mdpi.com 份额10/抽样2 ok2 新鲜0 | www.researchsquare.com 份额4/抽样2 ok1 新鲜1 | www.nature.com 份额3/抽样2 ok2 新鲜0 | arxiv.org 份额2/抽样2 ok2 新鲜0
+    探针取词：取第9页 -> 命中第9页（norm，同句重复于1页）：influence the relative speed and significant
+机械/制造       zh    100     85.0      2.4       8       2     100.0     100.0       77.0   14.0 2/2
+    排序=relevance_score:desc 年份>=2018 档位={'fulltext': 83, 'abstract': 14, 'skip': 2, 'metadata': 1} 闸门剔除={'html_url': 2} 失败明细={}
+    ojs.omniscient.sg 份额44/抽样2 ok2 新鲜2 | www.cjmenet.com.cn 份额27/抽样2 ok2 新鲜0 | ope.lightpublishing.cn 份额3/抽样2 ok2 新鲜0 | journals.viserdata.com 份额3/抽样2 ok2 新鲜0
+    探针取词：取第3页 -> 命中第3页（norm，同句重复于13页）：王 民等：复杂工况条件下刀具磨损状态监测与剩余寿命预测研究进展
+    注：本侧 49/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+经济金融        en    100     56.0     26.8       6       0     100.0     100.0        6.0   28.0 2/2
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 41, 'abstract': 28, 'skip': 15, 'metadata': 16} 闸门剔除={'reputation_blocked': 2, 'html_url': 10, 'blocked_host': 3} 失败明细={}
+    francis-press.com 份额2/抽样2 ok2 新鲜0 | ijmri.de 份额2/抽样2 ok2 新鲜0 | ijble.com 份额1/抽样1 ok1 新鲜0 | www.scielo.br 份额1/抽样1 ok1 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：industrial structure. Digital industrialisat
+经济金融        zh    100     42.0      4.8       8       2     100.0     100.0       26.0   43.0 2/2
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 40, 'abstract': 43, 'metadata': 15, 'skip': 2} 闸门剔除={'blocked_host': 1, 'html_url': 1} 失败明细={}
+    www.sci-open.net 份额11/抽样2 ok2 新鲜0 | pdf.hanspub.org 份额6/抽样2 ok2 新鲜0 | ojs.omniscient.sg 份额5/抽样2 ok2 新鲜2 | www.economics-journal.com 份额4/抽样2 ok2 新鲜0
+    探针取词：取第4页 -> 命中第4页（norm，同句重复于1页）：[1]郭宇晨.数字经济赋能实体经济：区域经济发展新路径探究[J].老字号品牌营销,202
+    注：本侧 24/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+教育学         en    100     61.0     14.8       8       0     100.0     100.0       10.0   29.0 2/2
+    排序=relevance_score:desc 年份>=2015 档位={'skip': 9, 'fulltext': 52, 'abstract': 29, 'metadata': 10} 闸门剔除={'reputation_blocked': 3, 'html_url': 5, 'blocked_host': 1} 失败明细={}
+    www.atlantis-press.com 份额3/抽样2 ok2 新鲜0 | francis-press.com 份额3/抽样2 ok2 新鲜0 | educationaltechnologyjourn 份额2/抽样2 ok2 新鲜0 | strathprints.strath.ac.uk 份额2/抽样2 ok2 新鲜0
+    探针取词：取第10页 -> 命中第10页（norm，同句重复于1页）：statutory regulation or exceeds the permitte
+教育学         zh    100     89.0     13.5       8       4     100.0     100.0       43.0    9.0 2/2
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 77, 'abstract': 9, 'metadata': 2, 'skip': 12} 闸门剔除={'html_url': 5, 'blocked_host': 6, 'reputation_blocked': 1} 失败明细={}
+    ojs.omniscient.sg 份额27/抽样2 ok2 新鲜2 | www.sci-open.net 份额6/抽样2 ok2 新鲜0 | www.sjzyhwh.cn 份额6/抽样2 ok2 新鲜0 | www.iedu.press 份额4/抽样2 ok2 新鲜2
+    探针取词：取第4页 -> 命中第4页（norm，同句重复于1页）：项目基金:本文是中国矿业大学（北京）2022 年本科教育教学改革与研究项目“基于‘互联网
+    注：本侧 41/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+法学          en    100     32.0      9.4       8       0     100.0     100.0        8.0   32.0 2/2
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 32, 'fulltext': 29, 'metadata': 36, 'skip': 3} 闸门剔除={'reputation_blocked': 2, 'html_url': 1} 失败明细={}
+    francis-press.com 份额2/抽样2 ok2 新鲜0 | www.sciscanpub.com 份额2/抽样2 ok2 新鲜0 | drpress.org 份额2/抽样2 ok2 新鲜0 | www.paradigmpress.org 份额2/抽样2 ok2 新鲜0
+    探针取词：取第5页 -> 命中第5页（norm，同句重复于1页）：information storage and delivery services sh
+    注：本侧 2/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+法学          zh    100     22.0      9.1       7       3      93.8      93.8       15.0   44.0 2/2
+    排序=relevance_score:desc 年份>=2015 档位={'metadata': 34, 'abstract': 44, 'fulltext': 20, 'skip': 2} 闸门剔除={'reputation_blocked': 2} 失败明细={'blocked': 1}
+    pdf.hanspub.org 份额9/抽样2 ok2 新鲜0 | ojs.omniscient.sg 份额3/抽样2 ok2 新鲜2 | www.sci-open.net 份额3/抽样2 ok2 新鲜0 | qingpress.com 份额1/抽样1 ok0 新鲜1
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：展阶段。这些先进技术的深度应用既为社会经济进步创造了重要契机，也给个人数据安全防护带来了
+    注：本侧 16/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+社会学         en    100     43.0      9.3       7       0     100.0     100.0       22.0   22.0 2/2
+    排序=relevance_score:desc 年份>=2015 档位={'skip': 4, 'abstract': 22, 'metadata': 35, 'fulltext': 39} 闸门剔除={'blocked_host': 3, 'html_url': 1} 失败明细={}
+    pdf.hanspub.org 份额17/抽样2 ok2 新鲜0 | www.mdpi.com 份额2/抽样2 ok2 新鲜0 | francis-press.com 份额2/抽样2 ok2 新鲜0 | journals.um.si 份额1/抽样1 ok1 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：留守老人养老权益的重要法律依据。但现有法条多为原则性规定，未适配农村人口流动、多子女分户
+    注：本侧 17/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+社会学         zh    100     21.0     14.3       8       4      53.6      53.6        7.5   60.0 2/2
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 60, 'skip': 3, 'fulltext': 18, 'metadata': 19} 闸门剔除={'reputation_blocked': 2, 'html_url': 1} 失败明细={'error': 3}
+    www.sci-open.net 份额5/抽样2 ok0 新鲜2 | pdf.hanspub.org 份额4/抽样2 ok2 新鲜0 | ojs.omniscient.sg 份额3/抽样2 ok1 新鲜2 | cn.front-sci.com 份额2/抽样2 ok2 新鲜0
+    探针取词：取第6页 -> 命中第6页（norm，同句重复于1页）：林秀君. 嵌入理论视角下医养结合社区居家养老服务运行机制研究——基于上海的实践探索样本[
+    注：本侧 12/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+公共管理        en    100     50.0     10.0       8       1      82.1      82.1       11.5   25.0 2/2
+    排序=relevance_score:desc 年份>=2015 档位={'metadata': 25, 'abstract': 25, 'fulltext': 45, 'skip': 5} 闸门剔除={'html_url': 1, 'reputation_blocked': 1, 'blocked_host': 3} 失败明细={'not_pdf': 1}
+    pdf.hanspub.org 份额5/抽样2 ok1 新鲜1 | www.mdpi.com 份额4/抽样2 ok2 新鲜0 | www.clausiuspress.com 份额3/抽样2 ok2 新鲜0 | www.ijfmr.com 份额2/抽样2 ok2 新鲜0
+    探针取词：取第5页 -> 命中第5页（norm，同句重复于1页）：都智慧社区建设中的共性逻辑与差异化困境的双重图景，以确保研究结论具有超越单一案例的外部解
+    注：本侧 5/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+公共管理        zh    100     13.0     38.5       5       0     100.0     100.0        6.0   71.0 2/2
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 71, 'metadata': 16, 'skip': 5, 'fulltext': 8} 闸门剔除={'html_url': 5} 失败明细={}
+    www.sci-open.net 份额3/抽样2 ok2 新鲜0 | jpm.front-sci.com 份额1/抽样1 ok1 新鲜0 | ojs.gfpress.org 份额1/抽样1 ok1 新鲜0 | ojs.shiharr.com 份额1/抽样1 ok1 新鲜0
+    探针取词：取第4页 -> 命中第4页（norm，同句重复于1页）：[3]陈成文,张江龙.乡村振兴背景下经济能人参与乡村治理的困境与出路[J].湖南师范大学
+    注：本侧 3/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+数学          en    100     31.0     16.1       7       1      94.1      94.1       16.0   65.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 26, 'abstract': 65, 'metadata': 4, 'skip': 5} 闸门剔除={'reputation_blocked': 2, 'blocked_host': 1, 'html_url': 2} 失败明细={'error': 1}
+    arxiv.org 份额10/抽样2 ok2 新鲜0 | ora.ox.ac.uk 份额4/抽样2 ok2 新鲜0 | www.preprints.org 份额2/抽样2 ok2 新鲜0 | repository.kulib.kyoto-u.a 份额1/抽样1 ok0 新鲜1
+    探针取词：取第27页 -> 命中第27页（norm，同句重复于1页）：2This result has been previously communicate
+数学          zh    100     21.0      0.0       7       4      64.7      64.7       11.0   79.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 21, 'abstract': 79} 闸门剔除={} 失败明细={'error': 2}
+    ojs.omniscient.sg 份额8/抽样2 ok2 新鲜2 | www.sci-open.net 份额6/抽样2 ok0 新鲜2 | journals.viserdata.com 份额2/抽样2 ok2 新鲜0 | cn.niepublish.com 份额1/抽样1 ok1 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：在校园足球中的应用也较为初级，智能教学系统的个性化推
+    注：本侧 16/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+物理学         en    100     45.0     11.1       7       4      51.6      51.6       16.0   36.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 36, 'fulltext': 40, 'metadata': 19, 'skip': 5} 闸门剔除={'blocked_host': 2, 'reputation_blocked': 3} 失败明细={'error': 2, 'partial': 2}
+    arxiv.org 份额24/抽样2 ok1 新鲜1 | www.nature.com 份额4/抽样2 ok2 新鲜0 | thesis.library.caltech.edu 份额2/抽样2 ok0 新鲜2 | ruor.uottawa.ca 份额1/抽样1 ok0 新鲜1
+    探针取词：取第43页 -> 命中第43页（norm，同句重复于1页）：gapless topological materials the presence o
+物理学         zh    100     53.0     13.2       8       3      94.4      94.4       34.0   46.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'metadata': 1, 'abstract': 46, 'fulltext': 46, 'skip': 7} 闸门剔除={'reputation_blocked': 1, 'html_url': 6} 失败明细={'error': 1}
+    ojs.omniscient.sg 份额13/抽样2 ok2 新鲜2 | wulixb.iphy.ac.cn 份额12/抽样2 ok2 新鲜0 | www.sciengine.com 份额7/抽样2 ok2 新鲜0 | www.cjmenet.com.cn 份额4/抽样2 ok1 新鲜1
+    探针取词：取第6页 -> 命中第6页（norm，同句重复于1页）：图 6 (a) 动量空间中二维贝里曲率在布里渊区的分布; (b) 反常霍尔电导率; (c
+    注：本侧 16/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+化学          en    100     22.0     63.6       6       1      87.5      87.5        7.0   39.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'abstract': 39, 'metadata': 39, 'skip': 14, 'fulltext': 8} 闸门剔除={'blocked_host': 11, 'html_url': 1, 'reputation_blocked': 2} 失败明细={'blocked': 1}
+    www.nature.com 份额4/抽样2 ok2 新鲜0 | www.mdpi.com 份额2/抽样2 ok2 新鲜0 | dr.ntu.edu.sg 份额1/抽样1 ok1 新鲜0 | chemrxiv.org 份额1/抽样1 ok0 新鲜1
+    探针取词：取第7页 -> 命中第7页（norm，同句重复于1页）：the potential limiting steps. e Magnitudes o
+化学          zh    100     88.0     11.4       8       5      23.4      23.4       14.5    7.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'metadata': 5, 'skip': 10, 'fulltext': 78, 'abstract': 7} 闸门剔除={'html_url': 2, 'reputation_blocked': 8} 失败明细={'not_pdf': 1, 'error': 4}
+    ojs.omniscient.sg 份额33/抽样2 ok0 新鲜2 | www.sciengine.com 份额13/抽样2 ok1 新鲜1 | cae.usp-pl.com 份额8/抽样2 ok0 新鲜2 | cjl.lightpublishing.cn 份额8/抽样2 ok2 新鲜0
+    探针取词：取第7页 -> 命中第7页（norm，同句重复于1页）：图 6 (网络版彩色)(a) *OCHO中石墨炔单团簇催化剂中Ti-O键的投影晶体轨道哈
+    注：本侧 40/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+能源          en    100     60.0     51.7       7       0     100.0     100.0       21.0   30.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'abstract': 30, 'metadata': 10, 'fulltext': 29, 'skip': 31} 闸门剔除={'blocked_host': 26, 'reputation_blocked': 2, 'html_url': 3} 失败明细={}
+    www.mdpi.com 份额10/抽样2 ok2 新鲜0 | www.nature.com 份额6/抽样2 ok2 新鲜0 | www.osti.gov 份额4/抽样2 ok2 新鲜0 | f.oaecdn.com 份额1/抽样1 ok1 新鲜0
+    探针取词：取第18页 -> 命中第18页（norm，同句重复于1页）：Disclaimer/Publisher’s Note: The statements,
+能源          zh    100     93.0      7.5       8       4      28.9      28.9       20.5    4.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'metadata': 3, 'abstract': 4, 'fulltext': 86, 'skip': 7} 闸门剔除={'blocked_host': 1, 'html_url': 3, 'reputation_blocked': 3} 失败明细={'not_pdf': 1, 'error': 2}
+    ojs.omniscient.sg 份额46/抽样2 ok0 新鲜2 | www.cjmenet.com.cn 份额10/抽样2 ok2 新鲜1 | www.sciengine.com 份额9/抽样2 ok1 新鲜1 | www.sci-open.net 份额6/抽样2 ok2 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：particles, leading to the higher particle su
+    注：本侧 57/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+环境          en    100     30.0     33.3       5       1      88.9      88.9        8.0   32.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'fulltext': 20, 'metadata': 38, 'skip': 10, 'abstract': 32} 闸门剔除={'blocked_host': 4, 'html_url': 5, 'reputation_html': 1} 失败明细={'not_pdf': 1}
+    www.mdpi.com 份额6/抽样2 ok2 新鲜0 | www.soilsa.com 份额1/抽样1 ok1 新鲜0 | www.frontiersin.org 份额1/抽样1 ok1 新鲜0 | locus.ufv.br 份额1/抽样1 ok0 新鲜1
+    探针取词：取第19页 -> 命中第19页（norm，同句重复于1页）：EPA Advancing Sustainable Materials Manageme
+环境          zh    100     86.0      1.2       8       4      16.4      16.4       11.0    9.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'abstract': 9, 'metadata': 5, 'fulltext': 85, 'skip': 1} 闸门剔除={'html_url': 1} 失败明细={'not_pdf': 2, 'error': 2}
+    ojs.omniscient.sg 份额51/抽样2 ok0 新鲜2 | www.ecol-env-prot.com 份额7/抽样2 ok2 新鲜0 | www.sciengine.com 份额5/抽样2 ok0 新鲜2 | journals.viserdata.com 份额4/抽样2 ok2 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：究结果表明玉米芯生物炭在减少铅和锌的可交换态方面的效果
+    注：本侧 57/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+电气工程        en    100     20.0     10.0       7       1      88.9      88.9        8.0   73.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2020 档位={'abstract': 73, 'metadata': 7, 'fulltext': 18, 'skip': 2} 闸门剔除={'html_url': 1, 'blocked_host': 1} 失败明细={'not_pdf': 1}
+    www.osti.gov 份额4/抽样2 ok2 新鲜0 | www.mdpi.com 份额2/抽样2 ok2 新鲜0 | arxiv.org 份额2/抽样2 ok2 新鲜0 | hal.science 份额1/抽样1 ok0 新鲜1
+    探针取词：取第7页 -> 命中第7页（norm，同句重复于1页）：nonlinear characteristic in multiconverter m
+电气工程        zh    100     92.0     12.0       8       2      11.4      11.4        8.0    8.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2020 档位={'fulltext': 81, 'abstract': 8, 'skip': 11} 闸门剔除={'html_url': 11} 失败明细={'error': 2}
+    ojs.omniscient.sg 份额62/抽样2 ok0 新鲜2 | journals.viserdata.com 份额3/抽样2 ok2 新鲜0 | www.sjzyhwh.cn 份额3/抽样2 ok2 新鲜0 | www.sci-open.net 份额2/抽样2 ok2 新鲜0
+    探针取词：取第3页 -> 命中第3页（norm，同句重复于1页）：保所有参与抢修抢险工作的人员具备必要的安全意识和技
+    注：本侧 68/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+电子信息/通信     en    100     88.0      1.1       6       2      94.0      94.0       79.0   12.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2020 档位={'fulltext': 87, 'abstract': 12, 'skip': 1} 闸门剔除={'blocked_host': 1} 失败明细={'blocked': 2}
+    arxiv.org 份额74/抽样2 ok2 新鲜0 | ieeexplore.ieee.org 份额8/抽样2 ok1 新鲜1 | www.nature.com 份额1/抽样1 ok1 新鲜0 | www.techrxiv.org 份额1/抽样1 ok0 新鲜1
+    探针取词：取第67页 -> 命中第67页（norm，同句重复于1页）：intelligent surface-based wireless communica
+电子信息/通信     zh    100     92.0      6.5       8       3       8.5       8.5        7.0    8.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2020 档位={'skip': 6, 'fulltext': 86, 'abstract': 8} 闸门剔除={'html_url': 6} 失败明细={'error': 3}
+    ojs.omniscient.sg 份额74/抽样2 ok0 新鲜2 | www.sciengine.com 份额4/抽样2 ok2 新鲜0 | journals.viserdata.com 份额2/抽样2 ok2 新鲜0 | www.sci-open.net 份额2/抽样2 ok1 新鲜1
+    探针取词：取第6页 -> 命中第6页（norm，同句重复于1页）：图 3 (a) 基于摄像头和电磁波的多模态目标感知, 及其自适应波束调控. 通过识别无人
+    注：本侧 78/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+土木建筑        en    100     75.0     46.7       8       2      93.1      93.1       27.0   16.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 16, 'skip': 35, 'fulltext': 40, 'metadata': 9} 闸门剔除={'blocked_host': 15, 'reputation_blocked': 17, 'html_url': 3} 失败明细={'blocked': 2}
+    www.mdpi.com 份额21/抽样2 ok2 新鲜0 | www.frontiersin.org 份额4/抽样2 ok2 新鲜0 | www.nature.com 份额2/抽样2 ok2 新鲜0 | hss-opus.ub.ruhr-uni-bochu 份额2/抽样2 ok0 新鲜2
+    探针取词：取第24页 -> 命中第24页（norm，同句重复于1页）：Author Contributions: Writing—original draft
+土木建筑        zh    100     68.0      0.0       7       2      21.2      21.2       14.0   18.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 68, 'abstract': 18, 'metadata': 14} 闸门剔除={} 失败明细={'error': 2}
+    ojs.omniscient.sg 份额52/抽样2 ok0 新鲜2 | journals.viserdata.com 份额11/抽样2 ok2 新鲜0 | jpm.front-sci.com 份额2/抽样2 ok2 新鲜0 | www.sci-open.net 份额1/抽样1 ok1 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：尤为显著，人工巡检方式在相关工程中所耗费时间与人力
+    注：本侧 64/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+水利工程        en    100     40.0     30.0       7       0     100.0     100.0       17.0   25.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 25, 'metadata': 35, 'fulltext': 28, 'skip': 12} 闸门剔除={'blocked_host': 6, 'html_url': 6} 失败明细={}
+    www.mdpi.com 份额9/抽样2 ok2 新鲜0 | www.nature.com 份额5/抽样2 ok2 新鲜0 | www.researchsquare.com 份额2/抽样2 ok2 新鲜0 | czasopisma.ltn.lodz.pl 份额1/抽样1 ok1 新鲜0
+    探针取词：取第18页 -> 命中第18页（norm，同句重复于1页）：Disclaimer/Publisher’s Note: The statements,
+水利工程        zh    100     80.0      2.5       8       2      33.3      33.3       24.0   19.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 19, 'fulltext': 78, 'skip': 2, 'metadata': 1} 闸门剔除={'html_url': 1, 'blocked_host': 1} 失败明细={'error': 2}
+    ojs.omniscient.sg 份额48/抽样2 ok0 新鲜2 | www.jlakes.org 份额13/抽样2 ok2 新鲜0 | www.hydropower-wr.com 份额8/抽样2 ok2 新鲜0 | journals.viserdata.com 份额3/抽样2 ok2 新鲜0
+    探针取词：取第5页 -> 命中第5页（norm，同句重复于1页）：区别，当前尚无法对沙峰调度的过程调控指标提出定量要求。本文仅对沙峰调度的启动控制指标进行
+    注：本侧 52/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+测绘遥感        en    100     49.0     12.2       6       2      12.2      12.2        5.0   43.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2020 档位={'fulltext': 43, 'abstract': 43, 'metadata': 8, 'skip': 6} 闸门剔除={'reputation_blocked': 1, 'html_url': 2, 'reputation_html': 2, 'blocked_host': 1} 失败明细={'partial': 2}
+    arxiv.org 份额36/抽样2 ok0 新鲜2 | www.mdpi.com 份额3/抽样2 ok2 新鲜0 | ieeexplore.ieee.org 份额1/抽样1 ok1 新鲜0 | isprs-annals.copernicus.or 份额1/抽样1 ok1 新鲜0
+    探针取词：取第36页 -> 命中第36页（norm，同句重复于1页）：Disclaimer/Publisher’s Note: The statements,
+测绘遥感        zh    100     83.0      4.8       8       2      64.2      64.2       43.0   17.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2020 档位={'fulltext': 79, 'abstract': 17, 'skip': 4} 闸门剔除={'blocked_host': 1, 'html_url': 3} 失败明细={'error': 2}
+    www.ygxb.ac.cn 份额24/抽样2 ok2 新鲜0 | ojs.omniscient.sg 份额24/抽样2 ok0 新鲜2 | www.cjig.cn 份额15/抽样2 ok2 新鲜0 | www.earth-science.net 份额4/抽样2 ok2 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：起着至关重要的作用，具有重要的民用和军事应用价值。传统的高分辨率遥感影像解译通常采用人工
+    注：本侧 27/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+地理学         en    100     50.0     18.0       8       0     100.0     100.0       17.0   27.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 41, 'metadata': 23, 'skip': 9, 'abstract': 27} 闸门剔除={'blocked_host': 7, 'html_url': 2} 失败明细={}
+    www.mdpi.com 份额11/抽样2 ok2 新鲜0 | www.int-arch-photogramm-re 份额2/抽样2 ok2 新鲜0 | drpress.org 份额2/抽样2 ok2 新鲜0 | isprs-archives.copernicus. 份额2/抽样2 ok2 新鲜0
+    探针取词：取第23页 -> 命中第23页（norm，同句重复于1页）：Table S1: List of the SUHI literature review
+    注：本侧 1/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+地理学         zh    100     74.0      8.1       8       2      49.1      49.1       26.0   13.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 68, 'metadata': 13, 'abstract': 13, 'skip': 6} 闸门剔除={'html_url': 1, 'reputation_html': 5} 失败明细={'error': 2}
+    ojs.omniscient.sg 份额27/抽样2 ok0 新鲜2 | www.ygxb.ac.cn 份额11/抽样2 ok2 新鲜0 | www.progressingeography.co 份额10/抽样2 ok2 新鲜0 | journals.viserdata.com 份额5/抽样2 ok2 新鲜0
+    探针取词：取第3页 -> 命中第3页（norm，同句重复于6页）：苏博阳 等： 中国主要省会城市地表与冠层热岛日内逐时变化特征差异研究
+    注：本侧 45/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+航空航天        en    100     26.0     30.8       6       1      85.7      85.7        6.0   31.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'metadata': 43, 'abstract': 31, 'skip': 8, 'fulltext': 18} 闸门剔除={'blocked_host': 7, 'reputation_blocked': 1} 失败明细={'blocked': 1}
+    www.mdpi.com 份额3/抽样2 ok2 新鲜0 | elib.dlr.de 份额2/抽样2 ok2 新鲜0 | www.matec-conferences.org 份额1/抽样1 ok0 新鲜1 | www.ewadirect.com 份额1/抽样1 ok1 新鲜0
+    探针取词：取第11页 -> 命中第11页（norm，同句重复于1页）：Disclaimer/Publisher’s Note: The statements,
+    注：本侧 1/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+航空航天        zh    100     82.0      2.4       6       2       7.8       7.8        6.0   18.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 18, 'fulltext': 80, 'skip': 2} 闸门剔除={'html_url': 2} 失败明细={'error': 2}
+    ojs.omniscient.sg 份额71/抽样2 ok0 新鲜2 | journals.viserdata.com 份额4/抽样2 ok2 新鲜0 | pdf.hanspub.org 份额1/抽样1 ok1 新鲜0 | www.iedu.press 份额1/抽样1 ok1 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：等问题也会给行车带来不便以及影响控制车辆的能力。而预
+    注：本侧 77/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+农学          en    100     48.0     39.6       8       0     100.0     100.0       19.0   18.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'skip': 19, 'fulltext': 29, 'metadata': 34, 'abstract': 18} 闸门剔除={'blocked_host': 10, 'html_url': 8, 'reputation_blocked': 1} 失败明细={}
+    www.mdpi.com 份额7/抽样2 ok2 新鲜0 | journals.plos.org 份额6/抽样2 ok2 新鲜0 | www.frontiersin.org 份额3/抽样2 ok2 新鲜0 | www.nature.com 份额3/抽样2 ok2 新鲜0
+    探针取词：取第8页 -> 命中第8页（norm，同句重复于1页）：NUE value from plots with no fertilizer N ap
+农学          zh    100     22.0      4.5       8       2      50.0      50.0        8.0   78.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 78, 'fulltext': 21, 'skip': 1} 闸门剔除={'reputation_html': 1} 失败明细={'error': 2}
+    ojs.omniscient.sg 份额8/抽样2 ok0 新鲜2 | www.agric-sci.com 份额4/抽样2 ok2 新鲜0 | cn.niepublish.com 份额2/抽样2 ok2 新鲜0 | jpm.front-sci.com 份额2/抽样2 ok2 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：除施肥方案不同外,其它栽培管理措施按照当地大面积生产实
+    注：本侧 9/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+林学          en    100     52.0     26.9       6       0     100.0     100.0       14.0   33.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 33, 'fulltext': 38, 'skip': 14, 'metadata': 15} 闸门剔除={'blocked_host': 9, 'reputation_blocked': 3, 'html_url': 2} 失败明细={}
+    www.mdpi.com 份额10/抽样2 ok2 新鲜0 | www.int-arch-photogramm-re 份额2/抽样2 ok2 新鲜0 | bg.copernicus.org 份额1/抽样1 ok1 新鲜0 | isprs-archives.copernicus. 份额1/抽样1 ok1 新鲜0
+    探针取词：取第24页 -> 命中第24页（norm，同句重复于1页）：Ghimire, B.; Rogan, J.; Miller, J. Contextua
+林学          zh    100     87.0      4.6       8       3      34.2      34.2       25.0    5.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 83, 'metadata': 8, 'abstract': 5, 'skip': 4} 闸门剔除={'html_url': 2, 'reputation_html': 2} 失败明细={'error': 2}
+    ojs.omniscient.sg 份额48/抽样2 ok0 新鲜2 | www.ygxb.ac.cn 份额19/抽样2 ok2 新鲜0 | www.sci-open.net 份额4/抽样2 ok2 新鲜1 | www.sciengine.com 份额2/抽样2 ok2 新鲜0
+    探针取词：取第7页 -> 命中第7页（norm，同句重复于1页）：表亮度，G 代表绿度，W 代表湿度）。土壤调节植被指数SAVI 引入一个土壤调节系数L，
+    注：本侧 54/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+畜牧兽医        en    100     85.0     22.4       8       2     100.0     100.0       42.0   11.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'metadata': 4, 'skip': 19, 'fulltext': 66, 'abstract': 11} 闸门剔除={'reputation_blocked': 3, 'blocked_host': 12, 'reputation_html': 3, 'html_url': 1} 失败明细={}
+    www.frontiersin.org 份额15/抽样2 ok2 新鲜0 | www.mdpi.com 份额15/抽样2 ok2 新鲜0 | www.nature.com 份额9/抽样2 ok2 新鲜0 | www.intechopen.com 份额3/抽样2 ok2 新鲜2
+    探针取词：取第8页 -> 命中第8页（norm，同句重复于1页）：result of displaying different colors depend
+畜牧兽医        zh    100     97.0      2.1       8       4      60.3      60.3       44.0    3.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'fulltext': 95, 'abstract': 3, 'skip': 2} 闸门剔除={'blocked_host': 1, 'reputation_html': 1} 失败明细={'error': 4}
+    www.sciengine.com 份额29/抽样2 ok2 新鲜0 | ojs.omniscient.sg 份额21/抽样2 ok0 新鲜2 | pdf.hanspub.org 份额15/抽样2 ok2 新鲜0 | pmc.ncbi.nlm.nih.gov 份额8/抽样2 ok0 新鲜2
+    探针取词：取第27页 -> 命中第27页（norm，同句重复于1页）：Drug Res Clin Pharmacol, 2022, 33: 777–785 [
+    注：本侧 39/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+水产          en    100     42.0     26.2       6       3      62.5      62.5        5.0   31.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'skip': 11, 'fulltext': 31, 'metadata': 27, 'abstract': 31} 闸门剔除={'blocked_host': 6, 'html_url': 5} 失败明细={'error': 2, 'partial': 1}
+    www.mdpi.com 份额4/抽样2 ok2 新鲜0 | ejabf.journals.ekb.eg 份额2/抽样2 ok0 新鲜2 | backend.orbit.dtu.dk 份额1/抽样1 ok1 新鲜0 | www.intechopen.com 份额1/抽样1 ok0 新鲜1
+    探针取词：取第16页 -> 命中第16页（norm，同句重复于1页）：water quality, nitriﬁcation and rainbow trou
+    注：本侧 1/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+水产          zh    100     72.0      1.4       8       2      15.8      15.8        9.0   27.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 27, 'fulltext': 71, 'skip': 1, 'metadata': 1} 闸门剔除={'blocked_host': 1} 失败明细={'error': 2}
+    ojs.omniscient.sg 份额48/抽样2 ok0 新鲜2 | www.agric-sci.com 份额4/抽样2 ok2 新鲜0 | journals.viserdata.com 份额3/抽样2 ok2 新鲜0 | pdf.hanspub.org 份额2/抽样2 ok2 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：微生物技术也在涟水县水产养殖废水处理中展现出广阔的应用
+    注：本侧 53/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+食品科学        en    100     44.0     31.8       8       1      94.2      94.2       24.5   24.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'abstract': 24, 'skip': 14, 'metadata': 32, 'fulltext': 30} 闸门剔除={'blocked_host': 11, 'html_url': 2, 'reputation_blocked': 1} 失败明细={'not_pdf': 1}
+    www.mdpi.com 份额17/抽样2 ok2 新鲜0 | www.frontiersin.org 份额4/抽样2 ok2 新鲜0 | www.nature.com 份额3/抽样2 ok1 新鲜1 | microbiomejournal.biomedce 份额2/抽样2 ok2 新鲜0
+    探针取词：取第26页 -> 命中第26页（norm，同句重复于1页）：Lactiplantibacillus plantarum by spray dryin
+食品科学        zh    100     91.0      7.7       8       2      82.4      82.4       61.0    9.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'abstract': 9, 'fulltext': 84, 'skip': 7} 闸门剔除={'blocked_host': 1, 'reputation_blocked': 4, 'html_url': 2} 失败明细={'not_pdf': 1, 'error': 1}
+    pdf.hanspub.org 份额45/抽样2 ok2 新鲜0 | www.sciengine.com 份额14/抽样2 ok1 新鲜1 | ojs.omniscient.sg 份额12/抽样2 ok1 新鲜1 | cn.niepublish.com 份额3/抽样2 ok2 新鲜0
+    探针取词：取第5页 -> 命中第5页（norm，同句重复于1页）：因此医生是否应当增加对复诊患者胃肠道症状的询问和关注，以便为肾脏疾病进展提供线索也需进一
+    注：本侧 57/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+药学          en    100     25.0     20.0       8       0     100.0     100.0       13.0   43.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 20, 'metadata': 32, 'abstract': 43, 'skip': 5} 闸门剔除={'blocked_host': 3, 'html_url': 1, 'reputation_blocked': 1} 失败明细={}
+    www.frontiersin.org 份额4/抽样2 ok2 新鲜0 | www.dovepress.com 份额4/抽样2 ok2 新鲜0 | www.mdpi.com 份额3/抽样2 ok2 新鲜0 | www.nature.com 份额2/抽样2 ok2 新鲜0
+    探针取词：取第12页 -> 命中第12页（norm，同句重复于1页）：Schematic illustration of inorganic-based na
+药学          zh    100     87.0     12.6       8       3      65.3      65.3       40.5   10.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 10, 'metadata': 3, 'fulltext': 76, 'skip': 11} 闸门剔除={'reputation_blocked': 5, 'html_url': 6} 失败明细={'not_pdf': 1, 'error': 2}
+    www.sciengine.com 份额27/抽样2 ok1 新鲜1 | pdf.hanspub.org 份额19/抽样2 ok2 新鲜0 | ojs.omniscient.sg 份额8/抽样2 ok0 新鲜2 | cjl.lightpublishing.cn 份额8/抽样2 ok2 新鲜0
+    探针取词：取第13页 -> 命中第13页（norm，同句重复于1页）：含有个体化肿瘤新抗原信息的纳米杂合膜疫苗构建示意图(a)及其在小鼠模型中诱导特异性免疫记
+    注：本侧 33/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+公共卫生        en    100     49.0     42.9       8       1      89.3      89.3       12.5   29.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 28, 'skip': 21, 'abstract': 29, 'metadata': 22} 闸门剔除={'reputation_blocked': 3, 'blocked_host': 12, 'html_url': 5, 'reputation_html': 1} 失败明细={'error': 1}
+    ehjournal.biomedcentral.co 份额4/抽样2 ok2 新鲜0 | www.nature.com 份额4/抽样2 ok2 新鲜0 | pmc.ncbi.nlm.nih.gov 份额3/抽样2 ok1 新鲜1 | journals.plos.org 份额3/抽样2 ok2 新鲜0
+    探针取词：取第5页 -> 命中第5页（norm，同句重复于1页）：urban-rural status. Annual mean concentratio
+公共卫生        zh    100     85.0      3.5       8       2      38.7      38.7       24.0   12.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 12, 'metadata': 3, 'fulltext': 82, 'skip': 3} 闸门剔除={'reputation_html': 3} 失败明细={'error': 2}
+    ojs.omniscient.sg 份额38/抽样2 ok0 新鲜2 | www.sciengine.com 份额15/抽样2 ok2 新鲜0 | pdf.hanspub.org 份额5/抽样2 ok2 新鲜0 | journals.viserdata.com 份额4/抽样2 ok2 新鲜0
+    探针取词：取第9页 -> 命中第9页（norm，同句重复于1页）：2013~2017年不同省份的颗粒物浓度控制目标(a)、PM2.5年均浓度实际下降率(b
+    注：本侧 50/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+临床医学        en    100     55.0     30.9       8       2      88.9      88.9       16.0   31.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'fulltext': 38, 'abstract': 31, 'skip': 17, 'metadata': 14} 闸门剔除={'html_url': 2, 'blocked_host': 3, 'reputation_blocked': 12} 失败明细={'blocked': 2}
+    www.frontiersin.org 份额7/抽样2 ok2 新鲜0 | www.mdpi.com 份额6/抽样2 ok2 新鲜0 | www.researchsquare.com 份额3/抽样2 ok2 新鲜0 | www.esmoopen.com 份额2/抽样2 ok0 新鲜2
+    探针取词：取第4页 -> 命中第4页（norm，同句重复于1页）：↑= statistically signiﬁcant positive impact 
+临床医学        zh    100     51.0      5.9       8       2      58.8      58.8       20.0   41.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'metadata': 8, 'fulltext': 48, 'abstract': 41, 'skip': 3} 闸门剔除={'blocked_host': 1, 'html_url': 2} 失败明细={'error': 2}
+    pdf.hanspub.org 份额15/抽样2 ok2 新鲜0 | ojs.omniscient.sg 份额14/抽样2 ok0 新鲜2 | www.sciengine.com 份额3/抽样2 ok2 新鲜0 | www.bsjn.com 份额2/抽样2 ok2 新鲜0
+    探针取词：取第3页 -> 命中第3页（norm，同句重复于1页）：中性粒细胞近年被重新认识：肿瘤诱导的紧急粒细胞生成使外周血与瘤内中性粒细胞同步扩增，瘤内
+    注：本侧 30/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+护理学         en    100     44.0     20.5       8       0     100.0     100.0       11.0   39.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 35, 'abstract': 39, 'metadata': 17, 'skip': 9} 闸门剔除={'blocked_host': 8, 'html_url': 1} 失败明细={}
+    www.mdpi.com 份额4/抽样2 ok2 新鲜0 | bmchealthservres.biomedcen 份额3/抽样2 ok2 新鲜0 | www.scielo.br 份额2/抽样2 ok2 新鲜0 | ijcesen.com 份额2/抽样2 ok2 新鲜0
+    探针取词：取第11页 -> 命中第11页（norm，同句重复于1页）：Disclaimer/Publisher’s Note: The statements,
+护理学         zh    100     92.0     14.1       5       3       6.3       6.3        5.0    8.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 79, 'abstract': 8, 'skip': 13} 闸门剔除={'blocked_host': 3, 'html_url': 10} 失败明细={'error': 2}
+    ojs.omniscient.sg 份额74/抽样2 ok0 新鲜2 | journals.viserdata.com 份额4/抽样2 ok2 新鲜0 | www.sci-open.net 份额1/抽样1 ok1 新鲜1
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：不良反应、输液药品错漏等问题；然后对其诱发原因进行剖析
+    注：本侧 79/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+口腔医学        en    100     48.0     33.3       7       2      83.3      83.3       10.0   42.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 42, 'skip': 16, 'metadata': 10, 'fulltext': 32} 闸门剔除={'reputation_blocked': 4, 'blocked_host': 8, 'html_url': 4} 失败明细={'blocked': 1, 'error': 1}
+    www.mdpi.com 份额7/抽样2 ok2 新鲜0 | journalimplantdent.springe 份额2/抽样2 ok2 新鲜0 | hsuh.repo.nii.ac.jp 份额2/抽样2 ok1 新鲜1 | jbumdc.bahria.edu.pk 份额1/抽样1 ok0 新鲜1
+    探针取词：取第22页 -> 命中第22页（norm，同句重复于1页）：titanium alloys and nanosize surface pattern
+口腔医学        zh    100     85.0     10.6       8       4      44.4      44.4       24.0   13.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 76, 'abstract': 13, 'metadata': 2, 'skip': 9} 闸门剔除={'blocked_host': 3, 'html_url': 4, 'reputation_html': 2} 失败明细={'error': 4}
+    ojs.omniscient.sg 份额18/抽样2 ok0 新鲜2 | pdf.hanspub.org 份额17/抽样2 ok2 新鲜0 | pmc.ncbi.nlm.nih.gov 份额12/抽样2 ok0 新鲜2 | www.sciengine.com 份额7/抽样2 ok2 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：的免疫细胞(如中性粒细胞)迁移到感染部位，吞噬细菌并释放蛋白酶等物质，这些蛋白酶在清除细
+    注：本侧 39/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+政治学         en    100     50.0     40.0       5       0     100.0     100.0       12.0   37.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 37, 'fulltext': 30, 'metadata': 13, 'skip': 20} 闸门剔除={'reputation_blocked': 11, 'blocked_host': 5, 'html_url': 4} 失败明细={}
+    www.cambridge.org 份额9/抽样2 ok2 新鲜0 | www.nepjol.info 份额1/抽样1 ok1 新鲜0 | publications-prairial.fr 份额1/抽样1 ok1 新鲜0 | www.jetir.org 份额1/抽样1 ok1 新鲜0
+    探针取词：取第5页 -> 命中第5页（norm，同句重复于1页）：Notes: The dashed vertical line indicates th
+政治学         zh    100     94.0      7.4       8       2      58.3      58.3       14.0    5.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 5, 'skip': 7, 'fulltext': 87, 'metadata': 1} 闸门剔除={'html_url': 5, 'reputation_blocked': 2} 失败明细={'error': 2}
+    ojs.omniscient.sg 份额10/抽样2 ok0 新鲜2 | www.progressingeography.co 份额6/抽样2 ok2 新鲜0 | gotu.wisvora.com 份额4/抽样2 ok2 新鲜0 | www.jjewishstudies.com 份额4/抽样2 ok2 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：类：一类是地缘政治科学研究，主要探索地缘政治实践与地缘环境的内在作用机理；另一类是地缘政
+    注：本侧 25/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+历史学         en    100     24.0     37.5       4       3      25.0      25.0        1.0   69.0 1/1  (首轮)
+    排序=relevance_score:desc 年份>=2010 档位={'metadata': 7, 'abstract': 69, 'fulltext': 15, 'skip': 9} 闸门剔除={'html_url': 5, 'blocked_host': 3, 'reputation_blocked': 1} 失败明细={'error': 1, 'blocked': 2}
+    ojs.piscomed.com 份额1/抽样1 ok0 新鲜1 | eprints.lse.ac.uk 份额1/抽样1 ok0 新鲜1 | www.scholink.org 份额1/抽样1 ok0 新鲜1 | digital.library.unt.edu 份额1/抽样1 ok1 新鲜0
+    探针取词：取第33页 -> 命中第33页（norm，同句重复于1页）：61 If Chinese banks raised interest rates in
+历史学         zh    100      1.0    100.0       0       0       0.0       0.0        0.0   92.0 0/0  (首轮)
+    排序=relevance_score:desc 年份>=2010 档位={'abstract': 92, 'metadata': 7, 'skip': 1} 闸门剔除={'html_url': 1} 失败明细={}
+语言文学        en    100     41.0      9.8       7       1      87.5      87.5        7.0   34.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 37, 'abstract': 34, 'metadata': 25, 'skip': 4} 闸门剔除={'html_url': 3, 'reputation_blocked': 1} 失败明细={'error': 1}
+    www.cambridge.org 份额3/抽样2 ok2 新鲜0 | www.clausiuspress.com 份额2/抽样2 ok2 新鲜0 | www.frontiersin.org 份额2/抽样2 ok2 新鲜0 | www.igi-global.com 份额1/抽样1 ok0 新鲜1
+    探针取词：取第20页 -> 命中第20页（norm，同句重复于1页）：Note. Among the 50 studies included in this 
+语言文学        zh    100     73.0      5.5       8       3      47.0      47.0       15.5   21.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 69, 'abstract': 21, 'metadata': 6, 'skip': 4} 闸门剔除={'blocked_host': 2, 'html_url': 2} 失败明细={'blocked': 1, 'error': 2}
+    ojs.omniscient.sg 份额15/抽样2 ok0 新鲜2 | www.clt-international.org 份额8/抽样2 ok2 新鲜0 | www.sci-open.net 份额5/抽样2 ok1 新鲜1 | cn.sgsci.org 份额5/抽样2 ok2 新鲜0
+    探针取词：取第3页 -> 命中第3页（norm，同句重复于1页）：的基础上，结合现代化教育科技辅助二语写作反馈的情况优化现有的二语写作的书面纠正性反
+    注：本侧 27/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+新闻传播        en    100     67.0     25.4       8       2      90.0      90.0        9.0   28.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'metadata': 5, 'skip': 17, 'fulltext': 50, 'abstract': 28} 闸门剔除={'blocked_host': 7, 'reputation_blocked': 7, 'html_url': 3} 失败明细={'not_pdf': 1}
+    www.atlantis-press.com 份额4/抽样2 ok2 新鲜0 | aemps.ewapub.com 份额2/抽样2 ok2 新鲜0 | www.frontiersin.org 份额2/抽样2 ok2 新鲜0 | www.ewadirect.com 份额2/抽样2 ok1 新鲜2
+    探针取词：取第20页 -> 命中第20页（norm，同句重复于1页）：Creative Commons license, unless indicated o
+    注：本侧 1/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+新闻传播        zh    100     92.0      5.4       8       4      27.8      27.8       15.0    8.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'abstract': 8, 'fulltext': 87, 'skip': 5} 闸门剔除={'html_url': 5} 失败明细={'error': 4}
+    ojs.omniscient.sg 份额27/抽样2 ok0 新鲜2 | www.sci-open.net 份额12/抽样2 ok0 新鲜2 | cn.niepublish.com 份额8/抽样2 ok2 新鲜0 | ojs.shiharr.com 份额7/抽样2 ok2 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：主流媒体的融媒体报道中，算法驱动的内容占比达
+    注：本侧 46/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+艺术设计        en    100     42.0     11.9       8       1      95.0      95.0       19.0   37.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'metadata': 21, 'abstract': 37, 'fulltext': 37, 'skip': 5} 闸门剔除={'reputation_blocked': 2, 'blocked_host': 1, 'html_url': 1, 'reputation_html': 1} 失败明细={'blocked': 1}
+    arxiv.org 份额9/抽样2 ok2 新鲜0 | www.mdpi.com 份额7/抽样2 ok2 新鲜0 | www.cambridge.org 份额2/抽样2 ok2 新鲜0 | libeldoc.bsuir.by 份额2/抽样2 ok1 新鲜1
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：design process is inefficient because the in
+艺术设计        zh    100     49.0      6.1       8       3      69.2      69.2       18.0   50.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'metadata': 1, 'fulltext': 46, 'abstract': 50, 'skip': 3} 闸门剔除={'html_url': 3} 失败明细={'error': 3}
+    ojs.omniscient.sg 份额11/抽样2 ok2 新鲜0 | journals.viserdata.com 份额6/抽样2 ok1 新鲜1 | www.iedu.press 份额5/抽样2 ok0 新鲜2 | www.sjzyhwh.cn 份额4/抽样2 ok2 新鲜0
+    探针取词：取第2页 -> 命中第2页（norm，同句重复于1页）：化工生产中反应剧烈的工艺环节、易燃易爆物料储存区
+    注：本侧 20/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+体育学         en    100     44.0     29.5       8       2     100.0     100.0       13.0   42.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 42, 'skip': 13, 'metadata': 14, 'fulltext': 31} 闸门剔除={'html_url': 3, 'blocked_host': 6, 'reputation_blocked': 4} 失败明细={}
+    www.mdpi.com 份额6/抽样2 ok2 新鲜0 | www.frontiersin.org 份额3/抽样2 ok2 新鲜0 | journals.plos.org 份额2/抽样2 ok2 新鲜0 | www.dovepress.com 份额2/抽样2 ok2 新鲜2
+    探针取词：取第9页 -> 命中第9页（norm，同句重复于1页）：maximal heart rate, HRpeak; peak heart rate,
+体育学         zh    100     78.0      3.8       8       2      92.2      92.2       59.0   18.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'fulltext': 75, 'abstract': 18, 'metadata': 4, 'skip': 3} 闸门剔除={'blocked_host': 1, 'html_url': 2} 失败明细={'error': 2}
+    journals.viserdata.com 份额47/抽样2 ok2 新鲜0 | ojs.omniscient.sg 份额8/抽样2 ok2 新鲜0 | www.sci-open.net 份额5/抽样2 ok0 新鲜2 | cn.front-sci.com 份额4/抽样2 ok2 新鲜0
+    探针取词：取第3页 -> 命中第3页（norm，同句重复于1页）：选择合适的训练方法是非常重要的，当前该领域研究更加注
+    注：本侧 63/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+工商管理        en    100     36.0     38.9       6       2      90.9      90.9       10.0   40.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 40, 'fulltext': 22, 'skip': 14, 'metadata': 24} 闸门剔除={'reputation_blocked': 5, 'blocked_host': 7, 'html_url': 2} 失败明细={'error': 1}
+    www.mdpi.com 份额7/抽样2 ok2 新鲜0 | www.atlantis-press.com 份额2/抽样2 ok2 新鲜0 | irjmss.com 份额1/抽样1 ok0 新鲜1 | kuey.net 份额1/抽样1 ok1 新鲜1
+    探针取词：取第16页 -> 命中第16页（norm，同句重复于1页）：Sturesson, L.; Groth, K. Effects of the digi
+工商管理        zh    100     41.0      2.4       8       0     100.0     100.0       27.0   43.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2015 档位={'abstract': 43, 'fulltext': 40, 'metadata': 16, 'skip': 1} 闸门剔除={'html_url': 1} 失败明细={}
+    www.sci-open.net 份额12/抽样2 ok2 新鲜0 | ojs.omniscient.sg 份额9/抽样2 ok2 新鲜0 | journals.viserdata.com 份额3/抽样2 ok2 新鲜0 | www.economics-journal.com 份额3/抽样2 ok2 新鲜0
+    探针取词：取第4页 -> 命中第4页（norm，同句重复于1页）：[2]韩佼男,张万莉,王春秀,等.智慧培训平台赋能企业培训管理数字化转型[J].中国管理
+    注：本侧 27/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+图书情报        en    100     63.0     27.0       8       0     100.0     100.0       31.0   28.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'abstract': 28, 'fulltext': 46, 'metadata': 9, 'skip': 17} 闸门剔除={'blocked_host': 10, 'html_url': 4, 'reputation_blocked': 3} 失败明细={}
+    arxiv.org 份额22/抽样2 ok2 新鲜0 | www.nature.com 份额4/抽样2 ok2 新鲜0 | pmc.ncbi.nlm.nih.gov 份额3/抽样2 ok2 新鲜0 | www.aclweb.org 份额2/抽样2 ok2 新鲜0
+    探针取词：取第9页 -> 命中第9页（norm，同句重复于1页）：computer science ontology: A comprehensive a
+图书情报        zh    100     94.0      5.3       8       2     100.0     100.0       38.0    6.0 2/2  (首轮)
+    排序=relevance_score:desc 年份>=2018 档位={'abstract': 6, 'fulltext': 89, 'skip': 5} 闸门剔除={'html_url': 4, 'reputation_html': 1} 失败明细={}
+    www.sci-open.net 份额15/抽样2 ok2 新鲜2 | pdf.hanspub.org 份额11/抽样2 ok2 新鲜0 | www.earth-science.net 份额7/抽样2 ok2 新鲜0 | ojs.omniscient.sg 份额5/抽样2 ok2 新鲜0
+    探针取词：取第5页 -> 命中第5页（norm，同句重复于1页）：可以在数学建模与结果解释过程中引导学生理解数学工具在回应区域农林产业发展需求中的意义。例
+    注：本侧 38/100 条命中低信号中文 OA 出版商（可下载≠高质量）
+----------------------------------------------------------------------------------------------------------------------
+合计 80 个学科×侧；检索花费 $2.2370；剩余额度 $0.8651
+
+========================================================================================================
+学科主打排序（按中英可核验全文占比均值）  分母=各科 top-100 检索切片（relevance 排序）
+========================================================================================================
+学科          |  en全文%  en可及%  en摘要% |  zh全文%  zh可及%  zh摘要% |  综合可核验%  zh水刊% 建议档 en/zh      状态
+机械/制造       |   17.0   89.5   24.0 |   77.0  100.0   14.0 |     47.0     49.0 全文偏少/全文级       已实测
+生物医学        |   34.0  100.0   24.0 |   57.0  100.0   13.0 |     45.5     53.0 全文级/全文级        已实测
+电子信息/通信     |   79.0   94.0   12.0 |    7.0    8.5    8.0 |     43.0     78.0 全文级/参考文献级      首轮
+畜牧兽医        |   42.0  100.0   11.0 |   44.0   60.3    3.0 |     43.0     39.0 全文级/全文级        首轮
+食品科学        |   24.5   94.2   24.0 |   61.0   82.4    9.0 |     42.8     57.0 全文偏少/全文级       首轮
+计算机/AI      |   51.0  100.0   30.0 |   31.0  100.0   36.0 |     41.0     25.0 全文级/全文级        已实测
+体育学         |   13.0  100.0   42.0 |   59.0   92.2   18.0 |     36.0     63.0 全文偏少/全文级       首轮
+心理学         |   15.0  100.0   39.0 |   56.0  100.0   13.0 |     35.5     52.0 全文偏少/全文级       已实测
+图书情报        |   31.0  100.0   28.0 |   38.0  100.0    6.0 |     34.5     38.0 全文级/全文级        首轮
+材料          |   10.0  100.0   36.0 |   53.0   86.9   10.0 |     31.5      1.0 全文偏少/全文级       已实测
+药学          |   13.0  100.0   43.0 |   40.5   65.3   10.0 |     26.8     33.0 全文偏少/全文级       首轮
+教育学         |   10.0  100.0   29.0 |   43.0  100.0    9.0 |     26.5     41.0 全文偏少/全文级       已实测
+物理学         |   16.0   51.6   36.0 |   34.0   94.4   46.0 |     25.0     16.0 全文偏少/全文级       首轮
+测绘遥感        |    5.0   12.2   43.0 |   43.0   64.2   17.0 |     24.0     27.0 参考文献级/全文级      首轮
+地理学         |   17.0  100.0   27.0 |   26.0   49.1   13.0 |     21.5     45.0 全文偏少/全文级       首轮
+能源          |   21.0  100.0   30.0 |   20.5   28.9    4.0 |     20.8     57.0 全文偏少/全文偏少      首轮
+土木建筑        |   27.0   93.1   16.0 |   14.0   21.2   18.0 |     20.5     64.0 全文级/全文偏少       首轮
+水利工程        |   17.0  100.0   25.0 |   24.0   33.3   19.0 |     20.5     52.0 全文偏少/全文偏少      首轮
+林学          |   14.0  100.0   33.0 |   25.0   34.2    5.0 |     19.5     54.0 全文偏少/全文级       首轮
+艺术设计        |   19.0   95.0   37.0 |   18.0   69.2   50.0 |     18.5     20.0 全文偏少/全文偏少      首轮
+工商管理        |   10.0   90.9   40.0 |   27.0  100.0   43.0 |     18.5     27.0 全文偏少/全文级       首轮
+公共卫生        |   12.5   89.3   29.0 |   24.0   38.7   12.0 |     18.2     50.0 全文偏少/全文偏少      首轮
+临床医学        |   16.0   88.9   31.0 |   20.0   58.8   41.0 |     18.0     30.0 全文偏少/全文偏少      首轮
+口腔医学        |   10.0   83.3   42.0 |   24.0   44.4   13.0 |     17.0     39.0 全文偏少/全文偏少      首轮
+经济金融        |    6.0  100.0   28.0 |   26.0  100.0   43.0 |     16.0     24.0 参考文献级/全文级      已实测
+社会学         |   22.0  100.0   22.0 |    7.5   53.6   60.0 |     14.8     12.0 全文偏少/摘要级       已实测
+数学          |   16.0   94.1   65.0 |   11.0   64.7   79.0 |     13.5     16.0 全文偏少/全文偏少      首轮
+农学          |   19.0  100.0   18.0 |    8.0   50.0   78.0 |     13.5      9.0 全文偏少/摘要级       首轮
+政治学         |   12.0  100.0   37.0 |   14.0   58.3    5.0 |     13.0     25.0 全文偏少/全文偏少      首轮
+新闻传播        |    9.0   90.0   28.0 |   15.0   27.8    8.0 |     12.0     46.0 参考文献级/全文偏少     首轮
+法学          |    8.0  100.0   32.0 |   15.0   93.8   44.0 |     11.5     16.0 参考文献级/全文偏少     已实测
+语言文学        |    7.0   87.5   34.0 |   15.5   47.0   21.0 |     11.2     27.0 参考文献级/全文偏少     首轮
+化学          |    7.0   87.5   39.0 |   14.5   23.4    7.0 |     10.8     40.0 参考文献级/全文偏少     首轮
+环境          |    8.0   88.9   32.0 |   11.0   16.4    9.0 |      9.5     57.0 参考文献级/全文偏少     首轮
+公共管理        |   11.5   82.1   25.0 |    6.0  100.0   71.0 |      8.8      3.0 全文偏少/摘要级       已实测
+电气工程        |    8.0   88.9   73.0 |    8.0   11.4    8.0 |      8.0     68.0 摘要级/参考文献级      首轮
+护理学         |   11.0  100.0   39.0 |    5.0    6.3    8.0 |      8.0     79.0 全文偏少/参考文献级     首轮
+水产          |    5.0   62.5   31.0 |    9.0   15.8   27.0 |      7.0     53.0 参考文献级/参考文献级    首轮
+航空航天        |    6.0   85.7   31.0 |    6.0    7.8   18.0 |      6.0     77.0 参考文献级/参考文献级    首轮
+历史学         |    1.0   25.0   69.0 |    0.0    0.0   92.0 |      0.5      0.0 摘要级/摘要级        首轮
+--------------------------------------------------------------------------------------------------------
+注：可及率分母是抽样主机覆盖的份额（每主机抽样 2 条，属量级估计）；综合值低不代表学科没文献，只代表公开 OA 池里拿不到可核查全文。
+建议档阈值（固定，可复算）：全文占检索%>=25 全文级；>=10 全文偏少；否则摘要%>=50 摘要级，再否则只够参考文献级。摘要级只允许结论级引用，细节需预置全文库。
+

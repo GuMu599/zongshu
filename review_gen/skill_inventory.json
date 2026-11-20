@@ -1,0 +1,1682 @@
+[
+ {
+  "repo": "academic-research-skills-main",
+  "path": "academic-paper",
+  "skill": "academic-paper",
+  "desc": "12-agent academic paper writing pipeline. 11 modes (full/plan/outline/revision/revision-coach/abstract/lit-review/format-convert/citation-check/disclosure/rebuttal-audit). 6 paper types, 5 citation formats, bilingual abstracts, LaTeX/DOCX-via-Pandoc/PDF output. Style Calibration + Writing Quality Check + Anti-Patterns with IRON RULE markers. Triggers: write paper, academic paper, guide my paper, parse reviews, I got reviewer comments, revision roadmap, should we push back, conference rebuttal, grant panel response, audit my rebuttal, check my response draft, AI disclosure, check citations, citation check, check my references, verify references, look over the refs, 寫論文, 學術論文, 引導我寫論文, 審查意見, 我收到審查意見, 修訂路線圖, 評估回覆, 檢查引用, 引用檢查, 檢查參考文獻, 核對文獻, 논문 작성, 초록 작성, 논문 수정, 논문 계획을 도와줘, 심사 의견을 받았어, 심사 의견 반영, 답변서 점검, AI 사용 고지, 인용 확인, 인용 형식 검사, enmendar mi artículo, redactar artículo, guía mi artículo, analizar reseñas, auditar mi respuesta, verificar borrador de respuesta, verificar citas, divulgación de IA.",
+  "kb": 67.5
+ },
+ {
+  "repo": "academic-research-skills-main",
+  "path": "academic-paper-reviewer",
+  "skill": "academic-paper-reviewer",
+  "desc": "Multi-perspective academic paper review with dynamic reviewer personas. Runs a 5-seat, role-separated review panel (Journal-Fit Reviewer + 3 peer-review roles + Devil's Advocate) with field-specific expertise; role separation is not a claim of independent error processes. Supports full review, re-review (verification), quick assessment, methodology focus, Socratic guided, and calibration modes. Triggers on: review paper, peer review, manuscript review, referee report, review my paper, critique paper, simulate review, editorial review, calibrate reviewer, reviewer calibration, measure reviewer accuracy, 審查論文, 論文審查, 模擬審查, 同儕審查, 幫我審這篇, 以審查人角度評估, 審查者校準, 논문 심사, 동료 심사, 모의 심사, 심사자 관점에서 평가, 심사자 보정, revisar artículo, revisión entre pares, revisión de manuscrito, informe de árbitro, revisa mi artículo, criticar artículo, simular revisión, revisión editorial, calibrar revisor.",
+  "kb": 54.4
+ },
+ {
+  "repo": "academic-research-skills-main",
+  "path": "academic-pipeline",
+  "skill": "academic-pipeline",
+  "desc": "Orchestrator for the full academic research pipeline: research -> write -> integrity check -> review -> revise -> re-review -> re-revise -> final integrity check -> finalize. Coordinates deep-research, academic-paper, and academic-paper-reviewer into a seamless 10-stage workflow with mandatory, coverage-bounded integrity checks, two-stage peer review, and auditable quality-assurance artifacts. Triggers on: academic pipeline, research to paper, full paper workflow, paper pipeline, end-to-end paper, research-to-publication, complete paper workflow, 연구부터 논문까지, 연구 주제 설정부터 논문 완성까지, 논문 전체 워크플로, flujo de trabajo académico, investigación a artículo, flujo completo de artículo, pipeline de investigación completa, publicación de investigación, flujo de trabajo completo del artículo.",
+  "kb": 58.2
+ },
+ {
+  "repo": "academic-research-skills-main",
+  "path": "deep-research",
+  "skill": "deep-research",
+  "desc": "Universal deep research agent team. 13-agent pipeline for rigorous academic research on any topic. 8 modes: full research, quick brief, paper review, lit-review, fact-check, three-way literature scan, Socratic guided research dialogue, and systematic review with optional meta-analysis. Covers research question formulation, Socratic mentoring, methodology design, systematic literature search, source verification, cross-source synthesis, risk of bias assessment, meta-analysis, APA 7.0 report compilation, editorial review, devil's advocate challenges, ethics review, and post-research literature monitoring. Triggers on: research, deep research, literature review, systematic review, meta-analysis, PRISMA, evidence synthesis, fact-check, WHY HOW WHAT papers, 3W literature scan, guide my research, help me think through, 研究, 深度研究, 文獻回顧, 文獻探討, 系統性回顧, 後設分析, 事實查核, 三段式文獻掃描, 引導我的研究, 幫我釐清, 幫我想想, 我不確定要研究什麼, 研究方向, 研究主題, 심층 연구, 문헌 조사, 체계적 문헌고찰, 메타분석, 사실 확인, 연구 방향을 잡아줘, 연구 주제 정하는 것을 도와줘, revisión de literatura, metaanálisis",
+  "kb": 51.3
+ },
+ {
+  "repo": "academic-research-skills-main",
+  "path": "sr-screener",
+  "skill": "sr-screener",
+  "desc": "Protocol-driven study screening for systematic, scoping and rapid reviews. Turns a proposal or PROSPERO protocol into confirmed eligibility rules, then screens titles/abstracts and full texts with two blinded AI reviewers and a third-reviewer adjudicator: ordered exclusion codes, no silent defaults, resumable batch runs, QC (seed studies, near-miss rechecks, kappa and PABAK), PRISMA 2020 counts, EndNote/Zotero RIS groups, an Excel log, a methods draft and a literature_corpus handoff to academic-paper. Reads RIS, PubMed .nbib, Web of Science and CSV exports; removes duplicates. 8 modes: protocol, quick, pilot, ta-screen, ft-screen, adjudicate, audit, report. Use it to screen records against eligibility criteria, pilot screening, resolve screening conflicts, audit exclusions or report the selection process. Triggers on: screen these papers, title/abstract screening, full-text screening, screening conflicts, inclusion criteria, PRISMA flow, غربالگری مقالات, اسکرینینگ عنوان و چکیده, معیارهای ورود و خروج.",
+  "kb": 33.1
+ },
+ {
+  "repo": "horizon-academic-writing-main",
+  "path": "skills/horizon-aegis",
+  "skill": "horizon-aegis",
+  "desc": ">-",
+  "kb": 20.1
+ },
+ {
+  "repo": "horizon-academic-writing-main",
+  "path": "skills/horizon-afterglow",
+  "skill": "horizon-afterglow",
+  "desc": "Reader-oriented final language polishing for English academic manuscripts, including Chinese-to-English translation plus polishing, with first-class support for LaTeX/TeX source. Use when asked to polish, proofread, copy-edit, or language-edit a paper, abstract, section, or .tex file (润色 / 语言润色) whose research content is already settled, or to reduce AI-sounding academic prose. Preserves claims, numbers, units, citations, math, and protected TeX while improving paragraph logic, information flow, and natural academic voice. Not for novelty assessment, argument redesign, or experiment design.",
+  "kb": 14.8
+ },
+ {
+  "repo": "horizon-academic-writing-main",
+  "path": "skills/horizon-aurora",
+  "skill": "horizon-aurora",
+  "desc": "Manuscript-level academic polishing for English research papers and Chinese-to-English academic translation, with first-class LaTeX/TeX support. Use when asked to polish, proofread, copy-edit, language-edit, or reduce AI-sounding prose in a research manuscript whose scientific content is substantially settled. Reads the manuscript globally before editing, improves section and paragraph progression, reader expectations, claim-forward framing, lexical precision, and natural academic voice, while preserving claims, uncertainty, numbers, units, citations, mathematics, experimental settings, and protected TeX. Not for novelty assessment, contribution redesign, literature-gap construction, or experiment design.",
+  "kb": 18.4
+ },
+ {
+  "repo": "horizon-academic-writing-main",
+  "path": "skills/horizon-ember",
+  "skill": "horizon-ember",
+  "desc": "Reader-oriented academic polishing for one target paragraph, including Chinese-to-English translation plus polishing and LaTeX/TeX text. Use when asked to polish, proofread, copy-edit, language-edit, translate, or verify a single paragraph (一段 / 单段润色), improve sentence-to-sentence cohesion, or reduce AI-sounding prose. Preserve claims, agency, causality, uncertainty, numbers, units, citations, math, terminology, and protected TeX; treat surrounding paragraphs as read-only context.",
+  "kb": 10.8
+ },
+ {
+  "repo": "horizon-academic-writing-main",
+  "path": "skills/horizon-jade",
+  "skill": "horizon-jade",
+  "desc": "面向理工科中文硕博士学位论文的章节润色与跨章节一致性辅助。用于润色 Word 文档中的指定章节或粘贴文本，改善论点推进、段落衔接和中文科技表达，并核对已提供章节中的术语、符号、数字、引用与论断；保护科学含义和论断强度。",
+  "kb": 8.0
+ },
+ {
+  "repo": "horizon-academic-writing-main",
+  "path": "skills/horizon-journal-recommender",
+  "skill": "horizon-journal-recommender",
+  "desc": ">-",
+  "kb": 12.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/01-论文检索与文献管理/bgpt-paper-search",
+  "skill": "bgpt-paper-search",
+  "desc": "Search scientific papers and retrieve structured experimental data extracted from full-text studies via the BGPT MCP server. Returns 25+ fields per paper including methods, results, sample sizes, quality scores, and conclusions. Use for literature reviews, evidence synthesis, and finding experimental details not available in abstracts alone.",
+  "kb": 2.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/01-论文检索与文献管理/biorxiv-database",
+  "skill": "biorxiv-database",
+  "desc": "Efficient database search tool for bioRxiv preprint server. Use this skill when searching for life sciences preprints by keywords, authors, date ranges, or categories, retrieving paper metadata, downloading PDFs, or conducting literature reviews.",
+  "kb": 12.3
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/01-论文检索与文献管理/citation-management",
+  "skill": "citation-management",
+  "desc": "Comprehensive citation management for academic research. Search Google Scholar and PubMed for papers, extract accurate metadata, validate citations, and generate properly formatted BibTeX entries. This skill should be used when you need to find papers, verify citation information, convert DOIs to BibTeX, or ensure reference accuracy in scientific writing.",
+  "kb": 31.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/01-论文检索与文献管理/literature-review",
+  "skill": "literature-review",
+  "desc": "Conduct comprehensive, systematic literature reviews using multiple academic databases (PubMed, arXiv, bioRxiv, Semantic Scholar, etc.). This skill should be used when conducting systematic literature reviews, meta-analyses, research synthesis, or comprehensive literature searches across biomedical, scientific, and technical domains. Creates professionally formatted markdown documents and PDFs with verified citations in multiple citation styles (APA, Nature, Vancouver, etc.).",
+  "kb": 23.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/01-论文检索与文献管理/openalex-database",
+  "skill": "openalex-database",
+  "desc": "Query and analyze scholarly literature using the OpenAlex database. This skill should be used when searching for academic papers, analyzing research trends, finding works by authors or institutions, tracking citations, discovering open access publications, or conducting bibliometric analysis across 240M+ scholarly works. Use for literature searches, research output analysis, citation analysis, and academic database queries.",
+  "kb": 11.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/01-论文检索与文献管理/parallel-web",
+  "skill": "parallel-web",
+  "desc": "Search the web, extract URL content, and run deep research using the Parallel Chat API and Extract API. Use for ALL web searches, research queries, and general information gathering. Provides synthesized summaries with citations.",
+  "kb": 11.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/01-论文检索与文献管理/perplexity-search",
+  "skill": "perplexity-search",
+  "desc": "Perform AI-powered web searches with real-time information using Perplexity models via LiteLLM and OpenRouter. This skill should be used when conducting web searches for current information, finding recent scientific literature, getting grounded answers with source citations, or accessing information beyond the model knowledge cutoff. Provides access to multiple Perplexity models including Sonar Pro, Sonar Pro Search (advanced agentic search), and Sonar Reasoning Pro through a single OpenRouter API key.",
+  "kb": 13.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/01-论文检索与文献管理/pubmed-database",
+  "skill": "pubmed-database",
+  "desc": "Direct REST API access to PubMed. Advanced Boolean/MeSH queries, E-utilities API, batch processing, citation management. For Python workflows, prefer biopython (Bio.Entrez). Use this for direct HTTP/REST work or custom API implementations.",
+  "kb": 15.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/01-论文检索与文献管理/pyzotero",
+  "skill": "pyzotero",
+  "desc": "Interact with Zotero reference management libraries using the pyzotero Python client. Retrieve, create, update, and delete items, collections, tags, and attachments via the Zotero Web API v3. Use this skill when working with Zotero libraries programmatically, managing bibliographic references, exporting citations, searching library contents, uploading PDF attachments, or building research automation workflows that integrate with Zotero.",
+  "kb": 4.3
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/01-论文检索与文献管理/research-lookup",
+  "skill": "research-lookup",
+  "desc": "Look up current research information using the Parallel Chat API (primary) or Perplexity sonar-pro-search (academic paper searches). Automatically routes queries to the best backend. Use for finding papers, gathering research data, and verifying scientific information.",
+  "kb": 15.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/02-科学写作与学术交流/medical-imaging-review",
+  "skill": "medical-imaging-review",
+  "desc": ">",
+  "kb": 4.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/02-科学写作与学术交流/paper-2-web",
+  "skill": "paper-2-web",
+  "desc": "This skill should be used when converting academic papers into promotional and presentation formats including interactive websites (Paper2Web), presentation videos (Paper2Video), and conference posters (Paper2Poster). Use this skill for tasks involving paper dissemination, conference preparation, creating explorable academic homepages, generating video abstracts, or producing print-ready posters from LaTeX or PDF sources.",
+  "kb": 16.1
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/02-科学写作与学术交流/peer-review",
+  "skill": "peer-review",
+  "desc": "Structured manuscript/grant review with checklist-based evaluation. Use when writing formal peer reviews with specific criteria methodology assessment, statistical validity, reporting standards compliance (CONSORT/STROBE), and constructive feedback. Best for actual review writing, manuscript revision. For evaluating claims/evidence quality use scientific-critical-thinking; for quantitative scoring frameworks use scholar-evaluation.",
+  "kb": 22.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/02-科学写作与学术交流/research-proposal",
+  "skill": "research-proposal",
+  "desc": ">",
+  "kb": 19.7
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/02-科学写作与学术交流/scientific-writing",
+  "skill": "scientific-writing",
+  "desc": "Core skill for the deep research and writing tool. Write scientific manuscripts in full paragraphs (never bullet points). Use two-stage process with (1) section outlines with key points using research-lookup then (2) convert to flowing prose. IMRAD structure, citations (APA/AMA/Vancouver), figures/tables, reporting guidelines (CONSORT/STROBE/PRISMA), for research papers and journal submissions.",
+  "kb": 33.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/02-科学写作与学术交流/venue-templates",
+  "skill": "venue-templates",
+  "desc": "Access comprehensive LaTeX templates, formatting requirements, and submission guidelines for major scientific publication venues (Nature, Science, PLOS, IEEE, ACM), academic conferences (NeurIPS, ICML, CVPR, CHI), research posters, and grant proposals (NSF, NIH, DOE, DARPA). This skill should be used when preparing manuscripts for journal submission, conference papers, research posters, or grant proposals and need venue-specific formatting requirements and templates.",
+  "kb": 22.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/03-学术演示与可视化/generate-image",
+  "skill": "generate-image",
+  "desc": "Generate or edit images using AI models (FLUX, Nano Banana 2). Use for general-purpose image generation including photos, illustrations, artwork, visual assets, concept art, and any image that is not a technical diagram or schematic. For flowcharts, circuits, pathways, and technical diagrams, use the scientific-schematics skill instead.",
+  "kb": 6.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/03-学术演示与可视化/infographics",
+  "skill": "infographics",
+  "desc": "Create professional infographics using Nano Banana Pro AI with smart iterative refinement. Uses Gemini 3 Pro for quality review. Integrates research-lookup and web search for accurate data. Supports 10 infographic types, 8 industry styles, and colorblind-safe palettes.",
+  "kb": 17.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/03-学术演示与可视化/latex-posters",
+  "skill": "latex-posters",
+  "desc": "Create professional research posters in LaTeX using beamerposter, tikzposter, or baposter. Support for conference presentations, academic posters, and scientific communication. Includes layout design, color schemes, multi-column formats, figure integration, and poster-specific best practices for visual communication.",
+  "kb": 58.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/03-学术演示与可视化/markdown-mermaid-writing",
+  "skill": "markdown-mermaid-writing",
+  "desc": "Comprehensive markdown and Mermaid diagram writing skill. Use when creating any scientific document, report, analysis, or visualization. Establishes text-based diagrams as the default documentation standard with full style guides (markdown + mermaid), 24 diagram type references, and 9 document templates.",
+  "kb": 14.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/03-学术演示与可视化/paper-slide-deck",
+  "skill": "paper-slide-deck",
+  "desc": "Generate professional slide deck images from academic papers and content. Creates comprehensive outlines with style instructions, auto-detects figures from PDFs, then generates individual slide images. Use when user asks to \"create slides\", \"make a presentation\", \"generate deck\", or \"slide deck\" for papers.",
+  "kb": 18.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/03-学术演示与可视化/pptx-posters",
+  "skill": "pptx-posters",
+  "desc": "Create research posters using HTML/CSS that can be exported to PDF or PPTX. Use this skill ONLY when the user explicitly requests PowerPoint/PPTX poster format. For standard research posters, use latex-posters instead. This skill provides modern web-based poster design with responsive layouts and easy visual integration.",
+  "kb": 13.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/03-学术演示与可视化/scientific-schematics",
+  "skill": "scientific-schematics",
+  "desc": "Create publication-quality scientific diagrams using Nano Banana 2 AI with smart iterative refinement. Uses Gemini 3.1 Pro Preview for quality review. Only regenerates if quality is below threshold for your document type. Specialized in neural network architectures, system diagrams, flowcharts, biological pathways, and complex scientific visualizations.",
+  "kb": 23.3
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/03-学术演示与可视化/scientific-slides",
+  "skill": "scientific-slides",
+  "desc": "Build slide decks and presentations for research talks. Use this for making PowerPoint slides, conference presentations, seminar talks, research presentations, thesis defense slides, or any scientific talk. Provides slide structure, design templates, timing guidance, and visual validation. Works with PowerPoint and LaTeX Beamer.",
+  "kb": 46.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/03-学术演示与可视化/scientific-visualization",
+  "skill": "scientific-visualization",
+  "desc": "Meta-skill for publication-ready figures. Use when creating journal submission figures requiring multi-panel layouts, significance annotations, error bars, colorblind-safe palettes, and specific journal formatting (Nature, Science, Cell). Orchestrates matplotlib/seaborn/plotly with publication styles. For quick exploration use seaborn or plotly directly.",
+  "kb": 24.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/04-研究方法与科学思维/consciousness-council",
+  "skill": "consciousness-council",
+  "desc": "Run a multi-perspective Mind Council deliberation on any question, decision, or creative challenge. Use this skill whenever the user wants diverse viewpoints, needs help making a tough decision, asks for a council/panel/board discussion, wants to explore a problem from multiple angles, requests devil's advocate analysis, or says things like \"what would different experts think about this\", \"help me think through this from all sides\", \"council mode\", \"mind council\", or \"deliberate on this\". Also trigger when the user faces a dilemma, trade-off, or complex choice with no obvious answer.",
+  "kb": 8.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/04-研究方法与科学思维/dhdna-profiler",
+  "skill": "dhdna-profiler",
+  "desc": "Extract cognitive patterns and thinking fingerprints from any text. Use this skill when the user wants to analyze how someone thinks, understand cognitive style, profile writing or speech patterns, compare thinking styles between people, asks \"what's my thinking style\", \"analyze how this person reasons\", \"cognitive profile\", \"thinking pattern\", \"DHDNA\", \"digital DNA\", or wants to understand the mind behind any text. Also trigger when the user provides text and wants deeper insight into the author's reasoning patterns, decision-making style, or cognitive signature.",
+  "kb": 9.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/04-研究方法与科学思维/hypothesis-generation",
+  "skill": "hypothesis-generation",
+  "desc": "Structured hypothesis formulation from observations. Use when you have experimental observations or data and need to formulate testable hypotheses with predictions, propose mechanisms, and design experiments to test them. Follows scientific method framework. For open-ended ideation use scientific-brainstorming; for automated LLM-driven hypothesis testing on datasets use hypogenic.",
+  "kb": 13.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/04-研究方法与科学思维/nsfc-proposal",
+  "skill": "nsfc-proposal",
+  "desc": "撰写国家自然科学基金（NSFC）申请书，覆盖青年科学基金（C类）、优秀青年科学基金（B类）、国家杰出青年科学基金（A类）2026年度最新规范。提供分阶段写作工作流：基本信息、摘要、立项依据、研究内容、研究基础、个人简历、伦理与AI辅助声明等模块；内置文献检索策略与质量自查清单。工具中性，适配 Claude Code / Cursor / Codex / OpenClaw / Gemini CLI。触发词：国家自然科学基金、国自然、NSFC、青基、青年基金、优青、杰青、面上项目、natural science foundation of china、nsfc grant、青年科学基金申报",
+  "kb": 9.3
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/04-研究方法与科学思维/nssfc-proposal",
+  "skill": "nssfc-proposal",
+  "desc": "撰写国家社会科学基金（NSSFC）年度项目申请书，依据 2025 年全国哲学社会科学工作办公室官方模板，覆盖重点项目（A）、一般项目（B）、青年项目（C）、西部项目（X）四类。提供分阶段写作工作流：数据表、选题说明（300字）、选题依据、研究内容、创新之处、研究基础、经费概算、活页匿名化等模块；内置社科文献检索策略与质量自查清单。工具中性，适配 Claude Code / Cursor / Codex / OpenClaw / Gemini CLI。触发词：国家社会科学基金、国社科、社科基金、NSSFC、哲学社会科学、重点项目、一般项目、青年项目、西部项目、社科申报、活页",
+  "kb": 10.7
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/04-研究方法与科学思维/research-grants",
+  "skill": "research-grants",
+  "desc": "Write competitive research proposals for NSF, NIH, DOE, DARPA, and Taiwan NSTC. Agency-specific formatting, review criteria, budget preparation, broader impacts, significance statements, innovation narratives, and compliance with submission requirements.",
+  "kb": 36.3
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/04-研究方法与科学思维/scholar-evaluation",
+  "skill": "scholar-evaluation",
+  "desc": "Systematically evaluate scholarly work using the ScholarEval framework, providing structured assessment across research quality dimensions including problem formulation, methodology, analysis, and writing with quantitative scoring and actionable feedback.",
+  "kb": 12.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/04-研究方法与科学思维/scientific-brainstorming",
+  "skill": "scientific-brainstorming",
+  "desc": "Creative research ideation and exploration. Use for open-ended brainstorming sessions, exploring interdisciplinary connections, challenging assumptions, or identifying research gaps. Best for early-stage research planning when you do not have specific observations yet. For formulating testable hypotheses from data use hypothesis-generation.",
+  "kb": 8.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/04-研究方法与科学思维/scientific-critical-thinking",
+  "skill": "scientific-critical-thinking",
+  "desc": "Evaluate scientific claims and evidence quality. Use for assessing experimental design validity, identifying biases and confounders, applying evidence grading frameworks (GRADE, Cochrane Risk of Bias), or teaching critical analysis. Best for understanding evidence quality, identifying flaws. For formal peer review writing use peer-review.",
+  "kb": 23.1
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/04-研究方法与科学思维/what-if-oracle",
+  "skill": "what-if-oracle",
+  "desc": "Run structured What-If scenario analysis with multi-branch possibility exploration. Use this skill when the user asks speculative questions like \"what if...\", \"what would happen if...\", \"what are the possibilities\", \"explore scenarios\", \"scenario analysis\", \"possibility space\", \"what could go wrong\", \"best case / worst case\", \"risk analysis\", \"contingency planning\", \"strategic options\", or any question about uncertain futures. Also trigger when the user faces a fork-in-the-road decision, wants to stress-test an idea, or needs to think through consequences before committing.",
+  "kb": 9.3
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/anndata",
+  "skill": "anndata",
+  "desc": "Data structure for annotated matrices in single-cell analysis. Use when working with .h5ad files or integrating with the scverse ecosystem. This is the data format skill—for analysis workflows use scanpy; for probabilistic models use scvi-tools; for population-scale queries use cellxgene-census.",
+  "kb": 10.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/arboreto",
+  "skill": "arboreto",
+  "desc": "Infer gene regulatory networks (GRNs) from gene expression data using scalable algorithms (GRNBoost2, GENIE3). Use when analyzing transcriptomics data (bulk RNA-seq, single-cell RNA-seq) to identify transcription factor-target gene relationships and regulatory interactions. Supports distributed computation for large-scale datasets.",
+  "kb": 6.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/biopython",
+  "skill": "biopython",
+  "desc": "Comprehensive molecular biology toolkit. Use for sequence manipulation, file parsing (FASTA/GenBank/PDB), phylogenetics, and programmatic NCBI/PubMed access (Bio.Entrez). Best for batch processing, custom bioinformatics pipelines, BLAST automation. For quick lookups use gget; for multi-service integration use bioservices.",
+  "kb": 13.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/bioservices",
+  "skill": "bioservices",
+  "desc": "Unified Python interface to 40+ bioinformatics services. Use when querying multiple databases (UniProt, KEGG, ChEMBL, Reactome) in a single workflow with consistent API. Best for cross-database analysis, ID mapping across services. For quick single-database lookups use gget; for sequence/file manipulation use biopython.",
+  "kb": 9.7
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/cellxgene-census",
+  "skill": "cellxgene-census",
+  "desc": "Query the CELLxGENE Census (61M+ cells) programmatically. Use when you need expression data across tissues, diseases, or cell types from the largest curated single-cell atlas. Best for population-scale queries, reference atlas comparisons. For analyzing your own data use scanpy or scvi-tools.",
+  "kb": 15.1
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/deeptools",
+  "skill": "deeptools",
+  "desc": "NGS analysis toolkit. BAM to bigWig conversion, QC (correlation, PCA, fingerprints), heatmaps/profiles (TSS, peaks), for ChIP-seq, RNA-seq, ATAC-seq visualization.",
+  "kb": 17.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/etetoolkit",
+  "skill": "etetoolkit",
+  "desc": "Phylogenetic tree toolkit (ETE). Tree manipulation (Newick/NHX), evolutionary event detection, orthology/paralogy, NCBI taxonomy, visualization (PDF/SVG), for phylogenomics.",
+  "kb": 17.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/flowio",
+  "skill": "flowio",
+  "desc": "Parse FCS (Flow Cytometry Standard) files v2.0-3.1. Extract events as NumPy arrays, read metadata/channels, convert to CSV/DataFrame, for flow cytometry data preprocessing.",
+  "kb": 16.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/geniml",
+  "skill": "geniml",
+  "desc": "This skill should be used when working with genomic interval data (BED files) for machine learning tasks. Use for training region embeddings (Region2Vec, BEDspace), single-cell ATAC-seq analysis (scEmbed), building consensus peaks (universes), or any ML-based analysis of genomic regions. Applies to BED file collections, scATAC-seq data, chromatin accessibility datasets, and region-based genomic feature learning.",
+  "kb": 9.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/gget",
+  "skill": "gget",
+  "desc": "Fast CLI/Python queries to 20+ bioinformatics databases. Use for quick lookups: gene info, BLAST searches, AlphaFold structures, enrichment analysis. Best for interactive exploration, simple queries. For batch processing or advanced BLAST use biopython; for multi-database Python workflows use bioservices.",
+  "kb": 24.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/gtars",
+  "skill": "gtars",
+  "desc": "High-performance toolkit for genomic interval analysis in Rust with Python bindings. Use when working with genomic regions, BED files, coverage tracks, overlap detection, tokenization for ML models, or fragment analysis in computational genomics and machine learning applications.",
+  "kb": 7.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/lamindb",
+  "skill": "lamindb",
+  "desc": "This skill should be used when working with LaminDB, an open-source data framework for biology that makes data queryable, traceable, reproducible, and FAIR. Use when managing biological datasets (scRNA-seq, spatial, flow cytometry, etc.), tracking computational workflows, curating and validating data with biological ontologies, building data lakehouses, or ensuring data lineage and reproducibility in biological research. Covers data management, annotation, ontologies (genes, cell types, diseases, tissues), schema validation, integrations with workflow managers (Nextflow, Snakemake) and MLOps platforms (W&B, MLflow), and deployment strategies.",
+  "kb": 14.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/phylogenetics",
+  "skill": "phylogenetics",
+  "desc": "Build and analyze phylogenetic trees using MAFFT (multiple alignment), IQ-TREE 2 (maximum likelihood), and FastTree (fast NJ/ML). Visualize with ETE3 or FigTree. For evolutionary analysis, microbial genomics, viral phylodynamics, protein family analysis, and molecular clock studies.",
+  "kb": 13.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/pydeseq2",
+  "skill": "pydeseq2",
+  "desc": "Differential gene expression analysis (Python DESeq2). Identify DE genes from bulk RNA-seq counts, Wald tests, FDR correction, volcano/MA plots, for RNA-seq analysis.",
+  "kb": 15.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/pysam",
+  "skill": "pysam",
+  "desc": "Genomic file toolkit. Read/write SAM/BAM/CRAM alignments, VCF/BCF variants, FASTA/FASTQ sequences, extract regions, calculate coverage, for NGS data processing pipelines.",
+  "kb": 9.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/scanpy",
+  "skill": "scanpy",
+  "desc": "Standard single-cell RNA-seq analysis pipeline. Use for QC, normalization, dimensionality reduction (PCA/UMAP/t-SNE), clustering, differential expression, and visualization. Best for exploratory scRNA-seq analysis with established workflows. For deep learning models use scvi-tools; for data format questions use anndata.",
+  "kb": 11.1
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/scikit-bio",
+  "skill": "scikit-bio",
+  "desc": "Biological data toolkit. Sequence analysis, alignments, phylogenetic trees, diversity metrics (alpha/beta, UniFrac), ordination (PCoA), PERMANOVA, FASTA/Newick I/O, for microbiome analysis.",
+  "kb": 14.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/scvelo",
+  "skill": "scvelo",
+  "desc": "RNA velocity analysis with scVelo. Estimate cell state transitions from unspliced/spliced mRNA dynamics, infer trajectory directions, compute latent time, and identify driver genes in single-cell RNA-seq data. Complements Scanpy/scVI-tools for trajectory inference.",
+  "kb": 10.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/scvi-tools",
+  "skill": "scvi-tools",
+  "desc": "Deep generative models for single-cell omics. Use when you need probabilistic batch correction (scVI), transfer learning, differential expression with uncertainty, or multi-modal integration (TOTALVI, MultiVI). Best for advanced modeling, batch effects, multimodal data. For standard analysis pipelines use scanpy.",
+  "kb": 7.1
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/tiledbvcf",
+  "skill": "tiledbvcf",
+  "desc": "Efficient storage and retrieval of genomic variant data using TileDB. Scalable VCF/BCF ingestion, incremental sample addition, compressed storage, parallel queries, and export capabilities for population genomics.",
+  "kb": 15.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/05-生物信息与基因组学/zarr-python",
+  "skill": "zarr-python",
+  "desc": "Chunked N-D arrays for cloud storage. Compressed arrays, parallel I/O, S3/GCS integration, NumPy/Dask/Xarray compatible, for large-scale scientific computing pipelines.",
+  "kb": 19.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/06-化学信息与药物发现/datamol",
+  "skill": "datamol",
+  "desc": "Pythonic wrapper around RDKit with simplified interface and sensible defaults. Preferred for standard drug discovery including SMILES parsing, standardization, descriptors, fingerprints, clustering, 3D conformers, parallel processing. Returns native rdkit.Chem.Mol objects. For advanced control or custom parameters, use rdkit directly.",
+  "kb": 18.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/06-化学信息与药物发现/deepchem",
+  "skill": "deepchem",
+  "desc": "Molecular ML with diverse featurizers and pre-built datasets. Use for property prediction (ADMET, toxicity) with traditional ML or GNNs when you want extensive featurization options and MoleculeNet benchmarks. Best for quick experiments with pre-trained models, diverse molecular representations. For graph-first PyTorch workflows use torchdrug; for benchmark datasets use pytdc.",
+  "kb": 17.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/06-化学信息与药物发现/diffdock",
+  "skill": "diffdock",
+  "desc": "Diffusion-based molecular docking. Predict protein-ligand binding poses from PDB/SMILES, confidence scores, virtual screening, for structure-based drug design. Not for affinity prediction.",
+  "kb": 15.1
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/06-化学信息与药物发现/matchms",
+  "skill": "matchms",
+  "desc": "Spectral similarity and compound identification for metabolomics. Use for comparing mass spectra, computing similarity scores (cosine, modified cosine), and identifying unknown compounds from spectral libraries. Best for metabolite identification, spectral matching, library searching. For full LC-MS/MS proteomics pipelines use pyopenms.",
+  "kb": 6.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/06-化学信息与药物发现/medchem",
+  "skill": "medchem",
+  "desc": "Medicinal chemistry filters. Apply drug-likeness rules (Lipinski, Veber), PAINS filters, structural alerts, complexity metrics, for compound prioritization and library filtering.",
+  "kb": 9.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/06-化学信息与药物发现/molecular-dynamics",
+  "skill": "molecular-dynamics",
+  "desc": "Run and analyze molecular dynamics simulations with OpenMM and MDAnalysis. Set up protein/small molecule systems, define force fields, run energy minimization and production MD, analyze trajectories (RMSD, RMSF, contact maps, free energy surfaces). For structural biology, drug binding, and biophysics.",
+  "kb": 14.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/06-化学信息与药物发现/molfeat",
+  "skill": "molfeat",
+  "desc": "Molecular featurization for ML (100+ featurizers). ECFP, MACCS, descriptors, pretrained models (ChemBERTa), convert SMILES to features, for QSAR and molecular ML.",
+  "kb": 14.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/06-化学信息与药物发现/pyopenms",
+  "skill": "pyopenms",
+  "desc": "Complete mass spectrometry analysis platform. Use for proteomics workflows feature detection, peptide identification, protein quantification, and complex LC-MS/MS pipelines. Supports extensive file formats and algorithms. Best for proteomics, comprehensive MS data processing. For simple spectral comparison and metabolite ID use matchms.",
+  "kb": 5.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/06-化学信息与药物发现/pytdc",
+  "skill": "pytdc",
+  "desc": "Therapeutics Data Commons. AI-ready drug discovery datasets (ADME, toxicity, DTI), benchmarks, scaffold splits, molecular oracles, for therapeutic ML and pharmacological prediction.",
+  "kb": 12.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/06-化学信息与药物发现/rdkit",
+  "skill": "rdkit",
+  "desc": "Cheminformatics toolkit for fine-grained molecular control. SMILES/SDF parsing, descriptors (MW, LogP, TPSA), fingerprints, substructure search, 2D/3D generation, similarity, reactions. For standard workflows with simpler interface, use datamol (wrapper around RDKit). Use rdkit for advanced control, custom sanitization, specialized algorithms.",
+  "kb": 19.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/06-化学信息与药物发现/rowan",
+  "skill": "rowan",
+  "desc": "Cloud-based quantum chemistry platform with Python API. Preferred for computational chemistry workflows including pKa prediction, geometry optimization, conformer searching, molecular property calculations, protein-ligand docking (AutoDock Vina), and AI protein cofolding (Chai-1, Boltz-1/2). Use when tasks involve quantum chemistry calculations, molecular property prediction, DFT or semiempirical methods, neural network potentials (AIMNet2), protein-ligand binding predictions, or automated computational chemistry pipelines. Provides cloud compute resources with no local setup required.",
+  "kb": 12.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/06-化学信息与药物发现/torchdrug",
+  "skill": "torchdrug",
+  "desc": "PyTorch-native graph neural networks for molecules and proteins. Use when building custom GNN architectures for drug discovery, protein modeling, or knowledge graph reasoning. Best for custom model development, protein property prediction, retrosynthesis. For pre-trained models and diverse featurizers use deepchem; for benchmark datasets use pytdc.",
+  "kb": 13.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/cbioportal-database",
+  "skill": "cbioportal-database",
+  "desc": "Query cBioPortal for cancer genomics data including somatic mutations, copy number alterations, gene expression, and survival data across hundreds of cancer studies. Essential for cancer target validation, oncogene/tumor suppressor analysis, and patient-level genomic profiling.",
+  "kb": 12.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/clinical-decision-support",
+  "skill": "clinical-decision-support",
+  "desc": "Generate professional clinical decision support (CDS) documents for pharmaceutical and clinical research settings, including patient cohort analyses (biomarker-stratified with outcomes) and treatment recommendation reports (evidence-based guidelines with decision algorithms). Supports GRADE evidence grading, statistical analysis (hazard ratios, survival curves, waterfall plots), biomarker integration, and regulatory compliance. Outputs publication-ready LaTeX/PDF format optimized for drug development, clinical research, and evidence synthesis.",
+  "kb": 25.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/clinical-reports",
+  "skill": "clinical-reports",
+  "desc": "Write comprehensive clinical reports including case reports (CARE guidelines), diagnostic reports (radiology/pathology/lab), clinical trial reports (ICH-E3, SAE, CSR), and patient documentation (SOAP, H&P, discharge summaries). Full support with templates, regulatory compliance (HIPAA, FDA, ICH-GCP), and validation tools.",
+  "kb": 38.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/clinicaltrials-database",
+  "skill": "clinicaltrials-database",
+  "desc": "Query ClinicalTrials.gov via API v2. Search trials by condition, drug, location, status, or phase. Retrieve trial details by NCT ID, export data, for clinical research and patient matching.",
+  "kb": 14.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/clinpgx-database",
+  "skill": "clinpgx-database",
+  "desc": "Access ClinPGx pharmacogenomics data (successor to PharmGKB). Query gene-drug interactions, CPIC guidelines, allele functions, for precision medicine and genotype-guided dosing decisions.",
+  "kb": 20.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/clinvar-database",
+  "skill": "clinvar-database",
+  "desc": "Query NCBI ClinVar for variant clinical significance. Search by gene/position, interpret pathogenicity classifications, access via E-utilities API or FTP, annotate VCFs, for genomic medicine.",
+  "kb": 13.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/cosmic-database",
+  "skill": "cosmic-database",
+  "desc": "Access COSMIC cancer mutation database. Query somatic mutations, Cancer Gene Census, mutational signatures, gene fusions, for cancer research and precision oncology. Requires authentication.",
+  "kb": 9.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/depmap",
+  "skill": "depmap",
+  "desc": "Query the Cancer Dependency Map (DepMap) for cancer cell line gene dependency scores (CRISPR Chronos), drug sensitivity data, and gene effect profiles. Use for identifying cancer-specific vulnerabilities, synthetic lethal interactions, and validating oncology drug targets.",
+  "kb": 11.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/fda-database",
+  "skill": "fda-database",
+  "desc": "Query openFDA API for drugs, devices, adverse events, recalls, regulatory submissions (510k, PMA), substance identification (UNII), for FDA regulatory data analysis and safety research.",
+  "kb": 14.1
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/histolab",
+  "skill": "histolab",
+  "desc": "Lightweight WSI tile extraction and preprocessing. Use for basic slide processing tissue detection, tile extraction, stain normalization for H&E images. Best for simple pipelines, dataset preparation, quick tile-based analysis. For advanced spatial proteomics, multiplexed imaging, or deep learning pipelines use pathml.",
+  "kb": 19.7
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/imaging-data-commons",
+  "skill": "imaging-data-commons",
+  "desc": "Query and download public cancer imaging data from NCI Imaging Data Commons using idc-index. Use for accessing large-scale radiology (CT, MR, PET) and pathology datasets for AI training or research. No authentication required. Query by metadata, visualize in browser, check licenses.",
+  "kb": 33.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/monarch-database",
+  "skill": "monarch-database",
+  "desc": "Query the Monarch Initiative knowledge graph for disease-gene-phenotype associations across species. Integrates OMIM, ORPHANET, HPO, ClinVar, and model organism databases. Use for rare disease gene discovery, phenotype-to-gene mapping, cross-species disease modeling, and HPO term lookup.",
+  "kb": 12.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/neurokit2",
+  "skill": "neurokit2",
+  "desc": "Comprehensive biosignal processing toolkit for analyzing physiological data including ECG, EEG, EDA, RSP, PPG, EMG, and EOG signals. Use this skill when processing cardiovascular signals, brain activity, electrodermal responses, respiratory patterns, muscle activity, or eye movements. Applicable for heart rate variability analysis, event-related potentials, complexity measures, autonomic nervous system assessment, psychophysiology research, and multi-modal physiological signal integration.",
+  "kb": 11.7
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/neuropixels-analysis",
+  "skill": "neuropixels-analysis",
+  "desc": "Neuropixels neural recording analysis. Load SpikeGLX/OpenEphys data, preprocess, motion correction, Kilosort4 spike sorting, quality metrics, Allen/IBL curation, AI-assisted visual analysis, for Neuropixels 1.0/2.0 extracellular electrophysiology. Use when working with neural recordings, spike sorting, extracellular electrophysiology, or when the user mentions Neuropixels, SpikeGLX, Open Ephys, Kilosort, quality metrics, or unit curation.",
+  "kb": 11.3
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/pathml",
+  "skill": "pathml",
+  "desc": "Full-featured computational pathology toolkit. Use for advanced WSI analysis including multiplexed immunofluorescence (CODEX, Vectra), nucleus segmentation, tissue graph construction, and ML model training on pathology data. Supports 160+ slide formats. For simple tile extraction from H&E slides, histolab may be simpler.",
+  "kb": 7.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/pydicom",
+  "skill": "pydicom",
+  "desc": "Python library for working with DICOM (Digital Imaging and Communications in Medicine) files. Use this skill when reading, writing, or modifying medical imaging data in DICOM format, extracting pixel data from medical images (CT, MRI, X-ray, ultrasound), anonymizing DICOM files, working with DICOM metadata and tags, converting DICOM images to other formats, handling compressed DICOM data, or processing medical imaging datasets. Applies to tasks involving medical image analysis, PACS systems, radiology workflows, and healthcare imaging applications.",
+  "kb": 12.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/pyhealth",
+  "skill": "pyhealth",
+  "desc": "Comprehensive healthcare AI toolkit for developing, testing, and deploying machine learning models with clinical data. This skill should be used when working with electronic health records (EHR), clinical prediction tasks (mortality, readmission, drug recommendation), medical coding systems (ICD, NDC, ATC), physiological signals (EEG, ECG), healthcare datasets (MIMIC-III/IV, eICU, OMOP), or implementing deep learning models for healthcare applications (RETAIN, SafeDrug, Transformer, GNN).",
+  "kb": 17.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/07-临床医学与精准医疗/treatment-plans",
+  "skill": "treatment-plans",
+  "desc": "Generate concise (3-4 page), focused medical treatment plans in LaTeX/PDF format for all clinical specialties. Supports general medical treatment, rehabilitation therapy, mental health care, chronic disease management, perioperative care, and pain management. Includes SMART goal frameworks, evidence-based interventions with minimal text citations, regulatory compliance (HIPAA), and professional formatting. Prioritizes brevity and clinical actionability.",
+  "kb": 51.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/08-蛋白质工程与结构生物学/adaptyv",
+  "skill": "adaptyv",
+  "desc": "Cloud laboratory platform for automated protein testing and validation. Use when designing proteins and needing experimental validation including binding assays, expression testing, thermostability measurements, enzyme activity assays, or protein sequence optimization. Also use for submitting experiments via API, tracking experiment status, downloading results, optimizing protein sequences for better expression using computational tools (NetSolP, SoluProt, SolubleMPNN, ESM), or managing protein design workflows with wet-lab validation.",
+  "kb": 3.7
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/08-蛋白质工程与结构生物学/alphafold-database",
+  "skill": "alphafold-database",
+  "desc": "Access AlphaFold 200M+ AI-predicted protein structures. Retrieve structures by UniProt ID, download PDB/mmCIF files, analyze confidence metrics (pLDDT, PAE), for drug discovery and structural biology.",
+  "kb": 16.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/08-蛋白质工程与结构生物学/esm",
+  "skill": "esm",
+  "desc": "Comprehensive toolkit for protein language models including ESM3 (generative multimodal protein design across sequence, structure, and function) and ESM C (efficient protein embeddings and representations). Use this skill when working with protein sequences, structures, or function prediction; designing novel proteins; generating protein embeddings; performing inverse folding; or conducting protein engineering tasks. Supports both local model usage and cloud-based Forge API for scalable inference.",
+  "kb": 10.3
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/08-蛋白质工程与结构生物学/glycoengineering",
+  "skill": "glycoengineering",
+  "desc": "Analyze and engineer protein glycosylation. Scan sequences for N-glycosylation sequons (N-X-S/T), predict O-glycosylation hotspots, and access curated glycoengineering tools (NetOGlyc, GlycoShield, GlycoWorkbench). For glycoprotein engineering, therapeutic antibody optimization, and vaccine design.",
+  "kb": 12.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/08-蛋白质工程与结构生物学/interpro-database",
+  "skill": "interpro-database",
+  "desc": "Query InterPro for protein family, domain, and functional site annotations. Integrates Pfam, PANTHER, PRINTS, SMART, SUPERFAMILY, and 11 other member databases. Use for protein function prediction, domain architecture analysis, evolutionary classification, and GO term mapping.",
+  "kb": 10.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/08-蛋白质工程与结构生物学/pdb-database",
+  "skill": "pdb-database",
+  "desc": "Access RCSB PDB for 3D protein/nucleic acid structures. Search by text/sequence/structure, download coordinates (PDB/mmCIF), retrieve metadata, for structural biology and drug discovery.",
+  "kb": 9.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/08-蛋白质工程与结构生物学/uniprot-database",
+  "skill": "uniprot-database",
+  "desc": "Direct REST API access to UniProt. Protein searches, FASTA retrieval, ID mapping, Swiss-Prot/TrEMBL. For Python workflows with multiple databases, prefer bioservices (unified interface to 40+ services). Use this for direct HTTP/REST work or UniProt-specific control.",
+  "kb": 6.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/09-机器学习与人工智能/aeon",
+  "skill": "aeon",
+  "desc": "This skill should be used for time series machine learning tasks including classification, regression, clustering, forecasting, anomaly detection, segmentation, and similarity search. Use when working with temporal data, sequential patterns, or time-indexed observations requiring specialized algorithms beyond standard ML approaches. Particularly suited for univariate and multivariate time series analysis with scikit-learn compatible APIs.",
+  "kb": 10.3
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/09-机器学习与人工智能/hypogenic",
+  "skill": "hypogenic",
+  "desc": "Automated LLM-driven hypothesis generation and testing on tabular datasets. Use when you want to systematically explore hypotheses about patterns in empirical data (e.g., deception detection, content analysis). Combines literature insights with data-driven hypothesis testing. For manual hypothesis formulation use hypothesis-generation; for creative ideation use scientific-brainstorming.",
+  "kb": 21.1
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/09-机器学习与人工智能/pufferlib",
+  "skill": "pufferlib",
+  "desc": "High-performance reinforcement learning framework optimized for speed and scale. Use when you need fast parallel training, vectorized environments, multi-agent systems, or integration with game environments (Atari, Procgen, NetHack). Achieves 2-10x speedups over standard implementations. For quick prototyping or standard algorithm implementations with extensive documentation, use stable-baselines3 instead.",
+  "kb": 13.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/09-机器学习与人工智能/pymc",
+  "skill": "pymc",
+  "desc": "Bayesian modeling with PyMC. Build hierarchical models, MCMC (NUTS), variational inference, LOO/WAIC comparison, posterior checks, for probabilistic programming and inference.",
+  "kb": 15.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/09-机器学习与人工智能/pymoo",
+  "skill": "pymoo",
+  "desc": "Multi-objective optimization framework. NSGA-II, NSGA-III, MOEA/D, Pareto fronts, constraint handling, benchmarks (ZDT, DTLZ), for engineering design and optimization problems.",
+  "kb": 16.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/09-机器学习与人工智能/pytorch-lightning",
+  "skill": "pytorch-lightning",
+  "desc": "Deep learning framework (PyTorch Lightning). Organize PyTorch code into LightningModules, configure Trainers for multi-GPU/TPU, implement data pipelines, callbacks, logging (W&B, TensorBoard), distributed training (DDP, FSDP, DeepSpeed), for scalable neural network training.",
+  "kb": 6.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/09-机器学习与人工智能/scikit-learn",
+  "skill": "scikit-learn",
+  "desc": "Machine learning in Python with scikit-learn. Use when working with supervised learning (classification, regression), unsupervised learning (clustering, dimensionality reduction), model evaluation, hyperparameter tuning, preprocessing, or building ML pipelines. Provides comprehensive reference documentation for algorithms, preprocessing techniques, pipelines, and best practices.",
+  "kb": 15.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/09-机器学习与人工智能/scikit-survival",
+  "skill": "scikit-survival",
+  "desc": "Comprehensive toolkit for survival analysis and time-to-event modeling in Python using scikit-survival. Use this skill when working with censored survival data, performing time-to-event analysis, fitting Cox models, Random Survival Forests, Gradient Boosting models, or Survival SVMs, evaluating survival predictions with concordance index or Brier score, handling competing risks, or implementing any survival analysis workflow with the scikit-survival library.",
+  "kb": 14.7
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/09-机器学习与人工智能/shap",
+  "skill": "shap",
+  "desc": "Model interpretability and explainability using SHAP (SHapley Additive exPlanations). Use this skill when explaining machine learning model predictions, computing feature importance, generating SHAP plots (waterfall, beeswarm, bar, scatter, force, heatmap), debugging models, analyzing model bias or fairness, comparing models, or implementing explainable AI. Works with tree-based models (XGBoost, LightGBM, Random Forest), deep learning (TensorFlow, PyTorch), linear models, and any black-box model.",
+  "kb": 18.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/09-机器学习与人工智能/stable-baselines3",
+  "skill": "stable-baselines3",
+  "desc": "Production-ready reinforcement learning algorithms (PPO, SAC, DQN, TD3, DDPG, A2C) with scikit-learn-like API. Use for standard RL experiments, quick prototyping, and well-documented algorithm implementations. Best for single-agent RL with Gymnasium environments. For high-performance parallel training, multi-agent systems, or custom vectorized environments, use pufferlib instead.",
+  "kb": 9.3
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/09-机器学习与人工智能/timesfm-forecasting",
+  "skill": "timesfm-forecasting",
+  "desc": "Zero-shot time series forecasting with Google's TimesFM foundation model. Use for any univariate time series (sales, sensors, energy, vitals, weather) without training a custom model. Supports CSV/DataFrame/array inputs with point forecasts and prediction intervals. Includes a preflight system checker script to verify RAM/GPU before first use.",
+  "kb": 29.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/09-机器学习与人工智能/torch-geometric",
+  "skill": "torch-geometric",
+  "desc": "Graph Neural Networks (PyG). Node/graph classification, link prediction, GCN, GAT, GraphSAGE, heterogeneous graphs, molecular property prediction, for geometric deep learning.",
+  "kb": 19.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/09-机器学习与人工智能/transformers",
+  "skill": "transformers",
+  "desc": "This skill should be used when working with pre-trained transformer models for natural language processing, computer vision, audio, or multimodal tasks. Use for text generation, classification, question answering, translation, summarization, image classification, object detection, speech recognition, and fine-tuning models on custom datasets.",
+  "kb": 5.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/09-机器学习与人工智能/umap-learn",
+  "skill": "umap-learn",
+  "desc": "UMAP dimensionality reduction. Fast nonlinear manifold learning for 2D/3D visualization, clustering preprocessing (HDBSCAN), supervised/parametric UMAP, for high-dimensional data.",
+  "kb": 15.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/10-材料科学与物理计算/astropy",
+  "skill": "astropy",
+  "desc": "Comprehensive Python library for astronomy and astrophysics. This skill should be used when working with astronomical data including celestial coordinates, physical units, FITS files, cosmological calculations, time systems, tables, world coordinate systems (WCS), and astronomical data analysis. Use when tasks involve coordinate transformations, unit conversions, FITS file manipulation, cosmological distance calculations, time scale conversions, or astronomical data processing.",
+  "kb": 11.3
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/10-材料科学与物理计算/cirq",
+  "skill": "cirq",
+  "desc": "Google quantum computing framework. Use when targeting Google Quantum AI hardware, designing noise-aware circuits, or running quantum characterization experiments. Best for Google hardware, noise modeling, and low-level circuit design. For IBM hardware use qiskit; for quantum ML with autodiff use pennylane; for physics simulations use qutip.",
+  "kb": 10.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/10-材料科学与物理计算/cobrapy",
+  "skill": "cobrapy",
+  "desc": "Constraint-based metabolic modeling (COBRA). FBA, FVA, gene knockouts, flux sampling, SBML models, for systems biology and metabolic engineering analysis.",
+  "kb": 12.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/10-材料科学与物理计算/fluidsim",
+  "skill": "fluidsim",
+  "desc": "Framework for computational fluid dynamics simulations using Python. Use when running fluid dynamics simulations including Navier-Stokes equations (2D/3D), shallow water equations, stratified flows, or when analyzing turbulence, vortex dynamics, or geophysical flows. Provides pseudospectral methods with FFT, HPC support, and comprehensive output analysis.",
+  "kb": 9.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/10-材料科学与物理计算/matlab",
+  "skill": "matlab",
+  "desc": "MATLAB and GNU Octave numerical computing for matrix operations, data analysis, visualization, and scientific computing. Use when writing MATLAB/Octave scripts for linear algebra, signal processing, image processing, differential equations, optimization, statistics, or creating scientific visualizations. Also use when the user needs help with MATLAB syntax, functions, or wants to convert between MATLAB and Python code. Scripts can be executed with MATLAB or the open-source GNU Octave interpreter.",
+  "kb": 9.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/10-材料科学与物理计算/pennylane",
+  "skill": "pennylane",
+  "desc": "Hardware-agnostic quantum ML framework with automatic differentiation. Use when training quantum circuits via gradients, building hybrid quantum-classical models, or needing device portability across IBM/Google/Rigetti/IonQ. Best for variational algorithms (VQE, QAOA), quantum neural networks, and integration with PyTorch/JAX/TensorFlow. For hardware-specific optimizations use qiskit (IBM) or cirq (Google); for open quantum systems use qutip.",
+  "kb": 7.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/10-材料科学与物理计算/pymatgen",
+  "skill": "pymatgen",
+  "desc": "Materials science toolkit. Crystal structures (CIF, POSCAR), phase diagrams, band structure, DOS, Materials Project integration, format conversion, for computational materials science.",
+  "kb": 19.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/10-材料科学与物理计算/qiskit",
+  "skill": "qiskit",
+  "desc": "IBM quantum computing framework. Use when targeting IBM Quantum hardware, working with Qiskit Runtime for production workloads, or needing IBM optimization tools. Best for IBM hardware execution, quantum error mitigation, and enterprise quantum computing. For Google hardware use cirq; for gradient-based quantum ML use pennylane; for open quantum system simulations use qutip.",
+  "kb": 8.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/10-材料科学与物理计算/qutip",
+  "skill": "qutip",
+  "desc": "Quantum physics simulation library for open quantum systems. Use when studying master equations, Lindblad dynamics, decoherence, quantum optics, or cavity QED. Best for physics research, open system dynamics, and educational simulations. NOT for circuit-based quantum computing—use qiskit, cirq, or pennylane for quantum algorithms and hardware execution.",
+  "kb": 8.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/10-材料科学与物理计算/simpy",
+  "skill": "simpy",
+  "desc": "Process-based discrete-event simulation framework in Python. Use this skill when building simulations of systems with processes, queues, resources, and time-based events such as manufacturing systems, service operations, network traffic, logistics, or any system where entities interact with shared resources over time.",
+  "kb": 11.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/11-数据分析与统计建模/dask",
+  "skill": "dask",
+  "desc": "Distributed computing for larger-than-RAM pandas/NumPy workflows. Use when you need to scale existing pandas/NumPy code beyond memory or across clusters. Best for parallel file processing, distributed ML, integration with existing pandas code. For out-of-core analytics on single machine use vaex; for in-memory speed use polars.",
+  "kb": 14.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/11-数据分析与统计建模/exploratory-data-analysis",
+  "skill": "exploratory-data-analysis",
+  "desc": "Perform comprehensive exploratory data analysis on scientific data files across 200+ file formats. This skill should be used when analyzing any scientific data file to understand its structure, content, quality, and characteristics. Automatically detects file type and generates detailed markdown reports with format-specific analysis, quality metrics, and downstream analysis recommendations. Covers chemistry, bioinformatics, microscopy, spectroscopy, proteomics, metabolomics, and general scientific data formats.",
+  "kb": 14.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/11-数据分析与统计建模/matplotlib",
+  "skill": "matplotlib",
+  "desc": "Low-level plotting library for full customization. Use when you need fine-grained control over every plot element, creating novel plot types, or integrating with specific scientific workflows. Export to PNG/PDF/SVG for publication. For quick statistical plots use seaborn; for interactive plots use plotly; for publication-ready multi-panel figures with journal styling, use scientific-visualization.",
+  "kb": 11.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/11-数据分析与统计建模/networkx",
+  "skill": "networkx",
+  "desc": "Comprehensive toolkit for creating, analyzing, and visualizing complex networks and graphs in Python. Use when working with network/graph data structures, analyzing relationships between entities, computing graph algorithms (shortest paths, centrality, clustering), detecting communities, generating synthetic networks, or visualizing network topologies. Applicable to social networks, biological networks, transportation systems, citation networks, and any domain involving pairwise relationships.",
+  "kb": 12.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/11-数据分析与统计建模/plotly",
+  "skill": "plotly",
+  "desc": "Interactive visualization library. Use when you need hover info, zoom, pan, or web-embeddable charts. Best for dashboards, exploratory analysis, and presentations. For static publication figures use matplotlib or scientific-visualization.",
+  "kb": 7.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/11-数据分析与统计建模/polars",
+  "skill": "polars",
+  "desc": "Fast in-memory DataFrame library for datasets that fit in RAM. Use when pandas is too slow but data still fits in memory. Lazy evaluation, parallel execution, Apache Arrow backend. Best for 1-100GB datasets, ETL pipelines, faster pandas replacement. For larger-than-RAM data use dask or vaex.",
+  "kb": 9.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/11-数据分析与统计建模/seaborn",
+  "skill": "seaborn",
+  "desc": "Statistical visualization with pandas integration. Use for quick exploration of distributions, relationships, and categorical comparisons with attractive defaults. Best for box plots, violin plots, pair plots, heatmaps. Built on matplotlib. For interactive plots use plotly; for publication styling use scientific-visualization.",
+  "kb": 19.1
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/11-数据分析与统计建模/statistical-analysis",
+  "skill": "statistical-analysis",
+  "desc": "Guided statistical analysis with test selection and reporting. Use when you need help choosing appropriate tests for your data, assumption checking, power analysis, and APA-formatted results. Best for academic research reporting, test selection guidance. For implementing specific models programmatically use statsmodels.",
+  "kb": 19.3
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/11-数据分析与统计建模/statsmodels",
+  "skill": "statsmodels",
+  "desc": "Statistical models library for Python. Use when you need specific model classes (OLS, GLM, mixed models, ARIMA) with detailed diagnostics, residuals, and inference. Best for econometrics, time series, rigorous inference with coefficient tables. For guided statistical test selection with APA reporting use statistical-analysis.",
+  "kb": 19.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/11-数据分析与统计建模/sympy",
+  "skill": "sympy",
+  "desc": "Use this skill when working with symbolic mathematics in Python. This skill should be used for symbolic computation tasks including solving equations algebraically, performing calculus operations (derivatives, integrals, limits), manipulating algebraic expressions, working with matrices symbolically, physics calculations, number theory problems, geometry computations, and generating executable code from mathematical expressions. Apply this skill when the user needs exact symbolic results rather than numerical approximations, or when working with mathematical formulas that contain variables and parameters.",
+  "kb": 13.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/11-数据分析与统计建模/vaex",
+  "skill": "vaex",
+  "desc": "Use this skill for processing and analyzing large tabular datasets (billions of rows) that exceed available RAM. Vaex excels at out-of-core DataFrame operations, lazy evaluation, fast aggregations, efficient visualization of big data, and machine learning on large datasets. Apply when users need to work with large CSV/HDF5/Arrow/Parquet files, perform fast statistics on massive datasets, create visualizations of big data, or build ML pipelines that do not fit in memory.",
+  "kb": 6.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/bindingdb-database",
+  "skill": "bindingdb-database",
+  "desc": "Query BindingDB for measured drug-target binding affinities (Ki, Kd, IC50, EC50). Search by target (UniProt ID), compound (SMILES/name), or pathogen. Essential for drug discovery, lead optimization, polypharmacology analysis, and structure-activity relationship (SAR) studies.",
+  "kb": 11.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/brenda-database",
+  "skill": "brenda-database",
+  "desc": "Access BRENDA enzyme database via SOAP API. Retrieve kinetic parameters (Km, kcat), reaction equations, organism data, and substrate-specific enzyme information for biochemical research and metabolic pathway analysis.",
+  "kb": 21.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/chembl-database",
+  "skill": "chembl-database",
+  "desc": "Query ChEMBL bioactive molecules and drug discovery data. Search compounds by structure/properties, retrieve bioactivity data (IC50, Ki), find inhibitors, perform SAR studies, for medicinal chemistry.",
+  "kb": 10.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/datacommons-client",
+  "skill": "datacommons-client",
+  "desc": "Work with Data Commons, a platform providing programmatic access to public statistical data from global sources. Use this skill when working with demographic data, economic indicators, health statistics, environmental data, or any public datasets available through Data Commons. Applicable for querying population statistics, GDP figures, unemployment rates, disease prevalence, geographic entity resolution, and exploring relationships between statistical entities.",
+  "kb": 7.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/drugbank-database",
+  "skill": "drugbank-database",
+  "desc": "Access and analyze comprehensive drug information from the DrugBank database including drug properties, interactions, targets, pathways, chemical structures, and pharmacology data. This skill should be used when working with pharmaceutical data, drug discovery research, pharmacology studies, drug-drug interaction analysis, target identification, chemical similarity searches, ADMET predictions, or any task requiring detailed drug and drug target information from DrugBank.",
+  "kb": 9.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/ena-database",
+  "skill": "ena-database",
+  "desc": "Access European Nucleotide Archive via API/FTP. Retrieve DNA/RNA sequences, raw reads (FASTQ), genome assemblies by accession, for genomics and bioinformatics pipelines. Supports multiple formats.",
+  "kb": 6.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/ensembl-database",
+  "skill": "ensembl-database",
+  "desc": "Query Ensembl genome database REST API for 250+ species. Gene lookups, sequence retrieval, variant analysis, comparative genomics, orthologs, VEP predictions, for genomic research.",
+  "kb": 8.1
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/gene-database",
+  "skill": "gene-database",
+  "desc": "Query NCBI Gene via E-utilities/Datasets API. Search by symbol/ID, retrieve gene info (RefSeqs, GO, locations, phenotypes), batch lookups, for gene annotation and functional analysis.",
+  "kb": 6.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/geo-database",
+  "skill": "geo-database",
+  "desc": "Access NCBI GEO for gene expression/genomics data. Search/download microarray and RNA-seq datasets (GSE, GSM, GPL), retrieve SOFT/Matrix files, for transcriptomics and expression analysis.",
+  "kb": 24.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/gnomad-database",
+  "skill": "gnomad-database",
+  "desc": "Query gnomAD (Genome Aggregation Database) for population allele frequencies, variant constraint scores (pLI, LOEUF), and loss-of-function intolerance. Essential for variant pathogenicity interpretation, rare disease genetics, and identifying loss-of-function intolerant genes.",
+  "kb": 12.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/gtex-database",
+  "skill": "gtex-database",
+  "desc": "Query GTEx (Genotype-Tissue Expression) portal for tissue-specific gene expression, eQTLs (expression quantitative trait loci), and sQTLs. Essential for linking GWAS variants to gene regulation, understanding tissue-specific expression, and interpreting non-coding variant effects.",
+  "kb": 10.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/gwas-database",
+  "skill": "gwas-database",
+  "desc": "Query NHGRI-EBI GWAS Catalog for SNP-trait associations. Search variants by rs ID, disease/trait, gene, retrieve p-values and summary statistics, for genetic epidemiology and polygenic risk scores.",
+  "kb": 19.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/hmdb-database",
+  "skill": "hmdb-database",
+  "desc": "Access Human Metabolome Database (220K+ metabolites). Search by name/ID/structure, retrieve chemical properties, biomarker data, NMR/MS spectra, pathways, for metabolomics and identification.",
+  "kb": 7.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/jaspar-database",
+  "skill": "jaspar-database",
+  "desc": "Query JASPAR for transcription factor binding site (TFBS) profiles (PWMs/PFMs). Search by TF name, species, or class; scan DNA sequences for TF binding sites; compare matrices; essential for regulatory genomics, motif analysis, and GWAS regulatory variant interpretation.",
+  "kb": 11.7
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/kegg-database",
+  "skill": "kegg-database",
+  "desc": "Direct REST API access to KEGG (academic use only). Pathway analysis, gene-pathway mapping, metabolic pathways, drug interactions, ID conversion. For Python workflows with multiple databases, prefer bioservices. Use this for direct HTTP/REST work or KEGG-specific control.",
+  "kb": 11.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/metabolomics-workbench-database",
+  "skill": "metabolomics-workbench-database",
+  "desc": "Access NIH Metabolomics Workbench via REST API (4,200+ studies). Query metabolites, RefMet nomenclature, MS/NMR data, m/z searches, study metadata, for metabolomics and biomarker discovery.",
+  "kb": 10.1
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/opentargets-database",
+  "skill": "opentargets-database",
+  "desc": "Query Open Targets Platform for target-disease associations, drug target discovery, tractability/safety data, genetics/omics evidence, known drugs, for therapeutic target identification.",
+  "kb": 13.7
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/pubchem-database",
+  "skill": "pubchem-database",
+  "desc": "Query PubChem via PUG-REST API/PubChemPy (110M+ compounds). Search by name/CID/SMILES, retrieve properties, similarity/substructure searches, bioactivity, for cheminformatics.",
+  "kb": 15.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/reactome-database",
+  "skill": "reactome-database",
+  "desc": "Query Reactome REST API for pathway analysis, enrichment, gene-pathway mapping, disease pathways, molecular interactions, expression analysis, for systems biology studies.",
+  "kb": 7.7
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/string-database",
+  "skill": "string-database",
+  "desc": "Query STRING API for protein-protein interactions (59M proteins, 20B interactions). Network analysis, GO/KEGG enrichment, interaction discovery, 5000+ species, for systems biology.",
+  "kb": 17.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/uspto-database",
+  "skill": "uspto-database",
+  "desc": "Access USPTO APIs for patent/trademark searches, examination history (PEDS), assignments, citations, office actions, TSDR, for IP analysis and prior art searches.",
+  "kb": 18.3
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/12-科学数据库/zinc-database",
+  "skill": "zinc-database",
+  "desc": "Access ZINC (230M+ purchasable compounds). Search by ZINC ID/SMILES, similarity searches, 3D-ready structures for docking, analog discovery, for virtual screening and drug discovery.",
+  "kb": 13.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/13-实验室自动化与集成/benchling-integration",
+  "skill": "benchling-integration",
+  "desc": "Benchling R&D platform integration. Access registry (DNA, proteins), inventory, ELN entries, workflows via API, build Benchling Apps, query Data Warehouse, for lab data management automation.",
+  "kb": 12.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/13-实验室自动化与集成/dnanexus-integration",
+  "skill": "dnanexus-integration",
+  "desc": "DNAnexus cloud genomics platform. Build apps/applets, manage data (upload/download), dxpy Python SDK, run workflows, FASTQ/BAM/VCF, for genomics pipeline development and execution.",
+  "kb": 10.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/13-实验室自动化与集成/ginkgo-cloud-lab",
+  "skill": "ginkgo-cloud-lab",
+  "desc": "Submit and manage protocols on Ginkgo Bioworks Cloud Lab (cloud.ginkgo.bio), a web-based interface for autonomous lab execution on Reconfigurable Automation Carts (RACs). Use when the user wants to run cell-free protein expression (validation or optimization), generate fluorescent pixel art, or interact with Ginkgo Cloud Lab services. Covers protocol selection, input preparation, pricing, and ordering workflows.",
+  "kb": 3.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/13-实验室自动化与集成/labarchive-integration",
+  "skill": "labarchive-integration",
+  "desc": "Electronic lab notebook API integration. Access notebooks, manage entries/attachments, backup notebooks, integrate with Protocols.io/Jupyter/REDCap, for programmatic ELN workflows.",
+  "kb": 9.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/13-实验室自动化与集成/latchbio-integration",
+  "skill": "latchbio-integration",
+  "desc": "Latch platform for bioinformatics workflows. Build pipelines with Latch SDK, @workflow/@task decorators, deploy serverless workflows, LatchFile/LatchDir, Nextflow/Snakemake integration.",
+  "kb": 9.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/13-实验室自动化与集成/omero-integration",
+  "skill": "omero-integration",
+  "desc": "Microscopy data management platform. Access images via Python, retrieve datasets, analyze pixels, manage ROIs/annotations, batch processing, for high-content screening and microscopy workflows.",
+  "kb": 7.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/13-实验室自动化与集成/opentrons-integration",
+  "skill": "opentrons-integration",
+  "desc": "Official Opentrons Protocol API for OT-2 and Flex robots. Use when writing protocols specifically for Opentrons hardware with full access to Protocol API v2 features. Best for production Opentrons protocols, official API compatibility. For multi-vendor automation or broader equipment control use pylabrobot.",
+  "kb": 14.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/13-实验室自动化与集成/protocolsio-integration",
+  "skill": "protocolsio-integration",
+  "desc": "Integration with protocols.io API for managing scientific protocols. This skill should be used when working with protocols.io to search, create, update, or publish protocols; manage protocol steps and materials; handle discussions and comments; organize workspaces; upload and manage files; or integrate protocols.io functionality into workflows. Applicable for protocol discovery, collaborative protocol development, experiment tracking, lab protocol management, and scientific documentation.",
+  "kb": 14.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/13-实验室自动化与集成/pylabrobot",
+  "skill": "pylabrobot",
+  "desc": "Vendor-agnostic lab automation framework. Use when controlling multiple equipment types (Hamilton, Tecan, Opentrons, plate readers, pumps) or needing unified programming across different vendors. Best for complex workflows, multi-vendor setups, simulation. For Opentrons-only protocols with official API, opentrons-integration may be simpler.",
+  "kb": 8.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/14-文档处理与数据工具/denario",
+  "skill": "denario",
+  "desc": "Multiagent AI system for scientific research assistance that automates research workflows from data analysis to publication. This skill should be used when generating research ideas from datasets, developing research methodologies, executing computational experiments, performing literature searches, or generating publication-ready papers in LaTeX format. Supports end-to-end research pipelines with customizable agent orchestration.",
+  "kb": 5.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/14-文档处理与数据工具/docx",
+  "skill": "docx",
+  "desc": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.",
+  "kb": 19.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/14-文档处理与数据工具/markitdown",
+  "skill": "markitdown",
+  "desc": "Convert files and office documents to Markdown. Supports PDF, DOCX, PPTX, XLSX, images (with OCR), audio (with transcription), HTML, CSV, JSON, XML, ZIP, YouTube URLs, EPubs and more.",
+  "kb": 12.3
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/14-文档处理与数据工具/open-notebook",
+  "skill": "open-notebook",
+  "desc": "Self-hosted, open-source alternative to Google NotebookLM for AI-powered research and document analysis. Use when organizing research materials into notebooks, ingesting diverse content sources (PDFs, videos, audio, web pages, Office documents), generating AI-powered notes and summaries, creating multi-speaker podcasts from research, chatting with documents using context-aware AI, searching across materials with full-text and vector search, or running custom content transformations. Supports 16+ AI providers including OpenAI, Anthropic, Google, Ollama, Groq, and Mistral with complete data privacy through self-hosting.",
+  "kb": 10.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/14-文档处理与数据工具/pdf",
+  "skill": "pdf",
+  "desc": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.",
+  "kb": 7.9
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/14-文档处理与数据工具/pptx",
+  "skill": "pptx",
+  "desc": "Use this skill any time a .pptx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx file (even if the extracted content will be used elsewhere, like in an email or summary); editing, modifying, or updating existing presentations; combining or splitting slide files; working with templates, layouts, speaker notes, or comments. Trigger whenever the user mentions \\\"deck,\\\" \\\"slides,\\\" \\\"presentation,\\\" or references a .pptx filename, regardless of what they plan to do with the content afterward. If a .pptx file needs to be opened, created, or touched, use this skill.",
+  "kb": 9.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/14-文档处理与数据工具/xlsx",
+  "skill": "xlsx",
+  "desc": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \\\"the xlsx in my downloads\\\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.",
+  "kb": 11.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/15-金融与经济数据/alpha-vantage",
+  "skill": "alpha-vantage",
+  "desc": "Access real-time and historical stock market data, forex rates, cryptocurrency prices, commodities, economic indicators, and 50+ technical indicators via the Alpha Vantage API. Use when fetching stock prices (OHLCV), company fundamentals (income statement, balance sheet, cash flow), earnings, options data, market news/sentiment, insider transactions, GDP, CPI, treasury yields, gold/silver/oil prices, Bitcoin/crypto prices, forex exchange rates, or calculating technical indicators (SMA, EMA, MACD, RSI, Bollinger Bands). Requires a free API key from alphavantage.co.",
+  "kb": 6.1
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/15-金融与经济数据/edgartools",
+  "skill": "edgartools",
+  "desc": "Python library for accessing, analyzing, and extracting data from SEC EDGAR filings. Use when working with SEC filings, financial statements (income statement, balance sheet, cash flow), XBRL financial data, insider trading (Form 4), institutional holdings (13F), company financials, annual/quarterly reports (10-K, 10-Q), proxy statements (DEF 14A), 8-K current events, company screening by ticker/CIK/industry, multi-period financial analysis, or any SEC regulatory filings.",
+  "kb": 5.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/15-金融与经济数据/fred-economic-data",
+  "skill": "fred-economic-data",
+  "desc": "Query FRED (Federal Reserve Economic Data) API for 800,000+ economic time series from 100+ sources. Access GDP, unemployment, inflation, interest rates, exchange rates, housing, and regional data. Use for macroeconomic analysis, financial research, policy studies, economic forecasting, and academic research requiring U.S. and international economic indicators.",
+  "kb": 11.7
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/15-金融与经济数据/hedgefundmonitor",
+  "skill": "hedgefundmonitor",
+  "desc": "Query the OFR (Office of Financial Research) Hedge Fund Monitor API for hedge fund data including SEC Form PF aggregated statistics, CFTC Traders in Financial Futures, FICC Sponsored Repo volumes, and FRB SCOOS dealer financing terms. Access time series data on hedge fund size, leverage, counterparties, liquidity, complexity, and risk management. No API key or registration required. Use when working with hedge fund data, systemic risk monitoring, financial stability research, hedge fund leverage or leverage ratios, counterparty concentration, Form PF statistics, repo market data, or OFR financial research data.",
+  "kb": 6.7
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/15-金融与经济数据/market-research-reports",
+  "skill": "market-research-reports",
+  "desc": "Generate comprehensive market research reports (50+ pages) in the style of top consulting firms (McKinsey, BCG, Gartner). Features professional LaTeX formatting, extensive visual generation with scientific-schematics and generate-image, deep integration with research-lookup for data gathering, and multi-framework strategic analysis including Porter Five Forces, PESTLE, SWOT, TAM/SAM/SOM, and BCG Matrix.",
+  "kb": 28.1
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/15-金融与经济数据/usfiscaldata",
+  "skill": "usfiscaldata",
+  "desc": "Query the U.S. Treasury Fiscal Data API for federal financial data including national debt, government spending, revenue, interest rates, exchange rates, and savings bonds. Access 54 datasets and 182 data tables with no API key required. Use when working with U.S. federal fiscal data, national debt tracking (Debt to the Penny), Daily Treasury Statements, Monthly Treasury Statements, Treasury securities auctions, interest rates on Treasury securities, foreign exchange rates, savings bonds, or any U.S. government financial statistics.",
+  "kb": 7.1
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/16-地理空间与遥感/geomaster",
+  "skill": "geomaster",
+  "desc": "Comprehensive geospatial science skill covering remote sensing, GIS, spatial analysis, machine learning for earth observation, and 30+ scientific domains. Supports satellite imagery processing (Sentinel, Landsat, MODIS, SAR, hyperspectral), vector and raster data operations, spatial statistics, point cloud processing, network analysis, cloud-native workflows (STAC, COG, Planetary Computer), and 8 programming languages (Python, R, Julia, JavaScript, C++, Java, Go, Rust) with 500+ code examples. Use for remote sensing workflows, GIS analysis, spatial ML, Earth observation data processing, terrain analysis, hydrological modeling, marine spatial analysis, atmospheric science, and any geospatial computation task.",
+  "kb": 11.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/16-地理空间与遥感/geopandas",
+  "skill": "geopandas",
+  "desc": "Python library for working with geospatial vector data including shapefiles, GeoJSON, and GeoPackage files. Use when working with geographic data for spatial analysis, geometric operations, coordinate transformations, spatial joins, overlay operations, choropleth mapping, or any task involving reading/writing/analyzing vector geographic data. Supports PostGIS databases, interactive maps, and integration with matplotlib/folium/cartopy. Use for tasks like buffer analysis, spatial joins between datasets, dissolving boundaries, clipping data, calculating areas/distances, reprojecting coordinate systems, creating maps, or converting between spatial file formats.",
+  "kb": 7.0
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/17-平台与基础设施/get-available-resources",
+  "skill": "get-available-resources",
+  "desc": "This skill should be used at the start of any computationally intensive scientific task to detect and report available system resources (CPU cores, GPUs, memory, disk space). It creates a JSON file with resource information and strategic recommendations that inform computational approach decisions such as whether to use parallel processing (joblib, multiprocessing), out-of-core computing (Dask, Zarr), GPU acceleration (PyTorch, JAX), or memory-efficient strategies. Use this skill before running analyses, training models, processing large datasets, or any task where resource constraints matter.",
+  "kb": 9.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/17-平台与基础设施/iso-13485-certification",
+  "skill": "iso-13485-certification",
+  "desc": "Comprehensive toolkit for preparing ISO 13485 certification documentation for medical device Quality Management Systems. Use when users need help with ISO 13485 QMS documentation, including (1) conducting gap analysis of existing documentation, (2) creating Quality Manuals, (3) developing required procedures and work instructions, (4) preparing Medical Device Files, (5) understanding ISO 13485 requirements, or (6) identifying missing documentation for medical device certification. Also use when users mention medical device regulations, QMS certification, FDA QMSR, EU MDR, or need help with quality system documentation.",
+  "kb": 22.7
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/17-平台与基础设施/modal",
+  "skill": "modal",
+  "desc": "Run Python code in the cloud with serverless containers, GPUs, and autoscaling. Use when deploying ML models, running batch processing jobs, scheduling compute-intensive tasks, or serving APIs that require GPU acceleration or dynamic scaling.",
+  "kb": 10.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/沁言学术skills/qinyan-citation",
+  "skill": "qinyan-citation",
+  "desc": "沁言学术文献引用 - 先通过沁言学术OpenAPI检索文献，然后按照GB/T 7714、IEEE、APA、MLA、Chicago、Harvard等标准格式输出引用参考文献。严格遵循学术规范，未获取的信息保留省略号。触发词：文献引用、参考文献、引用格式、citation、reference format、生成引用、引用管理、参考文献格式",
+  "kb": 6.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/沁言学术skills/qinyan-nature-figures",
+  "skill": "qinyan-nature-figures",
+  "desc": "面向 Nature Portfolio 与高影响力期刊的证据驱动科研绘图技能。用于从原始或汇总数据设计单图与多面板 figure、选择合适图形语法、编写 Python/R 绘图代码、重绘现有图件、生成机制示意图草案、撰写图注并导出可编辑 SVG/PDF 与高分辨率 TIFF/PNG；同时检查数据完整性、颜色可访问性、统计标注和最终尺寸可读性。触发场景包括 Nature 绘图、科研作图、论文配图、scientific figure、publication plot、multi-panel figure、graphical abstract、机制图、图形摘要和 figure audit。",
+  "kb": 4.4
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/沁言学术skills/qinyan-nature-polishing",
+  "skill": "qinyan-nature-polishing",
+  "desc": "面向 Nature、Nature Communications 及高影响力期刊的学术语言重构与润色技能。用于中译英、英文精修、摘要压缩、段落逻辑修复、术语统一、语气校准、过度声称检查和去除模板化 AI 文风，同时严格保持数据、引用意图和科学含义不变。触发场景包括 Nature 润色、SCI 英文润色、academic editing、paper polishing、proofreading、rewrite、中文论文英译、abstract polishing、语言降重和学术表达优化。",
+  "kb": 3.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/沁言学术skills/qinyan-nature-review",
+  "skill": "qinyan-nature-review",
+  "desc": "面向 Nature、Nature Communications 及高影响力期刊的可追溯投稿前评审技能。用于模拟同行评审、检查原创性与广泛意义、压力测试技术严谨性、核验主张—证据链、评估可重复性与表达清晰度，并生成带严重级别、证据指针和解决标准的审稿报告及交叉综合。触发场景包括 Nature review、模拟审稿、投稿前预审、peer review、reviewer report、manuscript critique、novelty assessment、rigour check、找论文问题和审稿意见模拟。",
+  "kb": 4.2
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/沁言学术skills/qinyan-nature-statistics",
+  "skill": "qinyan-nature-statistics",
+  "desc": "面向 Nature Portfolio 与高影响力期刊的实验设计一致型统计分析、审查和报告技能。用于定义独立实验单位与重复层级、制定统计分析计划、检查数据质量、选择模型与估计量、计算效应量和不确定性、处理多重比较与敏感性分析，并重写 Methods、Results、表格和图注中的统计文本。触发场景包括 Nature 统计、数据统计、statistical analysis、p value、sample size、effect size、confidence interval、replicates、multiple comparisons、统计方法、图注统计和审稿人统计意见。",
+  "kb": 4.7
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/沁言学术skills/qinyan-nature-writing",
+  "skill": "qinyan-nature-writing",
+  "desc": "面向 Nature、Nature Communications 及同等级综合期刊的证据驱动论文写作技能。用于从已核验的结果、图表、实验记录或中英文草稿构建标题、摘要、引言、结果、方法、讨论、结论和首次投稿材料；也用于重组论文论证、建立 claim–evidence map、控制声称边界和开展投稿前完整性检查。触发场景包括 Nature 写作、论文起草、章节重写、scientific writing、manuscript drafting、abstract、introduction、results narrative、discussion、cover letter、投稿材料。",
+  "kb": 4.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/沁言学术skills/qinyan-paper-analysis",
+  "skill": "qinyan-paper-analysis",
+  "desc": "沁言学术论文分析 - 对单篇学术论文进行深度分析解读，提取研究目标、方法论、主要发现和研究限制。通过沁言学术OpenAPI的analyze接口实现。触发词：论文分析、论文解读、分析论文、paper analysis、analyze paper、论文解析",
+  "kb": 3.8
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/沁言学术skills/qinyan-paper-polish",
+  "skill": "qinyan-paper-polish",
+  "desc": "沁言学术通用论文润色优化 - 按照专业学术规范对中英文学术论文、学位论文和专业报告进行语言润色，提升表达质量、逻辑连贯性和格式规范性。适用于未指定期刊的常规润色；若用户明确要求 Nature/Nature Communications 风格、章节级论证重构、声称—证据边界审查或投稿级英文精修，改用 qinyan-nature-polishing。触发词：论文润色、论文修改、润色优化、paper polishing、academic writing、论文改写、文本润色、报告润色",
+  "kb": 5.5
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/沁言学术skills/qinyan-paper-search",
+  "skill": "qinyan-paper-search",
+  "desc": "沁言学术文献检索 - 支持从 Google Scholar、万方(Wanfang)、PubMed、ArXiv 四大学术数据库检索文献。智能选择检索策略：中文优先万方、英文优先Google Scholar、医学类优先PubMed、理工计算机类优先ArXiv。使用沁言学术OpenAPI。触发词：文献检索、论文搜索、搜索论文、查找文献、paper search、find papers、search literature",
+  "kb": 5.6
+ },
+ {
+  "repo": "qinyan",
+  "path": "skills/沁言学术skills/qinyan-topic-analysis",
+  "skill": "qinyan-topic-analysis",
+  "desc": "沁言学术AI选题分析 - 基于大量文献检索结果，为科研人员提供智能选题建议，包括选题方向、研究价值、研究内容概述、研究难点分析和相关文献推荐。使用沁言学术OpenAPI进行文献检索。触发词：选题分析、选题建议、研究选题、topic analysis、research topic、帮我选题、选题推荐",
+  "kb": 4.3
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/add-venue-profile",
+  "skill": "add-venue-profile",
+  "desc": "Creates a new venue-profile YAML for venues/conferences/ from a conference CFP URL, validates it against venues/schema.yml, and preps the contribution PR. Use when the user wants to add a venue, contribute or refresh a venue profile, encode a conference's submission requirements (deadlines, page limits, blind level, template invocation, rebuttal format, submission system) as machine-readable YAML, copy a profile forward to a new year, or validate a profile before opening a pull request. Covers scaffolding the file, extracting facts from the live CFP, the DBLP/Semantic Scholar/Crossref alias table, the mandatory verified provenance block, schema validation, and PR-readiness checks.",
+  "kb": 8.3
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/anonymize-paper",
+  "skill": "anonymize-paper",
+  "desc": "Deep anonymization sweep for double-blind paper submissions, plus clean de-anonymization for camera-ready. Use when a researcher says \"anonymize my paper\", \"double-blind check\", \"blind this submission\", \"remove author names\", \"did I leak my identity\" — or, after acceptance, \"de-anonymize\" / \"restore authors for camera-ready\". Sweeps the whole leak surface, \\author/\\affiliation/\\email/\\orcid/\\thanks, acknowledgments and grant numbers, hyperref pdfauthor and compiled-PDF metadata, first-person self-citations (rewritten to third person), GitHub/dataset/homepage links vs anonymized mirrors, LaTeX comments, .bib annotations, home-directory paths, and supplementary material (.git dirs, notebooks, LICENSE/AUTHORS files). Bundles a stdlib-only scanner (scan_anonymization.py, check ids shared with preflight-check) and a reversible-edit workflow (toggle + manifest) so every change is cleanly undone at camera-ready. Advisory only; never submits anything.",
+  "kb": 8.0
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/assess-paper",
+  "skill": "assess-paper",
+  "desc": "One consolidated read on how good a paper is right now — top strengths, biggest risks, scores, and what to do next — by running the compliance, integrity, citation, conformance, and mock-review skills and summarizing them in one Paper Health Report. Use when a researcher asks \"how good is my paper\", \"is my paper ready\", \"what are the strengths and weaknesses of my paper\", \"give me an overall assessment\", \"review my whole paper\", \"what should I improve first\", or \"what's the state of my paper\". Orchestrates preflight-check, verify-citations, check-originality, benchmark-paper, and simulate-reviewers, then summarizes them in plain language with strengths first, a prioritized fix list, and an honest readiness read — never a prediction of acceptance. Trigger words - how good is my paper, paper health, overall assessment, is it ready, strengths and weaknesses, what to improve, paper report, assess my paper.",
+  "kb": 8.3
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/benchmark-paper",
+  "skill": "benchmark-paper",
+  "desc": "Scores a draft against the measurable patterns of recent award-winning and top-cited papers at a target venue, producing a shareable venue-fit scorecard. Use when a researcher asks \"score my paper\", \"how does my paper compare to best papers at SIGSPATIAL/NeurIPS/...\", \"is my paper good enough for this venue\", \"benchmark my draft against award winners\", \"rate my paper out of 10\", or wants a readiness scorecard before submitting. Builds an exemplar corpus via study-exemplars, extracts comparable structural and rhetorical features from the draft, and reports a per-dimension scorecard plus an overall venue-fit index — explicitly a conformance measure (does the draft match the form of strong work at this venue), never a prediction of acceptance, award, or scientific quality. Trigger words - score my paper, rate my paper, benchmark, scorecard, compare to best papers, award winners, venue fit, am I ready to submit.",
+  "kb": 8.5
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/check-originality",
+  "skill": "check-originality",
+  "desc": "Checks a draft for plagiarism, self-plagiarism, text recycling, and uncited near-quotes using several detection methods, and reports overlapping passages so the author can fix them before reviewers or an integrity check do. Use when a researcher says \"check for plagiarism\", \"plagiarism check\", \"did I copy too much\", \"self-plagiarism\", \"text recycling\", \"am I reusing too much of my own paper\", \"check originality\", \"is this too close to the source\", or \"did I paraphrase closely enough\". Compares the draft against sources the user provides (their own prior papers, co-author drafts, suspected sources, or papers fetched on demand), detects internal duplication, and surfaces distinctive phrases to search externally. Honest about scope - it is not iThenticate/Turnitin and has no private publisher corpus; it catches overlap against given sources and publicly findable phrases. Trigger words - plagiarism, self-plagiarism, text recycling, originality, copied, overlap, too close to source, duplicate text.",
+  "kb": 5.8
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/draft-related-work",
+  "skill": "draft-related-work",
+  "desc": "Drafts or rewrites a Related Work / prior work section positioned against actually-retrieved papers — derives the REQUIRED clusters from the paper's own claimed scope (not just whatever was retrieved), clusters prior work into themes, articulates the delta (what this paper adds) per cluster, enforces a per-cluster citation floor and routes empty expected clusters back to find-papers, follows the target community's placement and citation conventions (numeric ACM/IEEE vs natbib author-year, single- vs double-blind self-citation, where the section sits at NeurIPS/CHI/SIGMOD-style venues), and admits only verified citations. Use when the user says \"related work\", \"prior work\", \"position my paper against the literature\", \"how do we differ from X\", \"reviewers said related work is thin/missing/a laundry list\", or asks to add citations to a draft. Works from papers found via find-papers and/or an existing .bib — it never invents references.",
+  "kb": 14.1
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/draft-survey",
+  "skill": "draft-survey",
+  "desc": "Turns a topic into a ranked reading list of the best papers plus a two-column, arXiv-ready literature-review/survey draft grounded in verified citations. Use when a researcher says \"write a survey on X\", \"do a literature review of X\", \"give me a ranked reading list on X\", \"what should I read on X first\", \"draft a survey paper for arXiv\", or \"two-column related-work survey on X\". Searches across DBLP/Crossref/Semantic Scholar/arXiv, ranks candidates by citation impact, venue strength, recency, and citation-graph centrality, clusters them into a taxonomy, verifies every reference, and writes an original-prose survey (intro, taxonomy, per-theme synthesis, open problems) where each claim cites a real, resolved paper. Never fabricates citations, never copies source text — original synthesis only; the author stays the author. Trigger words - survey, literature review, reading list, ranked papers, what to read, arxiv survey, two-column review.",
+  "kb": 5.0
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/fetch-paper",
+  "skill": "fetch-paper",
+  "desc": ">-",
+  "kb": 4.6
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/find-papers",
+  "skill": "find-papers",
+  "desc": "Searches scholarly literature with zero API keys across DBLP, Crossref, Semantic Scholar, and arXiv. Use when the user wants to find papers, search the literature, list a conference's proceedings (e.g. \"all SIGSPATIAL 2025 papers\"), survey related work on a topic, look up papers by author/venue/year, get DOIs or citation counts, or check recent arXiv preprints. Ships a venue-alias table that solves cross-API venue naming (DBLP \"conf/gis\" vs Semantic Scholar \"SIGSPATIAL/GIS\" vs Crossref proceedings titles) plus polite, cached, 429-resilient search scripts. Trigger words - find papers, literature search, related work, proceedings, DBLP, Crossref, Semantic Scholar, arXiv, citation count, DOI lookup, venue search.",
+  "kb": 16.9
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/fit-page-limit",
+  "skill": "fit-page-limit",
+  "desc": ">-",
+  "kb": 5.2
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/literature-review",
+  "skill": "literature-review",
+  "desc": "Builds a structured literature review — survey of prior work, state of the art, related-work landscape — where every claim cites a verified reference. Use when the user says \"literature review\", \"lit review\", \"survey the papers on X\", \"what's the state of the art\", \"synthesize prior work\", or \"organize these papers by theme\". Composes sibling skills, search via find-papers (key-free DBLP/Crossref/Semantic Scholar/arXiv), full text via fetch-paper (legal open-access only), and citation checking via verify-citations. Tracks a screening corpus, extracts claims with section-level anchors, organizes by theme, and gates the final document with a deterministic checker so no claim ships uncited, unverified, or resting on a fabricated reference.",
+  "kb": 12.1
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/make-poster",
+  "skill": "make-poster",
+  "desc": ">-",
+  "kb": 3.4
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/make-slides",
+  "skill": "make-slides",
+  "desc": "Builds a conference talk deck (Beamer or Marp markdown) from a paper draft - problem-first narrative, one claim per slide, figures reused straight from the paper's LaTeX source, sized to the real slot (12-20 minute full talk vs 5-minute lightning). Use when the user asks to make slides, build a presentation or talk deck for an accepted paper, turn a paper into a talk, prepare a conference presentation, fit a talk into N minutes, or check and trim an existing deck that is too long or too text-heavy. Inventories the paper's figures by in-text reference count, computes a minutes-and-slides budget per section, drafts the deck, and deterministically lints pacing, overfull slides, missing or unrenderable figures, and generic non-claim titles. Venue profiles give context only; the slot length must come from the venue's presenter instructions or acceptance email.",
+  "kb": 8.1
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/match-style",
+  "skill": "match-style",
+  "desc": "Aligns a draft to a target writing voice — the author's own previous papers, a target venue's published style, or both — so it reads as consistent, native to the venue, and unmistakably the author's. Use when a researcher says \"make this match my other papers\", \"use my usual writing style\", \"make it sound like my group's work\", \"match the style of this venue\", \"align terminology with my prior work\", or \"make my co-authored draft read consistently\". Extracts a measurable style signature (terminology, sentence rhythm, hedging, connective habits, structure) from a corpus the author supplies, diffs the draft against it, and drives a section-by-section alignment that never changes a technical claim, number, or citation. Only the author's own papers and open-access venue exemplars are used; nothing copyrighted is bundled. Trigger words - match my style, my writing voice, sound like my papers, venue style, consistent terminology, align voice, my group's style.",
+  "kb": 6.0
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/orchestrate-paper",
+  "skill": "orchestrate-paper",
+  "desc": "Goal-driven conductor for the whole idea-to-published-paper lifecycle. Takes a research idea plus experiments and a target (\"submit to NeurIPS 2026\", or \"help me pick a venue\") and runs a goal->plan->execute->verify->reflect loop. It plans the stages, invokes the right lifecycle skills in order (literature-review, write-abstract, preflight-check, simulate-reviewers, and the rest), checkpoints with the author before each stage, and re-verifies the live CFP via parse-cfp rather than trusting a cached profile. Use when a researcher says \"take my idea to a submitted paper\", \"run the whole pipeline\", \"orchestrate the paper for venue X\", \"what's the plan from here\", or \"what's done and what's next\". Copilot, not autonomous author. It stops to ask at every stage gate, never fabricates results or citations, and never submits. Trigger words - orchestrate, pipeline, end to end, whole paper, idea to submission.",
+  "kb": 12.4
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/paper-profile",
+  "skill": "paper-profile",
+  "desc": ">-",
+  "kb": 9.2
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/parse-cfp",
+  "skill": "parse-cfp",
+  "desc": "Parses a conference Call for Papers (CFP) URL into a machine-checkable requirements card - deadlines with timezone (AoE vs local), per-track page limits including/excluding references, single/double/triple-blind level, exact LaTeX template invocation, LLM/AI-use policy, rebuttal format, and submission system (OpenReview, CMT, EasyChair, HotCRP, PCS) - emitted as a year-versioned venue-profile YAML conforming to venues/schema.yml. Use when the user shares a CFP or author-instructions URL, asks what a venue's submission requirements, deadlines, page limits, or anonymity rules are, or wants a venue profile under venues/conferences/ created or refreshed for a new submission cycle.",
+  "kb": 8.8
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/plan-submission",
+  "skill": "plan-submission",
+  "desc": "Builds a backwards submission timeline from a conference deadline - days remaining (AoE-aware), abstract-registration offsets, author-list freeze, OpenReview/CMT/EasyChair/HotCRP/PCS account lead times and per-system steps, supplementary-material and code size limits, reciprocal-reviewing duties, and a dual-submission audit. Use when the user wants to plan a submission, asks how long until a deadline, mentions abstract registration, submission checklist, deadline countdown, \"what do I need before the NeurIPS/ICML/CHI deadline\", or asks what happens after submitting (rebuttal window, notification, camera-ready). Phase-aware - produces pre-submission, under-review, and camera-ready plans from venues/ profiles and flags overdue steps.",
+  "kb": 6.9
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/polish-prose",
+  "skill": "polish-prose",
+  "desc": "De-AI-ifies and tightens academic prose without changing any technical claim. Use when a researcher says \"this sounds like ChatGPT / AI-written\", \"humanize my paper\", \"remove the AI words\", \"too many delves and leverages\", \"polish my writing\", \"tighten the prose\", \"fix my hedging\", \"too many Moreover/Furthermore\", \"make my contributions active\", or \"keep my terminology consistent\". Runs deterministic stdlib linters — prose_lint.py (leftover chatbot artifacts, LLM-tell vocabulary, connective stacking, em-dash density, double hedges, overclaiming boosters, passive contribution statements) and terminology_check.py (dataset/data set/data-set variants, acronym discipline, -ise/-ize mixing, glossary enforcement) — then drives a section-by-section edit pass using rewrite catalogs and the venue family's register norms. Numbers, results, claims, and citations are never altered; the venue's AI-use disclosure policy is surfaced and respected, never dodged.",
+  "kb": 10.9
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/polish-tables-figures",
+  "skill": "polish-tables-figures",
+  "desc": "Polishes LaTeX tables and figures to publication quality. Use when a researcher mentions table formatting, booktabs, figure layout, subfigures, captions, colorblind-safe colors or palettes, cref/cleveref consistency, overfull hbox, column widths, or asks to make tables and figures look professional or camera-ready for a venue (ACM, IEEE, NeurIPS, LNCS, CHI). Converts hline-and-vertical-rule tables to booktabs, sizes columns within the page budget, lays out subfigures with subcaption, applies caption conventions per venue family (table captions above, figure captions below, ACM Description alt-text), fixes ref/cref inconsistencies, and recommends colorblind-safe palettes (Okabe-Ito, Paul Tol) using bundled stdlib-Python linters and palette generators. Edits presentation only — never alters data values, units, or results.",
+  "kb": 6.6
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/preflight-check",
+  "skill": "preflight-check",
+  "desc": "Deterministic desk-reject preflight linter for LaTeX paper submissions. Use it when a researcher asks \"is my paper ready to submit\", or mentions preflight, desk reject, submission check, page limit, anonymization, double-blind, missing checklist, or format/template compliance for a conference (NeurIPS, ICML, CHI, SIGSPATIAL, SIGMOD, ICDE, CVPR, LNCS...). Lints the .tex source against a machine-readable venue profile for documentclass and style-file options, margin/template tampering (geometry, savetrees, spacing hacks), anonymization leaks (author block, acknowledgments, repo links, first-person self-citations, \\thanks, pdfauthor), required sections (NeurIPS checklist, ICML impact statement, AI-use acknowledgement, COI, CCS concepts/keywords), abstract length, keywords format, and page-limit risk. Every finding is reported with file:line. Runs bundled stdlib-only Python scripts; advisory only, never submits anything.",
+  "kb": 10.1
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/prepare-artifacts",
+  "skill": "prepare-artifacts",
+  "desc": "Prepares a reproducibility artifact (code/data) for submission and badging. Use when a researcher says \"artifact evaluation\", \"artifact appendix\", \"reproducibility\", \"badge\", \"Artifacts Available/Evaluated/Functional/Reusable\", \"Results Reproduced/Replicated\", \"ACM badging\", \"USENIX/OSDI/SOSP AE\", \"SIGMOD ARI\", \"NeurIPS code/checklist\", \"ACL repro checklist\", \"Zenodo DOI\", \"Software Heritage\", \"anonymize my code/repo\", or \"package my code\". Builds the artifact README + appendix, the dependency/run instructions, an anonymized repo for double-blind, and archival-DOI (Zenodo version vs concept) / Software Heritage SWHID guidance; resolves the ACM badge taxonomy and the Reproduced/Replicated era swap; and lints the artifact directory against the ML Code Completeness checklist with bundled stdlib-only scripts. Outputs an artifact-readiness checklist + packaging plan. Re-verifies the venue current artifact rules live. Advisory only; never submits.",
+  "kb": 10.0
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/prepare-camera-ready",
+  "skill": "prepare-camera-ready",
+  "desc": "Step-by-step camera-ready prep for accepted papers — the error-prone final stage before publication. Use when a researcher says \"camera-ready\", \"final version\", or \"my paper got accepted, now what\", or mentions ACM eRights / rights form / TAPS / ORCID / DOI block, IEEE PDF eXpress / conference ID / eCF copyright form / Xplore, OpenReview final upload, de-anonymization, or extra camera-ready pages. Resolves the venue's rail from a machine-readable profile and walks it end to end across ACM eRights, ORCID, rights/DOI block, TAPS source upload, IEEE PDF eXpress, conference IDs, file naming, eCF exact-title match, registration/no-show, NeurIPS-style [final] recompile, and OpenReview upload. Generates an ordered checklist with deadlines and +page rules, and lints the final .tex for leftover anonymization and missing rights blocks via bundled stdlib-only scripts. Advisory — it prepares, explains, and lints, but never completes a form or submits anything.",
+  "kb": 10.4
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/refactor-research-code",
+  "skill": "refactor-research-code",
+  "desc": "Clean research code for public release while preserving reported results. Uses release_audit.py to separate safe mechanical cleanup from ask-first behavior risks and identity leaks. Use for release-ready repos, dead experiment branches, config extraction, documented entrypoints, and double-blind code cleanup.",
+  "kb": 13.1
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/refactor-structure",
+  "skill": "refactor-structure",
+  "desc": "Diagnoses and fixes a paper's argument architecture and narrative flow, independent of any venue. Checks whether the story is built in the right order, whether each section does its job, whether the intro promises what the body delivers, and whether the contribution -> evidence -> conclusion arc holds — then produces a restructuring plan (move / merge / split / cut sections) the author approves BEFORE anything is rewritten. Use when a researcher says \"the structure is off\", \"it doesn't flow\", \"reviewers said it's hard to follow / disorganized / the story is unclear\", \"my intro over-promises\", \"related work is in the wrong place\", \"this section doesn't belong here\", \"reorganize my paper\", \"fix the narrative\", or \"the contributions don't match the results\". Distinct from tailor-to-venue (venue/track fit, page limits, templates) and polish-prose (sentence-level wording). Bundles outline_extract.py to print the section tree + each section's opening sentence so the architecture is reviewable at a glance.",
+  "kb": 10.5
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/reflect-and-improve",
+  "skill": "reflect-and-improve",
+  "desc": ">-",
+  "kb": 10.3
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/reflect-paper",
+  "skill": "reflect-paper",
+  "desc": ">-",
+  "kb": 6.8
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/rehearse-qa",
+  "skill": "rehearse-qa",
+  "desc": "Simulated-audience Q&A rehearsal for conference talks, thesis defenses, job talks, and poster sessions. Use when a researcher says \"rehearse Q&A\", \"practice questions\", \"mock Q&A\", \"grill me on my paper\", \"what will the audience ask\", \"hostile questions\", \"defense practice\", \"viva prep\", \"anticipate questions for my talk\", or \"questions I hope nobody asks\". Sizes a drill to the real Q&A slot, fires hostile and curious questions one at a time in audience personas (hostile skeptic, methods stickler, statistician, adjacent-field expert, big-picture senior, confused newcomer, industry practitioner, self-promoter, rambler) calibrated to the venue family, mines the paper for dreaded weak-point questions, coaches concise answer-first responses, and grades transcripts deterministically for timing, hedging, filler, and buried answers. Coaches honest answers only — never spin — and never invents prior-work citations in drill questions.",
+  "kb": 7.5
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/render-workspace-html",
+  "skill": "render-workspace-html",
+  "desc": "Renders the paper-workspace (outputs + lifecycle progress) into a single self-contained HTML dashboard the author can open in a browser, and refreshes it on request. Use when a researcher says \"show me an HTML view\", \"give me a dashboard\", \"can I see my progress in a browser\", \"visualize what's been done\", \"make an HTML report\", or \"update the dashboard\". Offered as an option whenever a visual overview would help (it is opt-in, not generated unprompted), and re-run after each significant change so the page stays current. The output is one local dashboard.html with inline CSS — no network, no external assets, light/dark aware — listing every generated artifact by stage with clickable links and a recent-activity timeline. Trigger words - html, dashboard, browser view, visualize progress, html report, update the html.",
+  "kb": 4.3
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/select-venue",
+  "skill": "select-venue",
+  "desc": "Builds a ranked venue shortlist for a research paper. Use when the user asks where to submit, which conference or journal to target, venue selection, track selection, or mentions CORE rank, h5-index, acceptance rate, CCF class, or submission deadlines. Maps the paper's topic and contribution type (method, system, dataset, demo, vision, industrial, survey) to venue-track pairs scored on topic fit, track fit, prestige signals, and deadline proximity computed from the machine-readable venues/ profiles — with mandatory re-verification of deadlines and page limits against each live CFP before the user relies on them.",
+  "kb": 6.7
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/simulate-reviewers",
+  "skill": "simulate-reviewers",
+  "desc": "Venue-calibrated peer-review simulation. Use when a researcher says \"simulate reviewers\", \"mock review\", \"review my paper like a NeurIPS reviewer\", \"what would Reviewer 2 say\", \"red-team my paper\", \"find weaknesses before I submit\", \"peer review my paper\", \"strengths and weaknesses / pros and cons of my paper\", \"what to focus on\", or wants a rubric score / borderline-reject risk estimate for a conference or journal (NeurIPS, ICML, ICLR, CVPR, KDD, SIGMOD, CHI, VLDB, LNCS, TKDE, TODS...). Builds a reviewer panel calibrated to the venue family and track (harsh NeurIPS main-track skeptics vs lenient demo-track judges), scores novelty/soundness/reproducibility/clarity on the venue's scale, hunts weaknesses grounded in quoted paper text, aggregates scores into a decision-risk band with borderline-reject flags, and outputs a prioritized fix list. Advisory only; improves the paper, never predicts the outcome, re-verifies facts against the live CFP, fabricates no citations or reviewers, and submits nothing.",
+  "kb": 11.5
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/study-exemplars",
+  "skill": "study-exemplars",
+  "desc": "Studies exemplar papers from a target venue and produces an original style-and-structure brief — fetches best-paper awardees and top-cited papers on demand (DBLP, Semantic Scholar, Unpaywall, arXiv, open-access ACM DL) and analyzes section architecture, contribution framing, evaluation patterns, and figure/table conventions. Use when the user wants to study best papers or award-winning papers at a venue, find the most-cited papers and how they are structured, learn how successful papers at a conference are written (\"what do winning SIGSPATIAL papers look like\", \"analyze NeurIPS best papers before I draft\"), or model a draft on a venue's strongest work. Copyright-safe by design - papers are fetched from legal open-access sources and processed transiently, never bundled, stored, or committed; the output is metadata plus original analysis. Trigger words - exemplar, best paper, award-winning, most cited, top cited, model paper, venue style, paper structure.",
+  "kb": 12.0
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/tailor-to-venue",
+  "skill": "tailor-to-venue",
+  "desc": "Diffs a paper draft against a machine-readable venue profile and produces a four-part tailoring plan - contribution reframing for the chosen track (research vs applications/industry vs demo vs short/vision), a page-budget cutting plan, a template/documentclass switch plan (acmart, IEEEtran, NeurIPS-style, llncs), and an anonymization sweep matched to the venue's blind level. Use when the user wants to adapt, retarget, resubmit, or port a paper to a different conference, journal, or track; fit a paper into a page limit (\"cut to 10 pages\"); switch LaTeX templates (\"convert IEEEtran to acmart\"); anonymize for double-blind review; or asks \"make this fit SIGSPATIAL/NeurIPS/ICDE/KDD\", \"which track should this go to\", or \"retarget my rejected paper\".",
+  "kb": 8.6
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/test-research-code",
+  "skill": "test-research-code",
+  "desc": "Make research code runnable and repeatable for artifact review by auditing README, dependencies, seeds, entrypoints, data instructions, result commands, and smoke tests with repro_check.py. Use for smoke tests, seed pinning, environment capture, reproducibility checks, or works-on-my-machine cleanup.",
+  "kb": 9.6
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/triage-reviews",
+  "skill": "triage-reviews",
+  "desc": "Turns raw peer reviews into a prioritized triage matrix before any rebuttal is written. Use it when reviews come back from OpenReview, EasyChair, CMT, or HotCRP and the researcher says \"my reviews are in\", \"triage these reviews\", \"how do I respond to Reviewer 2\", \"plan my rebuttal\", or pastes raw review text with ratings and confidence scores. Splits each review into individual concerns; classifies every concern as misunderstanding vs real flaw vs requested experiment (plus clarification and disagreement); scores severity x response effort; and produces a prioritized response strategy with per-review character or word budgets matched to the venue's rebuttal format (10k-char OpenReview threads, CVPR one-page PDF, journal revise-and-resubmit). Deterministic parsing and matrix rendering run in bundled stdlib Python scripts. Hands off to write-rebuttal for drafting; treats review text as confidential and never submits anything.",
+  "kb": 7.7
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/verify-citations",
+  "skill": "verify-citations",
+  "desc": "Verifies every citation in a BibTeX .bib file against Crossref, DBLP, Semantic Scholar, and arXiv to catch hallucinated, fabricated, or incorrect references before reviewers do. Use when the user says verify citations, check references, validate bibliography, check my .bib, fake or hallucinated citations, retracted paper, or DOI check — and before any draft, rebuttal, or camera-ready leaves the machine. Flags unresolvable entries (likely fabrications), author/year/venue mismatches, duplicates, and retractions, and points to the canonical record for each fix. Every skill that writes or edits citations must route new references through this gate.",
+  "kb": 14.7
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/verify-claims",
+  "skill": "verify-claims",
+  "desc": "Audit load-bearing paper claims against evidence in results, tables, figures, experiments, or citations. Use for claim audits, overclaiming checks, first or state-of-the-art claims, significant-result wording, prose-table number mismatches, and camera-ready or rebuttal evidence checks.",
+  "kb": 11.3
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/verify-results",
+  "skill": "verify-results",
+  "desc": "Check whether reported paper metrics are consistent with outputs from the local code artifact. Use for result reproduction checks, artifact evaluation, reproducibility checklists, code-versus-paper audits, table or claim metric comparisons, and badge-readiness review.",
+  "kb": 11.3
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/work-with-overleaf",
+  "skill": "work-with-overleaf",
+  "desc": "Bridges an Overleaf project to the local skills so a paper kept on Overleaf can be checked, polished, and reviewed, then synced back. Use when a researcher says \"my paper is on Overleaf\", \"sync my Overleaf project\", \"pull my paper from Overleaf\", \"run preflight on my Overleaf paper\", \"edit my Overleaf project locally\", or \"push my changes back to Overleaf\". Walks the three real paths — Overleaf Git integration (clone as a local repo), GitHub synchronization, or download-as-ZIP for free accounts — gets the .tex into a local working copy the other skills operate on, and guides syncing changes back. Treats the Overleaf access token as a secret, never auto-pushes without confirmation, and re-verifies the current Overleaf method live since premium availability and steps change. Trigger words - overleaf, my paper is on overleaf, sync overleaf, pull from overleaf, push to overleaf, edit overleaf locally.",
+  "kb": 4.6
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/write-abstract",
+  "skill": "write-abstract",
+  "desc": "Writes, rewrites, and lints venue-aware paper abstracts and prepares abstract-registration packages. Enforces venue length norms (e.g. LNCS 150-250 words), generates the correct keywords block (ACM CCS Concepts, IEEE Index Terms, LNCS \\keywords, or none for NeurIPS-style), structures the abstract as motivation-gap-approach-results-impact, and builds the abstract-registration card (title, abstract, authors, topics, conflicts/COI, deadline countdown) for venues with a separate abstract deadline. Use when the user asks to write, revise, shorten, lengthen, or polish an abstract; asks about abstract word limits, CCS concepts, index terms, or keywords; or needs to register an abstract / meet an abstract-registration deadline (NeurIPS, ICML, KDD, CVPR, CHI, SIGSPATIAL) before the full-paper deadline.",
+  "kb": 8.4
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/write-rebuttal",
+  "skill": "write-rebuttal",
+  "desc": "Drafts peer-review rebuttals and author responses in the three real venue formats - (a) strict one-page LaTeX rebuttal PDFs (CVPR-style), (b) OpenReview threaded per-review replies under 10,000-character budgets (NeurIPS/ICML/ICLR), and (c) revise-and-resubmit packages with a change-log response document (CHI, SIGMOD/ICDE revision rounds, journals). Anchors every response to paper sections, tables, figures, and line numbers; enforces character/page budgets and point-by-point coverage with bundled checker scripts; ships a one-page rebuttal LaTeX template. Use when the user says \"write my rebuttal\", \"respond to reviewers\", \"author response\", \"reviews came back\", \"reviewer 2 says\", \"revise and resubmit\", \"response letter\", \"rebuttal deadline\", or needs to fit a response into an OpenReview character limit or a one-page PDF. Drafts files on disk only; never posts, uploads, or submits.",
+  "kb": 8.7
+ },
+ {
+  "repo": "research-paper-lifecycle-skills-main",
+  "path": "skills/write-talk-script",
+  "skill": "write-talk-script",
+  "desc": "Writes a timed, word-budgeted speaker script for an exact conference-talk slot (e.g. a 12-minute talk plus 3-minute Q&A, or a 5-minute lightning talk). Use when a researcher mentions talk script, presentation script, speaker notes, conference talk, lightning talk, rehearsal, \"what do I say on each slide\", or \"my talk is running long\". Turns a slide deck or outline into spoken-register prose with a per-slide word budget at ~130 words/minute (calibratable), cumulative timing marks, written-out transitions, a marked cut list worth 10-15% of the talk for running long, and a Q&A handoff. Bundled stdlib-only Python scripts compute the budget (word_budget.py) and re-time any draft (script_timer.py with per-slide timing, cut savings, and an over/under verdict). Venue-aware but treats presenter instructions and the acceptance email as ground truth for slot length; never invents results — every claim spoken must come from the paper.",
+  "kb": 7.0
+ }
+]

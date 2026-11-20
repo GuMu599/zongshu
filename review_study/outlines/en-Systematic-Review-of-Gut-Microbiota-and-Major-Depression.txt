@@ -1,0 +1,46 @@
+# Systematic Review of Gut Microbiota and Major Depression ｜ Frontiers in Psychiatry ｜ en 2019
+pages=17 chars=94855 cjk=0 base_font=9.5
+abstract=2606chars(openalex) keywords=5 refs=153(numbered) figs=1 tabs=3
+
+## 标题层级（p/L/编号/文本）
+p2   L1         INTRODUCTION
+p2   L1         METHODS
+p2   L1         RESULTS
+p2   L2         Literature Search for Gut Microbiome
+p2   L2         Studies in MDD
+p2   L2         Literature Search to Identify Human
+p2   L2         Case-Controlled Studies
+p2   L2         Characteristics of the Studies
+p8   L1         DISCUSSION
+p8   L2         Main Findings
+p8   L2         Sources of Bias
+p9   L2         Mechanisms Through Which the
+p9   L2         Microbiota may be Associated With
+p9   L2         Psychopathology
+p10  L2         Human Brain Imaging Supporting Gut
+p10  L2         Microbiome-Brain Communication
+p11  L2         The Role of Diet
+p11  L2         Current Analytic Tools
+p12  L2         Limitations
+p12  L2         Developing Standards for Future Studies
+p13  L1         CONCLUSIONS
+p13  L1         AUTHOR CONTRIBUTIONS
+
+## 部件标记
+检索式/检索策略    Y
+纳排标准        Y
+PRISMA/流程图  -
+偏倚/质量评估     Y
+定量合并        Y
+分类/框架       -
+比较/汇总表      Y
+挑战与展望       -
+局限性         Y
+结论          Y
+基金资助        Y
+
+## 摘要(openalex)
+Background: Recently discovered relationships between the gastrointestinal microbiome and the brain have implications for psychiatric disorders, including major depressive disorder (MDD). Bacterial transplantation from MDD patients to rodents produces depression-like behaviors. In humans, case-control studies have examined the gut microbiome in healthy and affected individuals. We systematically reviewed existing studies comparing gut microbial composition in MDD and healthy volunteers. Methods: A PubMed literature search combined the terms “depression,” “depressive disorder,” “stool,” “fecal,” “gut,” and “microbiome” to identify human case-control studies that investigated relationships between MDD and microbiota quantified from stool. We evaluated the resulting studies, focusing on bacterial taxa that were different between MDD and healthy controls. Results: Six eligible studies were found in which 50 taxa exhibited differences (p<0.05) between patients with MDD and controls. Patient characteristics and methodologies varied widely between studies. Five phyla—Bacteroidetes, Firmicutes, Actinobacteria, Fusobacteria and Protobacteria—were represented; however, divergent results occurred across studies for all phyla. The largest number of differentiating taxa were within phylum Firmicutes, in which nine families and twelve genera differentiated the diagnostic groups. The majority of these families and genera were found to be statistically different between the two groups in two studies identified. Family Lachnospiraceae differentiated the diagnostic groups in four studies (wi
+
+## 关键词
+depression; gut; microbiome; microbiota; gut-brain axis

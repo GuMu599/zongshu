@@ -1,0 +1,63 @@
+# Antibiotic Resistance in Bacteria—A Review ｜ Antibiotics ｜ en 2022
+pages=40 chars=186975 cjk=0 base_font=9.0
+abstract=2473chars(pdf) keywords=4 refs=202(numbered) figs=0 tabs=3
+
+## 标题层级（p/L/编号/文本）
+p1   L1 1       1. Introduction
+p2   L1 2       2. Mechanisms of Acquisition of Drug Resistance among Bacteria
+p4   L1 3       3. Mechanisms of Transfer of Resistance Based on Examples of Various Species
+p4   L2 3.1     3.1. Campylobacter spp
+p4   L3 3.1.1   3.1.1. Resistance to Fluoroquinolones
+p5   L3 3.1.2   3.1.2. Resistance to Macrolides
+p5   L3 3.1.3   3.1.3. Resistance to Tetracyclines
+p6   L3 3.1.4   3.1.4. Resistance to β-Lactams
+p7   L2 3.2     3.2. Enterococcus spp
+p7   L3 3.2.1   3.2.1. Resistance to β-Lactam Antibiotics
+p9   L3 3.2.3   3.2.3. Resistance to Aminoglycosides
+p10  L3 3.2.4   3.2.4. Resistance to Tetracyclines
+p11  L2 3.3     3.3. Escherichia coli
+p11  L3 3.2.7   3.2.7. Resistance to Fluoroquinolones
+p12  L3 3.3.1   3.3.1. Resistance to β-Lactams
+p13  L3 3.3.2   3.3.2. Resistance to Fluoroquinolones
+p13  L3 3.3.3   3.3.3. Resistance to Aminoglycosides
+p14  L3 3.3.4   3.3.4. Resistance to Tetracyclines
+p14  L3 3.3.5   3.3.5. Resistance to Sulphonamides and Trimethoprim
+p15  L3 3.3.6   3.3.6. Resistance to Phenicols
+p15  L3 3.3.7   3.3.7. Resistance to Polymyxins
+p18  L2 3.4     3.4. Listeria spp
+p18  L3 3.4.1   3.4.1. Resistance to Fluoroquinolones
+p18  L3 3.4.2   3.4.2. Resistance to Macrolides
+p19  L2 3.5     3.5. Resistance to β-Lactams
+p19  L3 3.4.3   3.4.3. Resistance to Tetracyclines
+p21  L2 3.6     3.6. Salmonella spp
+p22  L3 3.6.1   3.6.1. Resistance to Aminoglycosides
+p22  L3 3.6.2   3.6.2. Resistance to β-Lactams
+p23  L3 3.6.3   3.6.3. Resistance to Phenicols
+p23  L3 3.6.4   3.6.4. Resistance to Tetracyclines
+p24  L3 3.6.5   3.6.5. Resistance to Colistin
+p24  L3 3.6.6   3.6.6. Resistance to Sulphonamides
+p24  L3 3.6.7   3.6.7. Resistance to Quinolones
+p25  L2 3.7     3.7. Staphylococcus spp
+p26  L3 3.7.1   3.7.1. Resistance to Tetracyclines
+p26  L3 3.7.2   3.7.2. Resistance to β-Lactams
+p27  L3 3.7.4   3.7.4. Resistance to Fluoroquinolones
+p28  L1 4       4. Conclusions
+
+## 部件标记
+检索式/检索策略    Y
+纳排标准        -
+PRISMA/流程图  -
+偏倚/质量评估     -
+定量合并        Y
+分类/框架       -
+比较/汇总表      Y
+挑战与展望       -
+局限性         -
+结论          Y
+基金资助        Y
+
+## 摘要(pdf)
+Background: A global problem of multi-drug resistance (MDR) among bacteria is the cause of hundreds of thousands of deaths every year. In response to the signiﬁcant increase of MDR bacteria, legislative measures have widely been taken to limit or eliminate the use of antibiotics, including in the form of feed additives for livestock, but also in metaphylaxis and its treatment, which was the subject of EU Regulation in 2019/6. Numerous studies have documented that bacteria use both phenotypis and gentic strategies enabling a natural defence against antibiotics and the induction of mechanisms in increasing resistance to the used antibacterial chemicals. The mechanisms presented in this review developed by the bacteria have a signiﬁcant impact on reducing the ability to combat bacterial infections in humans and animals. Moreover, the high prevalence of multi- resistant strains in the environment and the ease of transmission of drug-resistance genes between the different bacterial species including commensal ﬂora and pathogenic like foodborne pathogens (E. coli, Campylobacter spp., Enterococcus spp., Salmonella spp., Listeria spp., Staphylococcus spp.) favor the rapid spread of multi-resistance among bacteria in humans and animals. Given the global threat posed by the widespread phenomenon of multi-drug resistance among bacteria which are dangerous for humans and animals, the subject of this study is the presentation of the mechanisms of resistance in most frequent bacteria called as “foodborne pathoges” isolated from human and animals. In order to present the signiﬁcance of th
+
+## 关键词
+antibiotic resistance; bacteria; resistance genes; antimicrobials
