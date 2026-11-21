@@ -1,229 +1,196 @@
 # 综述骨架（自动装配，未润色）
 
-- 口径：cell=`主题-无人机配送` ｜ sort=`relevance_score:desc` ｜ since=`2023` ｜ 候选池 400 条
-- 方向：intent terms=uav、drone、delivery、routing、dispatch、路径规划、调度、无人机配送、低空物流 ｜ slots=数值、方法、数据与样本、对照与基准、局限与失败 ｜ avoid=综述以外的科普与政策解读（每篇最多取 3 条）
-- 取样 40 条：全文档 15 ｜ 摘要档 25 ｜ 元数据档 0
-- 论点 69 条：detail 27 ｜ conclusion 42 ｜ reference 0
+- 口径：cell=`主题-中学物理教材` ｜ sort=`relevance_score:desc` ｜ since=`2018` ｜ 候选池 400 条
+- 方向：intent terms=textbook、physics、curriculum、secondary school、middle school、教学材料、教材、教科书、中学物理、初中物理、物理教学、科学探究、核心素养 ｜ slots=数值、方法、数据与样本、对照与基准、局限与失败 ｜ avoid=教辅广告、高考政策解读、与物理教材无关的学科教材（每篇最多取 3 条）
+- 取样 30 条：全文档 13 ｜ 摘要档 17 ｜ 元数据档 0
+- 论点 56 条：detail 22 ｜ conclusion 34 ｜ reference 0
 
 > 本文件由 `python -m litreview review` 装配：每条形如 `<cite id="..." page="...">原文片段</cite>` 的锚点都能在已核验全文里逐字命中；摘要档只给结论级转述、不给数值；元数据档只进参考文献。润色与论证由作者完成，改写完必须再跑 `--check`。
 
 ## 2026
-- 细节论点（全文档 + 页码） ｜ Time Dependent Truck–Drone Green Vehicle Routing Problem with Pickup and Delivery in Large Cities ｜ `模型与方法` ｜ 命中方向：数值
-  <cite id="https://openalex.org/W7165837744" page="21" tier="fulltext">As shown in Table 8, as the drone’s maximum payload capacity increases from 5 kg to 15 kg, the total operational cost Z decreases gradually. For the 50-customer case, the total cost decreases from 2721.92 to 2697.17. For the 100-customer case, the total cost decreases from 4773.24 to 4723.62.</cite>
-  - 同篇其它可定位片段：「The detailed procedure is summarized in Algorithm 1 below.」；「The symbols and definitions of the parameters and variables…」
+- 细节论点（全文档 + 页码） ｜ Baseline Views of Preservice Physics Teachers on Inquiry-Based Approaches and Their Connection with Nature of Science Conceptions ｜ `基准与数据集` ｜ 命中方向：数值、数据与样本
+  <cite id="https://openalex.org/W7128598914" page="20" tier="fulltext">Regulation (GDPR) 2016/679 regarding data protection and participant privacy.</cite>
+  - 同篇其它可定位片段：「Note: Scores range from 1 to 4. Difficulty subscales are rev…」；「Note: Scores range from 1 to 4. Difficulty subscales are rev…」；「IQR = 0.50) showed moderate understanding with exceptionally…」
 
-- 细节论点（全文档 + 页码） ｜ Time Dependent Truck–Drone Green Vehicle Routing Problem with Pickup and Delivery in Large Cities ｜ `模型与方法` ｜ 命中方向：数值、方法 ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W7165837744" page="14" tier="fulltext">The detailed procedure is summarized in Algorithm 1 below.</cite>
+- 细节论点（全文档 + 页码） ｜ Baseline Views of Preservice Physics Teachers on Inquiry-Based Approaches and Their Connection with Nature of Science Conceptions ｜ `基准与数据集` ｜ 命中方向：数值 ｜ 本篇第 2 条
+  <cite id="https://openalex.org/W7128598914" page="8" tier="fulltext">Note: Scores range from 1 to 4. Difficulty subscales are reverse-scored (higher scores indicate fewer perceived barriers). Mdn = median; IQR = interquartile range; M = mean; SD = standard deviation.</cite>
 
-- 细节论点（全文档 + 页码） ｜ Time Dependent Truck–Drone Green Vehicle Routing Problem with Pickup and Delivery in Large Cities ｜ `模型与方法` ｜ 命中方向：数值 ｜ 本篇第 3 条
-  <cite id="https://openalex.org/W7165837744" page="5" tier="fulltext">The symbols and definitions of the parameters and variables are presented in Table 1.</cite>
+- 细节论点（全文档 + 页码） ｜ Baseline Views of Preservice Physics Teachers on Inquiry-Based Approaches and Their Connection with Nature of Science Conceptions ｜ `基准与数据集` ｜ 命中方向：数值 ｜ 本篇第 3 条
+  <cite id="https://openalex.org/W7128598914" page="9" tier="fulltext">IQR = 0.50) showed moderate understanding with exceptionally narrow dispersion.</cite>
 
-- 细节论点（全文档 + 页码） ｜ 冶金铁路无人调车机械系统的路径规划与控制研究 ｜ `系统/框架` ｜ 命中方向：数值、方法
-  <cite id="https://openalex.org/W7166102547" page="1" tier="fulltext">河南钢铁集团安阳钢铁股份公司运输作业部 河南 安阳 455004 摘 要:冶金铁路无人调车系统需适应短距离、低速、复杂轨道环境。系统构建包括:分析调车作业环境特征, 构建路径规划技术体系,涵盖全局路径规划与局部路径优化;设计运动控制系统,涉及车辆动力学建模与轨迹跟踪控 制策略;通过硬件在环仿真平台模拟实际环境进行系统集成,并构建性能评估指标体系,从路径规划效率、轨迹跟踪 精度、系统鲁棒性等维度全面验证系统运行效果。</cite>
+- 细节论点（全文档 + 页码） ｜ Bridging Laboratory Inquiry and History of Science: Enhancing Scientific Literacy Through Explicit and Reflective Approaches to the Nature of Science ｜ `综述/述评` ｜ 命中方向：数值、方法
+  <cite id="https://openalex.org/W7160192349" page="4" tier="fulltext">RQ4: How does our historical–experimental approach facilitate the transition from a naïve, static view of science to an understanding of its provisional and cumulative nature, and what conceptual challenges remain?</cite>
+  - 同篇其它可定位片段：「Along this line, the “family resemblance” approach (Irzik &…」；「They can be categorized in various ways based on their form…」
 
-- 全文档结论级论点 ｜ 冶金铁路无人调车机械系统的路径规划与控制研究 ｜ `系统/框架` ｜ 命中方向：方法 ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W7166102547" page="3" tier="fulltext">时间直接反映路径规划算法的响应速度与运行效率,路径</cite>
+- 细节论点（全文档 + 页码） ｜ Bridging Laboratory Inquiry and History of Science: Enhancing Scientific Literacy Through Explicit and Reflective Approaches to the Nature of Science ｜ `综述/述评` ｜ 命中方向：数值、方法 ｜ 本篇第 2 条
+  <cite id="https://openalex.org/W7160192349" page="30" tier="fulltext">Along this line, the “family resemblance” approach (Irzik & Nola, 2010) recognizes a plurality of methods, including inductive, deductive, and abductive reasoning, along with methodological principles.</cite>
 
-- 全文档结论级论点 ｜ 冶金铁路无人调车机械系统的路径规划与控制研究 ｜ `系统/框架` ｜ 命中方向：方法、局限与失败 ｜ 本篇第 3 条
-  <cite id="https://openalex.org/W7166102547" page="3" tier="fulltext">有强鲁棒性。轨迹跟踪中,滑模面可设计为位置与速度 误差线性组合,确保状态有限时间收敛。针对非线性特 性,需采用高阶或终端滑模设计消除抖振。结合边界层 方法或饱和函数替代符号函数,降低控制输入高频切换 对执行机构冲击,提升实际可行性。调车作业中车辆负 载变化导致动力学参数时变,影响跟踪精度。自适应控 制通过在线估计参数变化并调整控制律应对此问题。设计 可采用模型参考自适应控制,以理想轨迹为参考模型,通 过调整控制器参数使实际输出跟踪参考;或采用自抗扰控 制,将参数变化视为扩展状态,通过非线性组合实现扰 动补偿。自适应律设计需满足稳定性条件,避免参数估 计发散。</cite>
+- 细节论点（全文档 + 页码） ｜ Bridging Laboratory Inquiry and History of Science: Enhancing Scientific Literacy Through Explicit and Reflective Approaches to the Nature of Science ｜ `综述/述评` ｜ 命中方向：数值 ｜ 本篇第 3 条
+  <cite id="https://openalex.org/W7160192349" page="24" tier="fulltext">They can be categorized in various ways based on their form and function (Winther, 2021;</cite>
 
-- 细节论点（全文档 + 页码） ｜ 面向山地景区无人机物资运输任务协同规划的研究 ｜ `模型与方法` ｜ 命中方向：数值、对照与基准
-  <cite id="https://openalex.org/W7213294892" page="5" tier="fulltext">∞, dk< Rk < dk< S (9) Fs 为飞行安全性函数,空域内存在中心坐标为Ok, 半径为Rk,的障碍物K,无人机的飞行节点与障碍物的 法向距离dk 应大于安全距离阈值S=100m。 通过试飞验证所有飞行路径方案的可靠性,包括通信 可靠性、气象可靠性等。实施分级飞行管控制度,严格按 照法规执行运输任务。例如当风速超过5 级、能见度低于 500m 时暂停运输,从制度层面杜绝安全隐患。</cite>
+- 结论级转述（摘要档，不允许页码） ｜ Cognitive demand, skill representation, and curriculum alignment in a ninth-grade physics textbook within the scope of the Century of Türkiye Education Model ｜ `模型与方法`
+  <cite id="https://openalex.org/W7223680111" page="0" tier="abstract">This study examined the learning and assessment components in the ninth-grade physics textbook prepared within the scope of the Century of Türkiye Education Model in terms of cognitive depth, scientif…</cite>
 
-- 全文档结论级论点 ｜ 面向山地景区无人机物资运输任务协同规划的研究 ｜ `模型与方法` ｜ 命中方向：方法、对照与基准 ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W7213294892" page="3" tier="fulltext">资运输效率,综合环境适配性显著优于传统路径规划算法。</cite>
-
-- 全文档结论级论点 ｜ 面向山地景区无人机物资运输任务协同规划的研究 ｜ `模型与方法` ｜ 命中方向：方法 ｜ 本篇第 3 条
-  <cite id="https://openalex.org/W7213294892" page="1" tier="fulltext">算法优化及仿真验证工作。实验表明,任务分配效果和路径规划质量提升,有效解决了山区复杂环境下无人机协同运输难题。</cite>
-
-- 全文档结论级论点 ｜ 无人机遥感技术在林业调查规划设计中的应用研究 ｜ `系统/框架` ｜ 命中方向：方法
-  <cite id="https://openalex.org/W7222453958" page="1" tier="fulltext">摘 要:林业调查规划设计对野外勘测精度与作业效率有着较高要求,传统人工作业模式难以适配复杂林区的精 细化作业需求。本文系统梳理无人机遥感技术的完整作业体系与野外作业特征,结合林业调查、地形勘测、规划设计 的实际技术诉求,阐释该技术在林业多项场景中的具体应用形式,结合林区复杂环境与设备运行实况,梳理技术落地 过程中存在的各类应用短板,依托林业作业实际场景提出针对性的优化改进思路,可为现代林业勘测与规划工作提质 增效提供技术参考。</cite>
-  - 同篇其它可定位片段：「数据基础,为后续地形分析与规划设计提供详实依据。」
-
-- 全文档结论级论点 ｜ 无人机遥感技术在林业调查规划设计中的应用研究 ｜ `系统/框架` ｜ 命中方向：方法 ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W7222453958" page="2" tier="fulltext">数据基础,为后续地形分析与规划设计提供详实依据。</cite>
-
-- 全文档结论级论点 ｜ 无人机遥感技术在林业调查规划设计中的应用研究 ｜ `系统/框架` ｜ 命中方向：方法 ｜ 本篇第 3 条
-  <cite id="https://openalex.org/W7222453958" page="3" tier="fulltext">通过梳理无人机遥感技术的体系构成与作业优势, 结合林业调查规划设计的工作内容与技术需求,明确该 技术在资源摸排、地形勘测、空间规划中的应用价值。</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ An Optimized Collaborative Routing Model for Trucks and Heterogeneous Drones in Delivery and Pickup Services ｜ `系统/框架`
-  <cite id="https://openalex.org/W7165747665" page="0" tier="abstract">Addressing the “last mile” logistics challenge, this paper proposes a truck and heterogeneous drones collaborative routing problem (HCRP-DP) to efficiently meet the growing customer demands for delive…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ A Literature Review of Vehicle and Drone Delivery Routing Problems in Different Synchronization Level Scenarios ｜ `综述/述评`
-  <cite id="https://openalex.org/W7137217880" page="0" tier="abstract">The increasing demand for efficient last-mile delivery has spurred interest in optimizing vehicle and drone routing. This review presents a novel classification of synchronization levels: (i) non-sync…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ Time-Efficient Routing and Speed Control for Truck Drone Delivery Under Non-Linear Energy Constraints ｜ `基准与数据集`
-  <cite id="https://openalex.org/W7165040616" page="0" tier="abstract">Existing truck–drone collaborative routing models predominantly assume fixed flight speeds, overlooking the non-linear coupling among speed, payload, and energy consumption, which limits urban deliver…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ Employing in-context learning prompts with large language models for drone routing in delivery services ｜ `模型与方法`
-  <cite id="https://openalex.org/W7141574873" page="0" tier="abstract">Autonomous Aerial Vehicles (AAVs) - known as drones - employment in delivery services is one of the promising transformative technologies. The AAV industry has taken significant steps to develop drone…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ Energy-Efficient Drone Logistics for Last-Mile Delivery: Implications of Payload-Dependent Routing Strategies ｜ `其他/未归类`
-  <cite id="https://openalex.org/W7153195319" page="0" tier="abstract">Drone delivery is rapidly emerging as a cost-effective and energy efficient alternative for last-mile delivery. Unlike ground vehicles, a drone's energy consumption depends on its payload in addition…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ A Multi-Objective Drone Routing Problem for On-Demand Delivery Considering Hybrid Delivery Modes ｜ `系统/框架`
-  <cite id="https://openalex.org/W7160852048" page="0" tier="abstract">This paper investigates the multi-objective drone routing problem for on-demand delivery considering hybrid delivery modes. Unlike previous studies that assume a single delivery strategy or statically…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ A Study on Drone Logistics Delivery Based on Multi-Center Routing ｜ `系统/框架`
-  <cite id="https://openalex.org/W7166821108" page="0" tier="abstract">With the rapid growth in e-commerce demand, increasing pressure on same-day delivery, and rising last-mile logistics costs, UAV-based logistics systems have emerged as a promising solution for efficie…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ OPTIMIZATION OF MIXED VEHICLE-DRONE ROUTING WITH TIME WINDOWS FOR LAST-MILE DELIVERY ｜ `模型与方法`
-  <cite id="https://openalex.org/W7222916883" page="0" tier="abstract">The growth of e-commerce and the demand for ever shorter delivery lead times put considerable pressure on last-mile logistics operators. This article proposes a unified mixed-integer linear programmin…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ Locker-based Truck-Drone Routing with Integrated Considerations of Pickups, Deliveries, and No-Fly Zones ｜ `基准与数据集`
-  <cite id="https://openalex.org/W7166804027" page="0" tier="abstract">Truck-drone delivery is an emerging last-mile logistics mode combining the long-haul capacity of trucks with the flexible service capability of drones. In locker-based operations, smart lockers serve…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ Research on Route Optimization for Truck–Drone Delivery Considering En Route Synchronization ｜ `系统/框架`
-  <cite id="https://openalex.org/W7172418196" page="0" tier="abstract">Truck–UAV collaborative delivery can improve last-mile logistics efficiency, but fixed-node rendezvous often causes waiting loss and service delay. To address this problem, this paper proposes a route…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ An Exact Branch-Price-and-Cut Algorithm for a Truck-as-Hub Vehicle Routing Problem with Drones ｜ `系统/框架`
-  <cite id="https://openalex.org/W7221748926" page="0" tier="abstract">Rural last-mile logistics remains challenging because of sparse demand, limited road infrastructure, and long travel distances. We study a Truck-as-Hub Vehicle Routing Problem with Drones in Rural Are…</cite>
+- 结论级转述（摘要档，不允许页码） ｜ 核心素养导向下传统文化融入物理新教材的分析和教学建议——以人教版八年级上册为例 ｜ `其他/未归类`
+  <cite id="https://openalex.org/W7213536222" page="0" tier="abstract">在初中物理课堂教学中融入中华优秀传统文化是新时代物理学科落实立德树人根本任务的重要抓手也是培养学生核心素养的要求。2024年人教版初中物理新教材对中华优秀传统文化的融入进行整体规划。笔者以人教版八年级上册为例对其中传统文化素材的数量及分布情况进行总结并从核心素养的角度对其教育意义进行探讨最后提出课堂教学中融入传统文化的建议。</cite>
 
 ## 2025
-- 细节论点（全文档 + 页码） ｜ Time-Dependent Vehicle Routing Problem with Drones Under Vehicle Restricted Zones and No-Fly Zones ｜ `模型与方法` ｜ 命中方向：数值
-  <cite id="https://openalex.org/W4407748640" page="8" tier="fulltext">Equation (9) represents the objective function, which minimizes the total delivery cost. The first term corresponds to the vehicle dispatch cost, the second term represents the vehicle energy consumption cost, and the third term accounts for the drone energy consumption cost.</cite>
-  - 同篇其它可定位片段：「International Conference on Control and Computer Vision, ICC…」
+- 细节论点（全文档 + 页码） ｜ 初中物理教学中信息化技术教学方法分析 ｜ `其他/未归类` ｜ 命中方向：数值、方法、局限与失败
+  <cite id="https://openalex.org/W4416760909" page="1" tier="fulltext">天津市第六十三中学Ǔ天津Ǔ300100 摘Ȟ要:在信息化时代背景下,信息技术的飞速发展正深刻改变着各行各业,教育领域也不例外。初中物理教学 作为培养学生科学素养的重要环节,积极引入信息化技术,为传统教学模式注入了新的活力与变革。在此背景下,本 文深入分析了信息化技术在初中物理教学中的应用方法,详细探讨了其对教学效果的显著提升作用,同时也深刻剖析 了应用过程中可能面临的挑战及相应的应对策略。本文旨在为初中物理教师提供有益的参考,帮助他们更好地运用信 息化技术开展教学,以期提高物理教学质量,促进学生物理学科素养的全面发展。</cite>
 
-- 细节论点（全文档 + 页码） ｜ Time-Dependent Vehicle Routing Problem with Drones Under Vehicle Restricted Zones and No-Fly Zones ｜ `模型与方法` ｜ 命中方向：数值 ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W4407748640" page="16" tier="fulltext">C is the total delivery cost, in CNY. C1 is the delivery cost for vehicles, in CNY. C2 is the</cite>
+- 全文档结论级论点 ｜ 初中物理教学中信息化技术教学方法分析 ｜ `其他/未归类` ｜ 本篇第 2 条
+  <cite id="https://openalex.org/W4416760909" page="2" tier="fulltext">行初中物理教材的章节设置、知识点分布相适应,能够 辅助教材内容的讲解与拓展。</cite>
 
-- 细节论点（全文档 + 页码） ｜ Time-Dependent Vehicle Routing Problem with Drones Under Vehicle Restricted Zones and No-Fly Zones ｜ `模型与方法` ｜ 命中方向：数值 ｜ 本篇第 3 条
-  <cite id="https://openalex.org/W4407748640" page="20" tier="fulltext">International Conference on Control and Computer Vision, ICCCV 2019, Jeju Island, Republic of Korea, 15–18 June 2019;</cite>
+- 全文档结论级论点 ｜ 初中物理教学中信息化技术教学方法分析 ｜ `其他/未归类` ｜ 命中方向：方法 ｜ 本篇第 3 条
+  <cite id="https://openalex.org/W4416760909" page="3" tier="fulltext">结语:信息化技术在初中物理教学中的应用为物理 教学带来了新的生机与活力,为提高教学质量、培养学 生的物理学科素养提供了有力支持。通过多媒体教学手 段、虚拟实验平台和在线教学资源的应用,能够激发学 生的学习兴趣,促进学生对知识的理解和掌握,培养学 生的科学探究能力和创新思维。在未来的教学中,初中 物理教师应不断探索和创新信息化技术的应用方法,使 其更好地服务于物理教学,培养出更多具有创新精神和 实践能力的高素质人才。</cite>
 
-- 细节论点（全文档 + 页码） ｜ Hybrid Memetic Search for Electric Vehicle Routing With Time Windows, Simultaneous Pickup-Delivery, and Partial Recharges ｜ `基准与数据集` ｜ 命中方向：数值
-  <cite id="https://openalex.org/W4411550704" page="7" tier="fulltext">i=1 (xi, yi), where (xi, yi) is the Cartesian plane coordinate of node ni. For each subproblem Gi, the same MS is applied (lines 9– 19). After all MS procedures are finished, the solutions from all subproblems are assembled to construct a complete solution S′ for the original problem.</cite>
+- 细节论点（全文档 + 页码） ｜ 信息化视阈下初中物理探究式教学研究 ｜ `模型与方法` ｜ 命中方向：数值
+  <cite id="https://openalex.org/W7215907407" page="3" tier="fulltext">理科爱好者,2025(3):122-124. 作者简介:谢奇峰(1977.1—),性别:男,民族:汉族, 广东省江门市人,学历:本科,单位:江门市新会葵城中 学,职位:教导处主任,研究方向:课堂教学改革。</cite>
 
-- 全文档结论级论点 ｜ Hybrid Memetic Search for Electric Vehicle Routing With Time Windows, Simultaneous Pickup-Delivery, and Partial Recharges ｜ `基准与数据集` ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W4411550704" page="14" tier="fulltext">A case study on capacitated vehicle routing problem,” IEEE Trans.</cite>
+- 全文档结论级论点 ｜ 信息化视阈下初中物理探究式教学研究 ｜ `模型与方法` ｜ 本篇第 2 条
+  <cite id="https://openalex.org/W7215907407" page="1" tier="fulltext">[摘要]信息化教育的时代背景给初中物理课堂教学带来了新的技术支持以及教学方式的选择。探究性教学注重学生的主体地位 以及独立思考,可以很好地提高课堂的活跃程度以及学生的学习效率。本文从信息化角度阐释了初中物理探究性教学的意义 所在,分析信息技术对学生学习积极性调动、知识框架形成和对物理概念的认识等方面的帮助,并给出应用策略,包含情景 构建、问题引导、“做中学”以及信息技术运用改进探究步骤等。研究发现,信息化探究性教学模式不仅使学生物理成绩有所 提升而且培养学生的科学素质和自学意识,可作为教学改革的借鉴。</cite>
 
-- 细节论点（全文档 + 页码） ｜ Hybrid Memetic Search for Electric Vehicle Routing With Time Windows, Simultaneous Pickup-Delivery, and Partial Recharges ｜ `基准与数据集` ｜ 命中方向：数值 ｜ 本篇第 3 条
-  <cite id="https://openalex.org/W4411550704" page="3" tier="fulltext">Constraint (5d) ensures that the delivery and pickup demands</cite>
+- 细节论点（全文档 + 页码） ｜ 信息化视阈下初中物理探究式教学研究 ｜ `模型与方法` ｜ 命中方向：数值 ｜ 本篇第 3 条
+  <cite id="https://openalex.org/W7215907407" page="1" tier="fulltext">Research on Exploratory Teaching of Junior High School Physics from the Perspective of Informatization XIE Qifeng Jiangmen Xinhui Kuicheng Middle School, Jiangmen, Guangdong, 529100, China</cite>
 
-- 细节论点（全文档 + 页码） ｜ 智能建造背景下建筑施工机器人的路径规划与效率优化 ｜ `模型与方法` ｜ 命中方向：数值、方法
-  <cite id="https://openalex.org/W4415464799" page="1" tier="fulltext">石家庄创享科技产业服务有限公司,河北石家庄050000 摘要:智能建造背景下,建筑施工机器人的路径规划与效率优化是提升施工自动化水平的关键。通过融合环境感 知、路径算法与任务调度技术,可实现机器人在复杂施工场景中的自主导航与作业流程优化。路径规划需结合三 维建模与实时障碍物识别,生成无碰撞最优路径;效率优化则通过任务拆分与资源调配,减少机器人闲置与重复 作业。两者协同作用能显著提升施工精度与进度,降低人工成本,为建筑施工的智能化转型提供技术支撑。</cite>
+- 细节论点（全文档 + 页码） ｜ 跨学科融合美育理念在高中语文教学中的实践探索 ｜ `其他/未归类` ｜ 命中方向：数值
+  <cite id="https://openalex.org/W4414191377" page="4" tier="fulltext">南师范大学学报(哲学社会科学版),1995(2):125.</cite>
+  - 同篇其它可定位片段：「东师范大学学报(人文社会科学版),2009(6):114.」；「目编号CCNU24ZZ157)阶段性研究成果。」
 
-- 细节论点（全文档 + 页码） ｜ 智能建造背景下建筑施工机器人的路径规划与效率优化 ｜ `模型与方法` ｜ 命中方向：数值、方法 ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W4415464799" page="2" tier="fulltext">2025 年第7 期 术,弥补GPS 信号缺失的影响。路径设计需避开地质 薄弱区域,结合超前地质预报数据,在可能发生坍塌 的区域预设绕行路径。针对狭窄空间作业场景,开发 紧凑型路径规划模式,通过机器人本体尺寸与作业空 间的几何匹配分析,生成最小转弯半径的优化路径, 提升空间利用率。路径适配技术还需包含能耗优化模 块,根据路径坡度与负载变化调整机器人运行参数, 在保证作业效率的同时减少能源消耗,延长续航时间。</cite>
+- 全文档结论级论点 ｜ 跨学科融合美育理念在高中语文教学中的实践探索 ｜ `其他/未归类` ｜ 本篇第 2 条
+  <cite id="https://openalex.org/W4414191377" page="1" tier="fulltext">让语文课堂成为学生美育培育的一大阵地。在教学过程中,语文教师应该充分挖掘教材中的美育因素培养学生的审美能力;</cite>
 
-- 细节论点（全文档 + 页码） ｜ 智能建造背景下建筑施工机器人的路径规划与效率优化 ｜ `模型与方法` ｜ 命中方向：数值 ｜ 本篇第 3 条
-  <cite id="https://openalex.org/W4415464799" page="2" tier="fulltext">依托5G 通信网络构建机器人状态感知网络,网络节</cite>
+- 全文档结论级论点 ｜ 跨学科融合美育理念在高中语文教学中的实践探索 ｜ `其他/未归类` ｜ 命中方向：方法 ｜ 本篇第 3 条
+  <cite id="https://openalex.org/W4414191377" page="3" tier="fulltext">教学活动设计,师生的感性和精神达到了完满与和谐。</cite>
 
-- 全文档结论级论点 ｜ 通信受限条件下多无人机协同环境覆盖路径规划 ｜ `模型与方法` ｜ 命中方向：方法
-  <cite id="https://openalex.org/W4411781210" page="1" tier="fulltext">要:通过探讨通信受限条件下多无人机协同环境覆盖路径规划的问题。针对无人机在复杂环境中的协同作业 需求,提出一种基于分布式协同机制和有限通信能力的路径规划算法。该算法通过优化无人机之间的信息交换和路径 选择,实现了在通信受限条件下的高效环境覆盖。实验结果表明,该算法能够显著提高多无人机协同作业的效率和准 确性,为无人机在复杂环境中的协同应用提供了新的思路和方法。</cite>
-  - 同篇其它可定位片段：「基于启发式搜索的路径规划方法,它利用启发式信息来 引导搜索过程,从而加速找到最优解或近似最优解。这 类方法包括遗传算法、…」；「本文研究了通信受限条件下多无人机协同环境覆盖 路径规划的关键问题,提出了一种有效的解决方案。通 过理论分析和实验验证,证…」；「基于启发式搜索的路径规划方法,它利用启发式信息来 引导搜索过程,从而加速找到最优解或近似最优解。这 类方法包括遗传算法、…」
+- 细节论点（全文档 + 页码） ｜ 数字智能手段支持下初中地理创新教学研究 ｜ `其他/未归类` ｜ 命中方向：数值、方法、对照与基准
+  <cite id="https://openalex.org/W4414827569" page="2" tier="fulltext">课堂教学便能达到事半功倍的效果。例如,在学习“陆 地和海洋”相关知识时,教师可以从国家中小学智慧教 育平台中筛选板块运动、3D 地球模型等动态视频或动 画资源。在筛选这些资源的同时,要将这些资源与教 材内容、教学大纲等进行充分对照,确保这些资源与 教学的适配度。期间,还应考虑到学生的接受程度, 资源进行必要的加工。比如,为了帮助学生更好地掌 握各大洲和大洋的分布格局,教师可以针对3D 地球模 型进行有效加工,将其中的几个大洲、大洋名称标注 进行隐藏,但保留出基本的轮廓,这样可以有效强化 学生的记忆。同时,教师还可以截取其中的关键分布 片段,添加一些语音讲解,帮助学生更好地掌握重点。</cite>
+  - 同篇其它可定位片段：「乌兰浩特市第十二中学,内蒙古兴安盟乌兰浩特137400 摘要:现阶段,教育改革正在持续深化。教育工作者正不断地探索新型的…」
 
-- 全文档结论级论点 ｜ 通信受限条件下多无人机协同环境覆盖路径规划 ｜ `模型与方法` ｜ 命中方向：方法、局限与失败 ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W4411781210" page="2" tier="fulltext">基于启发式搜索的路径规划方法,它利用启发式信息来 引导搜索过程,从而加速找到最优解或近似最优解。这 类方法包括遗传算法、蚁群算法、粒子群算法等,它们 具有全局搜索能力强、易于并行化等优点,但在处理大 规模问题时可能面临计算量大、收敛速度慢等挑战。还 有一些基于模型预测控制(MPC)的路径规划方法,它 们通过预测未来状态并优化当前决策来实现路径规划。</cite>
+- 细节论点（全文档 + 页码） ｜ 数字智能手段支持下初中地理创新教学研究 ｜ `其他/未归类` ｜ 命中方向：数值、方法 ｜ 本篇第 2 条
+  <cite id="https://openalex.org/W4414827569" page="1" tier="fulltext">乌兰浩特市第十二中学,内蒙古兴安盟乌兰浩特137400 摘要:现阶段,教育改革正在持续深化。教育工作者正不断地探索新型的教学模式,推动教学的升级。数字智能 作为一种推进教育数字化的重要手段,在教育领域有着重要的研究意义。基于此,文章以初中地理教学为例,聚 焦数字智能手段的应用。首先探讨了利用数字智能手段创新初中地理教学的意义,继而分析了数字智能手段在初 中地理教学中的应用现状,最后则提出了数字智能手段支持下初中地理创新教学策略,期望能为广大初中地理教 师开展数字化教学提供参考。</cite>
 
-- 全文档结论级论点 ｜ 通信受限条件下多无人机协同环境覆盖路径规划 ｜ `模型与方法` ｜ 命中方向：方法 ｜ 本篇第 3 条
-  <cite id="https://openalex.org/W4411781210" page="3" tier="fulltext">本文研究了通信受限条件下多无人机协同环境覆盖 路径规划的关键问题,提出了一种有效的解决方案。通 过理论分析和实验验证,证明了该算法在复杂环境中的 可行性和优越性。未来,将继续深化相关研究,优化算 法性能,拓展应用场景,为无人机技术的发展和应用做 出更大的贡献。</cite>
+- 全文档结论级论点 ｜ 数字智能手段支持下初中地理创新教学研究 ｜ `其他/未归类` ｜ 本篇第 3 条
+  <cite id="https://openalex.org/W4414827569" page="1" tier="fulltext">堂上,学生可以接触更多的网络资源,体验更新奇的 学习方式,从而提高核心素养。随着时间的推移,教 育数字化进程将不断加快。</cite>
 
-- 全文档结论级论点 ｜ 城市复杂建筑群无人机配送中动态障碍物实时识别与避障算法研究 ｜ `系统/框架` ｜ 命中方向：方法、局限与失败
-  <cite id="https://openalex.org/W4416943609" page="1" tier="fulltext">摘要:城市复杂建筑群的无人机配送,动态障碍物实时识别与避障是关键挑战。城市化进程加速,建筑群密集度 和飞行环境复杂性增加,无人机配送系统面临显著飞行安全风险。传统避障算法针对静态障碍物,难以应对城市 环境中频繁变化的动态障碍物。本文提出基于实时感知的动态障碍物识别与避障算法,结合视觉传感器和深度学 习技术,提升飞行路径安全性与可靠性。实验结果显示,复杂建筑群中该算法能高效识别障碍物,增强无人机避 障能力,为城市配送系统安全性和实用性提供有效保障。</cite>
+- 结论级转述（摘要档，不允许页码） ｜ Integrating Lampung Local Wisdom into Science Education: Development and Validation of a Culturally Responsive Textbook to Enhance Physics Learning Outcomes ｜ `系统/框架`
+  <cite id="https://openalex.org/W4415121204" page="0" tier="abstract">The consistently low national performance in science, particularly at the junior high level, highlights the urgent need for innovative approaches in Indonesian science education. Despite policy reform…</cite>
 
-- 细节论点（全文档 + 页码） ｜ 城市复杂建筑群无人机配送中动态障碍物实时识别与避障算法研究 ｜ `系统/框架` ｜ 命中方向：数值 ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W4416943609" page="4" tier="fulltext">2025 年第9 期 5.3 无人机配送系统与智能城市的深度融合发展 未来,无人机配送系统将会与智能城市的各项基 础设施和系统深度融合,智能城市的建设工作,为无 人机提供了更加精准的导航服务和飞行路径规划能力, 智能交通、物联网技术等也能为无人机提供更为丰富 的实时环境数据,通过与智能城市系统的协同工作, 无人机能够在飞行过程中获取到更多的动态信息,从 而实时调整自身的飞行路径。未来,无人机配送系统 不仅能够提高物流的整体效率,还能够为城市居民带 来更安全、高效的配送服务,随着技术的不断创新发 展,无人机配送系统与智能城市的融合发展,将为未 来城市的智能化运输系统提供重要支撑。</cite>
-
-- 细节论点（全文档 + 页码） ｜ 消防机器人路径智能规划系统优化方法研究 ｜ `系统/框架` ｜ 命中方向：数值
-  <cite id="https://openalex.org/W4414190838" page="3" tier="fulltext">北京工业大学,2024. 作者简介:陈虎(1981.4—),单位名称:胜利油田应急 救援中心滨州综合应急救援站,毕业学校:中国石油大学 (华东)。</cite>
-
-- 全文档结论级论点 ｜ 消防机器人路径智能规划系统优化方法研究 ｜ `系统/框架` ｜ 命中方向：方法 ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W4414190838" page="1" tier="fulltext">从算法、感知、协同等方面给出优化策略以提升路径规划的智能化、实时性和抗干扰能力,给实战部署提供可靠的技术支撑。</cite>
-
-- 细节论点（全文档 + 页码） ｜ 消防机器人路径智能规划系统优化方法研究 ｜ `系统/框架` ｜ 命中方向：数值、方法 ｜ 本篇第 3 条
-  <cite id="https://openalex.org/W4414190838" page="3" tier="fulltext">智能城市应用·2025 第8卷 第7期 Smart City Application.2025,8(7) 118 Copyright © 2025 by authors and Viser Technology Pte. Ltd. 距。优先级调度可按照任务紧急程度、路径长度、能耗水 平和角色分工分配执行优先级,高优先级机器人有路径优 先通行权,低优先级机器人要避让,相对静态任务区域可 设固定优先级,动态任务场景则引入动态优先级调整机制 根据实时反馈动态排序,引入中央协调控制节点或者基于 分布式协调算法的共识机制能进一步保证调度决策的全 局一致性和快速响应能力以增强系统稳定性和容错性。</cite>
-
-- 细节论点（全文档 + 页码） ｜ “多规合一”下国土空间规划中实用性村庄规划技术分析 ｜ `系统/框架` ｜ 命中方向：数值、方法、对照与基准
-  <cite id="https://openalex.org/W4412681869" page="1" tier="fulltext">[摘要]“多规合一”是新时代国土空间规划体系改革的重要方向,其实践路径与村庄规划的实用性需求相结合,成为乡村振兴 与城乡融合发展的关键抓手。文中综合运用文献研究、案例分析与实地调研等方法,基于“多规合一”政策框架,系统梳理 实用性村庄规划的技术体系与实施路径,重点探讨规划编制、数据整合、生态修复及村民参与等核心环节。研究证实,数据协 同平台可使规划审批效率提升30%以上,参与式设计工具将村民满意度提高至85%。通过对比浙江、福建等典型案例的技术应 用成效,提出强化纵向传导机制、完善弹性留白等政策建议,为村庄规划的科学性与可操作性提供理论支撑与实践参考。</cite>
-  - 同篇其它可定位片段：「村庄提供技术指导,累计解决规划冲突问题2300 余件。」；「城市建设与规划·2025 第2卷 第3期 Urban Construction and Planning.2025,2(…」
-
-- 细节论点（全文档 + 页码） ｜ “多规合一”下国土空间规划中实用性村庄规划技术分析 ｜ `系统/框架` ｜ 命中方向：数值 ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W4412681869" page="3" tier="fulltext">村庄提供技术指导,累计解决规划冲突问题2300 余件。</cite>
-
-- 细节论点（全文档 + 页码） ｜ “多规合一”下国土空间规划中实用性村庄规划技术分析 ｜ `系统/框架` ｜ 命中方向：数值 ｜ 本篇第 3 条
-  <cite id="https://openalex.org/W4412681869" page="3" tier="fulltext">城市建设与规划·2025 第2卷 第3期 Urban Construction and Planning.2025,2(3) 48 Copyright © 2025 by authors and Viser Technology Pte. Ltd. 省西江千户苗寨创新“非遗工坊+旅游体验”模式,将苗绣、 银饰制作等技艺展示嵌入游客游览路线,并设立“非遗传承 人工作室”,由村民直接参与技艺教学与产品销售,年接待 游客超百万人次,带动户均增收2 万元。产业布局需立足资 源禀赋,构建“一村一品、一域一特”的差异化发展格局。</cite>
-
-- 细节论点（全文档 + 页码） ｜ 机场防范无人机侵入策略研究 ｜ `其他/未归类` ｜ 命中方向：数值、方法、局限与失败
-  <cite id="https://openalex.org/W4416838015" page="2" tier="fulltext">2.1 法规机制不健全造成的顶层设计缺位 一是国家层面缺乏反无人机专项法律规范。《暂 行条例》虽明确了飞行分类与审批流程,但对“非法入 侵保护禁区”“攻击或破坏设施”等行为的法律责任界 定模糊,缺乏明确的刑事追责条款。特别是在非战时 或紧急状态下,如何依法授权机场管理机构采取强制 拦截措施,尚无法律依据。另外,虽然国家出台相关 的法律条文明确规定所有无人机都需进行实名注册, 但仍有部分商家为赚取利益非法私自售卖无人机,更 有甚者为节省成本,生产安全技术和质量有问题的无 人机。据数据显示,我国国内大约有2 万架无人机仍 处于“黑飞”状态。</cite>
-  - 同篇其它可定位片段：「通过对国内外发生的无人机威胁事件进行梳理汇 总,自2023 年以来,全国范围内共发生有据可查的机 场无人机非法侵入事件超…」；「2025 年第8 期 等部门,但该平台监管对象仅为登记在册的正规厂商 无人机,且需要无人机具备4G 通信模块,才能实时发…」；「三是蓝色预警区(发现区)。位监视区外15 公里, 用于发现和识别目标。在该区域不采取反制措施,但 通过国家平台向注册飞手…」
-
-- 细节论点（全文档 + 页码） ｜ 机场防范无人机侵入策略研究 ｜ `其他/未归类` ｜ 命中方向：数值 ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W4416838015" page="1" tier="fulltext">通过对国内外发生的无人机威胁事件进行梳理汇 总,自2023 年以来,全国范围内共发生有据可查的机 场无人机非法侵入事件超过120 起。部分事件,如2024 年9 月天津滨海机场发生的无人机侵入事件,造成进 出港航班大量延误、雷达信号干扰。更令人担忧的是, 随着俄乌战场、巴以冲突等军事领域利用无人机、穿 越机等实施侦察、干扰、攻击等非对称手段运用,可 能被非合作势力掌握,对我机场造成现实威胁,需紧 前开展无人机威胁多维场景分析研究。</cite>
-
-- 细节论点（全文档 + 页码） ｜ 机场防范无人机侵入策略研究 ｜ `其他/未归类` ｜ 命中方向：数值、局限与失败 ｜ 本篇第 3 条
-  <cite id="https://openalex.org/W4416838015" page="3" tier="fulltext">2025 年第8 期 等部门,但该平台监管对象仅为登记在册的正规厂商 无人机,且需要无人机具备4G 通信模块,才能实时发 现监控,发生违规情况多属于前节提到的“无意黑飞”, 对等级更高的具有破坏和敌对意图的威胁无法有效监 控监管。</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ Integrating Autonomous Vehicles and Drones for Last-Mile Delivery: A Routing Problem with Two Types of Drones and Multiple Visits ｜ `系统/框架`
-  <cite id="https://openalex.org/W4409710710" page="0" tier="abstract">With the growing demand for delivery services and the escalating labor costs, much effort has been made to achieve faster and cost-efficient delivery. A promising emerging strategy involves the integr…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ A Branch-Cut-and-Price algorithm for the Truck-based Drone Delivery Routing Problem with Time Windows ｜ `基准与数据集`
-  <cite id="https://openalex.org/W4414988478" page="0" tier="abstract">We address the Truck-based Drone Delivery Routing Problem with Time Windows, a generalization of the Vehicle Routing Problem with Drones that allows drones to serve multiple customers per flight under…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ Drone–Rider Joint Delivery Routing with Arc Obstacle Avoidance ｜ `基准与数据集`
-  <cite id="https://openalex.org/W4415611735" page="0" tier="abstract">Drone delivery has gained significant traction in e-commerce, particularly for parcel and food delivery. However, existing systems face challenges such as limited delivery range, low efficiency, high…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ Drone For Urban Last-mile Delivery ｜ `基准与数据集`
-  <cite id="https://openalex.org/W7123242867" page="0" tier="abstract">Introduction This thesis explores how a modular conceptual framework can support UAV-based last-mile delivery for logistics SMEs operating in regulated urban environments. As urban traffic and environ…</cite>
+- 结论级转述（摘要档，不允许页码） ｜ Representation of the Nature of Science in High School Physics Textbooks in Indonesia ｜ `系统/框架`
+  <cite id="https://openalex.org/W7123416125" page="0" tier="abstract">Understanding the Nature of Science (NoS) is widely acknowledged as a fundamental component of scientific literacy and an essential goal in physics education. Textbooks play a pivotal role in shaping…</cite>
 
 ## 2024
-- 细节论点（全文档 + 页码） ｜ VRPD-DT: Vehicle Routing Problem with Drones Under Dynamically Changing Traffic Conditions ｜ `模型与方法` ｜ 命中方向：数值
-  <cite id="https://openalex.org/W4394867680" page="6" tier="fulltext">Windows 11. All codes were developed in Python 3.10.</cite>
-  - 同篇其它可定位片段：「Dang, Minh Ho`ang H`a, and Minh-Trien Pham. The min- cost pa…」；「Bruce Golden. The vehicle routing problem with drones: Exten…」；「Liu, and Zhong Liu. A hierarchical solution evaluation metho…」
+- 细节论点（全文档 + 页码） ｜ 实施有效物理教学提高物理教学质量 ｜ `模型与方法` ｜ 命中方向：数值、方法、局限与失败
+  <cite id="https://openalex.org/W4416761232" page="1" tier="fulltext">海原县高级中学Ǔ宁夏Ǔ中卫Ǔ755200 摘Ȟ要:物理作为自然科学的一门重要学科,在初中教育中占据着举足轻重的地位。然而,当前初中物理教学面 临着诸多挑战,学生兴趣不高、教学方法陈旧以及评价体系单一等问题严重制约了物理教学的效果。为了改变这一现 状,教师需要积极探索和实施有效的教学策略,以激发学生的学习兴趣,提高他们的物理素养和创新能力。本文将围 绕当前初中物理教学的现状,提出一系列切实可行的教学策略,旨在为初中物理教学注入新的活力,促进学生的全面</cite>
+  - 同篇其它可定位片段：「教育理论与应用·2024 第6卷 第6期」；「教育理论与应用·2024 第6卷 第6期」
 
-- 全文档结论级论点 ｜ VRPD-DT: Vehicle Routing Problem with Drones Under Dynamically Changing Traffic Conditions ｜ `模型与方法` ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W4394867680" page="9" tier="fulltext">Drone Delivery: What it is and what it means for retailers — insiderintelligence.com.</cite>
+- 全文档结论级论点 ｜ 实施有效物理教学提高物理教学质量 ｜ `模型与方法` ｜ 本篇第 2 条
+  <cite id="https://openalex.org/W4416761232" page="3" tier="fulltext">学策略,为初中物理教学的发展贡献自己的力量。</cite>
 
-- 细节论点（全文档 + 页码） ｜ VRPD-DT: Vehicle Routing Problem with Drones Under Dynamically Changing Traffic Conditions ｜ `模型与方法` ｜ 命中方向：数值 ｜ 本篇第 3 条
-  <cite id="https://openalex.org/W4394867680" page="9" tier="fulltext">Bruce Golden. The vehicle routing problem with drones: Extended models and connections. Networks, 70(1):34– 43, 2017.</cite>
+- 全文档结论级论点 ｜ 实施有效物理教学提高物理教学质量 ｜ `模型与方法` ｜ 本篇第 3 条
+  <cite id="https://openalex.org/W4416761232" page="2" tier="fulltext">极性,为初中物理教学注入新的活力。</cite>
 
-- 细节论点（全文档 + 页码） ｜ An Evolutionary Algorithm For the Vehicle Routing Problem with Drones with Interceptions ｜ `基准与数据集` ｜ 命中方向：数值、方法、数据与样本
-  <cite id="https://openalex.org/W4403753861" page="11" tier="fulltext">The algorithm developed in this paper outperforms the NNHis SaNSDE I algorithm in datasets with 50 and 100 nodes.</cite>
-  - 同篇其它可定位片段：「P.M. (2023b). A framework for the analysis of metaheuristics…」；「Science and Its Applications, 147–162, Springer.」；「Research Part C: Emerging Technologies, 102, 289–315.」
+- 结论级转述（摘要档，不允许页码） ｜ An integrative review of secondary school quantum physics curricula in Malaysia ｜ `综述/述评`
+  <cite id="https://openalex.org/W4389697001" page="0" tier="abstract">As a relatively new subject in the physics curriculum of Malaysian secondary schools, quantum physics (QP) raises questions about its relevance to students and the best approach for teaching it. This…</cite>
 
-- 细节论点（全文档 + 页码） ｜ An Evolutionary Algorithm For the Vehicle Routing Problem with Drones with Interceptions ｜ `基准与数据集` ｜ 命中方向：数值、方法 ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W4403753861" page="12" tier="fulltext">P.M. (2023b). A framework for the analysis of metaheuristics for the travelling salesman problem with drone with interceptions. In International Conference on Computational Science and Its Applications, 351–368, Springer.</cite>
-
-- 全文档结论级论点 ｜ An Evolutionary Algorithm For the Vehicle Routing Problem with Drones with Interceptions ｜ `基准与数据集` ｜ 本篇第 3 条
-  <cite id="https://openalex.org/W4403753861" page="12" tier="fulltext">Recent dynamic vehicle routing problems: A survey.</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ Order Distribution and Routing Optimization for Takeout Delivery under Drone–Rider Joint Delivery Mode ｜ `模型与方法`
-  <cite id="https://openalex.org/W4393870602" page="0" tier="abstract">Order distribution and routing optimization of takeout delivery is a challenging research topic in the field of e-commerce. In this paper, we propose a drone–rider joint delivery mode with multi-distr…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ Vehicle-UAV Integrated Routing Optimization Problem for Emergency Delivery of Medical Supplies ｜ `系统/框架`
-  <cite id="https://openalex.org/W4402521215" page="0" tier="abstract">In recent years, the delivery of medical supplies has faced significant challenges due to natural disasters and recurrent public health emergencies. Addressing the need for improved logistics operatio…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ Collaborative Truck/Drone Routing Problem: An Application to Disaster Logistics ｜ `系统/框架`
-  <cite id="https://openalex.org/W4400119952" page="0" tier="abstract">This study focuses on collaborative UAV/UGV routing problem in emergency logistics aiming to optimize the coordinated delivery efforts of both vehicles during disaster situations. By using a mixed int…</cite>
-
-- 结论级转述（摘要档，不允许页码） ｜ SmartPathfinder: Pushing the Limits of Heuristic Solutions for Vehicle Routing Problem with Drones Using Reinforcement Learning ｜ `系统/框架`
-  <cite id="https://openalex.org/W4405787520" page="0" tier="abstract">The Vehicle Routing Problem with Drones (VRPD) seeks to optimize the routing paths for both trucks and drones, where the trucks are responsible for delivering parcels to customer locations, and the dr…</cite>
+- 结论级转述（摘要档，不允许页码） ｜ Critical Thinking Skills Development among Secondary School Students: An Analysis of Chemistry Textbook Grade X (2020) ｜ `系统/框架`
+  <cite id="https://openalex.org/W4394854827" page="0" tier="abstract">The current study used qualitative analysis of the Chemistry textbook grade X through the facilitation of NVivo 12 software to analyze the textbook about critical thinking skills development. The text…</cite>
 
 ## 2023
-- 细节论点（全文档 + 页码） ｜ Vehicle Routing Problem with Drones Considering Time Windows and Dynamic Demand ｜ `模型与方法` ｜ 命中方向：数值
-  <cite id="https://openalex.org/W4389432372" page="6" tier="fulltext">In this paper, VRPDTWDD is assumed to be explored in two-dimensional (2D) space.</cite>
-  - 同篇其它可定位片段：「Objective function 1 indicates that the total distribution c…」；「Formulas (35)–(37). If pc > pm, then use the OX operation to…」
+- 细节论点（全文档 + 页码） ｜ 体验式教学在高中物理教学中的应用分析 ｜ `其他/未归类` ｜ 命中方向：数值
+  <cite id="https://openalex.org/W4390129650" page="1" tier="fulltext">银川市第二中学宁夏银川750000 摘要:所谓体验就是通过亲身经历来加深自身对某种事物的认知和记忆,体验式教学主张通过在高中物理课堂</cite>
+  - 同篇其它可定位片段：「现代教育探索·2023 第4卷 第4期」；「现代教育探索·2023 第4卷 第4期」
 
-- 全文档结论级论点 ｜ Vehicle Routing Problem with Drones Considering Time Windows and Dynamic Demand ｜ `模型与方法` ｜ 命中方向：方法、数据与样本 ｜ 本篇第 2 条
-  <cite id="https://openalex.org/W4389432372" page="4" tier="fulltext">TSPD, and designed a heuristic algorithm to handle medium and large-scale instances.</cite>
+- 全文档结论级论点 ｜ 体验式教学在高中物理教学中的应用分析 ｜ `其他/未归类` ｜ 命中方向：方法 ｜ 本篇第 2 条
+  <cite id="https://openalex.org/W4390129650" page="1" tier="fulltext">生拓展物理架构,打下坚实物理基础的有效举措,高中物理教师们应重视体验式教学的应用。本文将以体验式教学在 高中物理教学中的几点具体应用,来详细阐述这一观点。</cite>
 
-- 全文档结论级论点 ｜ Vehicle Routing Problem with Drones Considering Time Windows and Dynamic Demand ｜ `模型与方法` ｜ 本篇第 3 条
-  <cite id="https://openalex.org/W4389432372" page="6" tier="fulltext">The truck and drone both maintain a constant speed during the delivery process, and the drone needs to replace the battery immediately after merging to ensure the next flight.</cite>
+- 全文档结论级论点 ｜ 体验式教学在高中物理教学中的应用分析 ｜ `其他/未归类` ｜ 本篇第 3 条
+  <cite id="https://openalex.org/W4390129650" page="1" tier="fulltext">略了,物理是一门在现代社会中实际应用范围非常广泛 的学科,社会文明的进步、科技的进步乃至国力的进步 都和物理有着密不可分的关系。而新概念教学所倡导的 也正是教育者们应摒弃传统的教学观念,从只单一重视 学生知识素养,转而注重学生的核心素养发展。体验式 教学走进高中物理课堂,正是顺应时代发展和新概念教 学理念的重要举措,通过体验式教学,让学生成为课堂 上的主导,培养学生积极参与教学,乐于试验,主动探 索,自主思考的学习品质,帮助学生发掘物理的魅力, 进而爱上物理这门学科。</cite>
 
-- 结论级转述（摘要档，不允许页码） ｜ Drone Routing for Drone-Based Delivery Systems: A Review of Trajectory Planning, Charging, and Security ｜ `综述/述评`
-  <cite id="https://openalex.org/W4318464221" page="0" tier="abstract">Recently, owing to the high mobility and low cost of drones, drone-based delivery systems have shown considerable potential for ensuring flexible and reliable parcel delivery. Several crucial design i…</cite>
+- 结论级转述（摘要档，不允许页码） ｜ Content analysis of the independent curriculum physics science textbook from the perspective of critical thinking aspects and HOTS ｜ `模型与方法`
+  <cite id="https://openalex.org/W4386533037" page="0" tier="abstract">This study aims to reveal characteristics of critical thinking and cognitive elements in HOTS category questions from the Independent Curriculum Senior High School Physics Science Textbook in the mate…</cite>
 
-- 结论级转述（摘要档，不允许页码） ｜ Multivisit Drone-Vehicle Routing Problem with Simultaneous Pickup and Delivery considering No-Fly Zones ｜ `模型与方法`
-  <cite id="https://openalex.org/W4386053882" page="0" tier="abstract">The employment of drones for the distribution of goods represents a significant avenue for addressing logistical challenges at the end of the supply chain. The truck-drone cooperative delivery model o…</cite>
+- 结论级转述（摘要档，不允许页码） ｜ Science Curriculum Requirements: Science Process Skills in Textbook Activities ｜ `模型与方法`
+  <cite id="https://openalex.org/W4381571652" page="0" tier="abstract">Science textbooks play an important role in making scientific knowledge and applications available to learners. In most countries, science curriculum expects to cultivate scientifically literate indiv…</cite>
 
-- 结论级转述（摘要档，不允许页码） ｜ A Comparative Review of Air Drones (UAVs) and Delivery Bots (SUGVs) for Automated Last Mile Home Delivery ｜ `综述/述评`
-  <cite id="https://openalex.org/W4362583780" page="0" tier="abstract">Background: UAVs (Unmanned Aerial Vehicles) and SUGVs (Sidewalk Unmanned Ground Vehicles) are two prominent options to revolutionize last mile home delivery. However, there is no literature yet addres…</cite>
+- 结论级转述（摘要档，不允许页码） ｜ Analyzing the Alignment between AI Curriculum and AI Textbooks through Text Mining ｜ `系统/框架`
+  <cite id="https://openalex.org/W4386465538" page="0" tier="abstract">The field of artificial intelligence (AI) is permeating education worldwide, reflecting societal changes driven by advancements in computing technology and the data revolution. Herein, we analyze the…</cite>
 
-- 结论级转述（摘要档，不允许页码） ｜ Last mile delivery Optimisation model for drone-enabled Vehicle Routing Problem ｜ `基准与数据集`
-  <cite id="https://openalex.org/W4383894985" page="0" tier="abstract">In light of e-commerce's exponential growth trajectory over recent years, it has never been more critical to evaluate the last-mile delivery segment for its efficiency and cost-effectiveness. Autonomo…</cite>
+## 2022
+- 细节论点（全文档 + 页码） ｜ Active Learning in STEM Education with Regard to the Development of Inquiry Skills ｜ `模型与方法` ｜ 命中方向：数值
+  <cite id="https://openalex.org/W4303946448" page="17" tier="fulltext">CVTI SR IT Akadémia—Vzdelávanie Pre 21. Storoˇcie. Available online: https://itakademia.sk/ (accessed on 26 August 2022).</cite>
+  - 同篇其它可定位片段：「OECD. PISA 2006: Science Competencies for Tomorrow’s World,…」
 
-- 结论级转述（摘要档，不允许页码） ｜ Solution to the multi-echelon vehicle routing problem considering time windows and drones in the last mile delivery for the management of humanitarian operations ｜ `模型与方法`
-  <cite id="https://openalex.org/W7133412880" page="0" tier="abstract">Este documento presenta un modelo matemático basado en el problema de ruteo de vehículos con drones, considerando el estudio de dos escalones y ventanas de tiempo, conocido en la literatura como el 2E…</cite>
+- 细节论点（全文档 + 页码） ｜ Active Learning in STEM Education with Regard to the Development of Inquiry Skills ｜ `模型与方法` ｜ 命中方向：数值 ｜ 本篇第 2 条
+  <cite id="https://openalex.org/W4303946448" page="18" tier="fulltext">OECD. PISA 2006: Science Competencies for Tomorrow’s World, Executive Summary; OECD Publishing: Paris, France, 2007; p. 56.</cite>
 
-- 结论级转述（摘要档，不允许页码） ｜ A new hybrid distribution paradigm: Integrating drones in medicines delivery ｜ `模型与方法`
-  <cite id="https://openalex.org/W4385462098" page="0" tier="abstract">This paper analyses a new hybrid paradigm resulting from the integration of unmanned aerial vehicles (UAV), commonly referred to as drones, in logistics and distribution processes. This work is motiva…</cite>
+- 细节论点（全文档 + 页码） ｜ Active Learning in STEM Education with Regard to the Development of Inquiry Skills ｜ `模型与方法` ｜ 命中方向：数值 ｜ 本篇第 3 条
+  <cite id="https://openalex.org/W4303946448" page="21" tier="fulltext">Engineering, and Mathematics-Inquiry Learning for 15-16 Years Old Students Based on K-13 Indonesian Curriculum: The Impact</cite>
+
+- 细节论点（全文档 + 页码） ｜ 《材料物理化学》课程思政教学改革与实践 ｜ `其他/未归类` ｜ 命中方向：数值
+  <cite id="https://openalex.org/W7216258102" page="3" tier="fulltext">讯,2021,47(11):106-107. 作者简介:刘超(1978.9-)男,毕业与天津大学,所学 专业是化学工程与技术,当前就职单位于河北地质大学, 职称级别为副教授。</cite>
+
+- 全文档结论级论点 ｜ 《材料物理化学》课程思政教学改革与实践 ｜ `其他/未归类` ｜ 命中方向：方法 ｜ 本篇第 2 条
+  <cite id="https://openalex.org/W7216258102" page="1" tier="fulltext">的实施者,我们应找准合适的切入点,从教学内容和教学 设计入手,将两者完美融合,达到协同育人的目的。同时, 积极进行课程思政改革和探索是时代赋予新时代人民教 师的历史使命和最新要求,也是作为一名党员教师义不容 辞的责任。</cite>
+
+- 全文档结论级论点 ｜ 《材料物理化学》课程思政教学改革与实践 ｜ `其他/未归类` ｜ 命中方向：方法 ｜ 本篇第 3 条
+  <cite id="https://openalex.org/W7216258102" page="2" tier="fulltext">集思广益,将行之有效的方法在团队内部推广,并持续进 行教学方法和教学模式的改革。团队成员持续进行思政学 习,努力提高自身思政教学水平,团队成员之间紧密合作, 立志打造和谐型、合作型、创新型课程思政教学团队。鼓 励青年教师积极申报各级思政教育教学改革课题,通过课 题的立项研究和论文的撰写过程,督促团队成员对课程思 政教学各个环节的打磨。另外,团队鼓励教学走出去,经 常参加国内思政教学研讨会,借鉴和吸收来自全国各地的 教育专家的思想和理念,在更大范围、更高层次对思政教 学改革进行思考和创新。通过课程思政教学团队的持续建 设,思政教学能力明显提高,课程思政育人效果初现。</cite>
+
+- 结论级转述（摘要档，不允许页码） ｜ What Does the Curriculum Say? Review of the Particle Physics Content in 27 High-School Physics Curricula ｜ `综述/述评`
+  <cite id="https://openalex.org/W4306936726" page="0" tier="abstract">This international curricular review provides a structured overview of the particle physics content in 27 state, national, and international high-school physics curricula. The review was based on a co…</cite>
+
+## 2021
+- 结论级转述（摘要档，不允许页码） ｜ Comparison of nature of science representations in five Chinese high school physics textbooks ｜ `系统/框架`
+  <cite id="https://openalex.org/W3170438561" page="0" tier="abstract">Formal understanding of the nature of science (NOS) has been considered to be a major contributor to nurturing students’ scientific literacy. In China, this view has been endorsed in the new standard…</cite>
+
+- 结论级转述（摘要档，不允许页码） ｜ Mapping the nature of science in the Italian physics curriculum: from missing links to opportunities for reform ｜ `系统/框架`
+  <cite id="https://openalex.org/W4206721639" page="0" tier="abstract">The article describes the analysis of the Italian physics curriculum documents in terms of the coverage of nature of science (NOS). NOS is not explicitly presented as part of the Italian high-school p…</cite>
+
+- 结论级转述（摘要档，不允许页码） ｜ THE ALIGNMENT BETWEEN THIRD-GRADE PRIMARY SCHOOL SCIENCE TEXTBOOKS AND CURRICULUM STANDARDS IN CHINA AND JAPAN ｜ `系统/框架`
+  <cite id="https://openalex.org/W3166588561" page="0" tier="abstract">This study applied the Porter’s alignment model to construct a localized two-dimensional framework based on Anderson's taxonomy. The research chose the third-grade primary school science textbooks fro…</cite>
+
+## 2020
+- 细节论点（全文档 + 页码） ｜ 初中物理教学科学方法教育的研究 ｜ `模型与方法` ｜ 命中方向：数值
+  <cite id="https://openalex.org/W4232393812" page="1" tier="fulltext">中图分类号:G633.7 文献标识码:A</cite>
+  - 同篇其它可定位片段：「第2 卷◆第7 期◆版本1.0◆2020 年 Journal of International Education Fo…」；「第2 卷◆第7 期◆版本1.0◆2020 年 Journal of International Education Fo…」
+
+- 全文档结论级论点 ｜ 初中物理教学科学方法教育的研究 ｜ `模型与方法` ｜ 命中方向：方法、局限与失败 ｜ 本篇第 2 条
+  <cite id="https://openalex.org/W4232393812" page="2" tier="fulltext">但学生对科学方法的理解往往是表面的、肤浅的,并且是零星的、不连 续的,往往收效甚微。人教版教材虽然加大了科学方法的显化程度,但 仍有不足之处,其总体显化程度还略显不够。所以应该以科学知识和科 学方法两条线索去组织教材,使知识线和方法线在教材中同时展开、并 行前进。在以物理知识体系作为课程内容展开主线的同时设计一个物理 科学方法体系。以知识的发生发展过程和伴随知识发展过程中所蕴涵的 科学方法为基础,按知识的发展过程及其间所运用的科学方法整理出线 索进而组织教材。</cite>
+
+- 全文档结论级论点 ｜ 初中物理教学科学方法教育的研究 ｜ `模型与方法` ｜ 命中方向：方法 ｜ 本篇第 3 条
+  <cite id="https://openalex.org/W4232393812" page="1" tier="fulltext">理教科书必须对典型的物理科学方法在恰当时机加以显化。</cite>
+
+- 细节论点（全文档 + 页码） ｜ 多媒体技术在初中物理教学中的应用研究 ｜ `模型与方法` ｜ 命中方向：数值、方法
+  <cite id="https://openalex.org/W4246626647" page="1" tier="fulltext">[摘 要] 随着信息技术的快速崛起,对于传统的课堂教学结构进行了颠覆和改变,让传统的课堂教学逐渐转变为教育信息化的课堂,多媒体 技术在初中物理的应用,可以有效的将两者教学形式进行优势互补,开发和丰富教学资源,拓展学生的知识视野和提升学习兴趣,创新教学 形式和方法,优化课堂结构,在教学中通过多媒体提升物理教学的成效。 [关键词] 多媒体技术;初中物理;物理教学;应用研究 中图分类号:G633 文献标识码:A</cite>
+  - 同篇其它可定位片段：「第2 卷◆第11 期◆版本1.0◆2020 年 Journal of International Education F…」
+
+- 全文档结论级论点 ｜ 多媒体技术在初中物理教学中的应用研究 ｜ `模型与方法` ｜ 本篇第 2 条
+  <cite id="https://openalex.org/W4246626647" page="1" tier="fulltext">初中物理较为的抽象和复杂,在物理教学中培养的是学生平衡和转 化的思想,提升学生从宏观到微观的辩证精神,这些具有高度抽象的概 念,学生总是难以理解,通过多媒体技术的课堂引入,转变了传统的讲 学领悟学习,而是给予学生直观,具化可视的生动形象认知,在物理教 学中融入知识性和趣味性,充分发挥多媒体技术的优势,激发学生的学 习兴趣,提升物理教学的质量。</cite>
+
+- 全文档结论级论点 ｜ 多媒体技术在初中物理教学中的应用研究 ｜ `模型与方法` ｜ 本篇第 3 条
+  <cite id="https://openalex.org/W4246626647" page="1" tier="fulltext">反推物理概念的学习,加深对于物理教学的学习认知。</cite>
+
+- 细节论点（全文档 + 页码） ｜ 实验视频在初中物理教学中的应用探索 ｜ `其他/未归类` ｜ 命中方向：数值、方法
+  <cite id="https://openalex.org/W4244814709" page="1" tier="fulltext">[摘 要] 初中物理以观察实验为主,实验教学在初中物理教学中的作用很大。但是受教学环境条件的限制,或者实验器材,设备的限制,很 多实验不能在课堂上有效展示。借助实验微视频可以解决上述问题。如何将微视频实验与初中物理教学相结合,如何有效的开发和利用学生资 源,制作出满足教师和学生需求的微视频实验资源,应用到我们的教学中是值得一线老师研究和借鉴的。笔者从实验视频的作用、来源,获 取的方法,如何应用在教学中进行了一番研究。目的是对一线教学的老师能给于指导和帮助。 [关键词] 实验视频;资源开发;应用 中图分类号:G633.7 文献标识码:A</cite>
+  - 同篇其它可定位片段：「第2 卷◆第8 期◆版本1.0◆2020 年 Journal of International Education Fo…」
+
+- 全文档结论级论点 ｜ 实验视频在初中物理教学中的应用探索 ｜ `其他/未归类` ｜ 本篇第 2 条
+  <cite id="https://openalex.org/W4244814709" page="1" tier="fulltext">初中物理教材的安排上是按照学生的认知程度,在课程设置上多以 现象,实验出现。但是由于各种条件的限制或实验本身的特性,很多重要 的实验在初中物理课堂中都不能有效地开展。而在当前这个信息时代, 各种现代化信息资源正悄然改变我们的学习生活,各种微视频实验更是 因其便捷性、自主性和高效性等特点渗透到学校教育教学中。</cite>
+
+- 细节论点（全文档 + 页码） ｜ 实验视频在初中物理教学中的应用探索 ｜ `其他/未归类` ｜ 命中方向：数值、方法 ｜ 本篇第 3 条
+  <cite id="https://openalex.org/W4244814709" page="1" tier="fulltext">2.2.3 实验视频在课后作业中的使用。在人教版初中物理书后的许多 作业都设计了许多的实验,可以把这些拍好的实验视频发给学生观看, 然后完成书后的作业,可以使学生轻松完成作业。同时会激励一些学生 动手改进实验。比如碗中放硬币的实验,有学生就进行了改进,在碗里 放一个装水的杯子,把筷子放进去看到筷子是弯的。可是当在杯子和碗 里加水后,筷子又会变直。这种改进,就激发了学生的潜能,超出了我 们的预期,学生掌握的更多,学到的更多。</cite>
+
+- 结论级转述（摘要档，不允许页码） ｜ Secondary school students’ views of nature of science in quantum physics ｜ `模型与方法`
+  <cite id="https://openalex.org/W3013717961" page="0" tier="abstract">Epistemological and philosophical issues have always been relevant for the foundations of physics, but usually do not find their way into secondary physics classrooms. As an exception to this, the str…</cite>
+
+- 结论级转述（摘要档，不允许页码） ｜ Comparison of Simulation-Based and Textbook-Based Instructions on Middle School Students’ Achievement, Inquiry Skills and Attitudes ｜ `其他/未归类`
+  <cite id="https://openalex.org/W3001289055" page="0" tier="abstract">Simulations, which is a type of educational technology has started to be used widely in classes. Contradictive results show that there is no certain conclusion about the effects of them on students’ d…</cite>
+
+## 2019
+- 结论级转述（摘要档，不允许页码） ｜ Analysis of secondary school quantum physics curricula of 15 different countries: Different perspectives on a challenging topic ｜ `其他/未归类`
+  <cite id="https://openalex.org/W2945043454" page="0" tier="abstract">Secondary school level quantum physics (QP) courses have recently been implemented in the national curricula of many countries.QP gives opportunities to acquaint students with more recent physics and…</cite>
+
+## 2018
+- 结论级转述（摘要档，不允许页码） ｜ Research and Pedagogy - A History of Quantum Physics through Its Textbooks ｜ `其他/未归类`
+  <cite id="https://openalex.org/W2567021627" page="0" tier="abstract">Historians of quantum physics and early quantum mechanics have seldom paid attention to the ways the new theory was integrated in physics textbooks, perhaps taking for granted that novelties in scienc…</cite>
 

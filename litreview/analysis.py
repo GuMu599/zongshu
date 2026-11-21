@@ -308,25 +308,33 @@ def gaps(records, intent, since, ang, clusters, tl_empty, req=""):
                       "kind": "孤证", "close": "综述里这条只能写成个案，不能写成『研究表明』"})
     dead = [a["term"] for a in ang if a["role"] == "未命中"]
     nworks = len({r["work"] for r in records})
-    if dead:
-        g.append({"gap": "检索意图里 %d 个词在 %d 篇有数值记录的文献（标题+片段）里一次都没出现：%s"
-                       % (len(dead), nworks, "、".join(dead)),
-                  "kind": "切面", "terms": dead,
-                  "close": "这些词只存在于检索式而不存在于证据句；成稿不要按它们分节"})
-    bg = [a["term"] for a in ang if a["role"] == "背景词"]
-    if bg:
-        g.append({"gap": "%d 个意图词在 %d 篇有数值记录的文献里命中率≥%d%%，只能当背景词：%s"
-                       % (len(bg), nworks, int(BG_RATIO * 100), "、".join(bg)),
-                  "kind": "切面", "terms": bg, "close": "分面改用指标组合簇，别用这些词"})
+    # 没有任何数值记录时，「切面词 0 命中」是把分母当成了 0 篇文献：这不是语料没提到这些词，
+    # 而是根本没有可核对的记录。此时不产出切面禁令，只在语言缺口里说明「无记录」。
+    if nworks:
+        if dead:
+            g.append({"gap": "检索意图里 %d 个词在 %d 篇有数值记录的文献（标题+片段）里一次都没出现：%s"
+                           % (len(dead), nworks, "、".join(dead)),
+                      "kind": "切面", "terms": dead,
+                      "close": "这些词只存在于检索式而不存在于证据句；成稿不要按它们分节"})
+        bg = [a["term"] for a in ang if a["role"] == "背景词"]
+        if bg:
+            g.append({"gap": "%d 个意图词在 %d 篇有数值记录的文献里命中率≥%d%%，只能当背景词：%s"
+                           % (len(bg), nworks, int(BG_RATIO * 100), "、".join(bg)),
+                      "kind": "切面", "terms": bg, "close": "分面改用指标组合簇，别用这些词"})
     unnamed = sum(1 for r in records if not r["model"])
     if unnamed:
         g.append({"gap": "%d/%d 条记录没有论文点名的方法名，方法×指标只能按文献列"
                         % (unnamed, len(records)),
                   "kind": "方法", "close": "要写方法对照就得回全文点名方法的句子，或降档为『未点名方法』"})
     zh = sum(1 for r in records if evidence.is_cjk_text(r["span"]))
-    g.append({"gap": "中文侧数值记录 %d/%d 条" % (zh, len(records)), "kind": "语言",
-              "n": zh, "min_n": 2,
-              "close": "" if zh >= 2 else "中文全文多为首页摘要+标题串，需更多中文全文或降档为摘要级表述"})
+    if records:
+        g.append({"gap": "中文侧数值记录 %d/%d 条" % (zh, len(records)), "kind": "语言",
+                  "n": zh, "min_n": 2,
+                  "close": "" if zh >= 2 else "中文全文多为首页摘要+标题串，需更多中文全文或降档为摘要级表述"})
+    else:
+        g.append({"gap": "中文侧数值记录 0 条（本轮没有任何数值记录，无法按语言分侧）", "kind": "语言",
+                  "n": 0, "min_n": 2,
+                  "close": "先确认抽取是否漏掉结果句；仍为 0 就按摘要级述评写，并在正文声明无数值证据"})
     for y in tl_empty:
         g.append({"gap": "%d 年没有任何全文数值记录（检索窗口 since=%s）" % (y, since or "未声明"),
                   "kind": "时间", "close": "按年切检索式，或承认这一年没有可核验的量化结果"})

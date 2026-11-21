@@ -1,0 +1,18 @@
+{
+ "cell": "主题-中学物理教材",
+ "topic": "中学物理教材（初中/高中）的内容分析、概念呈现与科学探究",
+ "impl": "2026-11-19b",
+ "pool": 400,
+ "gate_pdf_candidates": 328,
+ "hosts_seen": 123,
+ "tried": 18,
+ "verdicts": {
+  "ok": 13,
+  "blocked": 3,
+  "error": 2
+ },
+ "usable_fulltext": 13,
+ "secs": 160.8,
+ "spend_usd": 0.004,
+ "at": "2026-11-21T23:42:36"
+}

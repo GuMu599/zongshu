@@ -36,7 +36,7 @@ METRICS = [
     ("recall", r"(?i)\brecall\b|召回率"),
     ("mAP", r"(?i)\bmAP\b"),
     ("AUC", r"(?i)\bAUC\b"),
-    ("RMSE", r"(?i)\bR[MSE]{2,}\b"),
+    ("RMSE", r"\bRMSEs?\b"),
     ("MAE", r"(?i)\bMAE\b"),
     ("error rate", r"(?i)error rate|错误率|误检率"),
     ("latency", r"(?i)latency|时延|延迟"),

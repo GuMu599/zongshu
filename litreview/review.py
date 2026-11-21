@@ -204,6 +204,9 @@ _ACS_AUTHOR_RUN_RE = re.compile(r"\b[A-Z][\w'’\-]{1,},\s*[A-Z]\.(?:\s*[A-Z]\.)
 _YEAR_END_RE = re.compile(r"[,;:]\s*(?:1[89]|20)\d{2}\)?\s*[.。]\s*$")
 _PUBLISHER_LOC_RE = re.compile(r"(?i)(universit\w*|institute|college|school|academy|press"
                                r"|center|centre|polytech\w*)\s*[:,]\s*[A-Z][a-z]+")
+# 编号参考条目：「138. Lawson, A.E. … J. Res. Sci. Teach. 2002, 39,」——以序号开头 + 作者缩写，
+# 正文句不会这样开头。实测这条被抽取层当成「RMSE=2002.0」（"J. Res." 的 Res 撞上 RMSE 的字符类）。
+_NUM_REF_RE = re.compile(r"^\s*\d{1,3}[.、)]\s+[A-Z][A-Za-z'’\-]+,\s*(?:[A-Z]\.)+")
 _CAPTION_RE = re.compile(r"(?i)^\s*(fig\.?|figure|tab\.?|table|scheme|chart|algorithm"
                          r"|listing|panel|step\s*\d)\s*[\d\.:]|^\s*(图|表)\s*\d|\s\|\s")
 _BIBLIO_RE = re.compile(r"(?i)vol\.\s*\d|no\.\s*\d|pp\.\s*\d|et al\.?|;\s*\d{4}"
@@ -227,6 +230,8 @@ def _junk_line(t):
     它们又长又带数字，按行长和数字加分正好压过真句子。
     """
     if _AFFIL_RE.match(t) or _CN_AFFIL_RE.search(t) or _REF_RE.search(t):
+        return True
+    if _NUM_REF_RE.match(t):
         return True
     if _CAPTION_RE.search(t) or _BIBLIO_RE.search(t):
         return True

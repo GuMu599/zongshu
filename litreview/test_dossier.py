@@ -386,6 +386,20 @@ def real_dossier_contract_is_structurally_sound():
     ]
 
 
+@case
+def forbidden_skips_terms_that_appear_in_sampled_titles():
+    """样本极少时，「0 命中」会把主题词全判成禁词；标题里出现的词不许进禁令。"""
+    an = _analysis()
+    an["gaps"].append({"id": "g99", "kind": "切面",
+                       "gap": "检索意图里 1 个词在 1 篇有数值记录的文献里一次都没出现：physics",
+                       "terms": ["physics"], "must_state": False, "close": ""})
+    recs = [{"title": "Physics textbook analysis in secondary school"}]
+    forb = {f["what"] for f in dossier.forbidden(an, [], recs)}
+    return [("标题里出现的词不进禁令", "physics" not in forb),
+            ("标题里没有的词仍进禁令", "dispatch" in forb),
+            ("背景词仍保留", "delivery" in forb)]
+
+
 def run(quiet=False):
     rows = []
     for fn in list(globals().values()):

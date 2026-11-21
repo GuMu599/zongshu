@@ -304,6 +304,17 @@ def end_to_end_offline_run():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+@case
+def empty_records_do_not_ban_terms():
+    """没有任何数值记录时，切面词不该被当成「0 命中禁词」，语言缺口也不能写 0/0。"""
+    res = _res(records=[])
+    lang = next(g for g in res["gaps"] if g["kind"] == "语言")
+    return [("无记录时不产出切面禁令", not [g for g in res["gaps"] if g["kind"] == "切面"]),
+            ("语言缺口写明 0 条", "0 条" in lang["gap"] and "0/0" not in lang["gap"]),
+            ("无记录仍给补法", "摘要级" in (lang.get("close") or "")),
+            ("簇为空但不报错", res["clusters"] == [])]
+
+
 def run(quiet=False):
     rows = []
     for fn in list(globals().values()):

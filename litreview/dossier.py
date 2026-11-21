@@ -211,14 +211,21 @@ def sections(an, anchors, pool):
     return secs
 
 
-def forbidden(an, pool):
-    """从分析层能算出来的东西导出写作禁令——不是风格建议，是会被 audit 抓的硬约束。"""
+def forbidden(an, pool, records=None):
+    """从分析层能算出来的东西导出写作禁令——不是风格建议，是会被 audit 抓的硬约束。
+
+    但「0 命中」只在**数值记录**里算过：样本很少时（实测某主题只有 1 条记录），
+    整个主题词表都会被判成 0 命中，连「physics」「教材」都成了禁词——那样的禁令没法写。
+    所以再过一道：出现在样本标题里的词不算禁词，它显然不是「只存在于检索式」。
+    """
+    blob = " ".join(str(r.get("title") or "") for r in (records or [])).lower()
     items = []
     for g in an["gaps"]:
         if g["kind"] != "切面":
             continue
         zero = "一次都没出现" in g["gap"]
-        for t in g.get("terms", []):
+        terms = [t for t in g.get("terms", []) if t and t.lower() not in blob]
+        for t in terms:
             items.append({
                 "what": t,
                 "why": ("只存在于检索式，可见原文里 0 次命中（%s）" % g["id"] if zero
@@ -396,7 +403,7 @@ def build(cell="", out_dir="", review_dir="", extract_src="", analysis_src="", q
     anchors = quote_anchors(claims) + number_anchors(src["extract"]["records"])
     pool = reference_pool(records, anchors)
     secs = sections(an, anchors, pool)
-    forb = forbidden(an, pool)
+    forb = forbidden(an, pool, records)
     for m in _matrix_named(an):
         forb.append({"what": "「%s」当作方法名" % m["method"],
                      "why": "该文献全文没点名方法，%s 是文献编号不是方法" % m["method"],

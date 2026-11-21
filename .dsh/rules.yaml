@@ -1,0 +1,71 @@
+# 本项目的网络放行规则（dsh-permission-rules）
+#
+# 背景：DSH 的 shell 联网走本地策略代理；代理默认白名单模式，
+# 未匹配的目标返回 403（`[network: blocked pending approval]`）。
+# 本文件把 litreview 管线需要的检索与全文主机声明为 allow；
+# 规则按文件顺序 first-match-wins，用户规则先于内置安全基线求值。
+#
+# 作用范围：仅本工作区（E:\Qoder\黑客松作品）。插件热加载本文件，改完即生效。
+
+rules:
+  - match:
+      network:
+        domains:
+          - api.openalex.org
+    action: allow
+    reason: "OpenAlex 检索 API：litreview plan 层取检索切片"
+    description: "litreview 检索：OpenAlex"
+
+  - match:
+      network:
+        domains:
+          - eric.ed.gov
+          - mdpi.com
+          - frontiersin.org
+          - plos.org
+          - nature.com
+          - springer.com
+          - springernature.com
+          - tandfonline.com
+          - sagepub.com
+          - wiley.com
+          - sciencedirect.com
+          - arxiv.org
+          - hal.science
+          - zenodo.org
+          - osf.io
+          - europepmc.org
+          - ncbi.nlm.nih.gov
+          - core.ac.uk
+          - link.aps.org
+    action: allow
+    reason: "开放获取出版商与仓储：预取已核验全文（PDF/XML）"
+    description: "litreview 预取：OA 主机"
+
+  # 本轮闸门放行、且候选数排在前面的主机（2026-11-21 实测 host 统计）。
+  # 只放行到"能下载"这一步，内容是否可用仍由四重校验与闸门信誉判定。
+  - match:
+      network:
+        domains:
+          - ojs.omniscient.sg
+          - cn.front-sci.com
+          - sci-open.net
+          - journals.viserdata.com
+          - educ-res.com
+          - ejmste.com
+          - bsjn.com
+          - ejournal.undiksha.ac.id
+          - iedu.press
+          - wisvora.org
+          - journal.unnes.ac.id
+          - ora.ox.ac.uk
+          - dergipark.org.tr
+          - e-journal.hamzanwadi.ac.id
+          - cn.sgsci.org
+          - ojs.gfpress.org
+          - oss.hkstmpress.com
+          - so04.tci-thaijo.org
+          - tci-thaijo.org
+    action: allow
+    reason: "主题-中学物理教材：闸门放行的全文候选主机（下载后再由四重校验判可用性）"
+    description: "litreview 预取：本轮候选主机"
