@@ -1,0 +1,92 @@
+{
+ "plan": {
+  "topic": "中学物理教材（初中/高中）的内容分析、概念呈现与科学探究",
+  "cell": "主题-中学物理教材",
+  "requirement": "研究中学物理教材这一方向：教材内容分析、概念呈现、科学探究与跨学科呈现，需给出可核验的量化结论与尚未解决的问题（2026-11-21 用户原话：搜索中学物理教材，研究这个方向，跑一遍）",
+  "intent": {
+   "question": "中学物理教材研究里，教材内容/概念呈现/科学探究的证据能支撑到什么程度，量化对照有哪些可比口径",
+   "terms": [
+    "textbook",
+    "physics",
+    "curriculum",
+    "secondary school",
+    "middle school",
+    "教学 material",
+    "教材",
+    "教科书",
+    "中学物理",
+    "初中物理",
+    "物理教学",
+    "科学探究",
+    "核心素养"
+   ],
+   "slots": [
+    "number",
+    "method",
+    "dataset",
+    "baseline",
+    "limitation"
+   ],
+   "prefer": [
+    "comparison",
+    "content analysis",
+    "coding scheme"
+   ],
+   "avoid": [
+    "教辅广告",
+    "高考政策解读",
+    "与物理教材无关的学科教材"
+   ]
+  },
+  "queries": [
+   {
+    "q": "physics textbook analysis secondary school",
+    "side": "en",
+    "since": 2018,
+    "per_page": 200
+   },
+   {
+    "q": "physics textbook representations scientific inquiry comparison",
+    "side": "en",
+    "since": 2018,
+    "per_page": 200
+   },
+   {
+    "q": "中学物理 教材 分析",
+    "side": "zh",
+    "since": 2018,
+    "per_page": 200
+   },
+   {
+    "q": "初中物理 教科书 比较",
+    "side": "zh",
+    "since": 2018,
+    "per_page": 200
+   }
+  ],
+  "sample": {
+   "limit": 30,
+   "hosts": 6,
+   "per_host": 3,
+   "workers": 8,
+   "deadline": 90
+  },
+  "budget": {
+   "max_usd": 0.05,
+   "max_secs": 900
+  }
+ },
+ "estimate": {
+  "queries": 4,
+  "per_page": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "max_usd": 0.004,
+  "est_secs": 41.0,
+  "pdf_targets": 18,
+  "floor_usd": 0.02
+ }
+}

@@ -212,6 +212,25 @@ def only_verified_fulltext_counts():
             ("花费写进报告", "spend_usd" in saved)]
 
 
+@case
+def search_errors_never_leak_credentials():
+    """失败信息里不许出现 api_key / mailto：requests 的 ProxyError 会把完整 URL 打出来。"""
+    s = plan.search
+    saved = (C.API_KEY, C.MAILTO)
+    try:
+        C.API_KEY, C.MAILTO = "TESTKEY-123456", "tester@example.com"
+        raw = ("ProxyError: HTTPSConnectionPool(host='api.openalex.org', port=443): "
+               "Max retries exceeded with url: /works?mailto=tester%40example.com"
+               "&api_key=TESTKEY-123456")
+        out = s._scrub(raw)
+        return [("api_key 被抹掉", "TESTKEY-123456" not in out),
+                ("mailto 被抹掉（含 URL 编码形式）", "tester" not in out and "example.com" not in out),
+                ("其余诊断信息保留", "api.openalex.org" in out and "Max retries" in out),
+                ("抹掉的位置有标记", "***" in out)]
+    finally:
+        C.API_KEY, C.MAILTO = saved
+
+
 def _write(plan_obj):
     d = tempfile.mkdtemp(prefix="lr_plan_p_")
     path = os.path.join(d, "plan.json")

@@ -21,6 +21,24 @@ class SearchError(Exception):
     pass
 
 
+def _scrub(s):
+    """错误信息里不许带凭证：requests 的异常会把完整 URL（含 `api_key=`/`mailto=`）打出来。
+
+    实测踩过：代理 403 时 ProxyError 的消息里带着 key，日志一存就等于把 key 写进磁盘。
+    """
+    out = str(s)
+    needles = []
+    if C.API_KEY:
+        needles.append(C.API_KEY)
+    if C.MAILTO:
+        needles.append(C.MAILTO)
+        needles.append(C.MAILTO.replace("@", "%40"))
+    for n in needles:
+        if n:
+            out = out.replace(n, "***")
+    return out
+
+
 def _params(query, side, disc, per_page, sort, since, oa_only):
     filters = [f"from_publication_date:{since or disc.since}-01-01"]
     if oa_only:
@@ -51,7 +69,7 @@ def works(query, budget=None, side="", disc=None, per_page=100,
         try:
             r = requests.get(API, params=p, headers=C.UA, timeout=(15, 90))
         except Exception as e:
-            last_err = "%s: %s" % (type(e).__name__, e)
+            last_err = _scrub("%s: %s" % (type(e).__name__, e))
             time.sleep(min(5 * (i + 1), budget.backoff_cap))
             continue
         hdr = r.headers
@@ -60,7 +78,7 @@ def works(query, budget=None, side="", disc=None, per_page=100,
         if hdr.get("X-RateLimit-Cost-USD"):
             C.LAST["spend_usd"] += float(hdr["X-RateLimit-Cost-USD"])
         if r.status_code in (401, 403):
-            raise SearchError("auth %s %s（确定性失败，不重试）" % (r.status_code, r.text[:120]))
+            raise SearchError(_scrub("auth %s %s（确定性失败，不重试）" % (r.status_code, r.text[:120])))
         if r.status_code == 200:
             rows = (r.json() or {}).get("results") or []
             return rows, {
@@ -77,8 +95,8 @@ def works(query, budget=None, side="", disc=None, per_page=100,
                 raise SearchError("额度见底 $%.4f，熔断停止（%s）" % (C.LAST["usd"], last_err))
             time.sleep(min(wait, budget.backoff_cap))
             continue
-        raise SearchError("%s %s" % (r.status_code, r.text[:200]))
-    raise SearchError("重试 %s 次仍失败：%s" % (budget.max_retries, last_err))
+        raise SearchError(_scrub("%s %s" % (r.status_code, r.text[:200])))
+    raise SearchError(_scrub("重试 %s 次仍失败：%s" % (budget.max_retries, last_err)))
 
 
 class _DummyDisc:
