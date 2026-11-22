@@ -1,6 +1,6 @@
 {
  "file": "litreview_out\\dossier-主题-中学物理教材\\article.md",
- "verdict": "NEEDS-POLISH",
+ "verdict": "FAIL",
  "cjk": 4016,
  "words": 622,
  "refs": 25,
@@ -8,15 +8,13 @@
  "res_subs": 4,
  "res_paras": 9,
  "thresholds": {
-  "ref_hard": 15,
-  "ref_sample_p10": 33,
-  "zh_hard": 4000,
-  "zh_sample_min": 4678,
-  "en_hard": 3000,
-  "en_sample_min": 3943,
-  "subs_hard": 1,
-  "subs_sample_median": 2,
-  "source": "20 篇样本实测（17 篇可匹配），2026-11-22"
+  "method": "sample trimmed mean (drop 1 min + 1 max, then average)",
+  "source": "review_study/qa_calibration.py（20 篇样本，17 篇可匹配）",
+  "ref_zh": 55,
+  "ref_en": 116,
+  "chars_zh": 7698,
+  "words_en": 11018,
+  "res_subs": 3
  },
  "checks": [
   {
@@ -69,20 +67,20 @@
   },
   {
    "name": "体量：正文汉字数",
-   "status": "WARN",
-   "evidence": "汉字 4016（样本 min 4678）（低于样本参照 4678）",
+   "status": "FAIL",
+   "evidence": "汉字 4016（标准 7698）",
    "fix": "扩写：先补方法与讨论，再按主题扩写结果；不要堆形容词"
   },
   {
    "name": "体量：参考文献条数",
-   "status": "WARN",
-   "evidence": "文献 25 条（样本 P10 33）（低于样本参照 33）",
-   "fix": "扩检索/补纳入研究：参考文献低于样本 P10，跨研究比较会站不住"
+   "status": "FAIL",
+   "evidence": "文献 25 条（标准 55）",
+   "fix": "扩检索/补纳入研究：文献未达样本标准，跨研究比较会站不住"
   },
   {
    "name": "结构：结果章二级小节数",
    "status": "PASS",
-   "evidence": "结果小节 4（样本中位 2）",
+   "evidence": "结果小节 4（标准 3）",
    "fix": "按主题拆小节（每节比较 2 篇以上），不要一篇一段"
   },
   {

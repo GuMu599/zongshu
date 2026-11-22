@@ -47,16 +47,28 @@ def q(vals, p):
     return vals[k]
 
 
+def trimmed_mean(vals):
+    """去掉一个最小值和一个最大值后取平均——项目标准（2026-11-22 用户定）。"""
+    v = sorted(vals)
+    if len(v) <= 2:
+        return statistics.mean(v)
+    return statistics.mean(v[1:-1])
+
+
 print("%3s %3s %5s %5s %7s %6s %4s %4s" % ("id", "pg", "refs", "L1", "words", "chars", "sub", "lang"))
 for r in rows:
     print("%3d %3d %5d %5d %7d %6d %4d %4s" % (
         r["id"], r["pages"], r["refs"], r["l1"], r["words"], r["chars"], r["res_subs"], r["lang"]))
 for key in ("pages", "refs", "words", "chars", "l1", "res_subs"):
     vals = [r[key] for r in rows]
-    print("%-8s n=%d min=%d p10=%d median=%d p90=%d max=%d" % (
-        key, len(vals), min(vals), q(vals, 0.10), int(statistics.median(vals)), q(vals, 0.90), max(vals)))
+    print("%-8s n=%d min=%d max=%d median=%.0f trimmed=%.1f (标准=%d)" % (
+        key, len(vals), min(vals), max(vals), statistics.median(vals),
+        trimmed_mean(vals), round(trimmed_mean(vals))))
 en = [r for r in rows if r["lang"] == "en"]
 zh = [r for r in rows if r["lang"] == "zh"]
-print("EN refs min/p10/median", min(r["refs"] for r in en), q([r["refs"] for r in en], 0.1),
-      int(statistics.median([r["refs"] for r in en])))
-print("ZH chars", [r["chars"] for r in zh], "| ZH pages", [r["pages"] for r in zh])
+print("EN n=%d refs trimmed=%.1f (标准=%d) | words trimmed=%.1f (标准=%d)" % (
+    len(en), trimmed_mean([r["refs"] for r in en]), round(trimmed_mean([r["refs"] for r in en])),
+    trimmed_mean([r["words"] for r in en]), round(trimmed_mean([r["words"] for r in en]))))
+print("ZH n=%d refs trimmed=%.1f (标准=%d) | chars trimmed=%.1f (标准=%d)" % (
+    len(zh), trimmed_mean([r["refs"] for r in zh]), round(trimmed_mean([r["refs"] for r in zh])),
+    trimmed_mean([r["chars"] for r in zh]), round(trimmed_mean([r["chars"] for r in zh]))))
