@@ -3,19 +3,63 @@
   "cell": "主题-中学物理教材",
   "impl": "2026-11-19b",
   "rules": "2026-11-20a",
-  "limit": 30,
-  "per_doc": 4,
-  "pool": 400,
-  "fulltext": 13,
-  "records": 0,
-  "with_metric": 0,
+  "limit": 80,
+  "per_doc": 3,
+  "pool": 1099,
+  "fulltext": 32,
+  "records": 1,
+  "with_metric": 1,
   "with_model": 0,
   "with_dataset": 0,
   "with_n": 0,
-  "with_delta": 0,
+  "with_delta": 1,
   "problems": 0,
-  "intent_terms": 13
+  "intent_terms": 10
  },
- "records": [],
+ "records": [
+  {
+   "work": "https://openalex.org/W4378908586",
+   "page": 12,
+   "span": "T: Well, then you have said that it requires the same amount of energy from 0 degrees to 100 degrees, so it is 100 degrees",
+   "fields": {
+    "metric": {
+     "t": "energy",
+     "i": 64,
+     "j": 70,
+     "num": null,
+     "which": "energy"
+    },
+    "value": {
+     "t": "100",
+     "i": 89,
+     "j": 92,
+     "num": 100.0
+    },
+    "delta": {
+     "t": "from 0 degrees to 100",
+     "i": 71,
+     "j": 92,
+     "num": [
+      0.0,
+      100.0
+     ]
+    }
+   },
+   "metric": "energy",
+   "value": 100.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": [
+    0.0,
+    100.0
+   ],
+   "dir": "",
+   "year": 2023,
+   "title": "On Mathematics and Physics Teaching in Upper-Secondary School",
+   "score": 3
+  }
+ ],
  "problems": []
 }

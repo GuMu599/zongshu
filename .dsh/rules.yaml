@@ -74,6 +74,11 @@ rules:
           - unila.ac.id
           - jmir.org
           - online-journals.org
+          - sjzyhwh.cn
+          - apspublisher.com
+          - lightpublishing.cn
+          - helsinki.fi
+          - sciengine.com
     action: allow
     reason: "主题-中学物理教材：闸门放行的全文候选主机（下载后再由四重校验判可用性）"
     description: "litreview 预取：本轮候选主机"

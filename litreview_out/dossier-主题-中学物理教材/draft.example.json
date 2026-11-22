@@ -17,6 +17,17 @@
    ]
   },
   {
+   "id": "M1",
+   "kind": "author",
+   "title": "方法",
+   "sentences": [
+    {
+     "s": "可复现的方法描述（不引锚点）。",
+     "strength": "conclusion"
+    }
+   ]
+  },
+  {
    "id": "G1",
    "gaps": [
     "g1",

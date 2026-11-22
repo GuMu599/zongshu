@@ -26,51 +26,53 @@ txt = open(ART, encoding="utf-8").read()
 if TABLE and os.path.isfile(TABLE):
     table = open(TABLE, encoding="utf-8").read().strip()
     if "| 研究 |" not in txt:                     # 已插过就不重复
-        marker = "（表 1）"
-        if marker in txt:
-            i = txt.index(marker) + len(marker)
-            j = txt.find("\n\n", i)
+        m = re.search(r"表\s*1", txt)
+        if m:
+            j = txt.find("\n\n", m.end())
             txt = txt[:j + 2] + table + "\n\n" + txt[j + 2:]
             print("table inserted")
 
 if DO_REFS and "## 参考文献" in txt:
     head, sep, refs = txt.partition("## 参考文献")
     ids = re.findall(r"W\d{6,}", refs)
-    params = {"filter": "openalex_id:" + "|".join(ids), "per-page": "50",
-              "select": "id,title,publication_year,authorships,primary_location,biblio,doi,type"}
-    if C.MAILTO:
-        params["mailto"] = C.MAILTO
-    if C.API_KEY:
-        params["api_key"] = C.API_KEY
-    r = requests.get("https://api.openalex.org/works", params=params, timeout=(15, 90))
-    r.raise_for_status()
-    works = {w["id"].split("/")[-1]: w for w in r.json().get("results") or []}
+    if not ids:
+        print("refs already formatted; skip")
+    else:
+        params = {"filter": "openalex_id:" + "|".join(ids), "per-page": "200",
+                  "select": "id,title,publication_year,authorships,primary_location,biblio,doi,type"}
+        if C.MAILTO:
+            params["mailto"] = C.MAILTO
+        if C.API_KEY:
+            params["api_key"] = C.API_KEY
+        r = requests.get("https://api.openalex.org/works", params=params, timeout=(15, 90))
+        r.raise_for_status()
+        works = {w["id"].split("/")[-1]: w for w in r.json().get("results") or []}
 
-    def authors(w):
-        names = [a.get("author", {}).get("display_name", "") for a in w.get("authorships") or []]
-        names = [n for n in names if n]
-        if not names:
-            return "佚名"
-        return ", ".join(names[:3]) + (", et al." if len(names) > 3 else "")
+        def authors(w):
+            names = [a.get("author", {}).get("display_name", "") for a in w.get("authorships") or []]
+            names = [n for n in names if n]
+            if not names:
+                return "佚名"
+            return ", ".join(names[:3]) + (", et al." if len(names) > 3 else "")
 
-    def fmt(wid, w):
-        b = w.get("biblio") or {}
-        loc = w.get("primary_location") or {}
-        venue = (loc.get("source") or {}).get("display_name") or \
-            ((loc.get("landing_page_url") or "").split("/")[2] if loc.get("landing_page_url") else "")
-        vol, iss = b.get("volume") or "", b.get("issue") or ""
-        fp, lp = b.get("first_page") or "", b.get("last_page") or ""
-        pages = "%s-%s" % (fp, lp) if fp and lp and lp != fp else fp
-        tail = (", " + vol if vol else "") + ("(%s)" % iss if iss else "") + (": " + pages if pages else "")
-        kind = "[J]" if (w.get("type") or "") == "article" else "[EB/OL]"
-        doi = (w.get("doi") or "").replace("https://doi.org/", "")
-        return "%s. %s%s. %s%s%s" % (authors(w), (w.get("title") or "").rstrip("."), kind,
-                                     venue, tail, (". DOI: " + doi) if doi else "")
+        def fmt(wid, w):
+            b = w.get("biblio") or {}
+            loc = w.get("primary_location") or {}
+            venue = (loc.get("source") or {}).get("display_name") or \
+                ((loc.get("landing_page_url") or "").split("/")[2] if loc.get("landing_page_url") else "")
+            vol, iss = b.get("volume") or "", b.get("issue") or ""
+            fp, lp = b.get("first_page") or "", b.get("last_page") or ""
+            pages = "%s-%s" % (fp, lp) if fp and lp and lp != fp else fp
+            tail = (", " + vol if vol else "") + ("(%s)" % iss if iss else "") + (": " + pages if pages else "")
+            kind = "[J]" if (w.get("type") or "") == "article" else "[EB/OL]"
+            doi = (w.get("doi") or "").replace("https://doi.org/", "")
+            return "%s. %s%s. %s%s%s" % (authors(w), (w.get("title") or "").rstrip("."), kind,
+                                         venue, tail, (". DOI: " + doi) if doi else "")
 
-    lines = ["", ""] + ["[%d] %s" % (i, fmt(wid, works[wid]) if wid in works else wid)
-                        for i, wid in enumerate(ids, 1)] + [""]
-    txt = head + sep.rstrip() + "\n" + "\n".join(lines)
-    print("refs formatted", len(ids))
+        lines = ["", ""] + ["[%d] %s" % (i, fmt(wid, works[wid]) if wid in works else wid)
+                            for i, wid in enumerate(ids, 1)] + [""]
+        txt = head + sep.rstrip() + "\n" + "\n".join(lines)
+        print("refs formatted", len(ids))
 
 open(ART, "w", encoding="utf-8").write(txt)
 print("written", ART)

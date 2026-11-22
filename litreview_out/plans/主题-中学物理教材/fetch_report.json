@@ -1,18 +1,20 @@
 {
  "cell": "主题-中学物理教材",
- "topic": "中学物理教材（初中/高中）的内容分析、概念呈现与科学探究",
+ "topic": "中学物理教材研究：内容分析、课程对齐与科学本质表征",
  "impl": "2026-11-19b",
- "pool": 400,
- "gate_pdf_candidates": 328,
- "hosts_seen": 123,
- "tried": 18,
+ "pool": 1099,
+ "gate_pdf_candidates": 739,
+ "hosts_seen": 320,
+ "tried": 56,
  "verdicts": {
-  "ok": 13,
-  "blocked": 3,
-  "error": 2
+  "ok": 31,
+  "error": 7,
+  "blocked": 16,
+  "partial": 1,
+  "not_pdf": 1
  },
- "usable_fulltext": 13,
- "secs": 160.8,
- "spend_usd": 0.004,
- "at": "2026-11-21T23:42:36"
+ "usable_fulltext": 31,
+ "secs": 200.7,
+ "spend_usd": 0.0,
+ "at": "2026-11-22T11:29:18"
 }

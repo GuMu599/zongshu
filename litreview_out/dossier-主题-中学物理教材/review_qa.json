@@ -1,12 +1,12 @@
 {
  "file": "litreview_out\\dossier-主题-中学物理教材\\article.md",
- "verdict": "FAIL",
- "cjk": 4016,
- "words": 622,
- "refs": 25,
- "tables": 12,
- "res_subs": 4,
- "res_paras": 9,
+ "verdict": "PASS",
+ "cjk": 9491,
+ "words": 1752,
+ "refs": 69,
+ "tables": 14,
+ "res_subs": 7,
+ "res_paras": 36,
  "thresholds": {
   "method": "sample trimmed mean (drop 1 min + 1 max, then average)",
   "source": "review_study/qa_calibration.py（20 篇样本，17 篇可匹配）",
@@ -20,13 +20,13 @@
   {
    "name": "结构：方法/结果/讨论/结论四块齐备",
    "status": "PASS",
-   "evidence": "摘要、1 引言、2 方法、3 结果、3.2 科学本质（NOS）的表征、3.3 课程对齐与认知层级、3.4 量子物理与教材史、3.5 中文侧研究、4 讨论、4.4 局限、5 结论与展望、参考文献",
+   "evidence": "摘要、1 引言、2 方法、3 结果、3.2 科学本质（NOS）的表征、3.3 课程对齐与一致性、3.4 认知层级与高阶思维、3.5 教材质量评估与编写取向、3.6 教师与学生的教材使用和感知对齐、3.7 中文侧研究、3.8 能源与过程技能：一项教师视角的个案、4 讨论、4.4 局限、5 结论与展望、参考文献",
    "fix": "缺哪节补哪节：方法章写检索与纳排，结果按主题综合，讨论对比前人并写局限，结论独立成节"
   },
   {
    "name": "结构：方法章含检索与纳排",
    "status": "PASS",
-   "evidence": "方法章 755 字",
+   "evidence": "方法章 1222 字",
    "fix": "方法章补：数据库、时间窗、检索式、纳入/排除标准、质量评估、提取流程"
   },
   {
@@ -38,7 +38,7 @@
   {
    "name": "结构：结果章有对照表",
    "status": "PASS",
-   "evidence": "表格行 12",
+   "evidence": "表格行 14",
    "fix": "加 1–2 张汇总表（纳入研究特征表或分类对照表）"
   },
   {
@@ -50,7 +50,7 @@
   {
    "name": "纪律：参考文献已作者化",
    "status": "PASS",
-   "evidence": "条目 25 条",
+   "evidence": "条目 69 条",
    "fix": "用 GB/T 7714 或 APA 补作者、刊名、卷期页；不能以 OpenAlex ID 充当作者"
   },
   {
@@ -67,20 +67,20 @@
   },
   {
    "name": "体量：正文汉字数",
-   "status": "FAIL",
-   "evidence": "汉字 4016（标准 7698）",
+   "status": "PASS",
+   "evidence": "汉字 9491（标准 7698）",
    "fix": "扩写：先补方法与讨论，再按主题扩写结果；不要堆形容词"
   },
   {
    "name": "体量：参考文献条数",
-   "status": "FAIL",
-   "evidence": "文献 25 条（标准 55）",
+   "status": "PASS",
+   "evidence": "文献 69 条（标准 55）",
    "fix": "扩检索/补纳入研究：文献未达样本标准，跨研究比较会站不住"
   },
   {
    "name": "结构：结果章二级小节数",
    "status": "PASS",
-   "evidence": "结果小节 4（标准 3）",
+   "evidence": "结果小节 7（标准 3）",
    "fix": "按主题拆小节（每节比较 2 篇以上），不要一篇一段"
   },
   {
@@ -92,7 +92,7 @@
   {
    "name": "参考：结果章段落数（不计入判定）",
    "status": "PASS",
-   "evidence": "段落 9",
+   "evidence": "段落 36",
    "fix": ""
   }
  ]

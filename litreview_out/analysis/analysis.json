@@ -4,33 +4,51 @@
   "rules": "2026-11-20c",
   "bg_ratio": 0.6,
   "min_spread": 0.25,
-  "records": 0,
-  "works": 0,
-  "clusters": 0,
-  "angles": 13,
-  "intent_terms": 13,
-  "since": 2018,
+  "records": 1,
+  "works": 1,
+  "clusters": 1,
+  "angles": 10,
+  "intent_terms": 10,
+  "since": 2015,
   "extract": {
    "cell": "主题-中学物理教材",
    "impl": "2026-11-19b",
    "rules": "2026-11-20a",
-   "limit": 30,
-   "per_doc": 4,
-   "pool": 400,
-   "fulltext": 13,
-   "records": 0,
-   "with_metric": 0,
+   "limit": 80,
+   "per_doc": 3,
+   "pool": 1099,
+   "fulltext": 32,
+   "records": 1,
+   "with_metric": 1,
    "with_model": 0,
    "with_dataset": 0,
    "with_n": 0,
-   "with_delta": 0,
+   "with_delta": 1,
    "problems": 0,
-   "intent_terms": 13
+   "intent_terms": 10
   },
   "problems": 0
  },
  "analysis": {
   "angles": [
+   {
+    "term": "physics",
+    "works": [
+     "https://openalex.org/W4378908586"
+    ],
+    "df": 1,
+    "ratio": 1.0,
+    "role": "背景词",
+    "records": 1
+   },
+   {
+    "term": "alignment",
+    "works": [],
+    "df": 0,
+    "ratio": 0.0,
+    "role": "未命中",
+    "records": 0
+   },
    {
     "term": "curriculum",
     "works": [],
@@ -40,23 +58,7 @@
     "records": 0
    },
    {
-    "term": "middle school",
-    "works": [],
-    "df": 0,
-    "ratio": 0.0,
-    "role": "未命中",
-    "records": 0
-   },
-   {
-    "term": "physics",
-    "works": [],
-    "df": 0,
-    "ratio": 0.0,
-    "role": "未命中",
-    "records": 0
-   },
-   {
-    "term": "secondary school",
+    "term": "nature of science",
     "works": [],
     "df": 0,
     "ratio": 0.0,
@@ -88,14 +90,6 @@
     "records": 0
    },
    {
-    "term": "教学材料",
-    "works": [],
-    "df": 0,
-    "ratio": 0.0,
-    "role": "未命中",
-    "records": 0
-   },
-   {
     "term": "教材",
     "works": [],
     "df": 0,
@@ -112,23 +106,7 @@
     "records": 0
    },
    {
-    "term": "核心素养",
-    "works": [],
-    "df": 0,
-    "ratio": 0.0,
-    "role": "未命中",
-    "records": 0
-   },
-   {
-    "term": "物理教学",
-    "works": [],
-    "df": 0,
-    "ratio": 0.0,
-    "role": "未命中",
-    "records": 0
-   },
-   {
-    "term": "科学探究",
+    "term": "物理教材",
     "works": [],
     "df": 0,
     "ratio": 0.0,
@@ -136,19 +114,107 @@
     "records": 0
    }
   ],
-  "clusters": [],
-  "timeline": [],
-  "timeline_empty_years": [],
-  "matrix": [],
+  "clusters": [
+   {
+    "label": "energy",
+    "metrics": [
+     "energy"
+    ],
+    "works": [
+     "https://openalex.org/W4378908586"
+    ],
+    "records": 1,
+    "years": {
+     "2023": 1
+    },
+    "zh": 0,
+    "en": 1,
+    "refs": [
+     {
+      "work": "https://openalex.org/W4378908586",
+      "short": "W4378908586",
+      "page": 12,
+      "value": 100.0,
+      "unit": ""
+     }
+    ]
+   }
+  ],
+  "timeline": [
+   {
+    "year": 2023,
+    "works": [
+     "https://openalex.org/W4378908586"
+    ],
+    "records": 1,
+    "zh": 0,
+    "up": 0,
+    "down": 0,
+    "metrics": {
+     "energy": {
+      "(无单位)": {
+       "n": 1,
+       "unit": "",
+       "min": 100.0,
+       "max": 100.0,
+       "min_ref": {
+        "work": "https://openalex.org/W4378908586",
+        "short": "W4378908586",
+        "page": 12,
+        "value": 100.0,
+        "unit": ""
+       },
+       "max_ref": {
+        "work": "https://openalex.org/W4378908586",
+        "short": "W4378908586",
+        "page": 12,
+        "value": 100.0,
+        "unit": ""
+       }
+      }
+     }
+    }
+   }
+  ],
+  "timeline_empty_years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "matrix": [
+   {
+    "method": "W4378908586",
+    "named": false,
+    "works": [
+     "https://openalex.org/W4378908586"
+    ],
+    "cells": {
+     "energy": [
+      {
+       "work": "https://openalex.org/W4378908586",
+       "short": "W4378908586",
+       "page": 12,
+       "value": 100.0,
+       "unit": ""
+      }
+     ]
+    }
+   }
+  ],
   "conflicts": [],
   "gaps": [
    {
-    "gap": "`number`：0 处证据（成稿只能写成『未见报告』）",
+    "gap": "`number`：有 1 处证据",
     "kind": "槽位",
-    "n": 0,
-    "close": "扩大 --limit / 换检索式，或在正文里显式承认这个维度缺数据",
+    "n": 1,
+    "close": "",
     "id": "g1",
-    "must_state": true
+    "must_state": false
    },
    {
     "gap": "`method`：0 处证据（成稿只能写成『未见报告』）",
@@ -183,12 +249,110 @@
     "must_state": true
    },
    {
-    "gap": "中文侧数值记录 0 条（本轮没有任何数值记录，无法按语言分侧）",
+    "gap": "指标 `energy` 只有 1 篇全文数值支撑（https://openalex.org/W4378908586 第 12 页）",
+    "kind": "孤证",
+    "close": "综述里这条只能写成个案，不能写成『研究表明』",
+    "id": "g6",
+    "must_state": true
+   },
+   {
+    "gap": "检索意图里 9 个词在 1 篇有数值记录的文献（标题+片段）里一次都没出现：alignment、curriculum、nature of science、textbook、中学物理、初中物理、教材、教科书、物理教材",
+    "kind": "切面",
+    "terms": [
+     "alignment",
+     "curriculum",
+     "nature of science",
+     "textbook",
+     "中学物理",
+     "初中物理",
+     "教材",
+     "教科书",
+     "物理教材"
+    ],
+    "close": "这些词只存在于检索式而不存在于证据句；成稿不要按它们分节",
+    "id": "g7",
+    "must_state": false
+   },
+   {
+    "gap": "1 个意图词在 1 篇有数值记录的文献里命中率≥60%，只能当背景词：physics",
+    "kind": "切面",
+    "terms": [
+     "physics"
+    ],
+    "close": "分面改用指标组合簇，别用这些词",
+    "id": "g8",
+    "must_state": false
+   },
+   {
+    "gap": "1/1 条记录没有论文点名的方法名，方法×指标只能按文献列",
+    "kind": "方法",
+    "close": "要写方法对照就得回全文点名方法的句子，或降档为『未点名方法』",
+    "id": "g9",
+    "must_state": true
+   },
+   {
+    "gap": "中文侧数值记录 0/1 条",
     "kind": "语言",
     "n": 0,
     "min_n": 2,
-    "close": "先确认抽取是否漏掉结果句；仍为 0 就按摘要级述评写，并在正文声明无数值证据",
-    "id": "g6",
+    "close": "中文全文多为首页摘要+标题串，需更多中文全文或降档为摘要级表述",
+    "id": "g10",
+    "must_state": true
+   },
+   {
+    "gap": "2015 年没有任何全文数值记录（检索窗口 since=2015）",
+    "kind": "时间",
+    "close": "按年切检索式，或承认这一年没有可核验的量化结果",
+    "id": "g11",
+    "must_state": true
+   },
+   {
+    "gap": "2016 年没有任何全文数值记录（检索窗口 since=2015）",
+    "kind": "时间",
+    "close": "按年切检索式，或承认这一年没有可核验的量化结果",
+    "id": "g12",
+    "must_state": true
+   },
+   {
+    "gap": "2017 年没有任何全文数值记录（检索窗口 since=2015）",
+    "kind": "时间",
+    "close": "按年切检索式，或承认这一年没有可核验的量化结果",
+    "id": "g13",
+    "must_state": true
+   },
+   {
+    "gap": "2018 年没有任何全文数值记录（检索窗口 since=2015）",
+    "kind": "时间",
+    "close": "按年切检索式，或承认这一年没有可核验的量化结果",
+    "id": "g14",
+    "must_state": true
+   },
+   {
+    "gap": "2019 年没有任何全文数值记录（检索窗口 since=2015）",
+    "kind": "时间",
+    "close": "按年切检索式，或承认这一年没有可核验的量化结果",
+    "id": "g15",
+    "must_state": true
+   },
+   {
+    "gap": "2020 年没有任何全文数值记录（检索窗口 since=2015）",
+    "kind": "时间",
+    "close": "按年切检索式，或承认这一年没有可核验的量化结果",
+    "id": "g16",
+    "must_state": true
+   },
+   {
+    "gap": "2021 年没有任何全文数值记录（检索窗口 since=2015）",
+    "kind": "时间",
+    "close": "按年切检索式，或承认这一年没有可核验的量化结果",
+    "id": "g17",
+    "must_state": true
+   },
+   {
+    "gap": "2022 年没有任何全文数值记录（检索窗口 since=2015）",
+    "kind": "时间",
+    "close": "按年切检索式，或承认这一年没有可核验的量化结果",
+    "id": "g18",
     "must_state": true
    }
   ],
@@ -197,28 +361,28 @@
    "rules": "2026-11-20c",
    "bg_ratio": 0.6,
    "min_spread": 0.25,
-   "records": 0,
-   "works": 0,
-   "clusters": 0,
-   "angles": 13,
-   "intent_terms": 13,
-   "since": 2018,
+   "records": 1,
+   "works": 1,
+   "clusters": 1,
+   "angles": 10,
+   "intent_terms": 10,
+   "since": 2015,
    "extract": {
     "cell": "主题-中学物理教材",
     "impl": "2026-11-19b",
     "rules": "2026-11-20a",
-    "limit": 30,
-    "per_doc": 4,
-    "pool": 400,
-    "fulltext": 13,
-    "records": 0,
-    "with_metric": 0,
+    "limit": 80,
+    "per_doc": 3,
+    "pool": 1099,
+    "fulltext": 32,
+    "records": 1,
+    "with_metric": 1,
     "with_model": 0,
     "with_dataset": 0,
     "with_n": 0,
-    "with_delta": 0,
+    "with_delta": 1,
     "problems": 0,
-    "intent_terms": 13
+    "intent_terms": 10
    },
    "problems": 0
   }
