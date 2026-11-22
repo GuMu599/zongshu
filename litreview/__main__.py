@@ -6,7 +6,7 @@
   python -m litreview sweep                 # 全学科扫描（逐科落盘，可断点续跑）
   python -m litreview report                # 只重画矩阵表
   python -m litreview check --cell 材料|zh   # 真语料审计：真句子零误报 + 注入坏引文全检出
-  python -m litreview review --cell 计算机    # 离线装配骨架 + 引文审计 + 单页证据链（不联网）
+  python -m litreview review --cell 计算机    # 离线装配骨架 + 引文审计（不联网）
   python -m litreview review --check         # 对已装配成稿做逐字回查
   python -m litreview reviewtest             # review 模块离线自检（坏引文必须全数检出）
   python -m litreview analyze --cell 主题-X        # 离线分析 extract.json：簇/时间/方法×指标/冲突/缺口（不联网）
@@ -55,7 +55,7 @@ def _args():
     c.add_argument("--k", type=int, default=6, help="从真全文里取几句做基线")
     c.add_argument("--live", action="store_true", help="忽略已落盘结果，现跑一科")
     sub.add_parser("reviewtest", help="review 模块离线自检：档位、抽句、坏引文注入、端到端产物")
-    rv = sub.add_parser("review", help="离线装配成稿骨架、引文一致性审计与单页证据链（不联网、零花费）")
+    rv = sub.add_parser("review", help="离线装配成稿骨架与引文一致性审计（不联网、零花费）")
     rv.add_argument("--cell", default="", help="限定切片，如 计算机/AI")
     rv.add_argument("--limit", type=int, default=40, help="成稿取多少条（全文档优先）")
     rv.add_argument("--out", default="", help="产物目录，默认 litreview_out/review/")

@@ -24,7 +24,7 @@ description: litreview 包的入口与总纲——「可验证证据链」综述
 | `key` | 1 次极便宜 | 确认 key 已激活 + 当前窗口额度余量 | openalex-cost |
 | `plan --file … --dry` | 否 | 校验检索式并预估美元/秒 | topic-plan |
 | `plan --file …` | 是 | 新主题：检索切片落盘 + 闸门后预取全文 | topic-plan |
-| `review --cell X [--per-doc 3]` | 否 | 离线装配骨架 + 引文审计 + 单页证据链 HTML | intent-claims |
+| `review --cell X [--per-doc 3]` | 否 | 离线装配骨架 + 引文审计 + 覆盖缺口表（产物全 Markdown/JSON） | intent-claims |
 | `review --check` | 否 | 对已装配成稿逐字回查 | citation-audit |
 | `extract --cell X [--limit 40] [--per-doc 4]` | 否 | 已核验全文 → 指标×数值结构化对照表 | structured-extract |
 | `extracttest` | 否 | 抽取层自证（字面回读、标号剔除、注入假字段） | structured-extract |
@@ -41,7 +41,7 @@ description: litreview 包的入口与总纲——「可验证证据链」综述
 | `report` | 否 | 只重画矩阵表 | coverage-sweep |
 | `audit [--full]` | 否 | 目标验收十条（只读复算磁盘证据） | coverage-sweep |
 
-产物：`litreview_out/sweep_state.json`、`coverage_matrix.txt`、`sweep_log.txt`、`host_reputation.json`、`rows/`（原始检索切片，数字可离线复算）、`plans/`、`review/`（成稿 md + HTML + `verify.json`）、`extract/`、`analysis/`（分析 json/md，引用可回查 extract.json）、`dossier[-<cell>]/`（`contract.json` 契约、`anchors.json` 锚点池、`dossier.md` 素材包、`draft.json`→`article.md` 成稿与 `draft_audit.md`）；`litreview_cache/` 只存**完整**文件，截断另存 `*.trunc` 永不进缓存。
+产物：`litreview_out/sweep_state.json`、`coverage_matrix.txt`、`sweep_log.txt`、`host_reputation.json`、`rows/`（原始检索切片，数字可离线复算）、`plans/`、`review/`（`review_draft.md` 骨架 + `review_audit.md` 审计 + `review_ledger.json` 账本 + `review_check.md` 逐字回查，全部 Markdown/JSON）、`extract/`、`analysis/`（分析 json/md，引用可回查 extract.json）、`dossier[-<cell>]/`（`contract.json` 契约、`anchors.json` 锚点池、`dossier.md` 素材包、`draft.json`→`article.md` 成稿与 `draft_audit.md`）；`litreview_cache/` 只存**完整**文件，截断另存 `*.trunc` 永不进缓存。
 
 ## 模块职责
 
@@ -58,7 +58,7 @@ description: litreview 包的入口与总纲——「可验证证据链」综述
 | `sweep.py` | 全学科扫描、抽样、span 探针、信誉回灌、矩阵渲染 |
 | `audit.py` | 目标验收：把每条硬性要求复算成 PASS/FAIL 表 |
 | `plan.py` | 研究计划层：校验计划 → 预估钱与秒 → 检索切片（与 `rows/` 同构、可续跑）→ 按主机轮转预取全文。**语义解析不在此**，检索式与 `intent` 由 agent 写 |
-| `review.py` | 离线成稿装配：意图条件化选句 → 档位定表述强度 → 审计 → 覆盖缺口表 + 单页证据链 HTML |
+| `review.py` | 离线成稿装配：意图条件化选句 → 档位定表述强度 → 审计 → 覆盖缺口表（产物 `review_draft.md` / `review_audit.md` / `review_ledger.json`，不产出 HTML） |
 | `extract.py` | 结构化抽取：正文行 → 指标/数值/单位/方法/数据集/样本量/变化区间，字段只存字面子串+偏移；`verify_records` 复算三类证据 |
 | `test_extract.py` | 抽取层离线自检（113 条断言，含真语料同构行与端到端产物） |
 | `analysis.py` | 分析层：只吃 extract.json + rows 的 meta → 切面命中率、指标组合簇、时间演进、跨篇分歧、缺口；`check()` 复算每条引用 |

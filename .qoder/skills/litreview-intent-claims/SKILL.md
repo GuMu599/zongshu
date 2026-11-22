@@ -1,6 +1,6 @@
 ---
 name: litreview-intent-claims
-description: 在已落盘的检索切片与已核验全文上，按使用者的方向生成逐字可回溯的论点集，并装配综述骨架、覆盖缺口表与单页证据链。核心是意图条件化选句（plan 的 terms/slots/avoid 决定抽哪一句）、每篇多点抽取、档位决定表述强度、PDF 排版噪声行剔除。当用户要求「做一篇关于 X 的综述」「把方向改成 Y（要多讲局限/少讲收益）」「为什么这句算证据」「detail/conclusion/reference 档位怎么定」「证据链 HTML 怎么看」，或需要证明「换个方向确实换了一批证据」时使用。不用于联网检索（litreview-topic-plan），不用于下载失败分类（litreview-fulltext-gate），不用于「指标×数值」结构化对照表（litreview-structured-extract）。
+description: 在已落盘的检索切片与已核验全文上，按使用者的方向生成逐字可回溯的论点集，并装配综述骨架与覆盖缺口表。核心是意图条件化选句（plan 的 terms/slots/avoid 决定抽哪一句）、每篇多点抽取、档位决定表述强度、PDF 排版噪声行剔除。当用户要求「做一篇关于 X 的综述」「把方向改成 Y（要多讲局限/少讲收益）」「为什么这句算证据」「detail/conclusion/reference 档位怎么定」「这句逐字片段和页码在骨架/账本里怎么找」，或需要证明「换个方向确实换了一批证据」时使用。不用于联网检索（litreview-topic-plan），不用于下载失败分类（litreview-fulltext-gate），不用于「指标×数值」结构化对照表（litreview-structured-extract）。
 ---
 
 # 方向条件化的论点装配（review 层，全程离线）
@@ -13,15 +13,16 @@ description: 在已落盘的检索切片与已核验全文上，按使用者的�
 ## 命令
 
 ```bash
-PYTHONIOENCODING=utf-8 python -m litreview review --cell 计算机        # 骨架 + 审计 + 证据链
+PYTHONIOENCODING=utf-8 python -m litreview review --cell 计算机        # 骨架 + 审计
 PYTHONIOENCODING=utf-8 python -m litreview review --cell 主题-无人机配送 --limit 20 --per-doc 3
 PYTHONIOENCODING=utf-8 python -m litreview review --check               # 对已装配成稿逐字回查
-PYTHONIOENCODING=utf-8 python -m litreview reviewtest                   # 离线自检（109 条断言）
+PYTHONIOENCODING=utf-8 python -m litreview reviewtest                   # 离线自检（99 条断言）
 ```
 
-产物四件：`litreview_out/review/review_draft.md`（带 `<cite id page tier>` 锚点的骨架）、
-`review_audit.md`（违规 + 覆盖缺口）、`review_ledger.json`（机器可读全量）、
-`review_chain.html`（自包含单页证据链，无外链无 JS，`<details>` 一条论点一个）。
+产物三件：`litreview_out/review/review_draft.md`（带 `<cite id page tier>` 锚点的骨架，逐字片段就在锚点体内）、
+`review_audit.md`（违规 + 覆盖缺口）、`review_ledger.json`（机器可读全量：每条论点的
+quote/page/tier/alt_spans 与出处记录）。论点→片段→页码→出处的回溯链只靠这三件复算，
+**不产出 HTML**（项目规则：交付物一律 Markdown）。
 
 ## 档位 → 表述强度（硬规则 4/5）
 
@@ -101,6 +102,6 @@ python -m litreview review --cell 主题-无人机配送 --limit 20
 ## 已知局限（别对外承诺）
 
 - `dropped` 只统计"抽不出可逐字定位正文行"，不代表这篇没有相关结论，可能只是 PDF 排版差。
-- 证据链 HTML 里 `同篇其它可定位片段` 是备料，不是并列论点，写稿时不要当两条证据用。
+- 骨架里「同篇其它可定位片段」（`alt_spans`）是备料，不是并列论点，写稿时不要当两条证据用。
 - 骨架不写衔接与论证，`review_draft.md` 之后必须走写作契约（T7）与改写审计（T8），
   改写完一定要再跑 `review --check`。

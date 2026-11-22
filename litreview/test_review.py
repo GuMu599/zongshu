@@ -4,7 +4,6 @@
 并临时把 fetch._path 指向该目录，绝不读写真实的 litreview_cache/ 与 litreview_out/。
 """
 
-import html
 import json
 import os
 import re
@@ -428,57 +427,6 @@ def coverage_gaps_are_reported():
             ("闸门拦截数到 skip", g["闸门拦截"].startswith("1 条"))]
 
 
-def _ledger(recs, claims, uncov=None, findings=None):
-    docs_led = {"signature": {"cell": "计算机/AI", "sort": ["relevance_score:desc"],
-                              "since": ["2022"], "impl": fetch.IMPL, "limit": 3, "pool": 4},
-                "counts": {"sampled": len(recs), "claims": len(claims), "clean": len(claims),
-                           "violations": len(findings or []), "dropped": 0},
-                "verdicts": {}, "tiers": review._count(review.tier_of(r) for r in recs),
-                "needs": review._count(c["need"] for c in claims),
-                "uncov": uncov or {"全文占取样": "1/3 = 33.3%"},
-                "records": recs, "claims": claims, "findings": findings or []}
-    return docs_led
-
-
-@case
-def chain_html_is_self_contained():
-    """单页证据链：不外链、不靠 JS，逐字片段与页码要肉眼可见，恶意文本必须被转义。"""
-    recs = [_rec("W1", doi="https://doi.org/10.1/x1"), _abstract_rec("W2"), _meta_rec("W3")]
-    claims, _ = review.claims_from(recs, {"https://openalex.org/W1": DOC})
-    h = review.render_html(_ledger(recs, claims))
-    evil = dict(claims[0])
-    evil["text"] = '恶意文本 <script>alert(1)</script> & "引号"'
-    h2 = review.render_html(_ledger(recs, [evil]))
-    h3 = review.render_html(_ledger(
-        recs, claims, findings=[{"kind": "span_not_found", "source": claims[0]["source"],
-                                 "claim": "x", "detail": "片段不在全文里"}]))
-    long_claim = dict(claims[0])
-    long_claim["text"] = long_claim["quote"] = "长" * 200
-    h4 = review.render_html(_ledger(recs, [long_claim]))
-    head = h4.split('<span class="q">')[1].split("</summary>")[0]
-    led_i = _ledger(recs, claims)
-    led_i["signature"]["intent"] = review.merge_intent({"c__en": {"intent": INTENT_COST}})
-    led_i["signature"]["per_doc"] = 5
-    h5 = review.render_html(led_i)
-    return [("覆盖缺口写进页面", "全文占取样" in h),
-            ("无 intent 时页面说明方向", "无计划 intent" in h),
-            ("有 intent 时页面标出方向与每篇条数",
-             "方向：intent terms=cost" in h5 and "每篇最多取 5 条" in h5),
-            ("长论点在行内截断显示", "…" in head and len(head) < 200),
-            ("展开后仍是完整句子", "长" * 200 in h4),
-            ("不外链样式与脚本", "<link" not in h and "<script" not in h),
-            ("每条论点一个展开块", h.count("<details") == len(claims)),
-            ("逐字片段进页面", html.escape(claims[0]["quote"]) in h),
-            ("页码肉眼可见", "第 %d 页" % claims[0]["page"] in h),
-            ("摘要档标无页码", "无页码" in h),
-            ("元数据档只留参考文献级说明", "仅进参考文献" in h),
-            ("无片段时显式写明档位不允许", "（无逐字片段：档位不允许）" in h),
-            ("出处链接指向本机缓与 DOI", "/tmp/W1.pdf" in h and "DOI" in h),
-            ("尖括号与 & 被转义", "<script>alert" not in h2 and "&lt;script&gt;" in h2
-             and "&amp;" in h2),
-            ("违规论点标红", 'class="bad"' in h3 and 'class="ok"' in h3)]
-
-
 def _make_pdf(path, lines):
     import fitz
     d = fitz.open()
@@ -545,9 +493,9 @@ def run_offline_end_to_end():
         audit_md = open(os.path.join(out_dir, "review_audit.md"), encoding="utf-8").read()
         full = [r for r in led["records"] if review.tier_of(r) == "fulltext"]
         paged = [c for c in led["claims"] if c["page"]]
-        return [("四份产物落盘", all(os.path.exists(os.path.join(out_dir, x))
+        return [("三份产物落盘", all(os.path.exists(os.path.join(out_dir, x))
                                     for x in ("review_draft.md", "review_audit.md",
-                                              "review_ledger.json", "review_chain.html"))),
+                                              "review_ledger.json"))),
                 ("有缓存的那条判为全文档", len(full) == 1),
                 ("全文档论点带页码", len(paged) >= 1),
                 ("页码落在文档页数内", bool(full)
@@ -557,9 +505,11 @@ def run_offline_end_to_end():
                 ("成稿逐字回查零违规", not res["violations"]),
                 ("骨架带口径行", "sort=`relevance_score:desc`" in draft),
                 ("审计带覆盖缺口小节", "覆盖缺口" in audit_md),
-                ("单页链路论点数与账本一致", open(
-                    os.path.join(out_dir, "review_chain.html"), encoding="utf-8").read()
-                    .count("<details") == led["counts"]["claims"])]
+                ("骨架里逐字片段带页码可回溯", bool(paged)
+                 and 'page="%d"' % paged[0]["page"] in draft
+                 and paged[0]["quote"] in draft),
+                ("不产出 html 证据链", not os.path.exists(
+                    os.path.join(out_dir, "review_chain.html")))]
     finally:
         fetch._path = real_path
         shutil.rmtree(tmp, ignore_errors=True)
