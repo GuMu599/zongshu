@@ -66,8 +66,8 @@ class _Sandbox:
         state = self
 
         def fake_works(query, budget=None, side="", disc=None, per_page=100,
-                       sort="relevance_score:desc", since=None, oa_only=False):
-            state.calls.append((query, side))
+                       sort="relevance_score:desc", since=None, oa_only=False, extra_filter=""):
+            state.calls.append((query, side, extra_filter))
             C.LAST["spend_usd"] = (C.LAST["spend_usd"] or 0.0) + plan.COST_SEARCH_USD
             rows = state.rows_by_query.get(query, [_work("WQ%d" % len(state.calls), "arxiv.org")])
             return rows, {"query": query, "side": side, "sort": sort, "since": since or 2015,
@@ -241,6 +241,41 @@ def _write(plan_obj):
 
 
 _write.keep = []
+
+
+@case
+def multiple_queries_on_one_side_are_merged_not_overwritten():
+    """同语种多条检索式必须合并去重，不能后一条覆盖前一条（实测丢过前三条的结果）。"""
+    rows_a = [_work("WA%d" % i, "arxiv.org") for i in range(3)]
+    rows_b = [_work("WA1", "arxiv.org")] + [_work("WB%d" % i, "arxiv.org") for i in range(2)]
+    with _Sandbox() as sb:
+        sb.rows_by_query = {"q one": rows_a, "q two": rows_b}
+        obj = _plan(queries=[{"q": "q one", "side": "en", "since": 2020},
+                             {"q": "q two", "side": "en", "since": 2020}])
+        p = _write(obj)
+        plan.run(p, do_grab=False, quiet=True)
+        blob = json.load(open(plan.rows_path(obj["cell"], "en"), encoding="utf-8"))
+    ids = [w["id"] for w in blob["rows"]]
+    return [("两条检索式的结果都在", len(blob["rows"]) == 5),
+            ("重复 id 只留一份", len(ids) == len(set(ids))),
+            ("meta 记下两条检索式", (blob["meta"].get("queries") or []) == ["q one", "q two"]),
+            ("n_returned 是合并后的条数", blob["meta"]["n_returned"] == 5),
+            ("两条都真的请求过", len(sb.calls) == 2)]
+
+
+@case
+def query_filter_is_forwarded_and_recorded():
+    """计划里的 filter（如 type:review）要原样传给检索层并写进 meta，否则「只捞综述」做不到。"""
+    with _Sandbox() as sb:
+        obj = _plan(queries=[{"q": "review of physics education", "side": "en", "since": 2015,
+                              "per_page": 50, "filter": "type:review"}])
+        p = _write(obj)
+        plan.run(p, do_grab=False, quiet=True)
+        blob = json.load(open(plan.rows_path(obj["cell"], "en"), encoding="utf-8"))
+    return [("filter 传给检索层", sb.calls[0][2] == "type:review"),
+            ("filter 写进切片 meta", blob["meta"].get("filter") == "type:review"),
+            ("坏 filter 被拒", bool(plan.validate(_plan(queries=[
+                {"q": "x", "side": "en", "filter": "type:review\nboom"}]))))]
 
 
 def run(quiet=False):

@@ -1,0 +1,43 @@
+{
+ "judge": "subagent 039c3bc9 (fresh context, no project background)",
+ "protocol": "只提供 20 篇样本的一级标题清单与 L2/L3 条数，加上 12 条结论；要求逐条 supported/partial/unsupported、给反例、自行重数",
+ "summary": {"supported": 4, "partial": 7, "unsupported": 1,
+             "supported_ids": ["C1", "C2", "C3", "C5"],
+             "needs_fix_ids": ["C4", "C6", "C7", "C8", "C9", "C10", "C11", "C12"]},
+ "verdicts": [
+  {"id": "C1", "verdict": "supported", "counterexample": "none",
+   "basis": "L1 条数排序 3,3,4,4,4,4,4,5,5,5,5,6,6,6,6,6,6,7,8,9，中位=(第10+第11)/2=5"},
+  {"id": "C2", "verdict": "supported", "counterexample": "none",
+   "basis": "数字编号 14、全大写 3、无编号短名词短语 3"},
+  {"id": "C3", "verdict": "supported", "counterexample": "none",
+   "basis": "中文 5 篇全部阿拉伯数字编号，02 从「0 引言」起编"},
+  {"id": "C4", "verdict": "partial", "counterexample": "07,10,15,18",
+   "basis": "英文 85 条 L1 中 47 条只有 1 词，中位 1 词而非 2 词"},
+  {"id": "C5", "verdict": "supported", "counterexample": "none",
+   "basis": "引言类 18/20（缺 10、20），结论类 17/20（缺 02、20）"},
+  {"id": "C6", "verdict": "partial", "counterexample": "07,09,10",
+   "basis": "17/20 有二级属实；但一级无编号者二级也不编号，x.y 编号只适用于数字编号的 14 篇"},
+  {"id": "C7", "verdict": "partial", "counterexample": "none",
+   "basis": "L3>0 恰 8 篇；材料无三级标题文本，无法核实分布位置"},
+  {"id": "C8", "verdict": "partial", "counterexample": "none",
+   "basis": "材料只到 L3 条数，四级 0 无法证实或证伪（需原文扫描）"},
+  {"id": "C9", "verdict": "partial", "counterexample": "08,22",
+   "basis": "分类综述实为 3、主题进展实为 4；08、22 不属于四型"},
+  {"id": "C10", "verdict": "partial", "counterexample": "04,05,19,22",
+   "basis": "展望/挑战独立成节仅 4 篇（02/06/09/26），不是 7 篇"},
+  {"id": "C11", "verdict": "unsupported", "counterexample": "none",
+   "basis": "材料无下级标题文本，无法支持；22 另有 Field Survey 一级节"},
+  {"id": "C12", "verdict": "partial", "counterexample": "14,18,25",
+   "basis": "14/18/25 无二级标题，四件套并未全部出现"}
+ ],
+ "fixes_applied": [
+  "C4：英文一级标题中位词数改为 1",
+  "C6：改为「编号形式跟随一级」，并补 Frontiers 系无编号 run-in 的具体样本",
+  "C7：补三级标题原文例子（对象×属性/方法学/机制）",
+  "C8：补方法说明（全文正则检索 a.b.c.d，命中 0 行）",
+  "C9：改为六类（10/3/4/1/1/1），新增变体 E/F",
+  "C10：展望独立 4 篇 + 合并 3 篇",
+  "C11：降级为倾向，并列出反例 #22、#8",
+  "C12：改为「10 篇有方法一级、7 篇用二级拆出四件套」"
+ ]
+}

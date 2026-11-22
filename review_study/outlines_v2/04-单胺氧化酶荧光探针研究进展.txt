@@ -1,0 +1,7 @@
+# [04] 单胺氧化酶荧光探针研究进展
+    venue=Chinese Journal of Luminescence | year=2021 | pages=15 | body=8.8pt | 中文=是 | 来源=review_study
+    counts L1=6 L2=3 L3=3 L4=0
+    L1(6): 1 引 言 | 2 单胺氧化酶荧光探针 | 15 for MAOs | 21 -23 and their response mechanism to MAOs. (c) | 3 反应可生成中间体(化合物2),而探针24 | 3 结论与展望
+    L2(3): 2. 1 结合型单胺氧化酶荧光探针 | 2. 2 反应型单胺氧化酶荧光探针 | 4. 5 ng / mL,对MAO-A 的特异性是MAO-B 的13
+    L3(3): 2. 2. 1 检测MAOs 总量的荧光探针 | 2. 2. 2 特异性检测MAO-A 的荧光探针 | 2. 2. 3 特异性检测MAO-B 的荧光探针
+    section-words: —

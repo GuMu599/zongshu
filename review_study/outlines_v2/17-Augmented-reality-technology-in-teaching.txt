@@ -1,0 +1,7 @@
+# [17] Augmented reality technology in teaching about physics: a systematic review of opportunities and challenges
+    venue=arxiv.org | year=2024 | pages=43 | body=12.0pt | 中文=否 | 来源=综述样本
+    counts L1=8 L2=3 L3=4 L4=0
+    L1(8): 1. Introduction | 2. Methods | 3. Findings and discussion | 3. High accessibility and usability | 2. Low accessibility and usability | 4. Conclusions | 5. Suggestions for teaching and research practice | 6. Limitations of the study
+    L2(3): Augmented reality technology in education | Study purpose and research questions | AR in teaching about physics topics?
+    L3(4): 1.1.1. Relevant learning theories | 1.1.2. Previous literature reviews | 3.2.1. Potential advantages | 3.2.2. Potential disadvantages
+    section-words: introduction,method,discussion,conclusion,limitation

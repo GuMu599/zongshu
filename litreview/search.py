@@ -39,10 +39,12 @@ def _scrub(s):
     return out
 
 
-def _params(query, side, disc, per_page, sort, since, oa_only):
+def _params(query, side, disc, per_page, sort, since, oa_only, extra_filter=""):
     filters = [f"from_publication_date:{since or disc.since}-01-01"]
     if oa_only:
         filters.append("open_access.is_oa:true")
+    if extra_filter:
+        filters.append(extra_filter.strip())
     p = {
         "search": query,
         "filter": ",".join(filters),
@@ -58,10 +60,14 @@ def _params(query, side, disc, per_page, sort, since, oa_only):
 
 
 def works(query, budget=None, side="", disc=None, per_page=100,
-          sort="relevance_score:desc", since=None, oa_only=False):
-    """返回 (rows, meta)。meta 含排序口径、样本量、缓存命中与额度轨迹。"""
+          sort="relevance_score:desc", since=None, oa_only=False, extra_filter=""):
+    """返回 (rows, meta)。meta 含排序口径、样本量、缓存命中与额度轨迹。
+
+    `extra_filter` 是原样拼进 OpenAlex `filter=` 的附加条件（如 `type:review`），
+    由 plan 的计划文件声明——检索层的语义仍不在这里猜。
+    """
     budget = budget or C.BUDGET
-    p = _params(query, side, disc or _DummyDisc(), per_page, sort, since, oa_only)
+    p = _params(query, side, disc or _DummyDisc(), per_page, sort, since, oa_only, extra_filter)
     last_err = ""
     for i in range(budget.max_retries):
         budget.wait_pacing()

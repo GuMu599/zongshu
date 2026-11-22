@@ -1,0 +1,5 @@
+# [26] Teaching Strategies in Physics Education: A Systematic Literature Review
+    venue=jppipa.unram.ac.id | year=2025 | pages=12 | body=10.0pt | 中文=否 | 来源=综述样本
+    counts L1=4 L2=0 L3=0 L4=0
+    L1(4): Introduction | Method | Results and Discussion | Conclusion
+    section-words: introduction,method,result,discussion,conclusion

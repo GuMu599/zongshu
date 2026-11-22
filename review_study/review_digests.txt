@@ -1,0 +1,193 @@
+# [01] 社交媒体使用与错失焦虑的关系：一项元分析
+    venue=Acta Psychologica Sinica | year=2021 | pages=18 | body=8.6pt | 中文=是 | 来源=review_study
+    counts L1=5 L2=16 L3=0 L4=0
+    L1(5): 1 引言 | 2 方法 | 3 结果 | 4 讨论 | 5 研究结论
+    L2(16): 1.1 社交媒体使用与错失焦虑的概念和测量 | 1.2 社交媒体使用与错失焦虑的关系 | 1.3 社交媒体使用与错失焦虑关系的调节变量 | 2.1 文献检索与筛选 | 2.2 文献编码与质量评价 | 2.3 发表偏差控制与检验 | 2.4 模型选择 | 2.5 数据处理 | 3.1 文献纳入与质量评价 | 3.2 异质性检验 | 3.3 主效应检验 | 3.4 调节效应检验 | 3.5 发表偏差检验 | 4.1 社交媒体使用与错失焦虑的关系 | 4.2 调节效应分析 | 4.3 研究意义、不足与展望
+    section-words: —
+
+# [02] 具身智能前沿展望：数据、模型与系统演进
+    venue=Journal of Image and Graphics | year=2026 | pages=9 | body=7.8pt | 中文=否 | 来源=review_study
+    counts L1=6 L2=11 L3=0 L4=0
+    L1(6): 0 引 言 | 1 数据：从“把地球遥操一遍”到数据 | 2 模型：VLA与世界模型的融合演进 | 3 系统：分层控制架构 | 4 评测：多样性、真实性与可扩展性的 | 5 展望：通向具身AGI的关键节点
+    L2(11): 1. 1 基座层：互联网视频与仿真合成数据 | 1. 2 桥梁层：人类交互数据 | 1. 3 顶层：真机遥操作数据 | 1. 4 理想数据通路 | 2. 1 VLA的困境：规模定律的缺席 | 2. 2 世界模型：具身训练的新出路 | 4. 1 评测范式的现状与困境 | 4. 2 好评测的标准：公平性是底线 | 4. 3 走向标准化：双轨并行的建议 | 5. 1 Locomotion与Manipulation的一体化 | 5. 2 具身智能的“ImageNet时刻”何时到来
+    section-words: —
+
+# [03] 面向遥感图像解译的参数高效微调研究综述
+    venue=Journal of Image and Graphics | year=2026 | pages=31 | body=7.8pt | 中文=否 | 来源=review_study
+    counts L1=120 L2=16 L3=447 L4=0
+    L1(120): 0 引 言 | 1 微调方法概述 | 2 基础模型回顾 | 3 PEFT方法的遥感图像解译应用 | IVP | MVP | EPT | 内容进行解耦引入CLIP | GPT 生成专家描述，依赖 | 为结合遥感图像特性在SAM 编 | SAM 编码器中引入多认知视觉 | 膜生成阶段的两阶段SAM 分割 | 框架SAM-RSIS | 设计了端到端的SAM 轻量化适 | 配结构用于机载SAR语义分割 | SAM 的类别可感知能 | FSIOD-DFP | 提出基于SAM 适配器微调的 | SAR 图像跨域目标检测框架， | 提示输入SAM 适配器，然后 | 合SAR图像特性改进 | TDPS（方乐缘 等，2024） | ESAM-CD | SCD-SAM | SAM-CD | 原始SAM | 提出多尺度CAM 融合策 | 多尺度CAM 融合预处 | 4 模型性能评估分析 | 1 000~10 000 | 8 188/5 640 | NWPU-RESISC45 | AID | FGSC-23 | FGSCR-42 | RSICD | HRSC2016 | NWPU-VHR10 | DIOR/DIOR-R | FAIR1M
+    L2(16): 1. 1 参数高效微调主要思想 | 1. 2 主要方法及分类 | X (l) = [ s(l) | 2. 1 Transformer结构和ViT | 2. 2 CLIP及其变体 | Attention(Q, K,V ) = softmax( QK T | 2. 3 分割大模型 | Pi 经过两层多层感知器（multi-layer perceptron， | 3. 1 场景识别 | 3. 2 语义分割 | 3. 3 变化检测 | 3. 4 目标检测 | 3. 5 基础模型的多任务应用 | 4. 1 常用数据集 | 4. 2 评测指标 | 4. 3 实验结果分析
+    L3(447): prompt； adapter； low rank adaptation | 1. 2. 1 提示微调 | parameter-efficient fine-tuning methods | 1. 2. 2 适配器微调 | tuning method （Xing et al. ， 2024） （（a） prompt tuning； | 1. 2. 3 低秩自适应微调 | 代表性方法 | Prefix-tuning（Li和Liang，2021）； | P-Tuning v2（Liu等，2022）； | VPT（Jia等，2022）； GateVPT（Yoo等，2023）； | VQT（Tu等，2023）；E2VPT（Han等，2023）； | UPT（Zang等，2022）
+    section-words: method
+
+# [04] 单胺氧化酶荧光探针研究进展
+    venue=Chinese Journal of Luminescence | year=2021 | pages=15 | body=8.8pt | 中文=是 | 来源=review_study
+    counts L1=6 L2=3 L3=3 L4=0
+    L1(6): 1 引 言 | 2 单胺氧化酶荧光探针 | 15 for MAOs | 21 -23 and their response mechanism to MAOs. (c) | 3 反应可生成中间体(化合物2),而探针24 | 3 结论与展望
+    L2(3): 2. 1 结合型单胺氧化酶荧光探针 | 2. 2 反应型单胺氧化酶荧光探针 | 4. 5 ng / mL,对MAO-A 的特异性是MAO-B 的13
+    L3(3): 2. 2. 1 检测MAOs 总量的荧光探针 | 2. 2. 2 特异性检测MAO-A 的荧光探针 | 2. 2. 3 特异性检测MAO-B 的荧光探针
+    section-words: —
+
+# [05] 纳米长余辉发光材料在生物医学检测、生物成像与肿瘤治疗中的研究进展
+    venue=Chinese Journal of Luminescence | year=2024 | pages=17 | body=8.3pt | 中文=是 | 来源=review_study
+    counts L1=4 L2=3 L3=4 L4=0
+    L1(4): 1 引 言 | 2 纳米长余辉发光材料在生物医学 | 3 CFU/mL，无需昂贵的设备和专业的操作 | 3 结论与展望
+    L2(3): 2. 1 生物医学检测 | 2. 2 生物成像 | 2. 3 成像介导下肿瘤治疗
+    L3(4): 2. 3. 1 化疗 | 2. 3. 2 光热治疗 | 2. 3. 3 光动力治疗 | 2. 3. 4 免疫治疗
+    section-words: —
+
+# [06] Satellite Remote Sensing of Surface Urban Heat Islands: Progress, Challenges, and Perspectives
+    venue=Remote Sensing | year=2018 | pages=36 | body=9.0pt | 中文=否 | 来源=review_study
+    counts L1=9 L2=17 L3=5 L4=0
+    L1(9): 1. Introduction | 2. Historical Review | 3. Satellite Sensors for SUHI Studies | 4. Methods for Measuring the SUHI | 5. Key Research Findings | 6. Research Challenges | 7. Future Directions | 8. Summary | Abbreviations
+    L2(17): 2.1. Characteristics of Research Output | 2.2. Milestones in Remote Sensing of SUHI | 3.1. Landsat | 3.2. MODIS | 3.3. ASTER | 4.1. Using LST as a Proxy of SUHI | 4.3. Statistical Models | 5.1. Understanding the Energy Basics for SUHI | 5.4. Relationship between Surface and Air UHIs | 6.4. Methods to Calculate SUHI Intensity | 6.5. Concurrent Land Cover and Use Mapping | 6.6. Accuracy Assessment | 6.7. Methods to Attribute SUHI | 6.8. Methodological Problems and Recommendation | 7.2. New Methods to Quantify SUHI Intensity | 7.4. Scale Issues of SUHI
+    L3(5): 2.1.1. Criteria Used to Select Literature | 2.1.2. Historical Trend | 2.1.3. Geographic Patterns | 2.1.4. The Study Time of Day and Season | 2.1.5. Research Foci
+    section-words: introduction,method,challenge,future
+
+# [07] Systematic Review of Gut Microbiota and Major Depression
+    venue=Frontiers in Psychiatry | year=2019 | pages=17 | body=9.5pt | 中文=否 | 来源=review_study
+    counts L1=6 L2=16 L3=0 L4=0
+    L1(6): INTRODUCTION | METHODS | RESULTS | DISCUSSION | CONCLUSIONS | AUTHOR CONTRIBUTIONS
+    L2(16): Literature Search for Gut Microbiome | Studies in MDD | Literature Search to Identify Human | Case-Controlled Studies | Characteristics of the Studies | Main Findings | Sources of Bias | Mechanisms Through Which the | Microbiota may be Associated With | Psychopathology | Human Brain Imaging Supporting Gut | Microbiome-Brain Communication | The Role of Diet | Current Analytic Tools | Limitations | Developing Standards for Future Studies
+    section-words: introduction,method,result,discussion,conclusion,future,limitation
+
+# [08] Antibiotic Resistance in Bacteria—A Review
+    venue=Antibiotics | year=2022 | pages=40 | body=9.0pt | 中文=否 | 来源=review_study
+    counts L1=4 L2=7 L3=28 L4=0
+    L1(4): 1. Introduction | 2. Mechanisms of Acquisition of Drug Resistance among Bacteria | 3. Mechanisms of Transfer of Resistance Based on Examples of Var | 4. Conclusions
+    L2(7): 3.1. Campylobacter spp | 3.2. Enterococcus spp | 3.3. Escherichia coli | 3.4. Listeria spp | 3.5. Resistance to β-Lactams | 3.6. Salmonella spp | 3.7. Staphylococcus spp
+    L3(28): 3.1.1. Resistance to Fluoroquinolones | 3.1.2. Resistance to Macrolides | 3.1.3. Resistance to Tetracyclines | 3.1.4. Resistance to β-Lactams | 3.2.1. Resistance to β-Lactam Antibiotics | 3.2.3. Resistance to Aminoglycosides | 3.2.4. Resistance to Tetracyclines | 3.2.7. Resistance to Fluoroquinolones | 3.3.1. Resistance to β-Lactams | 3.3.2. Resistance to Fluoroquinolones | 3.3.3. Resistance to Aminoglycosides | 3.3.4. Resistance to Tetracyclines
+    section-words: introduction,conclusion
+
+# [09] Large Language Model Agent: A Survey on Methodology, Applications and Challenges
+    venue=arXiv (Cornell University) | year=2025 | pages=26 | body=9.6pt | 中文=否 | 来源=review_study
+    counts L1=6 L2=1 L3=0 L4=0
+    L1(6): INTRODUCTION | AGENT METHODOLOGY | EVALUATION AND TOOLS | REAL-WORLD ISSUES | CHALLENGES AND FUTURE TRENDS | CONCLUSION
+    L2(1): APPLICATIONS
+    section-words: introduction,method,conclusion,challenge,future
+
+# [10] A systematic review and meta-analysis of acceptance- and mindfulness-based interventions for DSM-5 anxiety disorders
+    venue=Scientific Reports | year=2021 | pages=13 | body=9.0pt | 中文=否 | 来源=review_study
+    counts L1=6 L2=10 L3=0 L4=0
+    L1(6): Methods | Results | Discussion | Conclusions | Data availability | Code availability
+    L2(10): Study selection | Data sources | Data extraction | Data synthesis | Literature search | Study characteristics | Risk of bias of individual studies | Pooling of effects | Safety | Summary of evidence
+    section-words: method,result,discussion,conclusion
+
+# [13] A systematic review of immersive educational technologies in medical physics and radiation physics
+    venue=www.frontiersin.org | year=2024 | pages=18 | body=9.0pt | 中文=否 | 来源=综述样本
+    counts L1=7 L2=15 L3=0 L4=0
+    L1(7): 1 Introduction | 2 Methodology | 3 Results and discussions | 4 Comparison with previous literature | 5 Limitations and restrictions | 6 Conclusion | Acknowledgments
+    L2(15): 2.1 Identification stage | 2.2 Screening stage | 2.3 Eligibility stage | 2.4 Included stage | 3.1 Summary of search results | 3.2 Summary of interventions | 3.3 Observed variables | 3.4 Observed effects | 3.5 Stage of immersive technology | 3.6 Type of immersive technology used | 3.7 Number of participants in analyzed | 3.8 Study design used | 3.9 Participant demographics | 6.1 Key findings | 6.2 Implications
+    section-words: introduction,method,result,discussion,conclusion,limitation
+
+# [14] Investigating Strategies and Best Practices in Teaching Heat and Temperature: a Systematic Review in Science and Physics Education
+    venue=jppipa.unram.ac.id | year=2023 | pages=7 | body=10.0pt | 中文=否 | 来源=综述样本
+    counts L1=4 L2=0 L3=0 L4=0
+    L1(4): Introduction | Method | Result and Discussion | Conclusion
+    section-words: introduction,method,result,discussion,conclusion
+
+# [15] Artificial intelligence in university physics education: a systematic review of empirical studies
+    venue=www.frontiersin.org | year=2026 | pages=16 | body=9.0pt | 中文=否 | 来源=综述样本
+    counts L1=5 L2=16 L3=0 L4=0
+    L1(5): 1 Introduction | 2 Methods | 3 Results | 4 Discussion | 5 Conclusion
+    L2(16): 1.1 Background | 2.1 Data sources and search strategy | 2.2 Eligibility criteria (PICOS) and study | 2.3 Methodological quality appraisal | 2.4 Data extraction and synthesis | 3.1 Study selection and characteristics | 3.2 Methodological quality of the included | 3.3 Pedagogical applications of artificial | 3.4 Reported learning and pedagogical | 3.5 Challenges and opportunities of using | 3.6 Analytical cross-study synthesis | 4.1 Summary of key findings | 4.2 Relation to existing evidence and | 4.3 Practical implications for university | 4.4 Limitations | 4.5 Future directions
+    section-words: introduction,background,method,result,discussion,conclusion,challenge,future,limitation
+
+# [16] A Systematic Review on Algebraic Thinking in Education
+    venue=www.ejmste.com | year=2022 | pages=15 | body=10.0pt | 中文=否 | 来源=综述样本
+    counts L1=12 L2=1 L3=0 L4=0
+    L1(12): INTRODUCTION | 2. What research methods, study objectives, data | 3. What are the counclusions of the studies? | THEORETICAL BACKGROUND | 4. The use of reasoning forms such as abductive, | 1. The article must be published between January | 2. We excluded articles that included literature | 3. Only peer review articles are included | 4. Articles should be written in English | METHODS | DISCUSSION | CONCLUSIONS
+    L2(1): FINDINGS
+    section-words: introduction,background,method,discussion,conclusion
+
+# [17] Augmented reality technology in teaching about physics: a systematic review of opportunities and challenges
+    venue=arxiv.org | year=2024 | pages=43 | body=12.0pt | 中文=否 | 来源=综述样本
+    counts L1=8 L2=3 L3=4 L4=0
+    L1(8): 1. Introduction | 2. Methods | 3. Findings and discussion | 3. High accessibility and usability | 2. Low accessibility and usability | 4. Conclusions | 5. Suggestions for teaching and research practice | 6. Limitations of the study
+    L2(3): Augmented reality technology in education | Study purpose and research questions | AR in teaching about physics topics?
+    L3(4): 1.1.1. Relevant learning theories | 1.1.2. Previous literature reviews | 3.2.1. Potential advantages | 3.2.2. Potential disadvantages
+    section-words: introduction,method,discussion,conclusion,limitation
+
+# [18] Flipped classroom strategies and innovative teaching approaches in physics education: A systematic review
+    venue=www.ejmste.com | year=2023 | pages=12 | body=10.0pt | 中文=否 | 来源=综述样本
+    counts L1=12 L2=0 L3=0 L4=0
+    L1(12): INTRODUCTION | LITERATURE REVIEW | 1. What flipped learning activities are used in | 2. What is the effect of FC instruction on | 3. What is the trend of FC research on physics | 4. What teaching methods are integrated with FC | 5. Which online media and platforms are usually | METHOD | 30 studies | RESULTS | DISCUSSION | CONCLUDING REMARKS
+    section-words: introduction,method,result,discussion
+
+# [19] Computational Literacy as an Important Element of a Digitized Science Teacher Education—A Systematic Review of Curriculum Patterns in Physics Teacher Education Degrees in Germany
+    venue=www.mdpi.com | year=2023 | pages=29 | body=10.1pt | 中文=否 | 来源=综述样本
+    counts L1=9 L2=3 L3=0 L4=0
+    L1(9): 1. Introduction | 2. Theoretical Background | 3. Research Questions | 4. Methodology | 5. Description of the Sample | 6. Results | 7. Discussion and Implications | 8. Limitations | 9. Conclusions and Outlook
+    L2(3): 2.1. DPACK Model and DiKoLAN as Reference Points | 2.2. Linguistic Aspects | 2.3. Narrowing the Scope
+    section-words: introduction,background,method,result,discussion,conclusion,limitation
+
+# [20] 航空航天电子设备冷却技术综述与研究进展
+    venue=ojs.omniscient.sg | year=2024 | pages=3 | body=9.5pt | 中文=是 | 来源=综述样本
+    counts L1=4 L2=8 L3=0 L4=0
+    L1(4): 1 航空航天电子设备冷却的重要性 | 2 航空航天电子设备冷却技术的基本原理 | 3 航空航天电子设备传统冷却技术 | 4 航空航天电子设备先进冷却技术研究进展
+    L2(8): 3.1 自然对流冷却 | 3.2 强制对流冷却 | 3.3 热管技术 | 3.4 液体冷却技术 | 3.5 气液混合冷却技术 | 4.1 微通道冷却技术 | 4.2 纳米流体冷却技术 | 4.3 相变材料冷却技术
+    section-words: —
+
+# [22] A systematic literature review of project-based learning in secondary school physics: theoretical foundations, design principles, and implementation strategies
+    venue=www.nature.com | year=2025 | pages=18 | body=9.5pt | 中文=否 | 来源=综述样本
+    counts L1=2 L2=0 L3=0 L4=0
+    L1(2): 1 & Norlidah Alias | REVIEW ARTICLE
+    section-words: —
+
+# [23] Interactive Laboratories for Science Education: A Subjective Study and Systematic Literature Review
+    venue=www.mdpi.com | year=2022 | pages=34 | body=10.0pt | 中文=否 | 来源=综述样本
+    counts L1=7 L2=25 L3=6 L4=0
+    L1(7): 1. Introduction | 2. Research Methodology | 3. Existing Interactive Labs in Science Education | 4. Challenges in Existing Interactive Labs | 5. Field Survey and Research Signiﬁcance | 6. Discussion and Future Directions | 7. Conclusions
+    L2(25): 1.1. Purpose and Objective of the Study | 1.2. Computer in Education | 1.3. Analytical Reasoning | 1.4. Computer in Science Education | 1.5. Virtual Science Laboratories | 1.6. Computer Simulation-Based Experiments | 1.7. General Beneﬁts of Interactive Labs | 1.8. Issues of Interactive Labs | 1.9. Related Surveys | 2.1. Research Questions | 2.2. Search Strategy for Articles | 2.3. Inclusion and Exclusion Criteria | 2.4. Quality Assessments of Articles | 2.5. Data Extraction | 3.1. Interactive Chemistry Laboratories | 3.2. Interactive Biological Laboratories
+    L3(6): 3.1.1. Interactive Chemistry Laboratories in 2D | 3.1.2. Interactive Chemistry Laboratories in 3D | 3.2.1. Interactive Biological Laboratories in 2D | 3.2.2. Interactive Biological Laboratories in 3D | 3.3.1. Interactive Physics Laboratories in 2D | 3.3.2. Interactive Physics Laboratories in 3D
+    section-words: introduction,background,method,discussion,conclusion,challenge,future,limitation
+
+# [24] Understanding the role of single‐board computers in engineering and computer science education: A systematic literature review
+    venue=arxiv.org | year=2021 | pages=27 | body=10.0pt | 中文=否 | 来源=综述样本
+    counts L1=9 L2=3 L3=3 L4=0
+    L1(9): 1. Introduction | Jonathan Álvarez Ariza1, Heyson Baez2 | 2. Background and motivation of this study | 3. Method | 4. Results and discussion | 1. IFAC-PapersOnLine | 2. Advances in intelligent systems and computing | 5. Limitations of this study | 6. Conclusions
+    L2(3): 3.1 Searching Criteria | 3.3 Data extraction and analysis | 3.4 Reporting the results
+    L3(3): 4.4.1 Researchers and student perceptions | 4.4.2 Educational methodologies | 4.4.3 Learning Outcomes
+    section-words: introduction,background,method,result,discussion,conclusion,limitation
+
+# [25] Science Teaching and Learning Through Digital Education: A Systematic Literature Review
+    venue=hrmars.com | year=2023 | pages=20 | body=12.0pt | 中文=否 | 来源=综述样本
+    counts L1=2 L2=1 L3=0 L4=0
+    L1(2): Science Teaching and Learning Through Digital | Education: A Systematic Literature Review
+    L2(1): Norlia Mat Nor and Lilia Halim
+    section-words: —
+
+# [26] Teaching Strategies in Physics Education: A Systematic Literature Review
+    venue=jppipa.unram.ac.id | year=2025 | pages=12 | body=10.0pt | 中文=否 | 来源=综述样本
+    counts L1=4 L2=0 L3=0 L4=0
+    L1(4): Introduction | Method | Results and Discussion | Conclusion
+    section-words: introduction,method,result,discussion,conclusion
+
+# [27] Machine and deep learning in facial expression recognition: a survey based on facial action units
+    venue=www.nature.com | year=2026 | pages=39 | body=10.0pt | 中文=否 | 来源=综述样本
+    counts L1=22 L2=7 L3=5 L4=0
+    L1(22): ABSTRACT | ARTICLE IN PRESS | 1 Background | 2 The facial expression recognition through facial action unit d | BN, ANN | CNN, MLP | DLN, DLN | CNN, LSTM, ML-CE | MMIB-SF, LDA | CNN, RNN | HLBP, CNN | LSTM, CAM, CNN | LAM, GCN, MLP | DNN, GCN | CTE, FPN, MLP | AL, SVM | HOG, CECLM | MTAA65 ATF66 | 3 Comparisons | FER IFA F2F FAUD | 4 Discussion and conclusion | 5 Future directions
+    L2(7): 1.1 Related literature reviews | 2.1 The challenges of FER and FAUD | 2.2 The challenge of datasets | 2.3 Most relevant research on FER and AUs from 2019 to 2024 | 3.1 Comparison based on the algorithm’s purpose | 3.2 Comparison based on the proposal final scope | 3.3 Other comparisons
+    L3(5): Marco Pe´rez-Cisneros1,++ | Introduction | Appendix A: Supplementary Tables | Appendix B: Acronyms | Compliance with ethical standards statements
+    section-words: introduction,background,discussion,conclusion,challenge,future
+
+# [28] The Effectiveness of Inquiry-Based Virtual Laboratories on Students' Physics Creativity: A Systematic Literature Review
+    venue=journal.publication-center.com | year=2023 | pages=13 | body=12.0pt | 中文=否 | 来源=综述样本
+    counts L1=24 L2=143 L3=0 L4=0
+    L1(24): THE EFFECTIVENESS OF INQUIRY-BASED VIRTUAL LABORATORIES ON | ABSTRACT | INTRODUCTION | 1. Protocol and Registration | 2. Eligibility Criteria | METODE | 3. Information Sources and Search Strategy | 4. Selection Process | 5. Data Extraction | 6. Synthesis Methods | 7. Risk of Bias and Certainty Assessment | 1. Study Selection | 2. Characteristics of Included Studies | RESULTS AND DISCUSSION | IDENTIFICATION | SCREENING | ELIGIBILITY | INCLUDED | 3. Synthesis of Findings | USA | CONCLUSIONS AND RECOMMENDATIONS | REFERENCE | BMJ, | IEEE
+    L2(143): physics education during the 2013–2022 publication period | directions for future research | should future studies pursue? | reviewed theses | in full text | citation searching) | acknowledged as a limitation of the review | and cross-checked entries against the original source text | synthesised evidence | Results | eligibility criteria and entered the narrative synthesis (Figure | Records identified through database searching (n = 560): | Records after duplicates removed (n = 165 duplicates removed) | Records remaining (n = 407) | Records screened by title and abstract (n = 407) | Records excluded, not meeting eligibility criteria (n = 320)
+    section-words: introduction,method,result,discussion,conclusion,future,limitation
+
+# [29] The Effectiveness of The Problem-Based Learning Model in Improving Conceptual Understanding in Physics Education: A Systematic Literature Review
+    venue=journal.publication-center.com | year=2023 | pages=9 | body=12.0pt | 中文=否 | 来源=综述样本
+    counts L1=11 L2=57 L3=0 L4=0
+    L1(11): THE EFFECTIVENESS OF THE PROBLEM-BASED LEARNING MODEL IN | IMPROVING CONCEPTUAL UNDERSTANDING IN PHYSICS | EDUCATION: A SYSTEMATIC LITERATURE REVIEW | ABSTRACT | METODE | HASIL DAN PEMBAHASAN | UCAPAN TERIMA KASIH | DAFTAR PUSTAKA | SIMPULAN | ORBITA: | STEM
+    L2(57): memahami konsep secara mendalam | dan komunikatif dalam menyelesaikan permasalahan autentik | dengan pendekatan PRISMA masih terbatas | pembelajaran fisika yang lebih efektif | manual via Microsoft Excel untuk menghapus duplikasi | ketentuan tersebut dan desain PTK tanpa kelompok kontrol | Gambar 1 Diagram Alur PRISMA Proses Seleksi Artikel | kesimpulan dapat dipertanggungjawabkan | Hasil | Tabel 1 | Tabel 1 Daftar 15 Rujukan dengan Fokus dan Temuan Utama | Efektivitas Model PBL terhadap Pemahaman Konsep Fisika | dari Uganda dengan sampel besar (N=239 dari 19 sekolah) | Variasi Penerapan PBL dan Integrasi Teknologi | meningkatkan kemampuan pemecahan masalah (Suastra et al., 2019) | Faktor-Faktor yang Memengaruhi Efektivitas PBL
+    section-words: —
+
+# [30] A Systematic Literature Review of Technology-Based Physics Instruction in Pre-University or Matriculation College
+    venue=hrmars.com | year=2026 | pages=19 | body=12.0pt | 中文=否 | 来源=综述样本
+    counts L1=3 L2=3 L3=0 L4=0
+    L1(3): A Systematic Literature Review of Technology- | Based Physics Instruction in Pre-University or | Matriculation College
+    L2(3): Shariza Shahari | Siti Nurqualbiah Mat Karim | Fatin Azimah Saad
+    section-words: —

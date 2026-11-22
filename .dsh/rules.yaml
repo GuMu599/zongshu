@@ -66,6 +66,14 @@ rules:
           - oss.hkstmpress.com
           - so04.tci-thaijo.org
           - tci-thaijo.org
+          - biomedcentral.com
+          - unram.ac.id
+          - hrmars.com
+          - oup.com
+          - publication-center.com
+          - unila.ac.id
+          - jmir.org
+          - online-journals.org
     action: allow
     reason: "主题-中学物理教材：闸门放行的全文候选主机（下载后再由四重校验判可用性）"
     description: "litreview 预取：本轮候选主机"

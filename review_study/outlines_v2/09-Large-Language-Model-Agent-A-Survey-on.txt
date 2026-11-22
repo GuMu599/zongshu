@@ -1,0 +1,6 @@
+# [09] Large Language Model Agent: A Survey on Methodology, Applications and Challenges
+    venue=arXiv (Cornell University) | year=2025 | pages=26 | body=9.6pt | 中文=否 | 来源=review_study
+    counts L1=6 L2=1 L3=0 L4=0
+    L1(6): INTRODUCTION | AGENT METHODOLOGY | EVALUATION AND TOOLS | REAL-WORLD ISSUES | CHALLENGES AND FUTURE TRENDS | CONCLUSION
+    L2(1): APPLICATIONS
+    section-words: introduction,method,conclusion,challenge,future

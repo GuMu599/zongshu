@@ -1,0 +1,7 @@
+# [06] Satellite Remote Sensing of Surface Urban Heat Islands: Progress, Challenges, and Perspectives
+    venue=Remote Sensing | year=2018 | pages=36 | body=9.0pt | 中文=否 | 来源=review_study
+    counts L1=9 L2=17 L3=5 L4=0
+    L1(9): 1. Introduction | 2. Historical Review | 3. Satellite Sensors for SUHI Studies | 4. Methods for Measuring the SUHI | 5. Key Research Findings | 6. Research Challenges | 7. Future Directions | 8. Summary | Abbreviations
+    L2(17): 2.1. Characteristics of Research Output | 2.2. Milestones in Remote Sensing of SUHI | 3.1. Landsat | 3.2. MODIS | 3.3. ASTER | 4.1. Using LST as a Proxy of SUHI | 4.3. Statistical Models | 5.1. Understanding the Energy Basics for SUHI | 5.4. Relationship between Surface and Air UHIs | 6.4. Methods to Calculate SUHI Intensity | 6.5. Concurrent Land Cover and Use Mapping | 6.6. Accuracy Assessment | 6.7. Methods to Attribute SUHI | 6.8. Methodological Problems and Recommendation | 7.2. New Methods to Quantify SUHI Intensity | 7.4. Scale Issues of SUHI
+    L3(5): 2.1.1. Criteria Used to Select Literature | 2.1.2. Historical Trend | 2.1.3. Geographic Patterns | 2.1.4. The Study Time of Day and Season | 2.1.5. Research Foci
+    section-words: introduction,method,challenge,future

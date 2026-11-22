@@ -1,0 +1,6 @@
+# [16] A Systematic Review on Algebraic Thinking in Education
+    venue=www.ejmste.com | year=2022 | pages=15 | body=10.0pt | 中文=否 | 来源=综述样本
+    counts L1=12 L2=1 L3=0 L4=0
+    L1(12): INTRODUCTION | 2. What research methods, study objectives, data | 3. What are the counclusions of the studies? | THEORETICAL BACKGROUND | 4. The use of reasoning forms such as abductive, | 1. The article must be published between January | 2. We excluded articles that included literature | 3. Only peer review articles are included | 4. Articles should be written in English | METHODS | DISCUSSION | CONCLUSIONS
+    L2(1): FINDINGS
+    section-words: introduction,background,method,discussion,conclusion

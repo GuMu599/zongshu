@@ -1,0 +1,6 @@
+# [15] Artificial intelligence in university physics education: a systematic review of empirical studies
+    venue=www.frontiersin.org | year=2026 | pages=16 | body=9.0pt | 中文=否 | 来源=综述样本
+    counts L1=5 L2=16 L3=0 L4=0
+    L1(5): 1 Introduction | 2 Methods | 3 Results | 4 Discussion | 5 Conclusion
+    L2(16): 1.1 Background | 2.1 Data sources and search strategy | 2.2 Eligibility criteria (PICOS) and study | 2.3 Methodological quality appraisal | 2.4 Data extraction and synthesis | 3.1 Study selection and characteristics | 3.2 Methodological quality of the included | 3.3 Pedagogical applications of artificial | 3.4 Reported learning and pedagogical | 3.5 Challenges and opportunities of using | 3.6 Analytical cross-study synthesis | 4.1 Summary of key findings | 4.2 Relation to existing evidence and | 4.3 Practical implications for university | 4.4 Limitations | 4.5 Future directions
+    section-words: introduction,background,method,result,discussion,conclusion,challenge,future,limitation

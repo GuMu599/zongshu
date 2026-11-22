@@ -1,0 +1,7 @@
+# [24] Understanding the role of single‐board computers in engineering and computer science education: A systematic literature review
+    venue=arxiv.org | year=2021 | pages=27 | body=10.0pt | 中文=否 | 来源=综述样本
+    counts L1=9 L2=3 L3=3 L4=0
+    L1(9): 1. Introduction | Jonathan Álvarez Ariza1, Heyson Baez2 | 2. Background and motivation of this study | 3. Method | 4. Results and discussion | 1. IFAC-PapersOnLine | 2. Advances in intelligent systems and computing | 5. Limitations of this study | 6. Conclusions
+    L2(3): 3.1 Searching Criteria | 3.3 Data extraction and analysis | 3.4 Reporting the results
+    L3(3): 4.4.1 Researchers and student perceptions | 4.4.2 Educational methodologies | 4.4.3 Learning Outcomes
+    section-words: introduction,background,method,result,discussion,conclusion,limitation

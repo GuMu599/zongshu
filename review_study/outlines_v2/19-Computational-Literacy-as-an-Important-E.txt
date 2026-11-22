@@ -1,0 +1,6 @@
+# [19] Computational Literacy as an Important Element of a Digitized Science Teacher Education—A Systematic Review of Curriculum Patterns in Physics Teacher Education Degrees in Germany
+    venue=www.mdpi.com | year=2023 | pages=29 | body=10.1pt | 中文=否 | 来源=综述样本
+    counts L1=9 L2=3 L3=0 L4=0
+    L1(9): 1. Introduction | 2. Theoretical Background | 3. Research Questions | 4. Methodology | 5. Description of the Sample | 6. Results | 7. Discussion and Implications | 8. Limitations | 9. Conclusions and Outlook
+    L2(3): 2.1. DPACK Model and DiKoLAN as Reference Points | 2.2. Linguistic Aspects | 2.3. Narrowing the Scope
+    section-words: introduction,background,method,result,discussion,conclusion,limitation

@@ -59,6 +59,9 @@ def validate(plan):
         since = q.get("since")
         if since is not None and not (1900 < int(since) < 2100):
             errs.append("queries[%d].since 不是年份" % i)
+        flt = q.get("filter")
+        if flt is not None and (not isinstance(flt, str) or "\n" in flt or not flt.strip()):
+            errs.append("queries[%d].filter 必须是非空单行字符串（如 type:review）" % i)
     sides = {q.get("side") for q in (plan.get("queries") or [])}
     if errs == [] and "zh" in sides and "en" not in sides:
         errs.append("只有中文检索式：英文覆盖通常更高，必须两条腿都下（除非 topic 本身就是中文专题）")
@@ -88,8 +91,16 @@ def rows_path(cell, side):
     return os.path.join(C.OUT, "rows", "%s__%s.json" % (cell, side))
 
 
+def _load_slice(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
 def _already_fetched(path, query):
-    """续跑：同名切片且检索式一致就不再花钱。"""
+    """续跑：同名切片里已经下过这条检索式就不再花钱（多检索式合并落盘，见 fetch_rows）。"""
     if not os.path.exists(path):
         return None
     try:
@@ -97,9 +108,36 @@ def _already_fetched(path, query):
             blob = json.load(f)
     except Exception:
         return None
-    if (blob.get("meta") or {}).get("query") == query and (blob.get("rows") or []):
+    meta = blob.get("meta") or {}
+    qs = meta.get("queries") if isinstance(meta.get("queries"), list) else [meta.get("query")]
+    if query in [x for x in (qs or []) if x] and (blob.get("rows") or []):
         return blob
     return None
+
+
+def _merge_blob(old, query, rows, meta):
+    """同一 cell/side 的多条检索式合并成一份切片：不覆盖、按 id 去重、把检索式清单记进 meta。
+
+    实测踩过：一个语种写 4 条检索式，只有最后一条留在盘上，前三条的结果被覆盖——
+    「检索到的论文有限」有一半是这么来的。
+    """
+    if not old or not old.get("rows"):
+        meta["queries"] = [query]
+        return rows, meta
+    seen = {w.get("id") or w.get("doi") for w in old["rows"]}
+    merged = list(old["rows"])
+    for w in rows:
+        k = w.get("id") or w.get("doi")
+        if k and k not in seen:
+            seen.add(k)
+            merged.append(w)
+    prev = (old.get("meta") or {}).get("queries")
+    if not isinstance(prev, list):
+        prev = [(old.get("meta") or {}).get("query")]
+    meta["queries"] = [x for x in (prev or []) if x] + [query]
+    meta["merged_rows"] = len(old["rows"])
+    meta["n_returned"] = len(merged)
+    return merged, meta
 
 
 def fetch_rows(plan, quiet=False):
@@ -127,12 +165,16 @@ def fetch_rows(plan, quiet=False):
             continue
         rows, meta = search.works(q["q"], side=q["side"], disc=None,
                                   per_page=int(q.get("per_page", 100)),
-                                  sort=q.get("sort", SORTS[0]), since=q.get("since"))
+                                  sort=q.get("sort", SORTS[0]), since=q.get("since"),
+                                  extra_filter=q.get("filter") or "")
         meta["disc"] = plan["cell"]
         meta["cell"] = plan["cell"]
         meta["topic"] = plan["topic"]
+        meta["filter"] = q.get("filter") or ""
         meta["intent"] = plan.get("intent") or {}
         meta["requirement"] = plan.get("requirement", "")
+        old = _load_slice(path)
+        rows, meta = _merge_blob(old, q["q"], rows, meta)
         with open(path, "w", encoding="utf-8") as f:
             json.dump({"meta": meta, "rows": rows}, f, ensure_ascii=False)
         metas.append(meta)

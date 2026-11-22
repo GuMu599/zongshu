@@ -1,0 +1,7 @@
+# [03] 面向遥感图像解译的参数高效微调研究综述
+    venue=Journal of Image and Graphics | year=2026 | pages=31 | body=7.8pt | 中文=否 | 来源=review_study
+    counts L1=120 L2=16 L3=447 L4=0
+    L1(120): 0 引 言 | 1 微调方法概述 | 2 基础模型回顾 | 3 PEFT方法的遥感图像解译应用 | IVP | MVP | EPT | 内容进行解耦引入CLIP | GPT 生成专家描述，依赖 | 为结合遥感图像特性在SAM 编 | SAM 编码器中引入多认知视觉 | 膜生成阶段的两阶段SAM 分割 | 框架SAM-RSIS | 设计了端到端的SAM 轻量化适 | 配结构用于机载SAR语义分割 | SAM 的类别可感知能 | FSIOD-DFP | 提出基于SAM 适配器微调的 | SAR 图像跨域目标检测框架， | 提示输入SAM 适配器，然后 | 合SAR图像特性改进 | TDPS（方乐缘 等，2024） | ESAM-CD | SCD-SAM | SAM-CD | 原始SAM | 提出多尺度CAM 融合策 | 多尺度CAM 融合预处 | 4 模型性能评估分析 | 1 000~10 000 | 8 188/5 640 | NWPU-RESISC45 | AID | FGSC-23 | FGSCR-42 | RSICD | HRSC2016 | NWPU-VHR10 | DIOR/DIOR-R | FAIR1M
+    L2(16): 1. 1 参数高效微调主要思想 | 1. 2 主要方法及分类 | X (l) = [ s(l) | 2. 1 Transformer结构和ViT | 2. 2 CLIP及其变体 | Attention(Q, K,V ) = softmax( QK T | 2. 3 分割大模型 | Pi 经过两层多层感知器（multi-layer perceptron， | 3. 1 场景识别 | 3. 2 语义分割 | 3. 3 变化检测 | 3. 4 目标检测 | 3. 5 基础模型的多任务应用 | 4. 1 常用数据集 | 4. 2 评测指标 | 4. 3 实验结果分析
+    L3(447): prompt； adapter； low rank adaptation | 1. 2. 1 提示微调 | parameter-efficient fine-tuning methods | 1. 2. 2 适配器微调 | tuning method （Xing et al. ， 2024） （（a） prompt tuning； | 1. 2. 3 低秩自适应微调 | 代表性方法 | Prefix-tuning（Li和Liang，2021）； | P-Tuning v2（Liu等，2022）； | VPT（Jia等，2022）； GateVPT（Yoo等，2023）； | VQT（Tu等，2023）；E2VPT（Han等，2023）； | UPT（Zang等，2022）
+    section-words: method

@@ -1,0 +1,5 @@
+# [22] A systematic literature review of project-based learning in secondary school physics: theoretical foundations, design principles, and implementation strategies
+    venue=www.nature.com | year=2025 | pages=18 | body=9.5pt | 中文=否 | 来源=综述样本
+    counts L1=2 L2=0 L3=0 L4=0
+    L1(2): 1 & Norlidah Alias | REVIEW ARTICLE
+    section-words: —
