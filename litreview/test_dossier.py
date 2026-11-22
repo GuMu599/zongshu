@@ -401,6 +401,22 @@ def forbidden_skips_terms_that_appear_in_sampled_titles():
             ("背景词仍保留", "delivery" in forb)]
 
 
+@case
+def author_sections_need_no_anchors_but_evidence_sections_do():
+    """综述的方法/讨论/结论由作者写，不是证据断言：允许不引锚点；证据节仍必须引。"""
+    ct, anchors = _env()
+    d = _good(ct, anchors)
+    d["sections"].append({"id": "M1", "kind": "author", "title": "方法",
+                          "sentences": [{"s": "检索在 OpenAlex 进行，时间窗为 2018 年以后。",
+                                         "strength": "conclusion"}]})
+    clean = dossier.audit_draft(d, ct)
+    d2 = _good(ct, anchors)
+    d2["sections"][0]["sentences"][0]["anchors"] = []
+    miss = dossier.audit_draft(d2, ct)
+    return [("作者节不引锚点也过", clean["clean"]),
+            ("证据节不引锚点仍报 no_evidence", "no_evidence" in _codes(miss))]
+
+
 def run(quiet=False):
     rows = []
     for fn in list(globals().values()):

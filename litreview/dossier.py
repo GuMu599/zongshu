@@ -32,6 +32,8 @@ DRAFT_SCHEMA = {
                   "sentences": [{"s": "正文句子。",
                                  "strength": "detail",
                                  "anchors": ["N0001", "S0007"]}]},
+                 {"id": "M1", "kind": "author", "title": "方法",
+                  "sentences": [{"s": "可复现的方法描述（不引锚点）。", "strength": "conclusion"}]},
                  {"id": "G1", "gaps": ["g1", "g5"],
                   "sentences": [{"s": "方法维度未见报告。",
                                  "strength": "conclusion", "anchors": ["S0002"]}]}],
@@ -627,6 +629,8 @@ def audit_draft(draft, ct):
         sid = s.get("id") or "?"
         req = want.get(sid) or {}
         sents = s.get("sentences") or []
+        # 作者节（方法/讨论/结论）不是证据断言：允许不引锚点；正文里的数字仍由 verify 层兜底。
+        author = s.get("kind") == "author"
         if req and not sents:
             bad("section_empty", sid, "本节没有句子")
         cited = set()
@@ -639,7 +643,8 @@ def audit_draft(draft, ct):
                 continue
             ids = t.get("anchors") or []
             if not ids:
-                bad("no_evidence", where, "正文句子没引任何锚点")
+                if not author:
+                    bad("no_evidence", where, "正文句子没引任何锚点")
                 continue
             picked = []
             for i in ids:
