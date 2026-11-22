@@ -1,8 +1,8 @@
 {
  "file": "litreview_out\\dossier-主题-中学物理教材\\article.md",
  "verdict": "PASS",
- "cjk": 9491,
- "words": 1752,
+ "cjk": 8740,
+ "words": 1735,
  "refs": 69,
  "tables": 14,
  "res_subs": 7,
@@ -26,7 +26,7 @@
   {
    "name": "结构：方法章含检索与纳排",
    "status": "PASS",
-   "evidence": "方法章 1222 字",
+   "evidence": "方法章 998 字",
    "fix": "方法章补：数据库、时间窗、检索式、纳入/排除标准、质量评估、提取流程"
   },
   {
@@ -68,7 +68,7 @@
   {
    "name": "体量：正文汉字数",
    "status": "PASS",
-   "evidence": "汉字 9491（标准 7698）",
+   "evidence": "汉字 8740（标准 7698）",
    "fix": "扩写：先补方法与讨论，再按主题扩写结果；不要堆形容词"
   },
   {

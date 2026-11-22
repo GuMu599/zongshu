@@ -52,7 +52,8 @@ tables = sum(1 for ln in lines if ln.strip().startswith("|") and ln.count("|") >
 ai_words = ["值得注意的是", "综上所述", "不难发现", "赋能", "闭环", "抓手",
             "首先，", "其次，", "最后，", "不仅", "而且"]
 ai_hits = {w: body_no_ref.count(w) for w in ai_words if body_no_ref.count(w)}
-internal = re.findall(r"\b[SN]\d{4}\b|\bg[1-9]\d?\b|素材包|契约|锚点|本轮|可回溯|违规\s*[0-9]|覆盖率", body_no_ref)
+internal = re.findall(r"\b[SN]\d{4}\b|\bg[1-9]\d?\b|素材包|契约|锚点|本轮|可回溯|违规\s*[0-9]|覆盖率"
+                      r"|四重校验|闸门|摘要档|全文档|结论级|档位|可核", body_no_ref)
 
 
 def has(pat):
