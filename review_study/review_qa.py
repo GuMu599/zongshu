@@ -3,13 +3,17 @@
 用法：
     python review_study/review_qa.py <article.md> [--json out.json]
 
-输出：每条检查的 PASS/WARN/FAIL、证据（行号/计数）、以及「改哪一节」的修法建议。
-判定只覆盖可机器判的部分；语义质量（论证是否成立、引用是否被误读）仍需人工/评审代理。
+每条检查输出 PASS / WARN / FAIL、证据与「改哪一节」的修法；退出码 0=PASS，1=WARN/FAIL。
 
-检查项（按性质分三组）：
-  A 结构：方法/结果/讨论/结论是否齐备；方法章是否有检索与纳排；是否有摘要与表格。
-  B 纪律：正文是否混入锚点/缺口编号/契约/覆盖率等过程信息；参考文献是否作者化；[n] 是否闭合。
-  C 文风与体量：AI 味词表；结果章段落数是否够（是否「一篇一段」）；全文字数；一级标题写法。
+阈值口径（重要，来源写在 THRESHOLDS 注释里）：
+  * 「样本参照」= 对 20 篇已发表综述中的 17 篇实测（3 篇因标题截断未匹配到 PDF）：
+      - 参考文献：min 4 / P10 33 / median 85 / max 329（英文 P10 69）
+      - 中文正文汉字：min 4678 / median ≈7459 / max 13335
+      - 英文正文词数：min 3943 / P10 4434 / median 7681
+      - 结果章二级小节：min 0 / median 2
+  * 「工程下限」= 为防"太短/太薄"设的硬底线，**不是样本统计**：参考文献 15 条、中文正文 4000 汉字、
+    英文正文 3000 词。低于工程下限判 FAIL；在工程下限与样本最小值之间判 WARN（低于样本最小值）。
+  * 早期版本把"结果章段落 ≥8"当硬指标——那是没有样本依据的代理指标，已删除；改为看结果章二级小节数。
 """
 
 import json
@@ -23,6 +27,13 @@ OUTJSON = ""
 if "--json" in sys.argv:
     OUTJSON = sys.argv[sys.argv.index("--json") + 1]
 
+# 工程下限（heuristic）与样本参照（sample-derived, n=17）
+REF_HARD, REF_SAMPLE = 15, 33
+ZH_HARD, ZH_SAMPLE = 4000, 4678
+EN_HARD, EN_SAMPLE = 3000, 3943
+SUBS_HARD, SUBS_SAMPLE = 1, 2
+L1_MIN, L1_MAX = 3, 9
+
 txt = open(MD, encoding="utf-8").read()
 lines = txt.splitlines()
 H2 = [(i + 1, ln[3:].strip()) for i, ln in enumerate(lines) if ln.startswith("## ")]
@@ -30,6 +41,10 @@ body = "\n".join(ln for ln in lines if not ln.startswith("#"))
 body_no_ref = body.split("## 参考文献")[0]
 refs_sec = txt.split("## 参考文献")[1] if "## 参考文献" in txt else ""
 cjk = len(re.findall(r"[\u4e00-\u9fff]", txt))
+words = len(re.findall(r"[A-Za-z][A-Za-z\-']+", body_no_ref))
+is_zh = cjk >= 1000
+L1 = [t for _, t in H2 if re.match(r"^\s*\d{1,2}(?!\.\d)[\.\s]", t)]
+res_subs = [t for _, t in H2 if re.match(r"^\s*3\.\d", t)]
 refs = re.findall(r"^\[(\d+)\]\s", refs_sec, re.M)
 cites = set(int(x) for x in re.findall(r"\[(\d{1,3})\]", body_no_ref))
 ref_nums = set(int(x) for x in refs)
@@ -45,7 +60,6 @@ def has(pat):
 
 
 def sections_matching(pat):
-    """把标题匹配 pat 的所有 ## 节拼起来（3 / 3.2 / 3.3 都算「结果」区）。"""
     out, on = [], False
     for ln in lines:
         if ln.startswith("## "):
@@ -68,6 +82,16 @@ def add(name, ok, level, ev, fix):
     checks.append({"name": name, "status": "PASS" if ok else level, "evidence": ev, "fix": fix})
 
 
+def band(name, value, hard, sample, ev, fix):
+    """三段判定：≥样本参照 PASS；≥工程下限 WARN；＜工程下限 FAIL。"""
+    if value >= sample:
+        add(name, True, "WARN", ev, fix)
+    elif value >= hard:
+        add(name, False, "WARN", ev + "（低于样本参照 %d）" % sample, fix)
+    else:
+        add(name, False, "FAIL", ev + "（低于工程下限 %d）" % hard, fix)
+
+
 add("结构：方法/结果/讨论/结论四块齐备",
     has(r"方法|method") and has(r"结果|results?|findings?") and has(r"讨论|discussion") and has(r"结论|conclusion"),
     "FAIL", "、".join(t for _, t in H2), "缺哪节补哪节：方法章写检索与纳排，结果按主题综合，讨论对比前人并写局限，结论独立成节")
@@ -88,28 +112,43 @@ add("纪律：正文引用与参考文献闭合", cites and cites <= ref_nums an
     "删除未被引用的条目，或补上对应引用")
 add("文风：无 AI 味高频词", not ai_hits, "WARN", str(ai_hits or "无"),
     "按 review-writing 技能的黑名单替换：直接给结论、拆排比句、去空转词")
-add("体量：正文 ≥ 4000 汉字", cjk >= 4000, "FAIL", "汉字 %d" % cjk,
-    "综述体量不足：先补方法与讨论，再按主题扩写结果，不要堆砌形容词")
-add("体量：参考文献 ≥ 15 条", len(refs) >= 15, "WARN", "文献 %d 条" % len(refs),
-    "扩检索或补纳入研究；少于 15 条很难支撑跨研究比较")
-add("体量：结果章段落 ≥ 8（防一篇一段）", len(res_paras) >= 8, "WARN", "结果段落 %d" % len(res_paras),
-    "把「一篇一段」改成按主题聚合，每段比较 2 篇以上")
-add("标题：一级标题 3–12 条且无疑问句",
-    3 <= len(H2) <= 12 and not any(t.strip().endswith("?") for _, t in H2),
-    "WARN", "一级 %d 条" % len(H2), "按样本常见做法：数字编号 + 名词短语，3–9 条")
+if is_zh:
+    band("体量：正文汉字数", cjk, ZH_HARD, ZH_SAMPLE, "汉字 %d（样本 min %d）" % (cjk, ZH_SAMPLE),
+         "扩写：先补方法与讨论，再按主题扩写结果；不要堆形容词")
+else:
+    band("体量：正文词数", words, EN_HARD, EN_SAMPLE, "英文词 %d（样本 min %d）" % (words, EN_SAMPLE),
+         "扩写：先补方法与讨论，再按主题扩写结果；不要堆形容词")
+band("体量：参考文献条数", len(refs), REF_HARD, REF_SAMPLE, "文献 %d 条（样本 P10 %d）" % (len(refs), REF_SAMPLE),
+     "扩检索/补纳入研究：参考文献低于样本 P10，跨研究比较会站不住")
+band("结构：结果章二级小节数", len(res_subs), SUBS_HARD, SUBS_SAMPLE,
+     "结果小节 %d（样本中位 %d）" % (len(res_subs), SUBS_SAMPLE),
+     "按主题拆小节（每节比较 2 篇以上），不要一篇一段")
+add("标题：一级标题 %d–%d 条、无疑问句" % (L1_MIN, L1_MAX),
+    L1_MIN <= len(L1) <= L1_MAX and not any(t.strip().endswith("?") for t in L1),
+    "WARN", "一级 %d 条：%s" % (len(L1), " / ".join(L1[:8])),
+    "按样本常见做法：数字编号 + 名词短语，3–9 条")
+checks.append({"name": "参考：结果章段落数（不计入判定）", "status": "PASS",
+               "evidence": "段落 %d" % len(res_paras), "fix": ""})
 
 fails = [c for c in checks if c["status"] == "FAIL"]
 warns = [c for c in checks if c["status"] == "WARN"]
 verdict = "PASS" if not fails and not warns else ("FAIL" if fails else "NEEDS-POLISH")
 print("== 成品综述审查 ==")
-print("文件:", MD, "| 汉字", cjk, "| 参考文献", len(refs), "| 表格行", tables)
+print("文件:", MD, "| 汉字", cjk, "| 英文词", words, "| 参考文献", len(refs),
+      "| 表格行", tables, "| 结果小节", len(res_subs))
 for c in checks:
     print("[%s] %s ｜ %s" % (c["status"], c["name"], c["evidence"]))
-    if c["status"] != "PASS":
+    if c["status"] != "PASS" and c["fix"]:
         print("      修法：%s" % c["fix"])
-print("结论：", {"PASS": "合格", "FAIL": "不合格：先改 FAIL 项", "NEEDS-POLISH": "可用但需打磨 WARN 项"}[verdict])
-res = {"file": MD, "verdict": verdict, "cjk": cjk, "refs": len(refs),
-       "tables": tables, "checks": checks}
+print("结论：", {"PASS": "合格", "FAIL": "不合格：先改 FAIL 项", "NEEDS-POLISH": "可用但未达样本参照，需打磨"}[verdict])
+res = {"file": MD, "verdict": verdict, "cjk": cjk, "words": words, "refs": len(refs),
+       "tables": tables, "res_subs": len(res_subs), "res_paras": len(res_paras),
+       "thresholds": {"ref_hard": REF_HARD, "ref_sample_p10": REF_SAMPLE,
+                      "zh_hard": ZH_HARD, "zh_sample_min": ZH_SAMPLE,
+                      "en_hard": EN_HARD, "en_sample_min": EN_SAMPLE,
+                      "subs_hard": SUBS_HARD, "subs_sample_median": SUBS_SAMPLE,
+                      "source": "20 篇样本实测（17 篇可匹配），2026-11-22"},
+       "checks": checks}
 if OUTJSON:
     json.dump(res, open(OUTJSON, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 sys.exit(0 if verdict == "PASS" else 1)

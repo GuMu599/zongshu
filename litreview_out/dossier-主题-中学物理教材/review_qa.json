@@ -1,9 +1,23 @@
 {
  "file": "litreview_out\\dossier-主题-中学物理教材\\article.md",
- "verdict": "PASS",
+ "verdict": "NEEDS-POLISH",
  "cjk": 4016,
+ "words": 622,
  "refs": 25,
  "tables": 12,
+ "res_subs": 4,
+ "res_paras": 9,
+ "thresholds": {
+  "ref_hard": 15,
+  "ref_sample_p10": 33,
+  "zh_hard": 4000,
+  "zh_sample_min": 4678,
+  "en_hard": 3000,
+  "en_sample_min": 3943,
+  "subs_hard": 1,
+  "subs_sample_median": 2,
+  "source": "20 篇样本实测（17 篇可匹配），2026-11-22"
+ },
  "checks": [
   {
    "name": "结构：方法/结果/讨论/结论四块齐备",
@@ -54,28 +68,34 @@
    "fix": "按 review-writing 技能的黑名单替换：直接给结论、拆排比句、去空转词"
   },
   {
-   "name": "体量：正文 ≥ 4000 汉字",
-   "status": "PASS",
-   "evidence": "汉字 4016",
-   "fix": "综述体量不足：先补方法与讨论，再按主题扩写结果，不要堆砌形容词"
+   "name": "体量：正文汉字数",
+   "status": "WARN",
+   "evidence": "汉字 4016（样本 min 4678）（低于样本参照 4678）",
+   "fix": "扩写：先补方法与讨论，再按主题扩写结果；不要堆形容词"
   },
   {
-   "name": "体量：参考文献 ≥ 15 条",
-   "status": "PASS",
-   "evidence": "文献 25 条",
-   "fix": "扩检索或补纳入研究；少于 15 条很难支撑跨研究比较"
+   "name": "体量：参考文献条数",
+   "status": "WARN",
+   "evidence": "文献 25 条（样本 P10 33）（低于样本参照 33）",
+   "fix": "扩检索/补纳入研究：参考文献低于样本 P10，跨研究比较会站不住"
   },
   {
-   "name": "体量：结果章段落 ≥ 8（防一篇一段）",
+   "name": "结构：结果章二级小节数",
    "status": "PASS",
-   "evidence": "结果段落 9",
-   "fix": "把「一篇一段」改成按主题聚合，每段比较 2 篇以上"
+   "evidence": "结果小节 4（样本中位 2）",
+   "fix": "按主题拆小节（每节比较 2 篇以上），不要一篇一段"
   },
   {
-   "name": "标题：一级标题 3–12 条且无疑问句",
+   "name": "标题：一级标题 3–9 条、无疑问句",
    "status": "PASS",
-   "evidence": "一级 12 条",
+   "evidence": "一级 5 条：1 引言 / 2 方法 / 3 结果 / 4 讨论 / 5 结论与展望",
    "fix": "按样本常见做法：数字编号 + 名词短语，3–9 条"
+  },
+  {
+   "name": "参考：结果章段落数（不计入判定）",
+   "status": "PASS",
+   "evidence": "段落 9",
+   "fix": ""
   }
  ]
 }
