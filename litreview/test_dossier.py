@@ -352,8 +352,9 @@ def render_draft_keeps_citation_order_and_gap_declarations():
         ("引用编号按参考文献顺序", "<sup>[1]</sup>" in md and "<sup>[2]</sup>" in md),
         ("同篇多锚点不重复上标", "<sup>[1][1]</sup>" not in md),
         ("参考文献四条都在", all(("[%d]" % i) in md for i in (1, 2, 3, 4))),
-        ("缺口声明逐条落成文字", "本节显式声明的证据缺口" in md and "`g2`" in md),
-        ("证据分级说明在文首", "逐字回读" in md),
+        ("成稿不出现内部信息", "证据分级说明" not in md and "本节显式声明的证据缺口" not in md
+         and "`g2`" not in md),
+        ("缺口仍由正文句承载", "方法维度未见报告" in md),
     ]
 
 

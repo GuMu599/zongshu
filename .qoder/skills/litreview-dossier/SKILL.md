@@ -11,6 +11,9 @@ description: 写作契约层（dossier）——把 review/extract/analysis 四�
 锚点字面串是原文、页码随锚点留存；数字要能在所引锚点的字面串里逐字读回。
 它只验**引用关系**，不验文采、不生成句子（硬规则 16）。
 
+> 本层只验引用关系、只渲染学术内容：`article.md` 里不出现锚点编号、缺口编号、覆盖率、契约违规数——
+> 这些过程信息留在 `draft_audit.md` 与对话框（项目规则，见 `AGENTS.md` 与 `litreview-review-writing` 技能）。
+
 ## 命令
 
 ```bash

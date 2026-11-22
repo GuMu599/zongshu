@@ -567,19 +567,16 @@ def _cite_numbers(work, order):
 
 
 def render_draft(draft, ct):
-    """把过了校验的草稿渲染成交付稿：句子原样，引用编号按草稿的参考文献顺序，缺口逐条列出。"""
+    """把过了校验的草稿渲染成成稿：句子原样、引用编号按草稿的参考文献顺序。
+
+    成稿里只出现学术内容——标题、章节、正文、参考文献。锚点编号、缺口编号、覆盖率说明
+    都是过程信息，留在 `draft_audit.md` 与对话框里；项目规则要求最终 Word 不能读起来
+    像工具产物（见 AGENTS.md 与 litreview-review-writing 技能）。
+    """
     by = {a["id"]: a for a in ct["anchors"]}
     pool = {p["work"]: p for p in ct["references"]}
     order = {w: i for i, w in enumerate(draft.get("references") or [], 1)}
-    n = ct["countable"]
-    n_sent = sum(len(s.get("sentences") or []) for s in draft.get("sections") or [])
-    used = {i for s in draft.get("sections") or [] for t in s.get("sentences") or []
-            for i in t.get("anchors") or []}
-    L = ["# %s" % (draft.get("title") or "（未命名）"), "",
-         "> 证据分级说明：本文引用 %d 篇文献、%d 句正文，用到素材包 %d 条锚点中的 %d 条；"
-         "句子里的数字都能在所列锚点的原文片段里逐字回读，页码随锚点留存。"
-         "摘要档锚点只支撑结论级转述，全文档才给数值细节。" % (
-             len(draft.get("references") or []), n_sent, n["anchors"], len(used)), ""]
+    L = ["# %s" % (draft.get("title") or "（未命名）"), ""]
     for s in draft.get("sections") or []:
         sid = s.get("id") or "?"
         head = next((x for x in ct["sections"] if x["id"] == sid), {})
@@ -593,13 +590,6 @@ def render_draft(draft, ct):
                 if k and k not in cites:
                     cites.append(k)
             L.append("%s%s" % (t.get("s"), "".join("<sup>[%d]</sup>" % k for k in cites)))
-            L.append("")
-        if s.get("gaps"):
-            notes = (head.get("gap_notes") or {})
-            L.append("**本节显式声明的证据缺口**")
-            L.append("")
-            for gid in s["gaps"]:
-                L.append("- `%s` ｜ %s" % (gid, notes.get(gid, "见素材包缺口表")))
             L.append("")
     L.append("## 参考文献")
     L.append("")
