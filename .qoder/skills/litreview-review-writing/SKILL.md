@@ -150,7 +150,7 @@ description: 研究综述的成文规范与「什么能写进综述、什么不�
 
 ## 6. 与其它技能的关系
 
-- 证据与硬规则：`litreview-evidence`（总纲，19 条）；本技能第 2 节是它的写作侧补充。
+- 证据与硬规则：`litreview-evidence`（总纲，20 条）；本技能第 2 节是它的写作侧补充。
 - 选句/档位：`litreview-intent-claims`；数值：`litreview-structured-extract`；可比性：`litreview-corpus-analysis`。
 - 契约与渲染：`litreview-dossier`（`article.md` 的生成与校验）。本技能负责「成稿该长什么样」，dossier 负责「引用关系是否成立」。
 
