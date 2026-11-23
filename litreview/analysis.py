@@ -27,11 +27,15 @@ from . import evidence
 from . import extract
 from . import review
 
-RULES = "2026-11-20c"
+RULES = "2026-11-23a"
 # 意图词命中率到这个比例以上只能算背景词，拿来分面等于把整池塞进一簇。
 BG_RATIO = 0.6
 # 同一指标同一量纲下，跨篇数值差多少才算「分歧」；低于它按测量口径差异看待，不报。
 MIN_SPREAD = 0.25
+# 一簇至少要两篇文献才叫「主题簇」：只有一篇的指标组合没有可对照对象，硬规则 18 下它既不能
+# 报分歧，也不该逼出契约分节——上一条中学物理教材的契约里 51 个主题簇有 47 个是单篇，
+# 照着写就是一篇一段的清单。单篇证据仍然计数（coverage/singleton_works），只是不进 sections 要求。
+MIN_CLUSTER_WORKS = 2
 NOUNIT = "(无单位)"
 NOVALUE = "(未点名指标)"
 # 意图里的 slot 怎么才算被证据填上：要么某个抽取字段非空，要么 span 里出现这些字面短语。
@@ -161,7 +165,11 @@ def clusters(records):
             g["years"][str(r["year"])] = g["years"].get(str(r["year"]), 0) + 1
             g["zh" if evidence.is_cjk_text(r["span"]) else "en"] += 1
             g["refs"].append(_trim(ref(r)))
-    return sorted(groups.values(), key=lambda g: (-g["records"], g["label"]))
+    out = sorted(groups.values(), key=lambda g: (-g["records"], g["label"]))
+    for g in out:
+        # 单篇簇保留在产物里（覆盖度与「为什么没分节」要说得清），但不算主题簇
+        g["solo"] = len(g["works"]) < MIN_CLUSTER_WORKS
+    return out
 
 
 def timeline(records, since=0):
@@ -370,7 +378,7 @@ def check(res, records):
     if res["signature"]["records"] != len(records):
         problems.append("记录数与 signature 不一致")
     seen = set()
-    for c in res["clusters"]:
+    for c in res["clusters"] + res.get("singleton_clusters", []):
         if sum(len(works[w]) for w in c["works"]) != c["records"]:
             problems.append("簇 %s 的记录数与成员文献对不上" % c["label"])
         if set(c["label"].split("+")) != set(c["metrics"]):
@@ -441,6 +449,11 @@ def render(res):
     for c in res["clusters"]:
         L.append("| %s | %d | %d | %s | %d |" % (
             c["label"], len(c["works"]), c["records"], "、".join(sorted(c["years"])), c["zh"]))
+    if res.get("singleton_clusters"):
+        L.append("| （单篇指标组合，不成簇）| %d 组 | %d | — | %d |" % (
+            len(res["singleton_clusters"]),
+            sum(c["records"] for c in res["singleton_clusters"]),
+            sum(c["zh"] for c in res["singleton_clusters"])))
     L.append("")
     L.append("时间演进（极值带页码锚点）")
     for row in res["timeline"]:
@@ -494,14 +507,19 @@ def run(cell="", src="", out_dir="", rdir=None, limit_refs=200, quiet=False):
     terms = (intent or {}).get("terms", [])
     ang = angles(records, terms)
     cls = clusters(records)
+    # 契约分节只认多篇簇：单篇指标组合没有对照对象，硬规则 18 下不能逼作者为它写一节
+    theme = [c for c in cls if not c["solo"]]
+    solo = [c for c in cls if c["solo"]]
     tl, tl_empty = timeline(records, since)
-    res = {"angles": ang, "clusters": cls, "timeline": tl, "timeline_empty_years": tl_empty,
+    res = {"angles": ang, "clusters": theme, "singleton_clusters": solo,
+           "timeline": tl, "timeline_empty_years": tl_empty,
            "matrix": method_matrix(records), "conflicts": conflicts(records),
            "gaps": gaps(records, intent, since, ang, cls, tl_empty, req),
            "signature": {"cell": cell, "rules": RULES, "bg_ratio": BG_RATIO,
-                         "min_spread": MIN_SPREAD,
+                         "min_spread": MIN_SPREAD, "min_cluster_works": MIN_CLUSTER_WORKS,
                          "records": len(records), "works": len(by_work(records)),
-                         "clusters": len(cls), "angles": len(ang),
+                         "clusters": len(theme), "singleton_clusters": len(solo),
+                         "angles": len(ang),
                          "intent_terms": len(terms), "since": since, "extract": sig}}
     problems = check(res, records)
     res["signature"]["problems"] = len(problems)
@@ -511,6 +529,8 @@ def run(cell="", src="", out_dir="", rdir=None, limit_refs=200, quiet=False):
              "md": os.path.join(out_dir, "analysis.md")}
     slim = json.loads(json.dumps(res, ensure_ascii=False))
     for c in slim["clusters"]:
+        c["refs"] = c["refs"][:limit_refs]
+    for c in slim.get("singleton_clusters", []):
         c["refs"] = c["refs"][:limit_refs]
     with open(files["json"], "w", encoding="utf-8") as f:
         json.dump({"signature": slim["signature"], "analysis": slim, "problems": problems}, f,

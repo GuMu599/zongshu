@@ -46,6 +46,18 @@ def fixture():
     ]
 
 
+def fixture_multiwork():
+    """fixture + W5：W5 与 W3 量同一组指标（cost+energy）且取同样的值，
+    这样 cost+energy 成为唯一的**多篇**主题簇，其余三组按 MIN_CLUSTER_WORKS 落进单篇组；
+    值完全相同是为了不新增分歧组，也不改意图词命中率（篡改用例只验被抓，不验计数）。"""
+    return fixture() + [
+        rec("W5", 8, "energy", 12.0, "kWh", "energy use is 12 kWh per sortie.",
+            year=2026, title=T3),
+        rec("W5", 9, "cost", 60.0, "%", "cost drops 60 percent on Drone-Bench.",
+            year=2026, dataset="Drone-Bench", direction="down", title=T3),
+    ]
+
+
 TERMS = ["drone", "uav", "delivery", "routing", "dispatch", "低空物流"]
 INTENT = {"terms": TERMS,
           "slots": ["number", "method", "dataset", "baseline", "limitation", "costbreakdown"],
@@ -63,11 +75,15 @@ def _res(records=None, intent=None, since=2023, req=""):
     terms = it.get("terms", [])
     ang = analysis.angles(rs, terms)
     cls = analysis.clusters(rs)
+    theme = [c for c in cls if not c["solo"]]
+    solo = [c for c in cls if c["solo"]]
     tl, empty = analysis.timeline(rs, since)
-    return {"angles": ang, "clusters": cls, "timeline": tl, "timeline_empty_years": empty,
+    return {"angles": ang, "clusters": theme, "singleton_clusters": solo,
+            "timeline": tl, "timeline_empty_years": empty,
             "matrix": analysis.method_matrix(rs), "conflicts": analysis.conflicts(rs),
             "gaps": analysis.gaps(rs, it, since, ang, cls, empty, req),
-            "signature": {"records": len(rs), "rules": analysis.RULES}}
+            "signature": {"records": len(rs), "rules": analysis.RULES,
+                          "clusters": len(theme)}}
 
 
 @case
@@ -85,16 +101,28 @@ def term_roles_separate_background_from_discriminator():
 
 @case
 def clusters_group_by_metric_signature():
-    cs = {c["label"]: c for c in _res()["clusters"]}
+    res = _res()
+    cs = {c["label"]: c for c in res["clusters"]}
+    solo = {c["label"]: c for c in res["singleton_clusters"]}
+    multi = {c["label"]: c for c in _res(records=fixture_multiwork())["clusters"]}
     return [
-        ("量同一组指标的作品才同簇", sorted(cs) == sorted(
-            ["cost+delivery time", "cost+energy", "cost+latency", "acceptance"])),
+        # 四篇各量各的指标时，一个主题簇都不成立：单篇指标组合没有对照对象（硬规则 18），
+        # 契约也就不该为它逼出一节——上一条中学物理教材 51 簇里 47 簇是单篇，写出来就是一篇一段。
+        ("只有 1 篇的指标组合不成簇", cs == {}
+         and sorted(solo) == sorted(
+             ["cost+delivery time", "cost+energy", "cost+latency", "acceptance"])),
+        ("两篇量同一组指标才成簇", sorted(multi) == ["cost+energy"]
+         and len(multi["cost+energy"]["works"]) == 2),
+        ("单篇组仍然记账，不丢证据", all(c["solo"] for c in solo.values())
+         and sum(c["records"] for c in solo.values()) == len(fixture())),
         ("簇名只由记录里的指标名拼成", all(m in {r["metric"] for r in fixture()}
-                             for c in cs.values() for m in c["metrics"])),
-        ("每篇作品只进一个簇", sum(len(c["works"]) for c in cs.values()) == 4),
-        ("记录数守恒", sum(c["records"] for c in cs.values()) == len(fixture())),
-        ("中文侧按记录计", cs["cost+delivery time"]["zh"] == 1 and cs["cost+latency"]["zh"] == 0),
-        ("年份在簇里记账", cs["cost+energy"]["years"] == {"2026": 2}),
+                             for c in list(cs.values()) + list(solo.values())
+                             for m in c["metrics"])),
+        ("每篇作品只进一组", sum(len(c["works"]) for c in solo.values()) == 4),
+        ("中文侧按记录计", solo["cost+delivery time"]["zh"] == 1
+         and solo["cost+latency"]["zh"] == 0),
+        ("年份在簇里记账", solo["cost+energy"]["years"] == {"2026": 2}),
+        ("分节数只数主题簇", _res(records=fixture_multiwork())["signature"]["clusters"] == 1),
     ]
 
 
@@ -115,11 +143,13 @@ def every_analysis_reference_resolves_to_a_record():
 @case
 def hallucinated_analysis_output_is_caught():
     rs = fixture()
-    a = _res()
+    # 四个簇都只有 1 篇时 clusters 是空的，篡改用例必须有真的主题簇可改，所以按多篇 fixture 建
+    rs2 = fixture_multiwork()
+    a = _res(records=rs2)
     a["clusters"][0]["refs"][0] = {"work": "W9", "short": "W9", "page": 99, "value": 1.0, "unit": "%"}
-    b = _res()
+    b = _res(records=rs2)
     b["clusters"][0]["label"] = "cost+量子退火"
-    c = _res()
+    c = _res(records=rs2)
     c["clusters"][0]["works"].append("W4")
     d = _res()
     d["angles"][0]["df"] += 1
@@ -132,17 +162,17 @@ def hallucinated_analysis_output_is_caught():
                            "cond": "同数据集", "spread": 0.5, "records": 2, "works": ["W1", "W2"],
                            "low": {"work": "W1", "page": 3, "value": 11.43, "unit": ""},
                            "high": {"work": "W2", "page": 5, "value": 4.0, "unit": ""}})
-    m = _res()
+    m = _res(records=rs2)
     m["clusters"][0]["records"] += 1
     return [
-        ("引了不存在的文献被抓", any("查不到" in p for p in analysis.check(a, rs))),
-        ("簇名掺进原文没有的词被抓", any("簇名" in p for p in analysis.check(b, rs))),
-        ("把作品塞进量错指标的簇被抓", any("量的不是这组指标" in p for p in analysis.check(c, rs))),
+        ("引了不存在的文献被抓", any("查不到" in p for p in analysis.check(a, rs2))),
+        ("簇名掺进原文没有的词被抓", any("簇名" in p for p in analysis.check(b, rs2))),
+        ("把作品塞进量错指标的簇被抓", any("量的不是这组指标" in p for p in analysis.check(c, rs2))),
         ("切面命中数造假被抓", any("复算不成" in p for p in analysis.check(d, rs))),
         ("背景/区分角色标错被抓", any("角色标错" in p for p in analysis.check(e, rs))),
         ("凭空的方法行被抓", any("YOLO-v9" in p for p in analysis.check(f, rs))),
         ("没单位的分歧比较被抓", any("不该进分歧比较" in p for p in analysis.check(n, rs))),
-        ("簇记录数不守恒被抓", any("对不上" in p for p in analysis.check(m, rs))),
+        ("簇记录数不守恒被抓", any("对不上" in p for p in analysis.check(m, rs2))),
     ]
 
 

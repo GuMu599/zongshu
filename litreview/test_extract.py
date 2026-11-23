@@ -379,6 +379,63 @@ def chinese_section_numbers_are_not_measurements():
                                        "pdf", "", "ZH Doc"), None, 9, 2025, "ZH Doc")))]
 
 
+@case
+def bare_years_are_not_measurements():
+    """年份守卫：`latency = 2016` 这类假记录全部来自把参考文献年份当成取值。"""
+    lines = [
+        "Latency was reported in 2016 for the same routing problem.",
+        "The cohort recruited patients from 2015 to 2020, and accuracy reached 81.7 percent.",
+        "Precision improved after 2018 when the pipeline was rebuilt.",
+    ]
+    f = [extract.extract_line(t) for t in lines]
+    return [("裸年份 2016 不配当时延取值", "value" not in f[0]),
+            ("年份区间不配当变化区间", "delta" not in f[1]),
+            ("同句里的真数值照旧保住", f[1]["value"]["num"] == 81.7
+             and f[1]["unit"]["t"] == "percent"),
+            ("精度不取 2018", "value" not in f[2])]
+
+
+@case
+def number_glued_to_a_letter_is_a_symbol_not_a_value():
+    lines = ["16S rRNA sequencing showed increased Shannon diversity.",
+             "The 5-HT level fell after the intervention."]
+    f = [extract.extract_line(t) for t in lines]
+    return [("16S 不配当 Shannon 指数的取值", not extract.is_result(f[0])),
+            ("指标仍然识别出来", f[0]["metric"]["which"] == "Shannon index"),
+            ("5-HT 不配当任何取值", not extract.is_result(f[1]))]
+
+
+@case
+def biomedicine_metrics_read_their_own_literals():
+    """生医词表：量表分、多样性指数、丰度、浓度各自只吃自己量纲的字面数字。"""
+    lines = [
+        "HAMD scores fell from 24.6 to 12.3 points in the probiotic group (n = 62 patients).",
+        "The Shannon index was 3.42 in responders versus 2.87 in non-responders.",
+        "Relative abundance of Bacteroides reached 18.4 percent after the intervention.",
+        "Serum BDNF was 21.5 ng/mL at baseline and 28.9 ng/mL at week 8.",
+        "SAS 9.4 software was used for all statistical analyses.",
+        "肠道菌群干预后抑郁评分由 45.12 分降至 20.33 分，共 60 例。",
+    ]
+    f = [extract.extract_line(t) for t in lines]
+    doc = evidence.Doc(lines, "pdf", "", "Biomed Doc")
+    recs = extract.records_from_doc("W77", doc, None, 9, 2025, "Biomed Doc")
+    return [("量表分取区间右端", f[0]["metric"]["which"] == "HAMD"
+             and f[0]["value"]["num"] == 12.3),
+            ("英文样本量读回 62", f[0]["n"]["num"] == 62.0),
+            ("变化区间两端都来自字面", f[0]["delta"]["num"] == [24.6, 12.3]),
+            ("多样性指数成记录", f[1]["metric"]["which"] == "Shannon index"
+             and f[1]["value"]["num"] == 3.42),
+            ("丰度取百分比", f[2]["unit"]["t"] == "percent"),
+            ("浓度单位跟着数值走", f[3]["metric"]["which"] == "BDNF"
+             and f[3]["unit"]["t"] == "ng/mL"),
+            ("统计软件 SAS 9.4 不是量表", not extract.is_result(f[4])),
+            ("中文量表分取降后的值与「分」", f[5]["value"]["num"] == 20.33
+             and f[5]["unit"]["t"] == "分"),
+            ("中文「60 例」算样本量", f[5]["n"]["num"] == 60.0),
+            ("每个字段仍是 span 字面子串", not extract.verify_records(
+                recs, {"W77": doc}))]
+
+
 def _make_pdf(path, lines):
     import fitz
     d = fitz.open()

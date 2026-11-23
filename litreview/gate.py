@@ -47,6 +47,15 @@ BIG = {"www.mdpi.com", "cjl.lightpublishing.cn", "www.nature.com"}
 
 _CJK = re.compile(r"[㐀-䶿一-鿿豈-﫿]")
 
+# 使用者自备文献（litreview_inbox/）的 pdf_url 方案，由 inbox.local_url 生成。
+# 单独一个方案名，是为了让"这篇来自本地文件夹"在闸门里是一个明确分支，
+# 而不是伪装成某个 OA 主机——主机信誉、慢站、大文件这些名单都跟本地无关。
+LOCAL_SCHEME = "local://"
+
+
+def is_local(url):
+    return str(url or "").startswith(LOCAL_SCHEME)
+
 # 主机信誉：由 sweep 的实测结论回灌，让闸门名单随证据增长而不是靠人维护。
 # 一次运行内只在开始时读入快照，运行中不再改判，否则同一张矩阵的口径会自相矛盾。
 _REP = {}
@@ -93,7 +102,9 @@ def pdf_url(work):
 def abstract_text(work):
     inv = work.get("abstract_inverted_index")
     if not inv:
-        return ""
+        # OpenAlex 只给倒排（search.py 的 select 里也没有 abstract 字段），这条兜底
+        # 只对自备文献的侧车元数据生效；网络切片不会因为它多出一档。
+        return (work.get("abstract") or "")[:12000]
     pos = []
     for word, idxs in inv.items():
         for i in idxs:
@@ -117,6 +128,11 @@ class GateResult:
 def screen(work, year_now=2026, allow_low_signal=True):
     """把一条元数据转成「该不该花钱下载、能支撑到哪一档证据」的决定。"""
     reasons, url = [], pdf_url(work)
+    if is_local(url):
+        # 自备文献不进任何主机名单：能支撑到哪一档，只由缓存里那份字节的四重校验说了算
+        # （review.judge 会立刻用 fetch.inspect_file 复核）。
+        return GateResult("fulltext", "local", ["使用者自备文献（litreview_inbox/）"],
+                          url, False, "pdf", 0, 0)
     host = host_of(url)
     abst = abstract_text(work)
     year = work.get("publication_year") or 0

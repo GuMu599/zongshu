@@ -1,0 +1,50 @@
+{
+ "rules": "2026-11-20c",
+ "cell": "主题-无人机配送",
+ "title": "……研究综述",
+ "sections": [
+  {
+   "id": "S1",
+   "sentences": [
+    {
+     "s": "正文句子。",
+     "strength": "detail",
+     "anchors": [
+      "N0001",
+      "S0007"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M1",
+   "kind": "author",
+   "title": "方法",
+   "sentences": [
+    {
+     "s": "可复现的方法描述（不引锚点）。",
+     "strength": "conclusion"
+    }
+   ]
+  },
+  {
+   "id": "G1",
+   "gaps": [
+    "g1",
+    "g5"
+   ],
+   "sentences": [
+    {
+     "s": "方法维度未见报告。",
+     "strength": "conclusion",
+     "anchors": [
+      "S0002"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  "https://openalex.org/W7165837744"
+ ]
+}

@@ -19,8 +19,16 @@ description: 写作契约层（dossier）——把 review/extract/analysis 四�
 ```bash
 PYTHONIOENCODING=utf-8 python -m litreview dossier --cell 主题-无人机配送   # 装配素材包
 PYTHONIOENCODING=utf-8 python -m litreview dossier --draft "…/draft.json"  # 契约校验 + 渲染交付稿
-PYTHONIOENCODING=utf-8 python -m litreview dossiertest                     # 离线自检（72 条断言）
+PYTHONIOENCODING=utf-8 python -m litreview dossiertest                     # 离线自检（80 条断言）
+PYTHONIOENCODING=utf-8 python -m litreview inbox                           # 自备文献逐份报四重校验结论
+PYTHONIOENCODING=utf-8 python -m litreview inboxtest                       # 通道自检（8 例 51 条断言）
 ```
+
+本层**不认得「本地」这个概念**，也不该认：使用者自备的 PDF 由 `inbox` 层产出 `LOCAL-<sha8>` 编号与带页码的
+逐字论点，进到 `review_ledger.json` 的 `claims` 之后，`quote_anchors()` 照样把它们变成 `S####` 锚点、
+`reference_pool()` 照样把那篇收进参考文献池（档位 `fulltext`、host 记 `local`），锚点号**不给本地通道另造前缀**。
+这条落点由 `litreview/test_inbox.py` 的第 8 例 `dossier_carries_local_evidence`（8 条断言）把守——它同时证明
+「纳入证据链」不止走到 review 层，也走到了写作层。
 
 装配会自动定位三份上游产物（`review/review_ledger.json`、`extract/extract.json`、`analysis/analysis.json`，
 `--cell` 时优先 `litreview_out/<base>-<cell>/`），三份 `signature.cell` 必须一致，否则直接拒绝。
@@ -111,7 +119,12 @@ PYTHONIOENCODING=utf-8 python -m litreview dossiertest                     # 离
 
 - 锚点质量受上游抽取影响：参考条目、版式行、作者简介也会成为 quote 锚点。**写稿前先读 literal**；
   实测 `W4394867680`、`W4411550704` 的锚点不可用，本轮成稿因此没有引用它们（池里仍保留）。
-- 参考文献只有 `short/year/title/doi|host`，GB/T 7714 的作者与期刊字段不在检索切片里，导出要另取（T10）。
+- 参考文献的**编号**由本层管，**著录**不在本层：`article.md` 里是 `W*` / `LOCAL-*` 裸编号，
+  成稿后必须由 `python review_study/postprocess_article.py <article.md> --table … --refs` 换成
+  GB/T 7714 条目（T10，已实现）。两种编号两种来路，绝不混用：`W*` 联网按 id 批量补著录，
+  `LOCAL-*`（使用者自备文献，硬规则 21）**不在任何数据库里**，只能离线读 review 产物目录的
+  `local_meta.json`（`--local-meta` 指定，缺省按成稿同目录→上一级→`litreview_out/*/` 找）；
+  找不到就直接退出报错，**绝不把裸编号留在成品里**，也不编造作者、刊名或访问路径。
 - `min_cites` 只能防「整节没引本簇文献」，防不了内容空泛；语义是否成立仍要靠评审与回查。
 - 渲染是结构映射，不做润色，也不判断句子与锚点的语义距离——机器能证结构与数字，证不了「这句话说得对不对」。
 

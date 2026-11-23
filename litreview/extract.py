@@ -26,7 +26,7 @@ from . import review
 FIELDS = ("metric", "value", "unit", "model", "dataset", "n", "delta")
 # 抽取规则版本：判定一变就 bump。signature 里的 `impl` 是 fetch 的全文判定版本，
 # 光靠它对不上「这批记录是用哪一版标号规则抽出来的」。
-RULES = "2026-11-20a"
+RULES = "2026-11-23b"
 
 # 指标词典：中英各写一条，命中的**原文字面**才是证据，词典只决定归类
 METRICS = [
@@ -44,25 +44,69 @@ METRICS = [
     ("runtime", r"(?i)running time|computation time|求解时间|运行时间"),
     ("throughput", r"(?i)throughput|吞吐量"),
     ("cost", r"(?i)\bcost\b|成本|费用"),
-    ("energy", r"(?i)energy (?:consumption|use|usage)?|能耗"),
+    ("energy", r"(?i)energy (?:consumption|use|usage|intake|expenditure|density)|能耗"),
     ("travel distance", r"(?i)travel (?:distance|time)|total distance|总航程|行驶里程|配送距离"),
     ("delivery time", r"(?i)delivery time|配送时间|送达时间"),
-    ("emissions", r"(?i)emission|carbon|碳排放"),
+    # 裸 `carbon` 会命中 aryl hydrocarbon receptor 一类受体名，生医语料里那不是碳排放
+    ("emissions", r"(?i)\bemissions?\b|碳排放"),
     ("noise", r"(?i)\bnoise\b|decibel|\bdB\b|噪声"),
     ("safety", r"(?i)accident|conflict rate|事故"),
     ("acceptance", r"(?i)acceptance|acceptab\w+|满意度|接受度"),
     ("utilization", r"(?i)utilization|利用率"),
     ("BLEU", r"(?i)\bBLEU\b"),
+    # 生医语料（2026-11-23 加）：量表分、菌群多样性/丰度、炎症与屏障指标、效应量。
+    # 每条都要有词边界或中文全称，裸缩写（OR、CI、MD）会把连词与散文当成指标。
+    ("HAMD", r"(?i)\bHAMD[\-\s]?\d*\b|\bHAM[\-\s]D\b|汉密尔顿抑郁"),
+    ("BDI", r"(?i)\bBDI[\-\s]?II\b|\bBDI\b"),
+    ("PHQ-9", r"(?i)\bPHQ[\-\s]?9\b"),
+    ("GDS", r"(?i)geriatric depression scale|老年抑郁|\bGDS[\-\s]?(?:15|score|评分)"),
+    ("SDS", r"(?i)self[\-\s]rating depression scale|抑郁自评量表|\bSDS[\-\s]?(?:score|评分)"),
+    ("SAS", r"(?i)self[\-\s]rating anxiety scale|焦虑自评量表|\bSAS[\-\s]?(?:score|评分)"),
+    ("MADRS", r"(?i)\bMADRS\b"),
+    ("CES-D", r"(?i)\bCES[\-\s]?D\b"),
+    ("depression score", r"(?i)depression score|depres\w+ (?:rating|scale) score|抑郁评分|抑郁程度评分"),
+    ("effective rate", r"(?i)(?:total |clinical )?effective rate|总有效率|临床有效率"),
+    ("Shannon index", r"(?i)\bShannon(?:'s)? (?:index|diversity|H\b)|Shannon 指数|多样性指数"),
+    ("Chao1", r"(?i)\bChao\s?1\b"),
+    ("ACE index", r"(?i)\bACE (?:index|richness)|ACE指数"),
+    ("observed species", r"(?i)observed (?:species|otus|features)|OTU richness|丰富度"),
+    ("Simpson index", r"(?i)\bSimpson(?:'s)? (?:index|diversity)|Simpson 指数"),
+    ("relative abundance", r"(?i)relative abundance|abundance of|相对丰度|丰度"),
+    ("F/B ratio", r"(?i)\bF/?B ratio\b|Firmicutes.{0,20}Bacteroidetes"),
+    ("SCFA", r"(?i)\bSCFA\w*\b|short[\-\s]chain fatty acid|短链脂肪酸|丁酸|乙酸|丙酸"),
+    ("BDNF", r"(?i)\bBDNF\b|脑源性神经营养因子"),
+    ("cortisol", r"(?i)cortisol|皮质醇"),
+    ("ACTH", r"(?i)\bACTH\b|促肾上腺皮质激素"),
+    ("TNF-alpha", r"(?i)\bTNF[\-\s]?(?:alpha|α|a)\b|肿瘤坏死因子"),
+    ("interleukin", r"(?i)\bIL[\-\s]?\d+[a-z]?\b|interleukin[\-\s]?\d+[a-z]?|白细胞介素[\-\s]?\d+|白介素[\-\s]?\d+"),
+    ("CRP", r"(?i)\b(?:hs[\-\s]?CRP|C[\-\s]reactive protein|CRP)\b|C反应蛋白"),
+    ("LPS", r"(?i)\bLPS\b|lipopolysaccharide|脂多糖"),
+    ("intestinal permeability", r"(?i)intestinal permeability|gut permeability|肠黏膜通透性|肠道通透性"),
+    ("D-lactate", r"(?i)\bD[\-\s]?lactic acid\b|\bD[\-\s]?lactate\b|D[\-\s]?乳酸"),
+    ("DAO", r"(?i)\bDAO\b|二胺氧化酶"),
+    ("body weight", r"(?i)body weight|body[\-\s]weight gain|体重"),
+    ("food intake", r"(?i)food intake|feed intake|dietary intake|摄食量|进食量"),
+    ("SMD", r"(?i)\bstandardi[sz]ed mean difference\b|\bSMD\b"),
+    ("odds ratio", r"(?i)odds ratio|比值比"),
 ]
 _MODEL_RE = re.compile(
     r"(?i)\b(YOLO[\w\-]*|ResNet[\w\-]*|VGG[\w\-]*|BERT|GPT[\w\-]*|Transformer\w*|LSTM|GRU|"
     r"Random Forest|XGBoost|LightGBM|SVM|k-?means|DQN|PPO|DDPG|A\*|Dijkstra|RRT\*?|"
     r"PSO|ACO|simulated annealing|tabu search|particle swarm|genetic algorithm|"
     r"reinforcement learning|deep learning|convolutional neural network\w*|graph neural network\w*|"
-    r"CNNs?|RNNs?)\b")
+    r"CNNs?|RNNs?|"
+    # 生医语料点名的实验与统计方法（2026-11-23 加）：只收论文会写出来的字面方法名
+    r"LEfSe|PICRUSt\w*|DESeq2|ALDEx2|MaAsLin\w*|HUMAnN\d*|MetaPhlAn\w*|KEGG|COG|"
+    r"qPCR|RT[\-\s]PCR|ddPCR|ELISA|Western blots?|"
+    r"16S rRNA (?:sequencing|amplicon|libraries)|shotgun metagenomic\w*|metagenomic sequencing|"
+    r"PERMANOVA|Mendelian randomization|network meta[\-\s]analys\w*|meta[\-\s]analys\w*|"
+    r"ANCOVA|MANCOVA|mixed[\-\s](?:effects|model)\w*|logistic regression|linear regression|"
+    r"structural equation model\w*)\b")
 _MODEL_ZH_RE = re.compile(r"(改进的?[\u4e00-\u9fffA-Za-z0-9\-]{0,12}?(?:算法|模型|网络)"
                           r"|遗传算法|粒子群[\w一-鿿]{0,4}|蚁群[\w一-鿿]{0,4}|模拟退火[\w一-鿿]{0,4}"
-                          r"|强化学习|深度学习|卷积神\S{0,4}|图神\S{0,4}|启发式[\w一-鿿]{0,4}算法)")
+                          r"|强化学习|深度学习|卷积神\S{0,4}|图神\S{0,4}|启发式[\w一-鿿]{0,4}算法"
+                          r"|16S rRNA|宏基因组|代谢组学|网络药理学|分子对接|酶联免疫[\w一-鿿]{0,4}"
+                          r"|荧光定量[\w一-鿿]{0,3}|高效液相色谱|Meta分析|荟萃分析|随机对照[\w一-鿿]{0,3})")
 # 名字表与「专名 + Dataset」都按**大小写**认专名：加上 (?i) 后 "four datasets"、
 # "the same dataset" 都会被当成数据集名（实测假归因来源）。
 _DATASET_RE = re.compile(
@@ -71,8 +115,15 @@ _DATASET_RE = re.compile(
     r"|GLUE|SQuAD|Cityscapes|Stanford[\w\-]*)")
 _DATASET_ZH_RE = re.compile(r"([\u4e00-\u9fffA-Za-z0-9]{0,12}(?:数据集|订单数据|实测数据|仿真数据|公开数据))")
 _NUM = r"(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
-_UNIT = (r"(%|percent(?:age points?)?|percentage points?|points?|pp\b|km/h|m/s|km|kg|kWh|Wh|MJ|"
-         r"ms\b|seconds?|(?<=[\d\s])s\b|minutes?|hours?|min\b|dB\b|decibels?|CNY|USD|dollars?|元|美元|个百分点|倍|[\$€¥＄])")
+_UNIT = (r"(%|percent(?:age points?)?|percentage points?|points?|pp\b|"
+         r"mg/kg(?:/d)?|g/kg|mg/d|ng/mL|pg/mL|ug/mL|µg/mL|μg/mL|nmol/L|umol/L|μmol/L|mmol/L|"
+         r"mg/L|g/L|CFU/(?:g|mL|ml)|copies/(?:g|mL|ml)|U/(?:mL|ml|g|mg)|kDa|mmHg|"
+         r"km/h|m/s|km|kg|mg\b|g\b|mL\b|ml\b|kWh|Wh|MJ|"
+         r"ms\b|seconds?|(?<=[\d\s])s\b|minutes?|hours?|min\b|dB\b|decibels?|CNY|USD|dollars?|"
+         # 病程/随访/年龄的量纲词：收进来不是为了让它们当取值，是为了让「energy intake … aged 55 years」
+         # 这种「最近的单位是岁」的候选被量纲校验判死——没有 _UNIT_OK 允许岁年做能量单位。
+         r"years?|yrs?|weeks?|months?|days?|岁|个月|周(?![一二三四五六日])|"
+         r"元|美元|个百分点|倍|分(?!钟)|[\$€¥＄])")
 # 负号必须留在字面串里：把「−4.9%」抽成 4.9 是方向反转，比抽不到更糟。
 # 排除式只挡拉丁字符：中文里「成本降低11.43%」「由12min」是数字紧贴汉字的常态，
 # 写成 \w 会把整批中文数值证据误判成标识符里的数字。
@@ -115,13 +166,20 @@ def _named_hit(pat, text, key):
             continue
         return m
     return None
-_N_RE = re.compile(r"(?i)((?:\bN?\s*=\s*)?\d[\d,]*)\s*(?:[A-Za-z]+\s+){0,2}"
+_N_RE = re.compile(r"(?i)(?<![\d.])((?:\bN?\s*=\s*)?\d[\d,]*)\s*(?:[A-Za-z]+\s+){0,2}"
                    r"(?:samples?|instances?|orders?|routes?|records?|respondents?|trials?|flights?|"
                    r"nodes?|customers?|vehicles?|queries?|images?|papers?|models?|datasets?|"
                    r"baselines?|cities?|companies?|scenarios?|cases?|participants?|questions?|"
-                   r"features?|classes?|zones?|runs?|accelerators?|generations?)\b|"
-                   r"(\d[\d,]*)\s*(?:组|个|条|次|名|架|台|例)[\u4e00-\u9fff]{0,4}?"
-                   r"(?:算例|样本|订单|航线|实验|受访者|无人机|车辆|节点|实例|图片|场景)")
+                   r"features?|classes?|zones?|runs?|accelerators?|generations?|"
+                   r"patients?|subjects?|volunteers?|mice|rats|animals|cohorts|articles|studies|"
+                   r"brains?|faecal samples?|fecal samples?|sera)\b|"
+                   # 生医最标准的写法是括号里的「(n = 45)」「(N=62)」，后面不跟名词，必须单独认
+                   r"(?<![\d.])([nN]\s*=\s*\d[\d,]*)|"
+                   r"|(?<![\d.])(\d[\d,]*)\s*(?:(?:组|个|条|次|名|架|台|例|只|篇)[\u4e00-\u9fff]{0,4}?"
+                   r"(?:算例|样本|订单|航线|实验|受访者|无人机|车辆|节点|实例|图片|场景|"
+                   r"大鼠|小鼠|动物|患者|病人|受试者|被试|文献|例)"
+                   # 「共 60 例。」「32 只」这种量词收尾本身就是样本量，后面没有名词可跟
+                   r"|(?:例|只|名|篇)(?=[\s，。、；：）)】]|$))")
 _SNUM = r"(?:[-−–]?\s*)?" + _NUM
 # 中文区间里数字和单位/动词之间必然夹着空格、%、连接号，漏掉这些字符会让整条
 # 由…至… 句式判不出来，剩下的就只有改进前那个数字——等于把起点报成终点。
@@ -178,15 +236,56 @@ def _num_of(s):
 def _labelish(text, i, j):
     """这个「数字」其实是个标号/比值/章节号，而不是测量值。"""
     before, after = text[:i], text[j:]
+    # 「(n = 45)」「(N=62)」「样本量 40 例」是样本量的标准写法，不是文献编号：
+    # 括号判别会把它们连同 "(24.1 pg/mL)" 一起误杀，这里先放行。
+    if re.search(r"(?i)(?:[（(\[]\s*)?(?:sample sizes?|n)\s*=\s*$", before) \
+            or re.search(r"样本量\s*$", before):
+        return False
+    in_paren = text.rfind("(", 0, i) > text.rfind(")", 0, i)
+    in_brack = text.rfind("[", 0, i) > text.rfind("]", 0, i)
+    # 「(25, 26)」「[40–43]」「19–33」这种紧跟一串数字的，是文献编号/页码范围而不是取值。
+    # 只对**裸整数**生效：`(SMD = -0.35, 95% CI…)` 里的 -0.35 是带符号小数，不能连带被挡掉。
+    bare_int = bool(re.fullmatch(r"\d{1,5}", text[i:j]))
+    num_run_after = bare_int and (bool(re.match(r"\s*[,;]\s*(?:and\s+)?\d", after))
+                                  or bool(re.match(r"\s*[–—-]\s*\d", after)))
     return bool(_LABEL_ZH_RE.search(before) or _LABEL_AFTER_ZH_RE.match(after)
                 or (i == 0 and _HEADING_RE.match(text))
                 or _LABEL_BEFORE_RE.search(before) or _SERIES_RE.search(before)
                 or _NAMED_AS_RE.search(before)
                 or re.search(r"\b[A-Z]\s*$", before)          # T 1、Z 2 这类符号下标
-                or (before.endswith(":")
-                    or text.rfind("(", 0, i) > text.rfind(")", 0, i) and ")" in text[j:j + 4])
-                or after.startswith(":") or re.match(r"-\s*[A-Za-z\d]", after)
-                or (not before.strip() and _SECTION_NUM_RE.match(text)))
+                or re.search(r"[A-Za-z]\w*-\s*$", before)     # IL-6、D-1：符号后缀不是取值
+                or re.search(r"\sof\s\d+\s*$", before, re.I)  # 「19 of 28」的分母同样不是取值
+                # p 值与置信区间不是指标取值：「SMD = -0.35 (95% CI: -0.58 to -0.12, p = 0.001)」里
+                # 只有 -0.35 是效应量，其余三个数抓进对照表就是三条假结论。
+                or re.search(r"(?i)\bp\s*[=<>]\s*$", before)
+                or re.search(r"(?i)\b(?:CIs?|confidence intervals?)\s*[:=]?\s*$", before)
+                or re.search(r"(?i)(?:CIs?|confidence intervals?|置信区间)[:\s][^().]{0,24}$", before)
+                or before.endswith(":")
+                # 括号/方括号里的裸整数且紧贴右括号：文献编号 [12]、页码 (19–33)。
+                # 带小数或带单位的数值（(24.1 pg/mL)）不算，否则生医的浓度证据全被当成引文。
+                or (in_paren or in_brack) and bare_int
+                and (num_run_after or any(c in text[j:j + 4] for c in ")]}"))
+                or re.match(r"·\s*\d", after)                 # 4·184 是欧式小数，左半截不是取值
+                or before.endswith("·")                       # 右半截同样不是
+                or re.match(r"\s*\(\d", after)                # 15(5) 是卷(期)
+                or re.match(r"\s+of\s+\d", after, re.I)       # 19 of 28 是页码
+                or after.startswith(":") or re.match(r"[-–—]\s*[A-Za-z\d]", after)
+                or (not before.strip() and _SECTION_NUM_RE.match(text))
+                or bool(re.search(r"\d{4}\s*[;,]\s*$", before)))   # Nat Commun. 2019;71 → 71 是卷号
+
+
+# 不带单位的四位整数是年份，不是任何指标的取值：生医语料实测产出过
+# `latency = 2016`、`precision = 2014`、`energy = 2018`——全部来自参考文献行与表头年份。
+# 「2016 years」同样算年份引用：四位整数紧跟年/岁，只可能是「发表于 2016 年」，不是某个指标取值 2016 年。
+_YEARISH_RE = re.compile(r"^(?:19|20)\d\d$")
+_YEARS_UNIT_RE = re.compile(r"(?i)^\s*(?:years?|yrs?)\.?\s*$")
+
+
+def _yearish(num_txt, unit):
+    unit = (unit or "").strip()
+    if not bool(_YEARISH_RE.match((num_txt or "").strip())):
+        return False
+    return not unit or bool(_YEARS_UNIT_RE.match(unit))
 
 
 # 指标 ↔ 可接受单位：数值带着**别的量纲**就不是这个指标的值。
@@ -195,6 +294,12 @@ def _labelish(text, i, j):
 _RATIO = {"%", "percent", "percentage", "point", "points", "pp", "个百分点", "倍"}
 _MONEY = {"cny", "usd", "dollar", "dollars", "rmb", "元", "美元", "$", "€", "¥", "＄"}
 _TIME = {"ms", "second", "seconds", "minute", "minutes", "hour", "hours", "min", "s"}
+# 生医浓度与计数指标的量纲：`_UNIT_STEM` 只取单位里第一段拉丁字符，
+# 所以 "ng/mL" 的词干是 "ng"、"CFU/g" 是 "cfu"、"µg/mL" 是 "µ"。
+_CONC = {"ng", "pg", "ug", "µ", "μ", "nmol", "umol", "mmol", "mg", "g", "kg", "l", "ml",
+         "cfu", "copies", "u", "kda", "mmhg"}
+# 量表分的合法量纲只有"分/点数/百分比"：带质量或体积单位的数字不属于量表取值。
+_SCORE = _RATIO | {"分"}
 _UNIT_OK = {
     "accuracy": _RATIO, "F1": _RATIO, "precision": _RATIO, "recall": _RATIO,
     "mAP": _RATIO, "error rate": _RATIO,
@@ -204,15 +309,41 @@ _UNIT_OK = {
     "noise": _RATIO | {"db", "decibel", "decibels"},
     "emissions": _RATIO | {"kg"}, "safety": _RATIO, "acceptance": _RATIO,
     "utilization": _RATIO,
+    "HAMD": _SCORE, "BDI": _SCORE, "PHQ-9": _SCORE, "GDS": _SCORE, "SDS": _SCORE,
+    "SAS": _SCORE, "MADRS": _SCORE, "CES-D": _SCORE, "depression score": _SCORE,
+    "effective rate": _RATIO, "relative abundance": _RATIO | _CONC,
+    "SCFA": _CONC | _RATIO, "BDNF": _CONC | _RATIO, "cortisol": _CONC | _RATIO,
+    "ACTH": _CONC | _RATIO, "TNF-alpha": _CONC | _RATIO, "interleukin": _CONC | _RATIO,
+    "CRP": _CONC | _RATIO, "LPS": _CONC | _RATIO, "D-lactate": _CONC | _RATIO,
+    "DAO": _CONC | _RATIO, "body weight": {"kg", "g", "mg", "lb"},
+    "food intake": {"g", "kg", "mg"},
+    # 效应量本身无量纲：带上 % 就说明抓到的其实是「95% CI」里的置信水平，不是 SMD
+    "SMD": set(), "odds ratio": set(),
 }
+# 量表分与生化浓度：**不带量纲的裸数不认**。这类指标在参考文献行/诊断阈值里出现的次数远多于
+# 真正的取值行（"HAMD ≤ 7""BDNF = 25.1 ± 3.2" 这种没单位的写法分不清是分数还是界值），
+# 按硬规则 17 宁可留空；代价是丢掉少量无单位的量表分，由 _STRICT_UNIT 的断言把这条口径钉住。
+_STRICT_UNIT = {"HAMD", "BDI", "PHQ-9", "GDS", "SDS", "SAS", "MADRS", "CES-D",
+                "depression score", "relative abundance", "SCFA", "BDNF", "cortisol",
+                "ACTH", "TNF-alpha", "interleukin", "CRP", "LPS", "D-lactate", "DAO"}
 
 
 def _unit_ok(which, unit):
     allow = _UNIT_OK.get(which)
-    if not unit or allow is None:
+    if allow is None:
         return True
+    if not unit:
+        return which not in _STRICT_UNIT
     m = _UNIT_STEM.search(unit)
     return bool(m) and m.group(0).lower() in allow
+
+
+def _eff_unit(text, m):
+    """这条候选数字**自带**的量纲：后置单位优先，没有就看紧邻的前置单位（"$232.19"）。"""
+    if m.group(2):
+        return m.group(2)
+    mm = _UNIT_BEFORE_RE.search(text[max(0, m.start(1) - 10):m.start(1)])
+    return mm.group(1) if mm else ""
 
 
 def _pre_unit(text, i, which):
@@ -263,7 +394,12 @@ def extract_line(text):
              if m.group(1) and m.start(1) < hi and not _labelish(text, m.start(1), m.end(1))
              # 裸 0/1 且不带单位：是开关或编号，不是测量值（"when the speed is 0" 不是结果）
              and m.group(1).strip() not in ("0", "1")
-             and _unit_ok(which, m.group(2) or "")]
+             # 「16S rRNA」「5-HT」这类数字紧贴拉丁字母是符号名，不是任何指标的取值；
+             # 带空格（"12 h"）或带单位（"24.5 mg"）的照旧放行。
+             and not (not m.group(2)
+                      and re.match(r"[A-Za-z]", text[m.end(1):m.end(1) + 1] or ""))
+             and not _yearish(m.group(1), _eff_unit(text, m))
+             and _unit_ok(which, _eff_unit(text, m))]
     if cands:
         best = min(cands, key=lambda x: (x[0], x[1]))[2]
         out["value"] = _mk(text, best.start(1), best.end(1), _num_of(best.group(1)))
@@ -285,15 +421,25 @@ def extract_line(text):
     # 那才是这个数值所依据的样本，而不是行首顺位第一个。
     nc = []
     for m in _N_RE.finditer(text):
-        i = m.start(1) if m.group(1) else m.start(2)
-        if not _labelish(text, i, m.end(1) if m.group(1) else m.end(2)):
-            nc.append((abs(i - anchor), m, i))
+        gi = next((g for g in (1, 2, 3) if m.group(g)), None)
+        if gi is None:
+            continue
+        i, j = m.start(gi), m.end(gi)
+        if gi == 2:                      # 「(n = 45)」只把 45 当字段，字面串里不带 n =
+            d = re.search(r"\d[\d,]*", m.group(2))
+            i, j = m.start(2) + d.start(), m.start(2) + d.end()
+        if not _labelish(text, i, j):
+            nc.append((abs(i - anchor), text[i:j], i, j))
     if nc:
-        _, mn, i = min(nc, key=lambda x: x[0])
-        j = mn.end(1) if mn.group(1) else mn.end(2)
-        out["n"] = _mk(text, i, j, _num_of(mn.group(0)))
+        _, lit, i, j = min(nc, key=lambda x: x[0])
+        out["n"] = _mk(text, i, j, _num_of(lit))
     md = None
     for c in _DELTA_RE.finditer(text):
+        # 「from 2015 to 2020」两端都是年份：那是观察期，不是指标的变化区间
+        _a = c.group(2) or c.group(5)
+        _b = c.group(3) or c.group(6)
+        if _a and _b and _YEARISH_RE.match(_a.strip()) and _YEARISH_RE.match(_b.strip()):
+            continue
         # 一行里可能有两个 from…to：「no-entry zones increases from 1 to 3, the total
         # cost decreases from 2826.41 to …」把实验规模的区间配给成本数值就是假数据，
         # 只有**包住所选数值**的那个区间才算这条记录的变化区间。
@@ -453,11 +599,11 @@ def render_table(records, meta):
     return "\n".join(L)
 
 
-def run(cell="", limit=40, per_doc=4, out_dir="", rdir=None, quiet=False):
+def run(cell="", limit=40, per_doc=4, out_dir="", rdir=None, quiet=False, local=True):
     rdir = rdir or review.rows_dir_default()
     out_dir = out_dir or os.path.join(C.OUT, "extract")
     os.makedirs(out_dir, exist_ok=True)
-    pool, metas = review.pool_from_rows(rdir, cell)
+    pool, metas, _lr = review.build_pool(rdir, cell, local)
     intent = review.merge_intent(metas)
     records, _judged, _kept = review.select(pool, limit, intent)
     docs = {r["work"]: evidence.load({"path": r["path"], "route": r["route"]}, r["title"])

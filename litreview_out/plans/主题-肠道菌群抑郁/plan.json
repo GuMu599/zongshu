@@ -1,0 +1,120 @@
+{
+ "plan": {
+  "topic": "肠道菌群与抑郁：菌群组成、多样性与干预（益生菌/FMT/膳食）对抑郁结局的证据",
+  "cell": "主题-肠道菌群抑郁",
+  "requirement": "请使用我们的项目从生物科学的某个细分专业写一篇综述；确认方向为肠道菌群与抑郁，年份窗口 2015 年起，语种中英并重（2026-11-23）",
+  "intent": {
+   "question": "肠道菌群组成与多样性同抑郁症状/抑郁症诊断的关联有哪些证据，益生菌、粪菌移植、膳食等干预能否改善抑郁结局，各研究的指标、样本量、方法与局限是什么",
+   "terms": [
+    "gut microbiota",
+    "microbiome",
+    "microbiota",
+    "depression",
+    "depressive",
+    "probiotic",
+    "randomized",
+    "diversity",
+    "fecal microbiota transplantation",
+    "inflammation",
+    "肠道菌群",
+    "肠道微生物",
+    "抑郁",
+    "益生菌",
+    "菌群多样性",
+    "脑肠轴",
+    "粪菌移植"
+   ],
+   "slots": [
+    "number",
+    "method",
+    "dataset",
+    "baseline",
+    "limitation",
+    "gain"
+   ],
+   "prefer": [
+    "meta-analysis",
+    "cohort",
+    "randomized controlled trial",
+    "case-control",
+    "correlation with scale score"
+   ],
+   "avoid": [
+    "健康科普与保健品宣传",
+    "与抑郁结局无关的纯菌种分类学研究",
+    "动物行为学以外的机制综述堆砌"
+   ]
+  },
+  "queries": [
+   {
+    "q": "gut microbiota depression",
+    "side": "en",
+    "since": 2015,
+    "per_page": 200
+   },
+   {
+    "q": "microbiome depressive symptoms adults",
+    "side": "en",
+    "since": 2015,
+    "per_page": 200
+   },
+   {
+    "q": "probiotic depression randomized controlled trial",
+    "side": "en",
+    "since": 2015,
+    "per_page": 200
+   },
+   {
+    "q": "gut microbiota depression meta-analysis",
+    "side": "en",
+    "since": 2015,
+    "per_page": 200
+   },
+   {
+    "q": "肠道菌群 抑郁",
+    "side": "zh",
+    "since": 2015,
+    "per_page": 200
+   },
+   {
+    "q": "益生菌 抑郁 肠道微生物",
+    "side": "zh",
+    "since": 2015,
+    "per_page": 200
+   },
+   {
+    "q": "脑肠轴 抑郁症 菌群",
+    "side": "zh",
+    "since": 2015,
+    "per_page": 200
+   }
+  ],
+  "sample": {
+   "limit": 80,
+   "hosts": 18,
+   "per_host": 5,
+   "workers": 8,
+   "deadline": 90
+  },
+  "budget": {
+   "max_usd": 0.1,
+   "max_secs": 1800
+  }
+ },
+ "estimate": {
+  "queries": 7,
+  "per_page": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "max_usd": 0.007,
+  "est_secs": 159.5,
+  "pdf_targets": 90,
+  "floor_usd": 0.02
+ }
+}

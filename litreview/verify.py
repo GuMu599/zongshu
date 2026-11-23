@@ -79,7 +79,10 @@ def _n_pages(entry):
     return int(entry.get("n_pages") or 0)
 
 
-def audit_claim(claim, entry):
+def audit_claim(claim, entry, strict=False):
+    """strict=True 是发布闸口径：命中判定全部走 `evidence.strict_hits`，
+    摘要档认整串（norm/tight）或"去省略号后整段仍是原文子串"，
+    全文档**只认整串**（省略号通道按档位关闭），两边都不再接受 prefix40 兜底。"""
     out = []
     if entry is None:
         return [Finding("unknown_source", claim.text, claim.source,
@@ -116,6 +119,13 @@ def audit_claim(claim, entry):
                 out.append(Finding("unverifiable_quote", claim.text, claim.source,
                                    "摘要档却没留摘要文本，片段无从比对"))
                 return out
+            if strict:
+                pages, how = evidence.strict_hits(claim.quote, ad)
+                if not pages:
+                    out.append(Finding("span_not_found", claim.text, claim.source,
+                                       "严格口径：摘要片段既非整串命中（norm/tight），"
+                                       "也不满足截断通道（尾部不可核验），不得上发布闸（命中方式 %s）" % how))
+                return out
             page, _ = ad.find(claim.quote)
             if not page:
                 out.append(Finding("span_not_found", claim.text, claim.source,
@@ -133,7 +143,12 @@ def audit_claim(claim, entry):
             out.append(Finding("cited_undownloaded", claim.text, claim.source,
                                "全文未装载（缓存缺失）"))
             return out
-        hits, how = doc.locs(claim.quote)
+        if strict:
+            # 全文档**不开**省略号通道：截断只发生在摘要档选句，
+            # 否则"砍掉全文引文的尾巴再加个 …"就能绕过整串比对。
+            hits, how = evidence.strict_hits(claim.quote, doc, allow_trunc=False)
+        else:
+            hits, how = doc.locs(claim.quote)
         if not hits:
             out.append(Finding("span_not_found", claim.text, claim.source,
                                "归一化后全文中找不到该片段"))
@@ -148,10 +163,10 @@ def audit_claim(claim, entry):
     return out
 
 
-def audit(claims, corpus):
+def audit(claims, corpus, strict=False):
     rep = AuditReport(total=len(claims))
     for c in claims:
-        fs = audit_claim(c, corpus.get(c.source))
+        fs = audit_claim(c, corpus.get(c.source), strict=strict)
         rep.findings.extend(fs)
         if not fs:
             rep.clean += 1

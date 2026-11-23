@@ -1,0 +1,373 @@
+{
+ "by_kind": {},
+ "claims_no_quote": 0,
+ "claims_sha256": "2f65a31c99d71dc11edacce92e576f8007cf975d6856db1f6d9d7578996a1c98",
+ "claims_tier": {
+  "abstract": 30,
+  "fulltext": 140
+ },
+ "claims_total": 170,
+ "clean": 170,
+ "corpus_files": [
+  {
+   "name": "http___engine.scichina.com_doi_pdf_531c112ea518453cbba0f564ea8b093b.pdf",
+   "sha256": "25a76d0518bacce5a3e3c609f58d631e82851baf376c1dc07c9136f4a4b6e0b2",
+   "size": 1925290
+  },
+  {
+   "name": "http___engine.scichina.com_doi_pdf_66785059df80407fb3428d3376d59192.pdf",
+   "sha256": "a907575b49325307b857e812dc157d9f37a375c37f60b3245ae2f24bca440046",
+   "size": 725229
+  },
+  {
+   "name": "http___engine.scichina.com_doi_pdf_72D12F8C0EAF4B48959EFEEF59E8B31A.pdf",
+   "sha256": "9fb7035ba3ccc740fd3f85afed69fe618facadec42f3bde53c4eb526712dfe9f",
+   "size": 3240660
+  },
+  {
+   "name": "http___engine.scichina.com_doi_pdf_9da95ad00ca0457ca7d895368897c7de.pdf",
+   "sha256": "5327629c5426e354611cbec32f58ecda2f5833222b522ee384a310465a23edb0",
+   "size": 860971
+  },
+  {
+   "name": "http___engine.scichina.com_doi_pdf_e1b1ba3a6efc4242b8e32478978d5350.pdf",
+   "sha256": "465680c29cb191349a3e4dcfbf7b292b5f8d2b8e35c12be2a3753d59a9e08172",
+   "size": 781868
+  },
+  {
+   "name": "http___ojs.omniscient.sg_index.php_atd_article_download_68511_67067.pdf",
+   "sha256": "cf4f2c275ba6d05dcc5e898cb58d7ef558da142b0015a4f0cf95fa37c0782cbb",
+   "size": 286147
+  },
+  {
+   "name": "http___ojs.omniscient.sg_index.php_inhc_article_download_55478_54330.pdf",
+   "sha256": "6db885c6f73f5843a7b0807dfaf7602254a311a4d694cfe09d2dc40183203a0d",
+   "size": 286370
+  },
+  {
+   "name": "http___ojs.omniscient.sg_index.php_lcyxqy_article_download_11247_10303.pdf",
+   "sha256": "2e617b85132377a149d69f5ac8023017280103cd5df1ee2144f3f8462fee6d37",
+   "size": 373912
+  },
+  {
+   "name": "http___ojs.omniscient.sg_index.php_lcyxqy_article_download_68358_66926.pdf",
+   "sha256": "6fe10a581b8aa3353c05067a5368d7ac6772966ed5c231660eb275a3d25158b5",
+   "size": 306691
+  },
+  {
+   "name": "http___ojs.omniscient.sg_index.php_lcyxqy_article_download_75500_73901.pdf",
+   "sha256": "a7a42783573dd15655618ff1b4e8663e544e2449609cb1fe5dffeaf54930cfab",
+   "size": 281571
+  },
+  {
+   "name": "https___bmcpsychiatry.biomedcentral.com_counter_pdf_10.1186_s12888-020-02940-2.pdf",
+   "sha256": "c552d7f759c68dd8316b6fa4775cf0314941da7eaae5340f55211257ca8d6aad",
+   "size": 490335
+  },
+  {
+   "name": "https___bmcpsychiatry.biomedcentral.com_counter_pdf_10.1186_s12888-023-04963-x.pdf",
+   "sha256": "5ee623be079135972425efefd63c84dcac64d7eed8beb518df225e22dac84bcc",
+   "size": 5484767
+  },
+  {
+   "name": "https___bmcpsychiatry.biomedcentral.com_counter_pdf_10.1186_s12888-023-05429-w.pdf",
+   "sha256": "3b599f57a501d4d2b82a6272827d5ea966cf774a8d234a6c2906dd421e93ed3d",
+   "size": 1202652
+  },
+  {
+   "name": "https___bmcpsychiatry.biomedcentral.com_counter_pdf_10.1186_s12888-025-06871-8.pdf",
+   "sha256": "91ab266a4c9c6bdca0657e2b76b64774b596f7151c5c37c04d438cb4348a1e62",
+   "size": 3689427
+  },
+  {
+   "name": "https___bmcpsychiatry.biomedcentral.com_track_pdf_10.1186_s12888-022-03771-z.pdf",
+   "sha256": "a1af86c3b44f0d4ea03849b2d059a4ab2e1d8e952e6ac17457ca1bf878f87f8e",
+   "size": 822603
+  },
+  {
+   "name": "https___discoveryjournals.org_medicalscience_current_issue_v30_n168_e21ms3743.pdf_zoom_125.pdf",
+   "sha256": "cc45f004c6d0d9066a9e16bfebe35e39b89eb4324910e4b39af009ee5a89af83",
+   "size": 782263
+  },
+  {
+   "name": "https___discoveryjournals.org_medicalscience_current_issue_v30_n171_e93ms3880.pdf_zoom_125.pdf",
+   "sha256": "f8865ea4d3997b25ba04500e2315c76eb3952f5102b10ce9c956200d428ead49",
+   "size": 699016
+  },
+  {
+   "name": "https___he01.tci-thaijo.org_index.php_TJTCM_article_download_276981_187860.pdf",
+   "sha256": "532a3e91bae7b639834f15ec9582ec651ae91d587007a95b4099da92d0887194",
+   "size": 924935
+  },
+  {
+   "name": "https___he01.tci-thaijo.org_index.php_TJTCM_article_download_283636_190090.pdf",
+   "sha256": "07e445429afbe35f8cececdbfa424eeec56fa1b37317c9f4c17e403d5b024913",
+   "size": 941816
+  },
+  {
+   "name": "https___journals.plos.org_plosone_article_file_id_10.1371_journal.pone.0141445_type_printable.pdf",
+   "sha256": "9270881ab013ccf366404ab1d68c49230e74ce648d46da627b62cf06053c0ef3",
+   "size": 4425957
+  },
+  {
+   "name": "https___journals.plos.org_plosone_article_file_id_10.1371_journal.pone.0277213_type_printable.pdf",
+   "sha256": "748bebbfc99245eec3aba1874c69c322ce188eda628464b1df91b8daabb6cd2d",
+   "size": 801620
+  },
+  {
+   "name": "https___journals.plos.org_plosone_article_file_id_10.1371_journal.pone.0281346_type_printable.pdf",
+   "sha256": "38d14c70f3dec25562f6253d54597eee32648ee314807fb2b90133c2115a518c",
+   "size": 1122132
+  },
+  {
+   "name": "https___journals.plos.org_plosone_article_file_id_10.1371_journal.pone.0296047_type_printable.pdf",
+   "sha256": "712c272ff68fffb1a97d512cdd94a0e011f76632d6d4139f09cddf9ea9967175",
+   "size": 1477831
+  },
+  {
+   "name": "https___journals.plos.org_plosone_article_file_id_10.1371_journal.pone.0350801_type_printable.pdf",
+   "sha256": "bda520c7083811f6e3fd28cbd25ae1291749ad82d6116d3d7420e05d44cd9777",
+   "size": 919869
+  },
+  {
+   "name": "https___pdf.hanspub.org_acm2025155_548103669.pdf.pdf",
+   "sha256": "593d7c2a1eb34e401a1d1b180782e0e76c3273da23f56effc9eac83a0dc52000",
+   "size": 2674903
+  },
+  {
+   "name": "https___pdf.hanspub.org_acm_8109902.pdf.pdf",
+   "sha256": "74912082930e6c429562dd9be6df49ebd0546363862c76b1884b6f34f9045146",
+   "size": 584538
+  },
+  {
+   "name": "https___pdf.hanspub.org_jcpm_3120849.pdf.pdf",
+   "sha256": "dab4d477bf6771e09525d5b916b39fd5c44320f2147dd6e6141b667b05dc9443",
+   "size": 680670
+  },
+  {
+   "name": "https___pdf.hanspub.org_tcm_2272712.pdf.pdf",
+   "sha256": "62b4e966f522aca4dac54483c2fdc701157b04776f30dba6ab5c7f32f1bb4823",
+   "size": 662905
+  },
+  {
+   "name": "https___pdf.hanspub.org_tcm_2273856.pdf.pdf",
+   "sha256": "a77e98aee1b9a899585b704730f8e34887da81821fe5843a0d1cfca04f06210f",
+   "size": 515090
+  },
+  {
+   "name": "https___pdf.hanspub.org_tcm_2274048.pdf.pdf",
+   "sha256": "4e1279335ec95fd3fbf04f9fcd13f170289a4f715e44a037acf65af09783feed",
+   "size": 593767
+  },
+  {
+   "name": "https___public-pages-files-2025.frontiersin.org_journals_microbiology_articles_10.3389_fmicb.2025.1680596_pdf.pdf",
+   "sha256": "5fa40c794c2c14992b987e6a809f94808a3c5b5901241cccfcae4651749680a1",
+   "size": 7819614
+  },
+  {
+   "name": "https___public-pages-files-2025.frontiersin.org_journals_pharmacology_articles_10.3389_fphar.2026.1735614_pdf.pdf",
+   "sha256": "6c9923983abe1d19f3cb40250e61377cd63bfe5dbb7b15c95f2ce9b0f4017c85",
+   "size": 3215992
+  },
+  {
+   "name": "https___public-pages-files-2025.frontiersin.org_journals_psychiatry_articles_10.3389_fpsyt.2023.1136126_pdf.pdf",
+   "sha256": "2ae9ee0f34e4f08069d4c4cef95512d511b77d8ac361a576b60c665208ae9a57",
+   "size": 209484
+  },
+  {
+   "name": "https___public-pages-files-2025.frontiersin.org_journals_psychiatry_articles_10.3389_fpsyt.2025.1608238_pdf.pdf",
+   "sha256": "f6168ab3c1ac7f1c06d19d122e2e30f9a6df8dda794b0eeb5f166dab9324baa6",
+   "size": 2587183
+  },
+  {
+   "name": "https___public-pages-files-2025.frontiersin.org_journals_psychiatry_articles_10.3389_fpsyt.2025.1629290_pdf.pdf",
+   "sha256": "36b89fac6dfc342ba9cf8cb00d94c874cbb83c7dfd8ddb7cbd53202e65945844",
+   "size": 2366655
+  },
+  {
+   "name": "https___www.cambridge.org_core_services_aop-cambridge-core_content_view_036A7294C693E674D7286DDB71133E0E_S1368980019003732a.pdf_div-class-title-does-f.pdf",
+   "sha256": "314158759a287d437887b0b32b74d1cfa708cbaf34e4177365ae11f01534c8a4",
+   "size": 475495
+  },
+  {
+   "name": "https___www.cambridge.org_core_services_aop-cambridge-core_content_view_24C8AC602B297FF04A5216EAE6A98700_S0924933821019623a.pdf_div-class-title-mechan.pdf",
+   "sha256": "14b211951a791e854dba68a8bd1387a4fd4d7ab241be6d5c3ec604e05fe813e2",
+   "size": 48613
+  },
+  {
+   "name": "https___www.cambridge.org_core_services_aop-cambridge-core_content_view_8C0D9F7B603B62A478FF957FF74729FB_S0007114525105886a.pdf_div-class-title-polyph.pdf",
+   "sha256": "b4941dc010f82354fffa04267fe77f835a67121539e4c2b69010fea3c95c4785",
+   "size": 542427
+  },
+  {
+   "name": "https___www.cambridge.org_core_services_aop-cambridge-core_content_view_9065F7D7E06B92A7EA45D69249E94BEC_S0007114520003426a.pdf_div-class-title-dietar.pdf",
+   "sha256": "d115d97ca816c02a7d6b70aab9b3ec32e724d728d6fa5d1abfcaf3e58f572274",
+   "size": 564888
+  },
+  {
+   "name": "https___www.cambridge.org_core_services_aop-cambridge-core_content_view_C159F12DD2C75D037AFB5DED1AD154C4_S1462399425100112a.pdf_div-class-title-mechan.pdf",
+   "sha256": "a0748b1730205981bb9f2d4a08ed87edcf89e7ada060db12c11b465f0675a844",
+   "size": 5050295
+  },
+  {
+   "name": "https___www.frontiersin.org_articles_10.3389_fcell.2021.649103_pdf.pdf",
+   "sha256": "103bfc00f68831c595ec4bc3fd6458af9189cefcf1f6d8b7acfe176330f1608b",
+   "size": 589964
+  },
+  {
+   "name": "https___www.frontiersin.org_articles_10.3389_fnbeh.2022.987697_pdf.pdf",
+   "sha256": "1d75f1b338d03af0623e04e390c4008e5ccab57afd1e1278711604e6c05d583e",
+   "size": 1802765
+  },
+  {
+   "name": "https___www.frontiersin.org_articles_10.3389_fnins.2023.1151478_pdf.pdf",
+   "sha256": "b39f6f38e4fb95ae12ac3665e68ce1606026916fcfb61f3c73ff978bd177993e",
+   "size": 804524
+  },
+  {
+   "name": "https___www.frontiersin.org_articles_10.3389_fpsyt.2019.00034_pdf.pdf",
+   "sha256": "71e2ccd251ea02f61dd03ffb36285109e25e3f8777ea4173c93adb6481ee4a58",
+   "size": 754640
+  },
+  {
+   "name": "https___www.frontiersin.org_articles_10.3389_fpsyt.2020.00541_pdf.pdf",
+   "sha256": "676a1fb51c1edcf2704840b8412c0b6b4f9982d1f528c3fab633998eeba55db0",
+   "size": 611707
+  },
+  {
+   "name": "https___www.mdpi.com_1422-0067_19_6_1592_pdf_version_1527573490.pdf",
+   "sha256": "b94c06f0d45c1efdb1fb09502fb4034a9d59da70a0bcc73791573359b4e483b2",
+   "size": 470079
+  },
+  {
+   "name": "https___www.mdpi.com_1422-0067_25_11_5782_pdf_version_1716710224.pdf",
+   "sha256": "022bea1b4b2e17e5e573317353e483aa4aa072f784d48bca31e8e80c933d41f1",
+   "size": 1519701
+  },
+  {
+   "name": "https___www.mdpi.com_1424-8247_16_4_565_pdf_version_1681114850.pdf",
+   "sha256": "90591c23f7bda844a3c450bb03f265b980ea408a2f0eafcee3fb1e406c3d1fed",
+   "size": 1093236
+  },
+  {
+   "name": "https___www.mdpi.com_2072-6643_14_10_2081_pdf_version_1652711634.pdf",
+   "sha256": "57ad4148c48945b19680a88298da3dd92a3d73bf8d00fd39b34a2519ff8ca2ab",
+   "size": 665929
+  },
+  {
+   "name": "https___www.mdpi.com_2072-6643_15_8_1880_pdf_version_1681391036.pdf",
+   "sha256": "2f4af5885442d9bdd797171a91b3163fdbaf6930fa7e06417b497729d4bf1b2e",
+   "size": 1480960
+  },
+  {
+   "name": "https___www.nature.com_articles_s41398-021-01689-w.pdf.pdf",
+   "sha256": "819e4e3a3325b169d0eecea5d3e5b152b7285784642b3815fa07ddd6f0f82977",
+   "size": 2101804
+  },
+  {
+   "name": "https___www.nature.com_articles_s41467-024-47273-w.pdf.pdf",
+   "sha256": "97afbfd3c7b7f280815b4650f3a0bad10b4cb04efd158bfcb056ee2d12407fe7",
+   "size": 10249430
+  },
+  {
+   "name": "https___www.nature.com_articles_s41522-025-00707-9.pdf.pdf",
+   "sha256": "f0153372e66b7cf01baafec66f16d0d018b58aa02b4d13a169a79b225fefae46",
+   "size": 3088574
+  },
+  {
+   "name": "https___www.nature.com_articles_s41598-020-60562-w.pdf.pdf",
+   "sha256": "d97a4457d2ae3d8f23859fbff0aeb3a976960dc6fb4acbe77e876df1a67dca92",
+   "size": 5361765
+  },
+  {
+   "name": "https___www.nature.com_articles_s41598-021-85681-w.pdf.pdf",
+   "sha256": "51188bc94d6c915651bb90e20963495f324ffd316ccfce171e560b2efa9f20d6",
+   "size": 8559042
+  },
+  {
+   "name": "https___www.pangupress.com_journal_ebcm_1_2_11_pdf.pdf",
+   "sha256": "c03a53e3f0157b445bdded880312081b36c8973d14f9579bc693eea977aa91e4",
+   "size": 538651
+  },
+  {
+   "name": "https___www.pangupress.com_journal_ebcm_display_72_ebcm-00023.pdf.pdf",
+   "sha256": "b1182e6269fa2f6f5299b3b7cff53f90c79ccfb17a5cc2439ae924cf206785d6",
+   "size": 427336
+  },
+  {
+   "name": "https___www.pangupress.com_journal_ebcm_display_79_ebcm-00025.pdf.pdf",
+   "sha256": "2a1815cb86ae27857622af3dd57304f1dc43eada702266c30ea6c6290ba1b247",
+   "size": 372117
+  },
+  {
+   "name": "https___www.pangupress.com_journal_ebcm_display_80_ebcm-00026.pdf.pdf",
+   "sha256": "eb6644692b828e3dee729f12f0f3bc633273a0ac8ad023f0b5940c0d66bc0b50",
+   "size": 380491
+  },
+  {
+   "name": "https___www.pangupress.com_journal_ebcm_display_82_ebcm-00028.pdf.pdf",
+   "sha256": "02c0c1941ff8fd71d748b228d637d9b16f54384acdc5c822754b5ded716240a1",
+   "size": 444944
+  },
+  {
+   "name": "https___www.researchsquare.com_article_rs-19114_latest.pdf.pdf",
+   "sha256": "592462f2f504b0c648f21f19a64699a8c2ede0b96200e8e9fdc46cc64f576259",
+   "size": 5498136
+  },
+  {
+   "name": "https___www.researchsquare.com_article_rs-2610_v1.pdf_c_1631840409000.pdf",
+   "sha256": "eb09e6127251095fdea0506d8fb2f84f096667c83c07c3372104d7a994da4170",
+   "size": 1718610
+  },
+  {
+   "name": "https___www.researchsquare.com_article_rs-2752001_latest.pdf.pdf",
+   "sha256": "a550b28e4a2ed656a0cb85f9c84981bd6ddd5bfddfd4843e44e1bcb5aef9ef39",
+   "size": 761897
+  },
+  {
+   "name": "https___www.researchsquare.com_article_rs-8788605_latest.pdf.pdf",
+   "sha256": "0f774e67cd0f802fc4205dcb9c73e33b1f5e84ce746cae237dcca69be430ce35",
+   "size": 740377
+  },
+  {
+   "name": "https___www.researchsquare.com_article_rs-9384117_latest.pdf.pdf",
+   "sha256": "a3ced1adccb7db1517bd9332ca37f3b99bbf2d4810380a6b7f796c7dc72b40f4",
+   "size": 747364
+  },
+  {
+   "name": "https___www.sciengine.com_doi_pdf_51095C8FDAA44B8E91C467749B284B2F.pdf",
+   "sha256": "59bb61569125ea47c630df8141fc1002257c0a3b4ad8ae8681e344ce0813ec8f",
+   "size": 660770
+  },
+  {
+   "name": "https___www.sciengine.com_doi_pdf_6662994C28B74B559AB96547D9AE4F49.pdf",
+   "sha256": "7d52659068ea0f7de3d1c819d30bb19c752d5a9a3616c7590a686a71a6976da7",
+   "size": 1010393
+  },
+  {
+   "name": "https___www.sciengine.com_doi_pdf_824086415E7B4FA4BBA4C3169BB73CE8.pdf",
+   "sha256": "d389b81cbe4a20ddb2c55956f82ff7b5b8d859712764bc3577cacbc32b31a78b",
+   "size": 3975875
+  },
+  {
+   "name": "https___www.sciengine.com_doi_pdf_AEC894083E8D40929FB5C3F1C488DFF6.pdf",
+   "sha256": "cab97605aed3d31fdb3ad24c2494072d584f31fd4d35002b1e4c823d26fd9dfc",
+   "size": 1465553
+  },
+  {
+   "name": "https___www.sciengine.com_doi_pdf_F9119ABF78EA44F3BE035B18B1BBA678.pdf",
+   "sha256": "36d80682dd807004604956447775b14f291af6217a3de62c72ac583e90347501",
+   "size": 3037359
+  }
+ ],
+ "corpus_loaded": 70,
+ "gate": "strict",
+ "ledger": "litreview_out/review-主题-肠道菌群抑郁/review_ledger.json",
+ "ledger_sha256": "072e79d5f2553ea0302afdcd091969c0ded376af9801176c68d1028be7c80b71",
+ "note": "全量 strict 依赖 litreview_cache/ 的原文；本记录是它在作者机的结论，克隆态复算的是 claims_sha256 与本文件的自洽（见 release_gate.py check）。",
+ "rules": "2026-11-23c",
+ "rules_from": "review_study/review_qa.py（字面 grep）",
+ "run_at": "2026-11-23T20:23:56+08:00",
+ "theme": "肠道菌群抑郁",
+ "total": 170
+}

@@ -359,6 +359,21 @@ def render_draft_keeps_citation_order_and_gap_declarations():
 
 
 @case
+def render_draft_uses_heading_level_from_numbered_title():
+    """章节分级：`3 结果` 是 H2，`3.1 纳入研究特征` 是 H3——否则成稿只有一层平铺标题。"""
+    ct, anchors = _env()
+    d = _good(ct, anchors)
+    d["sections"][0]["title"] = "3 证据构成"
+    d["sections"][1]["title"] = "3.1 纳入研究的特征"
+    md = dossier.render_draft(d, ct)
+    return [
+        ("一位编号渲染成一级章节", "\n## 3 证据构成\n" in md),
+        ("两位编号渲染成二级子节", "\n### 3.1 纳入研究的特征\n" in md),
+        ("二级子节不会被当成一级章节", "\n## 3.1 " not in md),
+    ]
+
+
+@case
 def real_dossier_contract_is_structurally_sound():
     """真实素材包：锚点编号、分节引用、参考挂载、可数项全部对得上（产物缺失则跳过）。"""
     path = os.path.join(C.OUT, "dossier-主题-无人机配送", "contract.json")

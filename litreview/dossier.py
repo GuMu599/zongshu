@@ -582,7 +582,11 @@ def render_draft(draft, ct):
     for s in draft.get("sections") or []:
         sid = s.get("id") or "?"
         head = next((x for x in ct["sections"] if x["id"] == sid), {})
-        L.append("## %s" % (s.get("title") or ("%s %s" % (sid, head.get("title") or ""))))
+        title = s.get("title") or ("%s %s" % (sid, head.get("title") or ""))
+        # 「3 结果」是一级章节，「3.1 纳入研究特征」是它的子节——只有一级标题的成稿
+        # 读起来是清单，落 Word 也没法分级排版。按草稿标题的编号形态定级别。
+        lvl = "###" if re.match(r"^\s*\d{1,2}\.\d{1,2}(\s|[^\d]|$)", title) else "##"
+        L.append("%s %s" % (lvl, title))
         L.append("")
         for t in s.get("sentences") or []:
             cites = []

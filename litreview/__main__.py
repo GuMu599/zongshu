@@ -8,6 +8,9 @@
   python -m litreview check --cell 材料|zh   # 真语料审计：真句子零误报 + 注入坏引文全检出
   python -m litreview review --cell 计算机    # 离线装配骨架 + 引文审计（不联网）
   python -m litreview review --check         # 对已装配成稿做逐字回查
+  python -m litreview review --cell X --no-local  # 不并入自备文献，只用网络切片
+  python -m litreview inbox                  # 检查 litreview_inbox/ 里的自备 PDF（不联网）
+  python -m litreview inboxtest              # 自备文献通道离线自检（空文件夹必须零影响）
   python -m litreview reviewtest             # review 模块离线自检（坏引文必须全数检出）
   python -m litreview analyze --cell 主题-X        # 离线分析 extract.json：簇/时间/方法×指标/冲突/缺口（不联网）
   python -m litreview dossier --cell 主题-X        # 装配写作素材包：锚点池 + 契约 + 草稿格式（不联网）
@@ -31,6 +34,10 @@ def _args():
     sub = ap.add_subparsers(dest="cmd")
     sub.add_parser("selftest")
     sub.add_parser("fetchtest", help="离线自证四重校验与四类失败互不合并（文件侧含真页栅格化扫描件）")
+    ib = sub.add_parser("inbox", help="检查 litreview_inbox/ 自备文献：四重校验结论、编号与降档原因（不联网）")
+    ib.add_argument("--dir", default="", help="自备文献文件夹，默认 litreview_inbox/")
+    ib.add_argument("--json", action="store_true", help="输出逐文件 JSON 台账而不是 Markdown 报表")
+    sub.add_parser("inboxtest", help="inbox 模块离线自检：入池、档位、逐字回溯、空文件夹零影响")
     sub.add_parser("key")
     sub.add_parser("report")
     p = sub.add_parser("sweep")
@@ -63,12 +70,16 @@ def _args():
                     help="每篇全文最多抽几条逐字证据（方向不同抽的就不同）")
     rv.add_argument("--check", action="store_true",
                     help="只对已装配成稿做逐字回查，不重新读切片")
+    rv.add_argument("--no-local", dest="local", action="store_false",
+                    help="不并入 litreview_inbox/ 里的自备文献")
     sub.add_parser("extracttest", help="extract 模块离线自检：字段字面子串、数值回读、页码定位、注入违规必抓")
     ex = sub.add_parser("extract", help="离线结构化抽取：方法×数据×指标×数值×样本量（不联网、零花费）")
     ex.add_argument("--cell", default="", help="限定切片，如 主题-无人机配送")
     ex.add_argument("--limit", type=int, default=40, help="参与抽取的文献条数（全文档优先）")
     ex.add_argument("--per-doc", dest="per_doc", type=int, default=4, help="每篇最多留几条结果记录")
     ex.add_argument("--out", default="", help="产物目录，默认 litreview_out/extract/")
+    ex.add_argument("--no-local", dest="local", action="store_false",
+                    help="不并入 litreview_inbox/ 里的自备文献")
     ex.add_argument("--quiet", action="store_true")
     sub.add_parser("analyzetest",
                    help="analysis 模块离线自检：簇名可回读、引用查得到、冲突只在同量纲之间比")
@@ -131,6 +142,20 @@ def main(argv=None):
         ok, text, _n, _bad = fetchtest.run()
         print(text)
         return 0 if ok else 1
+    if a.cmd == "inbox":
+        from . import inbox
+        rows = inbox.run(a.dir or "", as_json=a.json)
+        stuck = [r for r in rows if r["stage"] not in ("staged", "reused")]
+        if stuck and not a.json:
+            print("入缓存失败：%s" % "、".join(r["file"] for r in stuck), file=sys.stderr)
+        return 1 if stuck else 0
+    if a.cmd == "inboxtest":
+        from . import test_inbox
+        res = test_inbox.run(quiet=True)
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        print("结论：%s" % ("自备文献通道自检通过：入池、档位、逐字回溯、同 DOI 去重、空文件夹零影响全部对上"
+                          if not res["failed"] else "未通过 %d 项" % res["failed"]))
+        return 1 if res["failed"] else 0
     if a.cmd == "report":
         print(sweep.render(sweep.load_state(), "已落盘口径见各行 signature"))
         return 0
@@ -189,7 +214,8 @@ def main(argv=None):
             res = review.check(a.out)
             bad = res["violations"]
         else:
-            res = review.run(cell=a.cell, limit=a.limit, out_dir=a.out, per_doc=a.per_doc)
+            res = review.run(cell=a.cell, limit=a.limit, out_dir=a.out, per_doc=a.per_doc,
+                             local=a.local)
             bad = res["counts"]["violations"]
         print("结论：%s" % ("成稿引文全部可回溯" if not bad
                           else "有 %d 处引文对不上原文，见 review_audit.md" % len(bad)))
@@ -204,7 +230,7 @@ def main(argv=None):
     if a.cmd == "extract":
         from . import extract
         out = extract.run(cell=a.cell, limit=a.limit, per_doc=a.per_doc,
-                          out_dir=a.out, quiet=a.quiet)
+                          out_dir=a.out, quiet=a.quiet, local=a.local)
         bad = out["problems"]
         print("结论：%s（记录 %d 条，自证问题 %d 条）" % (
             "抽取记录全部逐字可回溯" if not bad else "抽取层自证未通过",

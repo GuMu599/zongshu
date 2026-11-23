@@ -1,13 +1,13 @@
 ---
 name: litreview-evidence
-description: litreview 包的入口与总纲——「可验证证据链」综述管线的命令地图、模块职责、以及唯一权威的 20 条硬规则（都是实测换来的教训），并把具体工作路由到十二个子技能：主题检索计划、全文闸门与失败分类、意图选句与成稿装配、结构化数值抽取、语料分析与可比性、写作契约与成稿校验、综述成文与语言规范、成品合格性审查、Word 落版格式、引文一致性审计、覆盖率矩阵与目标验收、OpenAlex 成本与熔断。当用户提「litreview」「证据链综述」「这套东西怎么跑」整体架构、要判断该用哪条链路/哪个子命令，或改代码前需要核对硬规则编号时使用。具体的检索式写法/闸门判定/选句档位/数值判别/可比性口径/契约草稿/成文与去 AI 味/成品审查/Word 排版/违规修法/矩阵口径/额度估算请走对应子技能，不在本总纲重复（避免两处真相）。
+description: litreview 包的入口与总纲——「可验证证据链」综述管线的命令地图、模块职责、以及唯一权威的 21 条硬规则（都是实测换来的教训），并把具体工作路由到十二个子技能：主题检索计划、全文闸门与失败分类、意图选句与成稿装配、结构化数值抽取、语料分析与可比性、写作契约与成稿校验、综述成文与语言规范、成品合格性审查、Word 落版格式、引文一致性审计、覆盖率矩阵与目标验收、OpenAlex 成本与熔断。当用户提「litreview」「证据链综述」「这套东西怎么跑」整体架构、要判断该用哪条链路/哪个子命令，或改代码前需要核对硬规则编号，或问「自己下的论文能不能进来」「自备文献放哪里」时使用。具体的检索式写法/闸门判定/选句档位/数值判别/可比性口径/契约草稿/成文与去 AI 味/成品审查/Word 排版/违规修法/矩阵口径/额度估算请走对应子技能，不在本总纲重复（避免两处真相）。
 ---
 
 # litreview：证据分级的文献综述管线（总纲 / 路由）
 
 产品定位不是「AI 写综述」，而是**每一句话都能回溯到已核验的原文**：结论必须落在 `evidence.py` 能定位到页的片段上，拿不到全文就降档，不许编细节。
 
-改任何 `litreview/*.py` 之前先读下面的硬规则；改完至少跑 `fetchtest`（碰下载判定逻辑）、`reviewtest`/`selftest`（碰选句、审计逻辑）、`extracttest`（碰抽取判定 `_labelish`/量纲表/区间正则，硬规则 17）、`analyzetest`（碰聚类、可比性与缺口口径，硬规则 18）或 `dossiertest`（碰锚点编号、草稿校验与渲染，硬规则 19）。
+改任何 `litreview/*.py` 之前先读下面的硬规则；改完至少跑 `fetchtest`（碰下载判定逻辑）、`reviewtest`/`selftest`（碰选句、审计逻辑）、`extracttest`（碰抽取判定 `_labelish`/量纲表/区间正则，硬规则 17）、`analyzetest`（碰聚类、可比性与缺口口径，硬规则 18）、`dossiertest`（碰锚点编号、草稿校验与渲染，硬规则 19）或 `inboxtest`（碰自备文献入池、缓存落点与空文件夹零影响，硬规则 21）。
 
 ## 环境
 
@@ -24,10 +24,12 @@ description: litreview 包的入口与总纲——「可验证证据链」综述
 | `key` | 1 次极便宜 | 确认 key 已激活 + 当前窗口额度余量 | openalex-cost |
 | `plan --file … --dry` | 否 | 校验检索式并预估美元/秒 | topic-plan |
 | `plan --file …` | 是 | 新主题：检索切片落盘 + 闸门后预取全文 | topic-plan |
-| `review --cell X [--per-doc 3]` | 否 | 离线装配骨架 + 引文审计 + 覆盖缺口表（产物全 Markdown/JSON） | intent-claims |
+| `review --cell X [--per-doc 3]` | 否 | 离线装配骨架 + 引文审计 + 覆盖缺口表（产物全 Markdown/JSON）；默认并入 `litreview_inbox/`，`--no-local` 只用网络切片 | intent-claims |
 | `review --check` | 否 | 对已装配成稿逐字回查 | citation-audit |
-| `extract --cell X [--limit 40] [--per-doc 4]` | 否 | 已核验全文 → 指标×数值结构化对照表 | structured-extract |
+| `extract --cell X [--limit 40] [--per-doc 4]` | 否 | 已核验全文 → 指标×数值结构化对照表（同样默认并入自备文献，`--no-local` 关掉） | structured-extract |
 | `extracttest` | 否 | 抽取层自证（字面回读、标号剔除、注入假字段） | structured-extract |
+| `inbox [--dir X] [--json]` | 否 | 逐份自备 PDF 的四重校验结论、`LOCAL-<sha8>` 编号、降档与缺著录原因 | fulltext-gate |
+| `inboxtest` | 否 | 自备文献通道自检：入池去重、缓存落点、逐字回溯、**空文件夹产物逐字节相同** | fulltext-gate |
 | `analyze --cell X [--src …]` | 否 | extract.json → 切面命中率/指标组合簇/时间演进/跨篇分歧/缺口 | corpus-analysis |
 | `analyzetest` | 否 | 分析层自证（引用可回查、可比条件、注入假簇假冲突必抓） | corpus-analysis |
 | `dossier --cell X` | 否 | 四份产物 → 写作素材包：锚点池 + 契约 + draft 格式 | dossier |
@@ -39,9 +41,9 @@ description: litreview 包的入口与总纲——「可验证证据链」综述
 | `python review_study/md2docx.py <article.md> <out.docx>` | 否 | 按中文论文规范落版（字体/字号/行距/缩进/参考文献悬挂/页码） | word-format |
 | `sweep [--only …]` / `--from-rows --force` | 是 / 否 | 40 学科矩阵扫描 / 离线复判存量 | coverage-sweep |
 | `report` | 否 | 只重画矩阵表 | coverage-sweep |
-| `audit [--full]` | 否 | 目标验收十条（只读复算磁盘证据） | coverage-sweep |
+| `audit [--full]` | 否 | 目标验收十二条（只读复算磁盘证据，含自备文献不入版本库、网络切片不带 `abstract`） | coverage-sweep |
 
-产物：`litreview_out/sweep_state.json`、`coverage_matrix.txt`、`sweep_log.txt`、`host_reputation.json`、`rows/`（原始检索切片，数字可离线复算）、`plans/`、`review/`（`review_draft.md` 骨架 + `review_audit.md` 审计 + `review_ledger.json` 账本 + `review_check.md` 逐字回查，全部 Markdown/JSON）、`extract/`、`analysis/`（分析 json/md，引用可回查 extract.json）、`dossier[-<cell>]/`（`contract.json` 契约、`anchors.json` 锚点池、`dossier.md` 素材包、`draft.json`→`article.md` 成稿与 `draft_audit.md`）；`litreview_cache/` 只存**完整**文件，截断另存 `*.trunc` 永不进缓存。
+产物：`litreview_out/sweep_state.json`、`coverage_matrix.txt`、`sweep_log.txt`、`host_reputation.json`、`rows/`（原始检索切片，数字可离线复算）、`plans/`、`review/`（`review_draft.md` 骨架 + `review_audit.md` 审计 + `review_ledger.json` 账本 + `review_check.md` 逐字回查 + 有自备文献时的 `local_meta.json`，全部 Markdown/JSON）、`extract/`、`analysis/`（分析 json/md，引用可回查 extract.json）、`dossier[-<cell>]/`（`contract.json` 契约、`anchors.json` 锚点池、`dossier.md` 素材包、`draft.json`→`article.md` 成稿与 `draft_audit.md`）；`litreview_cache/` 只存**完整**文件，截断另存 `*.trunc` 永不进缓存；`litreview_inbox/` 是使用者自备 PDF 的入口（不进 git，见硬规则 21）。
 
 ## 模块职责
 
@@ -50,7 +52,7 @@ description: litreview 包的入口与总纲——「可验证证据链」综述
 | `config.py` | 凭证、路径、`FetchPolicy`、`Budget`（pacing / 退避 / 熔断地板） |
 | `disciplines.py` | 40 个学科的 en/zh 检索式与年份窗口；`validated=True` 标记已实测复核的学科 |
 | `search.py` | OpenAlex `/works`：记账、限流分类、401/403 不重试、排序口径随结果落盘 |
-| `gate.py` | 下载前闸门：已知 403 主机、`pdf_url` 实为 HTML、低信号中文 OA 出版商、主机信誉快照 |
+| `gate.py` | 下载前闸门：已知 403 主机、`pdf_url` 实为 HTML、低信号中文 OA 出版商、主机信誉快照；`local://` 走独立分支（判 fulltext、不参与下载排队） |
 | `fetch.py` | 流式下载 + 四重校验（`%PDF`/`%%EOF`/页数/正文字数）+ 六类判定 + Europe PMC XML 通道；`IMPL` 判定版本号 |
 | `fetchtest.py` | 离线自证：文件侧 6 例走 `inspect_file`、网络侧 6 例走 `classify`，两条路必须同构 |
 | `evidence.py` | 完整全文 → 页级文本 + 归一化索引 → `Doc.find/locs` 返回命中页与命中方式 |
@@ -60,11 +62,13 @@ description: litreview 包的入口与总纲——「可验证证据链」综述
 | `plan.py` | 研究计划层：校验计划 → 预估钱与秒 → 检索切片（与 `rows/` 同构、可续跑）→ 按主机轮转预取全文。**语义解析不在此**，检索式与 `intent` 由 agent 写 |
 | `review.py` | 离线成稿装配：意图条件化选句 → 档位定表述强度 → 审计 → 覆盖缺口表（产物 `review_draft.md` / `review_audit.md` / `review_ledger.json`，不产出 HTML） |
 | `extract.py` | 结构化抽取：正文行 → 指标/数值/单位/方法/数据集/样本量/变化区间，字段只存字面子串+偏移；`verify_records` 复算三类证据 |
-| `test_extract.py` | 抽取层离线自检（113 条断言，含真语料同构行与端到端产物） |
+| `test_extract.py` | 抽取层离线自检（133 条断言，含真语料同构行与端到端产物） |
 | `analysis.py` | 分析层：只吃 extract.json + rows 的 meta → 切面命中率、指标组合簇、时间演进、跨篇分歧、缺口；`check()` 复算每条引用 |
-| `test_analysis.py` | 分析层离线自检（74 条断言，含注入假簇/假切面/假冲突与端到端产物） |
+| `test_analysis.py` | 分析层离线自检（80 条断言，含注入假簇/假切面/假冲突与端到端产物） |
 | `dossier.py` | 写作契约层：四份产物 → `S####`/`N####` 锚点池 + 契约 + 草稿校验 + 交付稿渲染；不写正文（硬规则 16） |
-| `test_dossier.py` | 契约层离线自检（72 条断言：编号稳定、14 类违规逐条抓、数字回读、渲染引用顺序） |
+| `test_dossier.py` | 契约层离线自检（80 条断言：编号稳定、14 类违规逐条抓、数字回读、渲染引用顺序） |
+| `inbox.py` | 使用者自备文献通道：`litreview_inbox/` 的 PDF → `LOCAL-<sha8>` 记录形状 + 同名侧车元数据 + 并池时同 DOI 去重与复制进缓存（`stage`）；不联网、不改网络侧名单与判定（硬规则 21） |
+| `test_inbox.py` | 自备文献通道离线自检（51 条断言，8 例：入池、四重校验降档、逐字回溯与定位、同 DOI 去重、缓存冲突拒绝、**空文件夹产物 SHA256 相同**） |
 
 ## 硬规则（唯一权威编号表，子技能按编号引用）
 
@@ -93,6 +97,8 @@ description: litreview 包的入口与总纲——「可验证证据链」综述
 19. **写作契约层只验引用关系，不写正文；池是备料不是配额。** `dossier` 把 review/extract/analysis 装配成 `S####`（论点句）/`N####`（数值）锚点池与契约，正文由 agent 写（硬规则 16）。锚点编号只由（文献, 页码, 字面串）决定，重跑不跳号。草稿只允许 `detail`（必须引 `tier=fulltext` 锚点）与 `conclusion`（摘要档只能到这一档）两种表述强度，14 类违规码逐条可复算：正文里的每个数字必须能在**所引锚点**的字面串里读回（`4,777.05` 与 `4777.05` 同值放行，锚点字面一个字不改；年份由锚点 `year` 背书，但 `2025 次` 这种计数不许靠年份蒙混），`min_cites` 按**本簇文献**计，`reference_uncited` 只查草稿**列进参考文献**却没被正文引用的条目（素材池里没引的条目不是违规），禁用词只在主题/对照节判（Z1/B1/G1 允许交代检索范围）。过检后 `check()` 直接渲染 `article.md`：引用编号按参考文献顺序、一句多锚点合并成一个编号、缺口逐条落成文字——渲染只做映射，不改写句子。
 
 20. **入口约束：没有具体方向不开工，方向不明就追问到明确为止。** 用户只报「某门学科的综述」不算方向明确。学科尺度上本管线无法自证代表性：`search.py` 只落 `n_returned`，从不记 OpenAlex 的 `meta.count`，所以"看了该学科多少分之一"在磁盘上答不出来；实测能答的只有窄主题——中学物理教材 80/1099=7.3%、无人机配送 40/400=10.0%。开工的最低信息是**一个范围可判定的问句**（对象 + 要比较的方面 + 可选年份/语种侧重），不是学科名。缺就一次问全，不许先花额度跑起来再回头猜。定好方向后按 `sweep_state.json` 的实测全文率配 `queries` 条数与 `sample.limit`：无人机配送当时 `limit=12`、只下 15 篇 → 38 篇参考文献判 QA FAIL，而闸门候选 323 篇根本没用完——**体量不足是参数没给够，不是数据不给，不许拿它当降级理由**。出稿时必须向使用者申报全文档锚点占比（`anchors.json` 里 `tier=fulltext` 的比例）：QA 那 12 项既测不到代表性、也测不到档位比例（`档位/全文档/可核` 还是正文禁词），**PASS 不等于高质量**。
+
+21. **自备文献走的是同一条证据链，不是第二条。** 使用者把手里的 PDF 放进 `litreview_inbox/`（子目录也收），管线**不新增证据类型**：`inbox.work_for` 按文件内容 `sha8` 造一条 `LOCAL-<sha8>` 记录（形状与 OpenAlex 切片同构，`pdf_url = local://<sha8>.pdf`），`merge_into` 在并池那一刻做两件下游补不了的事——同 DOI 去重、`stage` 把字节复制进 `litreview_cache/`（用 `fetch._path` 既有命名，不自己拼路径）。漏掉 `stage`，`review.judge` 找不到缓存文件就一律 `not_cached` 降档，「自备文献能升到原文级」这句卖点当场落空（v3 评审实测抓到）。档位、逐字回溯、页码判定全部沿用 `fetch.MIN_TEXT`/`evidence`，网络侧的名单与判定一个字不改。三条硬约束：① **冷启动零影响**——文件夹为空时不得新增字段、不得改档位，产物与不经过本通道时逐字节相同（`inboxtest` 用合成语料跑两遍断言三份产物字节相等；真语料另以 SHA256 复算，见 `交接文档.md` §八之二。`sig["local"]`/`ledger["local"]`/`local_meta.json` 只在真并进来时才出现）；② **不进版本库**——`.gitignore` 排除 `litreview_inbox/*` 只留 README，`audit` 用 `git ls-files` 机检；③ **编号不出成品**——`LOCAL-*` 只活在账本，参考文献由 `postprocess_article.py --local-meta` 离线作者化（缺项按 GB/T 7714 省略，绝不联网查不存在的 id，也不编造刊名）。附带一条：网络检索切片**禁止**带顶层 `abstract` 字段（`gate.abstract_text` 的兜底只服务侧车元数据），否则摘要档会在没读全文的情况下静默扩量，同样由 `audit` 机检。详见 `litreview-fulltext-gate`。
 
 ## 已知不能回答的问题
 

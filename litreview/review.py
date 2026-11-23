@@ -23,6 +23,7 @@ from . import config as C
 from . import evidence
 from . import fetch
 from . import gate
+from . import inbox
 from . import verify
 
 CITE_RE = re.compile(r'<cite\b([^>]*?)>(.*?)</cite>', re.S | re.I)
@@ -90,6 +91,19 @@ def pool_from_rows(rdir=None, cell=""):
             else:
                 e["sides"].add(side)
     return pool, metas
+
+
+def build_pool(rdir=None, cell="", local=True):
+    """候选池 = 网络检索切片 + litreview_inbox/ 自备文献（默认开）。
+
+    合并口径只定义在这一处：review 与 extract 必须看到同一批文献，否则对照表里有本地篇、
+    骨架里没有，等于两套语料。文件夹为空时 merge_into 不加条目，池子与纯切片一致。
+    """
+    pool, metas = pool_from_rows(rdir, cell)
+    lr = {"on": bool(local), "added": 0, "skipped": []}
+    if local:
+        lr["added"], lr["skipped"] = inbox.merge_into(pool)
+    return pool, metas, lr
 
 
 def cache_path(work):
@@ -167,14 +181,24 @@ def doc_relevance(rec, want):
     return sum(3 * (t.lower() in title.lower()) + (t.lower() in abst.lower()) for t in want["terms"])
 
 
+def _local_first(records):
+    """把自备文献挪到队首，其余保持传入的顺序（已按方向命中/被引/年份排好）。"""
+    return ([r for r in records if gate.is_local(r["url"])]
+            + [r for r in records if not gate.is_local(r["url"])])
+
+
 def select(pool, limit=40, intent=None):
-    """取样：闸门先放行，有方向先按方向命中排，其次被引降序，再用摘要/元数据档补齐。"""
+    """取样：闸门先放行，有方向先按方向命中排，其次被引降序，再用摘要/元数据档补齐。
+
+    自备文献排在同档最前：使用者把 PDF 放进文件夹就是明确要求纳入这一篇，
+    而本地文献的 cited_by_count 恒为 0，按被引排序会被网络切片挤出 limit。
+    """
     want = intent_of({"title": ""}, intent)
     judged = [judge(w) for w in (e["work"] for e in pool.values())]
     kept = [r for r in judged if r["tier_gate"] != "skip"]
     key = lambda r: (-doc_relevance(r, want), -r["cited"], -r["year"], r["work"])
-    full = sorted([r for r in kept if tier_of(r) == "fulltext"], key=key)
-    rest = sorted([r for r in kept if tier_of(r) != "fulltext"], key=key)
+    full = _local_first(sorted([r for r in kept if tier_of(r) == "fulltext"], key=key))
+    rest = _local_first(sorted([r for r in kept if tier_of(r) != "fulltext"], key=key))
     if len(full) >= limit:
         return full[:limit], judged, kept
     return full + rest[: limit - len(full)], judged, kept
@@ -635,12 +659,13 @@ def coverage_gaps(records, claims, judged, kept, intent=None):
     return g
 
 
-def run(cell="", limit=40, out_dir="", rdir=None, quiet=False, per_doc=3):
+def run(cell="", limit=40, out_dir="", rdir=None, quiet=False, per_doc=3, local=True):
     rdir = rdir or rows_dir_default()
     out_dir = out_dir or os.path.join(C.OUT, "review")
     os.makedirs(out_dir, exist_ok=True)
 
-    pool, metas = pool_from_rows(rdir, cell)
+    pool, metas, lr = build_pool(rdir, cell, local)
+    local_ids = sorted(k for k in pool if k.startswith(inbox.PREFIX))
     sort_label = sorted({m.get("sort", "") for m in metas.values()} - {""})
     since_label = sorted({str(m.get("since", "")) for m in metas.values()} - {""})
     intent = merge_intent(metas)
@@ -658,6 +683,10 @@ def run(cell="", limit=40, out_dir="", rdir=None, quiet=False, per_doc=3):
     sig = {"cell": cell, "sort": sort_label, "since": since_label,
            "impl": fetch.IMPL, "limit": limit, "pool": len(pool),
            "intent": intent, "per_doc": per_doc}
+    if local_ids:
+        # 只在真的并进自备文献时才多记一笔：文件夹为空时产物必须与不经过本通道逐字节相同，
+        # 否则「冷启动不靠自带数据」这条会被一个恒为零的字段搅成"看起来不一样"。
+        sig["local"] = len(local_ids)
     md = render_draft(records, claims, {"pool": len(pool)}, cell,
                       ",".join(sort_label), ",".join(since_label), intent_line(sig))
     audit_md = render_audit(rep, claims, records, dropped, uncov, cell,
@@ -684,6 +713,15 @@ def run(cell="", limit=40, out_dir="", rdir=None, quiet=False, per_doc=3):
               "findings": [{"kind": f.kind, "source": f.source,
                             "claim": _short(f.claim, 200), "detail": f.detail}
                            for f in rep.findings]}
+    if local_ids:
+        ledger["local"] = dict(lr, in_pool=len(local_ids),
+                               sampled=sorted(r["work"] for r in records
+                                              if r["work"] in set(local_ids)))
+        # LOCAL-* 不在 OpenAlex 里，参考文献只能离线著录，元数据随账本一起落盘
+        files["local_meta"] = os.path.join(out_dir, "local_meta.json")
+        with open(files["local_meta"], "w", encoding="utf-8") as f:
+            json.dump([m for m in inbox.manifest() if m["work"] in pool], f,
+                      ensure_ascii=False, indent=1)
     with open(files["ledger"], "w", encoding="utf-8") as f:
         json.dump(ledger, f, ensure_ascii=False, indent=1)
 

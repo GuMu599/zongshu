@@ -16,14 +16,17 @@ signature 里的 `impl` 是 `fetch.IMPL`（全文判定版本），**它代表�
 ```bash
 PYTHONIOENCODING=utf-8 python -m litreview extract --cell 主题-无人机配送 --limit 40 --per-doc 4
 PYTHONIOENCODING=utf-8 python -m litreview extract --cell 主题-无人机配送__zh --limit 40   # 只取中文切片
-PYTHONIOENCODING=utf-8 python -m litreview extracttest        # 离线自检（113 条断言）
+PYTHONIOENCODING=utf-8 python -m litreview extracttest        # 离线自检（133 条断言）
 ```
 
 产物两件：`litreview_out/extract/extract.json`（`signature` + `records` + `problems`）、
 `extract_table.md`（按指标汇总的对照表 + 逐条明细 + 口径行）。`problems` 非空时命令返回码为 1，
 **不许把有自证问题的表当交付物**。
 
-输入只有两样：`litreview_out/rows/` 的检索切片 + `litreview_cache/` 里 verdict=ok 的完整全文。
+输入两样网络产物 + 一个可选文件夹：`litreview_out/rows/` 的检索切片、`litreview_cache/` 里 verdict=ok 的完整全文，
+以及 `litreview_inbox/` 里使用者自备的 PDF（硬规则 21，`review.build_pool` 统一并入，`--no-local` 可关）。
+自备文献过了同一套四重校验后就是普通的 `fulltext` 记录，抽取层**不需要也不许**为它加特判：
+`work` 里的 id 形如 `LOCAL-<sha8>`，其余字段来源与网络文献完全同构。
 `--cell` 是按文件名前缀过滤，`主题-无人机配送` 会同时吃到 `__en` 和 `__zh` 两份切片；要分开就写后缀。
 
 ## 唯一不变量：抽取层不产生原文之外的字符串

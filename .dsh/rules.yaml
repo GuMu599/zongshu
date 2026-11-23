@@ -82,3 +82,31 @@ rules:
     action: allow
     reason: "主题-中学物理教材：闸门放行的全文候选主机（下载后再由四重校验判可用性）"
     description: "litreview 预取：本轮候选主机"
+
+  # 主题-肠道菌群抑郁 本轮闸门放行的候选主机（2026-11-23 实测 host 分布，池 1030 / 放行 711 / 156 主机）。
+  # 同样只放行到"能下载"这一步，可用性由四重校验与闸门信誉判定。
+  - match:
+      network:
+        domains:
+          - hanspub.org
+          - tcmjc.com
+          - cambridge.org
+          - scichina.com
+          - apcz.umk.pl
+          - researchsquare.com
+          - hindawi.com
+          - discoveryjournals.org
+          - dovepress.com
+          - biorxiv.org
+          - jamanetwork.com
+          - wjgnet.com
+          - imrpress.com
+          - bmj.com
+          - aging-us.com
+          - bio-conferences.org
+          - cmghjournal.org
+          - omniscient.sg
+          - pangupress.com
+    action: allow
+    reason: "主题-肠道菌群抑郁：闸门放行的全文候选主机（下载后再由四重校验判可用性）"
+    description: "litreview 预取：本轮候选主机（肠道菌群与抑郁）"

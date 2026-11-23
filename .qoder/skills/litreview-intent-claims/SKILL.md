@@ -7,7 +7,7 @@ description: 在已落盘的检索切片与已核验全文上，按使用者的�
 
 > 「硬规则 N」的编号与全文只在总纲技能 `litreview-evidence` 里定义；运行环境（工作目录、`PYTHONIOENCODING=utf-8`、凭证键名）也以总纲为准。
 
-只读 `litreview_out/rows/` + `litreview_cache/`，**零网络、零花费**。产品口径是
+只读 `litreview_out/rows/` + `litreview_cache/` + 可选的 `litreview_inbox/`，**零网络、零花费**。产品口径是
 「每一句话都能回溯到已核验原文的某一页」，不是「AI 写综述」。
 
 ## 命令
@@ -15,6 +15,7 @@ description: 在已落盘的检索切片与已核验全文上，按使用者的�
 ```bash
 PYTHONIOENCODING=utf-8 python -m litreview review --cell 计算机        # 骨架 + 审计
 PYTHONIOENCODING=utf-8 python -m litreview review --cell 主题-无人机配送 --limit 20 --per-doc 3
+PYTHONIOENCODING=utf-8 python -m litreview review --cell X --no-local   # 只用网络切片，不并自备文献
 PYTHONIOENCODING=utf-8 python -m litreview review --check               # 对已装配成稿逐字回查
 PYTHONIOENCODING=utf-8 python -m litreview reviewtest                   # 离线自检（99 条断言）
 ```
@@ -23,6 +24,24 @@ PYTHONIOENCODING=utf-8 python -m litreview reviewtest                   # 离线
 `review_audit.md`（违规 + 覆盖缺口）、`review_ledger.json`（机器可读全量：每条论点的
 quote/page/tier/alt_spans 与出处记录）。论点→片段→页码→出处的回溯链只靠这三件复算，
 **不产出 HTML**（项目规则：交付物一律 Markdown）。
+
+## 候选池 = 网络切片 + 自备文献（硬规则 21）
+
+`build_pool(rdir, cell, local=True)` 先读 `rows/`，再 `inbox.merge_into(pool)`（`--no-local` 跳过这步），
+账本里的 `lr = {"on", "added", "skipped"}` 就是这一并池动作的台账。三条会影响成稿的口径：
+
+- **同档位内自备文献排在最前**（`_local_first`，`review.py:184`）：`limit` 截断时先保留它们。
+  这不是特权而是排序口径——自备文献仍要和网络文献过同一套四重校验才可能进 `fulltext` 组，
+  没过就一起待在 `abstract`/`metadata` 组里。
+- **`local` 只占 `limit` 名额，不额外扩量**：`--limit 40` 含自备篇目，别以为并进来就多 40 篇。
+- **文件夹为空时产物逐字节不变**：`sig["local"]`、`ledger["local"]`、`local_meta.json`
+  都只在 `local_ids` 非空时才写入（`review.py:686-724`）——多写一个恒为零的字段就等于把
+  「评审冷启动不靠自带数据」这条证据搅浑。
+
+`ledger["local"]` 记 `{on, added, skipped, in_pool, sampled}`：`skipped` 里是 `LOCAL-xxxx#same_doi`
+或 `#stage_conflict` 这类**没并进来的理由**，`sampled` 是最终进了成稿的自备编号。
+有自备文献入池时额外落 `local_meta.json`（`inbox.manifest()` 过滤到在池编号），
+它是参考文献离线著录的唯一来路——`LOCAL-*` 不在任何数据库里，**绝不联网查**。
 
 ## 档位 → 表述强度（硬规则 4/5）
 

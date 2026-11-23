@@ -1,0 +1,2815 @@
+{
+ "signature": {
+  "cell": "主题-肠道菌群抑郁",
+  "impl": "2026-11-19b",
+  "rules": "2026-11-23b",
+  "limit": 100,
+  "per_doc": 8,
+  "pool": 1030,
+  "fulltext": 70,
+  "records": 80,
+  "with_metric": 80,
+  "with_model": 1,
+  "with_dataset": 1,
+  "with_n": 3,
+  "with_delta": 0,
+  "problems": 0,
+  "intent_terms": 17
+ },
+ "records": [
+  {
+   "work": "https://openalex.org/W7126026947",
+   "page": 1,
+   "span": "Methods: A systematic search of articles in the database (PubMed, EMBASE, Web of Science, and Cochrane libraries) before March 2025. The Revman 5.3 software was used to incorporate standardized mean difference (SMD) and assess quality of evidence using recommended grading assessment, development and",
+   "fields": {
+    "metric": {
+     "t": "standardized mean difference",
+     "i": 181,
+     "j": 209,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": "5.3",
+     "i": 144,
+     "j": 147,
+     "num": 5.3
+    }
+   },
+   "metric": "SMD",
+   "value": 5.3,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Efficacy effects of fecal microbiota transplantation on depressive symptoms: a meta-analysis based on randomized controlled trials",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7126026947",
+   "page": 7,
+   "span": "difference between FMT and placebo [SMD: 0.42; 95% CI: (-0.42,",
+   "fields": {
+    "metric": {
+     "t": "SMD",
+     "i": 36,
+     "j": 39,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": "-0.42",
+     "i": 56,
+     "j": 61,
+     "num": -0.42
+    }
+   },
+   "metric": "SMD",
+   "value": -0.42,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Efficacy effects of fecal microbiota transplantation on depressive symptoms: a meta-analysis based on randomized controlled trials",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7126026947",
+   "page": 8,
+   "span": "In terms of donor source, neither single-donor [SMD: -0.09;",
+   "fields": {
+    "metric": {
+     "t": "SMD",
+     "i": 48,
+     "j": 51,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": "-0.09",
+     "i": 53,
+     "j": 58,
+     "num": -0.09
+    }
+   },
+   "metric": "SMD",
+   "value": -0.09,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Efficacy effects of fecal microbiota transplantation on depressive symptoms: a meta-analysis based on randomized controlled trials",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W4394576779",
+   "page": 15,
+   "span": "inflammatory depression, HCs, and NS (10 μL/g body weight), respectively, for 3 weeks to reconstruct gut microbiota.",
+   "fields": {
+    "metric": {
+     "t": "body weight",
+     "i": 46,
+     "j": 57,
+     "num": null,
+     "which": "body weight"
+    },
+    "value": {
+     "t": "10",
+     "i": 38,
+     "j": 40,
+     "num": 10.0
+    }
+   },
+   "metric": "body weight",
+   "value": 10.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2024,
+   "title": "Immunoregulatory role of the gut microbiota in inflammatory depression",
+   "score": 11
+  },
+  {
+   "work": "https://openalex.org/W4394576779",
+   "page": 4,
+   "span": "non-inflammatory depression at the genus level, a receiver operating characteristic (ROC) curve was constructed by combining all different genera. ROC curve analysis showed that the AUC was 81.73% and 79.16%, respec- tively (Fig. 3B).",
+   "fields": {
+    "metric": {
+     "t": "AUC",
+     "i": 182,
+     "j": 185,
+     "num": null,
+     "which": "AUC"
+    },
+    "value": {
+     "t": "81.73",
+     "i": 190,
+     "j": 195,
+     "num": 81.73
+    },
+    "unit": {
+     "t": "%",
+     "i": 195,
+     "j": 196,
+     "num": null
+    }
+   },
+   "metric": "AUC",
+   "value": 81.73,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2024,
+   "title": "Immunoregulatory role of the gut microbiota in inflammatory depression",
+   "score": 6
+  },
+  {
+   "work": "https://openalex.org/W4394576779",
+   "page": 1,
+   "span": "inflammatory depression5–7. Considering the stability, accuracy, and",
+   "fields": {
+    "metric": {
+     "t": "accuracy",
+     "i": 55,
+     "j": 63,
+     "num": null,
+     "which": "accuracy"
+    },
+    "value": {
+     "t": "7",
+     "i": 25,
+     "j": 26,
+     "num": 7.0
+    }
+   },
+   "metric": "accuracy",
+   "value": 7.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2024,
+   "title": "Immunoregulatory role of the gut microbiota in inflammatory depression",
+   "score": 5
+  },
+  {
+   "work": "https://openalex.org/W4394576779",
+   "page": 1,
+   "span": "CRP concentration (>3.0 mg/L) has been used as a biomarker of",
+   "fields": {
+    "metric": {
+     "t": "CRP",
+     "i": 0,
+     "j": 3,
+     "num": null,
+     "which": "CRP"
+    },
+    "value": {
+     "t": "3.0",
+     "i": 20,
+     "j": 23,
+     "num": 3.0
+    },
+    "unit": {
+     "t": "mg/L",
+     "i": 24,
+     "j": 28,
+     "num": null
+    }
+   },
+   "metric": "CRP",
+   "value": 3.0,
+   "unit": "mg/L",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2024,
+   "title": "Immunoregulatory role of the gut microbiota in inflammatory depression",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W4394576779",
+   "page": 7,
+   "span": "genus. The ROC analysis showed that the AUC was 81.73% and 79.16% separately.",
+   "fields": {
+    "metric": {
+     "t": "AUC",
+     "i": 40,
+     "j": 43,
+     "num": null,
+     "which": "AUC"
+    },
+    "value": {
+     "t": "81.73",
+     "i": 48,
+     "j": 53,
+     "num": 81.73
+    },
+    "unit": {
+     "t": "%",
+     "i": 53,
+     "j": 54,
+     "num": null
+    }
+   },
+   "metric": "AUC",
+   "value": 81.73,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2024,
+   "title": "Immunoregulatory role of the gut microbiota in inflammatory depression",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W4394576779",
+   "page": 7,
+   "span": "the AUC was 100%. E The different Kyoto Encyclopedia of Genes and Genomes",
+   "fields": {
+    "metric": {
+     "t": "AUC",
+     "i": 4,
+     "j": 7,
+     "num": null,
+     "which": "AUC"
+    },
+    "value": {
+     "t": "100",
+     "i": 12,
+     "j": 15,
+     "num": 100.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 15,
+     "j": 16,
+     "num": null
+    }
+   },
+   "metric": "AUC",
+   "value": 100.0,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2024,
+   "title": "Immunoregulatory role of the gut microbiota in inflammatory depression",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W4394576779",
+   "page": 11,
+   "span": "that CB increased the Simpson index (n/High inflammatory group = 7, n/CB",
+   "fields": {
+    "metric": {
+     "t": "Simpson index",
+     "i": 22,
+     "j": 35,
+     "num": null,
+     "which": "Simpson index"
+    },
+    "value": {
+     "t": " 7",
+     "i": 64,
+     "j": 66,
+     "num": 7.0
+    },
+    "dir": {
+     "t": "increased",
+     "i": 8,
+     "j": 17,
+     "num": null,
+     "which": "up"
+    }
+   },
+   "metric": "Simpson index",
+   "value": 7.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "up",
+   "year": 2024,
+   "title": "Immunoregulatory role of the gut microbiota in inflammatory depression",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W4365516745",
+   "page": 18,
+   "span": "inflammation was identified in 21% of patients (defined as serum CRP > 3 mg/L). In the",
+   "fields": {
+    "metric": {
+     "t": "CRP",
+     "i": 65,
+     "j": 68,
+     "num": null,
+     "which": "CRP"
+    },
+    "value": {
+     "t": " 3",
+     "i": 70,
+     "j": 72,
+     "num": 3.0
+    },
+    "unit": {
+     "t": "mg/L",
+     "i": 73,
+     "j": 77,
+     "num": null
+    }
+   },
+   "metric": "CRP",
+   "value": 3.0,
+   "unit": "mg/L",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2023,
+   "title": "Prebiotic and Probiotic Modulation of the Microbiota–Gut–Brain Axis in Depression",
+   "score": 6
+  },
+  {
+   "work": "https://openalex.org/W4365516745",
+   "page": 19,
+   "span": "Nutrients 2023, 15, 1880 19 of 28 to increase intestinal permeability as well as peripheral and central inflammation without a",
+   "fields": {
+    "metric": {
+     "t": "intestinal permeability",
+     "i": 46,
+     "j": 69,
+     "num": null,
+     "which": "intestinal permeability"
+    },
+    "value": {
+     "t": "28",
+     "i": 31,
+     "j": 33,
+     "num": 28.0
+    },
+    "dir": {
+     "t": "increase",
+     "i": 37,
+     "j": 45,
+     "num": null,
+     "which": "up"
+    }
+   },
+   "metric": "intestinal permeability",
+   "value": 28.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "up",
+   "year": 2023,
+   "title": "Prebiotic and Probiotic Modulation of the Microbiota–Gut–Brain Axis in Depression",
+   "score": 5
+  },
+  {
+   "work": "https://openalex.org/W4365516745",
+   "page": 5,
+   "span": "in intestinal permeability at ~2 years age compared to ~2 months age. This coincided with a",
+   "fields": {
+    "metric": {
+     "t": "intestinal permeability",
+     "i": 3,
+     "j": 26,
+     "num": null,
+     "which": "intestinal permeability"
+    },
+    "value": {
+     "t": "2",
+     "i": 31,
+     "j": 32,
+     "num": 2.0
+    },
+    "unit": {
+     "t": "years",
+     "i": 33,
+     "j": 38,
+     "num": null
+    }
+   },
+   "metric": "intestinal permeability",
+   "value": 2.0,
+   "unit": "years",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2023,
+   "title": "Prebiotic and Probiotic Modulation of the Microbiota–Gut–Brain Axis in Depression",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W4399055080",
+   "page": 11,
+   "span": "the results of signature metagenomic analysis can be pictured as a heatmap, the application of such an approach was convenient and allowed for the high average prediction accuracy of 94.5% during validation.",
+   "fields": {
+    "metric": {
+     "t": "accuracy",
+     "i": 171,
+     "j": 179,
+     "num": null,
+     "which": "accuracy"
+    },
+    "value": {
+     "t": "94.5",
+     "i": 183,
+     "j": 187,
+     "num": 94.5
+    },
+    "unit": {
+     "t": "%",
+     "i": 187,
+     "j": 188,
+     "num": null
+    }
+   },
+   "metric": "accuracy",
+   "value": 94.5,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2024,
+   "title": "Human Gut Microbiota for Diagnosis and Treatment of Depression",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W7125912790",
+   "page": 2,
+   "span": "a temperature of 22–27 ◦C, relative humidity of 40–60%, and noise",
+   "fields": {
+    "metric": {
+     "t": "noise",
+     "i": 60,
+     "j": 65,
+     "num": null,
+     "which": "noise"
+    },
+    "value": {
+     "t": "60",
+     "i": 51,
+     "j": 53,
+     "num": 60.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 53,
+     "j": 54,
+     "num": null
+    }
+   },
+   "metric": "noise",
+   "value": 60.0,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Electroacupuncture improves depression with constipation by balancing gut microbiota in WKY rats",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W7125912790",
+   "page": 2,
+   "span": "levels below 50 dB, under a controlled light-dark cycle.",
+   "fields": {
+    "metric": {
+     "t": "dB",
+     "i": 16,
+     "j": 18,
+     "num": null,
+     "which": "noise"
+    },
+    "value": {
+     "t": "50",
+     "i": 13,
+     "j": 15,
+     "num": 50.0
+    },
+    "unit": {
+     "t": "dB",
+     "i": 16,
+     "j": 18,
+     "num": null
+    }
+   },
+   "metric": "noise",
+   "value": 50.0,
+   "unit": "dB",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Electroacupuncture improves depression with constipation by balancing gut microbiota in WKY rats",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W7125912790",
+   "page": 3,
+   "span": "of 1 mL/100 g body weight. The time of gavage completion",
+   "fields": {
+    "metric": {
+     "t": "body weight",
+     "i": 14,
+     "j": 25,
+     "num": null,
+     "which": "body weight"
+    },
+    "value": {
+     "t": "100",
+     "i": 8,
+     "j": 11,
+     "num": 100.0
+    },
+    "unit": {
+     "t": "g",
+     "i": 12,
+     "j": 13,
+     "num": null
+    }
+   },
+   "metric": "body weight",
+   "value": 100.0,
+   "unit": "g",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Electroacupuncture improves depression with constipation by balancing gut microbiota in WKY rats",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W7125912790",
+   "page": 3,
+   "span": "receiving a daily gavage of 1 mL/100 g body weight of donor fecal",
+   "fields": {
+    "metric": {
+     "t": "body weight",
+     "i": 39,
+     "j": 50,
+     "num": null,
+     "which": "body weight"
+    },
+    "value": {
+     "t": "100",
+     "i": 33,
+     "j": 36,
+     "num": 100.0
+    },
+    "unit": {
+     "t": "g",
+     "i": 37,
+     "j": 38,
+     "num": null
+    }
+   },
+   "metric": "body weight",
+   "value": 100.0,
+   "unit": "g",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Electroacupuncture improves depression with constipation by balancing gut microbiota in WKY rats",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W7125912790",
+   "page": 4,
+   "span": "significantly reduced total distance traveled (t = 4.584, df =",
+   "fields": {
+    "metric": {
+     "t": "total distance",
+     "i": 22,
+     "j": 36,
+     "num": null,
+     "which": "travel distance"
+    },
+    "value": {
+     "t": " 4.584",
+     "i": 50,
+     "j": 56,
+     "num": 4.584
+    },
+    "dir": {
+     "t": "reduced",
+     "i": 14,
+     "j": 21,
+     "num": null,
+     "which": "down"
+    }
+   },
+   "metric": "travel distance",
+   "value": 4.584,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "down",
+   "year": 2026,
+   "title": "Electroacupuncture improves depression with constipation by balancing gut microbiota in WKY rats",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7125912790",
+   "page": 7,
+   "span": "reductions in total distance traveled (F = 3.162, df = 16.67, P",
+   "fields": {
+    "metric": {
+     "t": "total distance",
+     "i": 14,
+     "j": 28,
+     "num": null,
+     "which": "travel distance"
+    },
+    "value": {
+     "t": " 3.162",
+     "i": 42,
+     "j": 48,
+     "num": 3.162
+    },
+    "dir": {
+     "t": "reductions",
+     "i": 0,
+     "j": 10,
+     "num": null,
+     "which": "down"
+    }
+   },
+   "metric": "travel distance",
+   "value": 3.162,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "down",
+   "year": 2026,
+   "title": "Electroacupuncture improves depression with constipation by balancing gut microbiota in WKY rats",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7125912790",
+   "page": 8,
+   "span": "< 0.05), and latency to feed in the novelty-suppressed feeding test",
+   "fields": {
+    "metric": {
+     "t": "latency",
+     "i": 13,
+     "j": 20,
+     "num": null,
+     "which": "latency"
+    },
+    "value": {
+     "t": " 0.05",
+     "i": 1,
+     "j": 6,
+     "num": 0.05
+    }
+   },
+   "metric": "latency",
+   "value": 0.05,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Electroacupuncture improves depression with constipation by balancing gut microbiota in WKY rats",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7125912790",
+   "page": 9,
+   "span": "indicated an increased latency to feed (F = 14.43, df = 15.88, P",
+   "fields": {
+    "metric": {
+     "t": "latency",
+     "i": 23,
+     "j": 30,
+     "num": null,
+     "which": "latency"
+    },
+    "value": {
+     "t": " 14.43",
+     "i": 43,
+     "j": 49,
+     "num": 14.43
+    },
+    "dir": {
+     "t": "increased",
+     "i": 13,
+     "j": 22,
+     "num": null,
+     "which": "up"
+    }
+   },
+   "metric": "latency",
+   "value": 14.43,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "up",
+   "year": 2026,
+   "title": "Electroacupuncture improves depression with constipation by balancing gut microbiota in WKY rats",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W2912729292",
+   "page": 6,
+   "span": "utilized the Simpson diversity index (23, 26, 27, 29), and",
+   "fields": {
+    "metric": {
+     "t": "Simpson diversity",
+     "i": 13,
+     "j": 30,
+     "num": null,
+     "which": "Simpson index"
+    },
+    "value": {
+     "t": " 26",
+     "i": 41,
+     "j": 44,
+     "num": 26.0
+    }
+   },
+   "metric": "Simpson index",
+   "value": 26.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2019,
+   "title": "Systematic Review of Gut Microbiota and Major Depression",
+   "score": 5
+  },
+  {
+   "work": "https://openalex.org/W4410005089",
+   "page": 4,
+   "span": "19, 29, 31]. One study found an increased Shannon index",
+   "fields": {
+    "metric": {
+     "t": "Shannon index",
+     "i": 42,
+     "j": 55,
+     "num": null,
+     "which": "Shannon index"
+    },
+    "value": {
+     "t": " 31",
+     "i": 7,
+     "j": 10,
+     "num": 31.0
+    },
+    "dir": {
+     "t": "increased",
+     "i": 32,
+     "j": 41,
+     "num": null,
+     "which": "up"
+    }
+   },
+   "metric": "Shannon index",
+   "value": 31.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "up",
+   "year": 2025,
+   "title": "Gut microbiota variations in depression and anxiety: a systematic review",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W4382630770",
+   "page": 6,
+   "span": "probiotics on depression were significant (SMD = -0.35[-",
+   "fields": {
+    "metric": {
+     "t": "SMD",
+     "i": 43,
+     "j": 46,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": "-0.35",
+     "i": 49,
+     "j": 54,
+     "num": -0.35
+    }
+   },
+   "metric": "SMD",
+   "value": -0.35,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2023,
+   "title": "Effect of prebiotics, probiotics, synbiotics on depression: results from a meta-analysis",
+   "score": 8
+  },
+  {
+   "work": "https://openalex.org/W4382630770",
+   "page": 4,
+   "span": "compared with those in the placebo group (SMD = -0.34",
+   "fields": {
+    "metric": {
+     "t": "SMD",
+     "i": 42,
+     "j": 45,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": "-0.34",
+     "i": 48,
+     "j": 53,
+     "num": -0.34
+    }
+   },
+   "metric": "SMD",
+   "value": -0.34,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2023,
+   "title": "Effect of prebiotics, probiotics, synbiotics on depression: results from a meta-analysis",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W4382630770",
+   "page": 6,
+   "span": "icantly different from the placebo (SMD = -0.13[-0.49,",
+   "fields": {
+    "metric": {
+     "t": "SMD",
+     "i": 36,
+     "j": 39,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": "-0.13",
+     "i": 42,
+     "j": 47,
+     "num": -0.13
+    }
+   },
+   "metric": "SMD",
+   "value": -0.13,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2023,
+   "title": "Effect of prebiotics, probiotics, synbiotics on depression: results from a meta-analysis",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W3009679031",
+   "page": 2,
+   "span": "several socio-economic and cultural contexts such as differences in food intake19–21; or medical practices like the",
+   "fields": {
+    "metric": {
+     "t": "food intake",
+     "i": 68,
+     "j": 79,
+     "num": null,
+     "which": "food intake"
+    },
+    "value": {
+     "t": "21",
+     "i": 82,
+     "j": 84,
+     "num": 21.0
+    }
+   },
+   "metric": "food intake",
+   "value": 21.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2020,
+   "title": "Disturbance in human gut microbiota networks by parasites and its implications in the incidence of depression",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W3119750767",
+   "page": 10,
+   "span": "and scores ≥ 21 are indicative of major depression. All participants of this study had a CES-D score > 21 points",
+   "fields": {
+    "metric": {
+     "t": "CES-D",
+     "i": 89,
+     "j": 94,
+     "num": null,
+     "which": "CES-D"
+    },
+    "value": {
+     "t": " 21",
+     "i": 102,
+     "j": 105,
+     "num": 21.0
+    },
+    "unit": {
+     "t": "points",
+     "i": 106,
+     "j": 112,
+     "num": null
+    }
+   },
+   "metric": "CES-D",
+   "value": 21.0,
+   "unit": "points",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2020,
+   "title": "Altered gut microbiota due to daily intake of flavonoid-rich orange juice regulate depressive symptoms",
+   "score": 6
+  },
+  {
+   "work": "https://openalex.org/W3119750767",
+   "page": 13,
+   "span": "correlation analysis. The heat map was plotted in 35 genera for participants with BDNF levels and statistically",
+   "fields": {
+    "metric": {
+     "t": "map",
+     "i": 31,
+     "j": 34,
+     "num": null,
+     "which": "mAP"
+    },
+    "value": {
+     "t": "35",
+     "i": 50,
+     "j": 52,
+     "num": 35.0
+    },
+    "n": {
+     "t": "35",
+     "i": 50,
+     "j": 52,
+     "num": 35.0
+    }
+   },
+   "metric": "mAP",
+   "value": 35.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": 35.0,
+   "delta": null,
+   "dir": "",
+   "year": 2020,
+   "title": "Altered gut microbiota due to daily intake of flavonoid-rich orange juice regulate depressive symptoms",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W3119750767",
+   "page": 20,
+   "span": "Page 20/23 Shannon, and Simpson indexes. The horizontal lines in the box plots represent median values; upper (Q3) and lower (Q1) ranges of the box represent the 75% and 25% quartiles, respectively.",
+   "fields": {
+    "metric": {
+     "t": "Simpson index",
+     "i": 24,
+     "j": 37,
+     "num": null,
+     "which": "Simpson index"
+    },
+    "value": {
+     "t": "23",
+     "i": 8,
+     "j": 10,
+     "num": 23.0
+    }
+   },
+   "metric": "Simpson index",
+   "value": 23.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2020,
+   "title": "Altered gut microbiota due to daily intake of flavonoid-rich orange juice regulate depressive symptoms",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W4413991844",
+   "page": 17,
+   "span": "Greater monoamine oxidase a binding in perimenopausal age as measured with carbon 11-labeled harmine positron emission tomography. JAMA Psychiatry 71(8), 873–879.",
+   "fields": {
+    "metric": {
+     "t": "emission",
+     "i": 110,
+     "j": 118,
+     "num": null,
+     "which": "emissions"
+    },
+    "value": {
+     "t": "879",
+     "i": 158,
+     "j": 161,
+     "num": 879.0
+    }
+   },
+   "metric": "emissions",
+   "value": 879.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "Mechanism of Microbiota-Gut-Brain in Perimenopausal Depression: An Inflammatory Perspective",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W2799289703",
+   "page": 17,
+   "span": "post-myocardial infarction depression symptoms and restores intestinal permeability in a rat model. Br J Nutr, 2012, 107: 1793–1799",
+   "fields": {
+    "metric": {
+     "t": "intestinal permeability",
+     "i": 60,
+     "j": 83,
+     "num": null,
+     "which": "intestinal permeability"
+    },
+    "value": {
+     "t": "1799",
+     "i": 127,
+     "j": 131,
+     "num": 1799.0
+    }
+   },
+   "metric": "intestinal permeability",
+   "value": 1799.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2018,
+   "title": "Gut microbiota and autism",
+   "score": 5
+  },
+  {
+   "work": "https://openalex.org/W2799289703",
+   "page": 2,
+   "span": "前的体重超过90 kg就会增加自闭症儿童发病的可能",
+   "fields": {
+    "metric": {
+     "t": "体重",
+     "i": 2,
+     "j": 4,
+     "num": null,
+     "which": "body weight"
+    },
+    "value": {
+     "t": "90",
+     "i": 6,
+     "j": 8,
+     "num": 90.0
+    },
+    "unit": {
+     "t": "kg",
+     "i": 9,
+     "j": 11,
+     "num": null
+    },
+    "dir": {
+     "t": "增加",
+     "i": 13,
+     "j": 15,
+     "num": null,
+     "which": "up"
+    }
+   },
+   "metric": "body weight",
+   "value": 90.0,
+   "unit": "kg",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "up",
+   "year": 2018,
+   "title": "Gut microbiota and autism",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W7128812587",
+   "page": 3,
+   "span": "from 5 RCTs, reporting a moderate Standardized Mean Difference (SMD) of 0.27 (95% CI: 0.05–0.50) for defecation frequency",
+   "fields": {
+    "metric": {
+     "t": "Standardized Mean Difference",
+     "i": 34,
+     "j": 62,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": "0.50",
+     "i": 91,
+     "j": 95,
+     "num": 0.5
+    }
+   },
+   "metric": "SMD",
+   "value": 0.5,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Research progress and controversies in the treatment of functional constipation-related depression with probiotics and prebiotics: a narrative review",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7128812587",
+   "page": 4,
+   "span": "actually demonstrated a significant effect size (SMD = 0.49)",
+   "fields": {
+    "metric": {
+     "t": "SMD",
+     "i": 49,
+     "j": 52,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": " 0.49",
+     "i": 54,
+     "j": 59,
+     "num": 0.49
+    }
+   },
+   "metric": "SMD",
+   "value": 0.49,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Research progress and controversies in the treatment of functional constipation-related depression with probiotics and prebiotics: a narrative review",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7128812587",
+   "page": 4,
+   "span": "(SMD = 0.48), suggesting that strain specificity may outweigh strain",
+   "fields": {
+    "metric": {
+     "t": "SMD",
+     "i": 1,
+     "j": 4,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": " 0.48",
+     "i": 6,
+     "j": 11,
+     "num": 0.48
+    }
+   },
+   "metric": "SMD",
+   "value": 0.48,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Research progress and controversies in the treatment of functional constipation-related depression with probiotics and prebiotics: a narrative review",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7134933782",
+   "page": 27,
+   "span": "weight likely due to greater precision; Elhossiny (2023), 34.21%, contributing substantially to the",
+   "fields": {
+    "metric": {
+     "t": "precision",
+     "i": 29,
+     "j": 38,
+     "num": null,
+     "which": "precision"
+    },
+    "value": {
+     "t": " 34.21",
+     "i": 57,
+     "j": 63,
+     "num": 34.21
+    },
+    "unit": {
+     "t": "%",
+     "i": 63,
+     "j": 64,
+     "num": null
+    }
+   },
+   "metric": "precision",
+   "value": 34.21,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "The Effect of Probiotics Supplementation on Mental Health Outcomes Among Children and Adolescents: A Systematic Review and Meta-Analysis of randomized controlled trials",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W7134933782",
+   "page": 6,
+   "span": "adolescents (standardized mean difference = 0.04, 95% CI: –0.33 to 0.41), although there was high",
+   "fields": {
+    "metric": {
+     "t": "standardized mean difference",
+     "i": 13,
+     "j": 41,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": " 0.04",
+     "i": 43,
+     "j": 48,
+     "num": 0.04
+    }
+   },
+   "metric": "SMD",
+   "value": 0.04,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "The Effect of Probiotics Supplementation on Mental Health Outcomes Among Children and Adolescents: A Systematic Review and Meta-Analysis of randomized controlled trials",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7134933782",
+   "page": 31,
+   "span": "standardized mean difference of 0.40 (95% CI: 0.096 to 0.687; p = 0.009), indicating a statistically",
+   "fields": {
+    "metric": {
+     "t": "standardized mean difference",
+     "i": 0,
+     "j": 28,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": "0.687",
+     "i": 55,
+     "j": 60,
+     "num": 0.687
+    }
+   },
+   "metric": "SMD",
+   "value": 0.687,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "The Effect of Probiotics Supplementation on Mental Health Outcomes Among Children and Adolescents: A Systematic Review and Meta-Analysis of randomized controlled trials",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7118700676",
+   "page": 4,
+   "span": "Overall, probiotic interventions were associated with a significant improvement in depressive symptoms across the scales (SMD = -0.35, 95% CI [-0.49, -0.22], P < 0.0001).",
+   "fields": {
+    "metric": {
+     "t": "SMD",
+     "i": 122,
+     "j": 125,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": "-0.35",
+     "i": 128,
+     "j": 133,
+     "num": -0.35
+    }
+   },
+   "metric": "SMD",
+   "value": -0.35,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Efficacy of probiotic intervention in unmedicated depression: a systematic review and meta-analysis",
+   "score": 8
+  },
+  {
+   "work": "https://openalex.org/W7118700676",
+   "page": 1,
+   "span": "statistically significant reduction in depressive symptoms (SMD = −0.38, 95% CI:",
+   "fields": {
+    "metric": {
+     "t": "SMD",
+     "i": 60,
+     "j": 63,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": "−0.38",
+     "i": 66,
+     "j": 71,
+     "num": -0.38
+    }
+   },
+   "metric": "SMD",
+   "value": -0.38,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Efficacy of probiotic intervention in unmedicated depression: a systematic review and meta-analysis",
+   "score": 5
+  },
+  {
+   "work": "https://openalex.org/W7118700676",
+   "page": 7,
+   "span": "probiotic monotherapy remained (SMD = -0.31, 95% CI: -0.47",
+   "fields": {
+    "metric": {
+     "t": "SMD",
+     "i": 32,
+     "j": 35,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": "-0.31",
+     "i": 38,
+     "j": 43,
+     "num": -0.31
+    }
+   },
+   "metric": "SMD",
+   "value": -0.31,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Efficacy of probiotic intervention in unmedicated depression: a systematic review and meta-analysis",
+   "score": 5
+  },
+  {
+   "work": "https://openalex.org/W7118700676",
+   "page": 8,
+   "span": "compared to the primary analysis (SMD = -0.35), this sensitivity",
+   "fields": {
+    "metric": {
+     "t": "SMD",
+     "i": 34,
+     "j": 37,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": "-0.35",
+     "i": 40,
+     "j": 45,
+     "num": -0.35
+    }
+   },
+   "metric": "SMD",
+   "value": -0.35,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Efficacy of probiotic intervention in unmedicated depression: a systematic review and meta-analysis",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7118700676",
+   "page": 9,
+   "span": "funded studies (SMD = -0.21, p = 0.35). This underscores a",
+   "fields": {
+    "metric": {
+     "t": "SMD",
+     "i": 16,
+     "j": 19,
+     "num": null,
+     "which": "SMD"
+    },
+    "value": {
+     "t": "-0.21",
+     "i": 22,
+     "j": 27,
+     "num": -0.21
+    }
+   },
+   "metric": "SMD",
+   "value": -0.21,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Efficacy of probiotic intervention in unmedicated depression: a systematic review and meta-analysis",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W4410324889",
+   "page": 3,
+   "span": "状定义为:PHQ-9 最终评分 ≥ 5 分。 2.3. 粪便样本及检测处理 在排便后立即用无菌粪便收集管收集新鲜粪便标本,用无菌勺挖取粪便内部没有接触空气和地面的 部分1 满勺,尽量避免被尿液和周围细菌污染,迅速放置于−80°C低温冰箱中保存备用,送诺和致源公司 进行16SrDNA 检测。",
+   "fields": {
+    "metric": {
+     "t": "PHQ-9",
+     "i": 5,
+     "j": 10,
+     "num": null,
+     "which": "PHQ-9"
+    },
+    "value": {
+     "t": " 5",
+     "i": 17,
+     "j": 19,
+     "num": 5.0
+    },
+    "unit": {
+     "t": "分",
+     "i": 20,
+     "j": 21,
+     "num": null
+    }
+   },
+   "metric": "PHQ-9",
+   "value": 5.0,
+   "unit": "分",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "Distribution Characteristics of Intestinal Microbiota in Patients with Depression and Heart Failure",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W4415384166",
+   "page": 2,
+   "span": "如下:痊愈,HAMD-17评分减分率≥75%,患者抑郁症",
+   "fields": {
+    "metric": {
+     "t": "HAMD-",
+     "i": 6,
+     "j": 11,
+     "num": null,
+     "which": "HAMD"
+    },
+    "value": {
+     "t": "75",
+     "i": 19,
+     "j": 21,
+     "num": 75.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 21,
+     "j": 22,
+     "num": null
+    }
+   },
+   "metric": "HAMD",
+   "value": 75.0,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "SSRIs联合益生菌治疗抑郁症患者的临床疗效分析",
+   "score": 6
+  },
+  {
+   "work": "https://openalex.org/W4415384166",
+   "page": 2,
+   "span": "HAMD-17评分减分率< 75%,抑郁症状大幅减轻,社",
+   "fields": {
+    "metric": {
+     "t": "HAMD-",
+     "i": 0,
+     "j": 5,
+     "num": null,
+     "which": "HAMD"
+    },
+    "value": {
+     "t": " 75",
+     "i": 13,
+     "j": 16,
+     "num": 75.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 16,
+     "j": 17,
+     "num": null
+    }
+   },
+   "metric": "HAMD",
+   "value": 75.0,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "SSRIs联合益生菌治疗抑郁症患者的临床疗效分析",
+   "score": 6
+  },
+  {
+   "work": "https://openalex.org/W4415384166",
+   "page": 2,
+   "span": "效,HAMD-17评分减分率< 25%,抑郁症状无改善甚",
+   "fields": {
+    "metric": {
+     "t": "HAMD-",
+     "i": 2,
+     "j": 7,
+     "num": null,
+     "which": "HAMD"
+    },
+    "value": {
+     "t": " 25",
+     "i": 15,
+     "j": 18,
+     "num": 25.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 18,
+     "j": 19,
+     "num": null
+    }
+   },
+   "metric": "HAMD",
+   "value": 25.0,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "SSRIs联合益生菌治疗抑郁症患者的临床疗效分析",
+   "score": 6
+  },
+  {
+   "work": "https://openalex.org/W4415384166",
+   "page": 2,
+   "span": "组90.00%的总有效率显著高于对照组的72.50%,这一结 果充分彰显了SSRIs联合益生菌治疗方案的优越性。大量 临床实践表明",
+   "fields": {
+    "metric": {
+     "t": "总有效率",
+     "i": 8,
+     "j": 12,
+     "num": null,
+     "which": "effective rate"
+    },
+    "value": {
+     "t": "72.50",
+     "i": 20,
+     "j": 25,
+     "num": 72.5
+    },
+    "unit": {
+     "t": "%",
+     "i": 25,
+     "j": 26,
+     "num": null
+    }
+   },
+   "metric": "effective rate",
+   "value": 72.5,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "SSRIs联合益生菌治疗抑郁症患者的临床疗效分析",
+   "score": 6
+  },
+  {
+   "work": "https://openalex.org/W4415384166",
+   "page": 1,
+   "span": "多样性及临床疗效。结果:观察组治疗总有效率为90.00%,显著高于对照组的72.50%(P < 0.05);治疗后观察组汉",
+   "fields": {
+    "metric": {
+     "t": "总有效率",
+     "i": 17,
+     "j": 21,
+     "num": null,
+     "which": "effective rate"
+    },
+    "value": {
+     "t": "90.00",
+     "i": 22,
+     "j": 27,
+     "num": 90.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 27,
+     "j": 28,
+     "num": null
+    }
+   },
+   "metric": "effective rate",
+   "value": 90.0,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "SSRIs联合益生菌治疗抑郁症患者的临床疗效分析",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W4415384166",
+   "page": 2,
+   "span": "会功能明显改善;进步,25% ≤HAMD-17评分减分",
+   "fields": {
+    "metric": {
+     "t": "HAMD-",
+     "i": 16,
+     "j": 21,
+     "num": null,
+     "which": "HAMD"
+    },
+    "value": {
+     "t": "25",
+     "i": 11,
+     "j": 13,
+     "num": 25.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 13,
+     "j": 14,
+     "num": null
+    }
+   },
+   "metric": "HAMD",
+   "value": 25.0,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "SSRIs联合益生菌治疗抑郁症患者的临床疗效分析",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W3083403891",
+   "page": 2,
+   "span": "Participants with hs-CRP concentrations over 10 mg/l were",
+   "fields": {
+    "metric": {
+     "t": "hs-CRP",
+     "i": 18,
+     "j": 24,
+     "num": null,
+     "which": "CRP"
+    },
+    "value": {
+     "t": "10",
+     "i": 45,
+     "j": 47,
+     "num": 10.0
+    },
+    "unit": {
+     "t": "mg",
+     "i": 48,
+     "j": 50,
+     "num": null
+    }
+   },
+   "metric": "CRP",
+   "value": 10.0,
+   "unit": "mg",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2020,
+   "title": "Dietary fibre intake and its associations with depressive symptoms in a prospective adolescent cohort",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W3083403891",
+   "page": 4,
+   "span": "adjusted for sex, energy intake and dietary misreporting. Model 2",
+   "fields": {
+    "metric": {
+     "t": "energy intake",
+     "i": 18,
+     "j": 31,
+     "num": null,
+     "which": "energy"
+    },
+    "value": {
+     "t": "2",
+     "i": 64,
+     "j": 65,
+     "num": 2.0
+    }
+   },
+   "metric": "energy",
+   "value": 2.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2020,
+   "title": "Dietary fibre intake and its associations with depressive symptoms in a prospective adolescent cohort",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W3083403891",
+   "page": 6,
+   "span": "* Comprising 1260 observations from the 14-year follow-up and 653 observations from the 17-year follow-up. Model 1 adjusted for sex, energy intake and dietary misreporting. Model 2",
+   "fields": {
+    "metric": {
+     "t": "energy intake",
+     "i": 133,
+     "j": 146,
+     "num": null,
+     "which": "energy"
+    },
+    "value": {
+     "t": "2",
+     "i": 179,
+     "j": 180,
+     "num": 2.0
+    }
+   },
+   "metric": "energy",
+   "value": 2.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2020,
+   "title": "Dietary fibre intake and its associations with depressive symptoms in a prospective adolescent cohort",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W3083403891",
+   "page": 6,
+   "span": "* Comprising 531 observations from the 14-year follow-up and 531 observations from the 17-year follow-up. Model 1 adjusted for sex, energy intake and dietary misreporting. Model 2",
+   "fields": {
+    "metric": {
+     "t": "energy intake",
+     "i": 132,
+     "j": 145,
+     "num": null,
+     "which": "energy"
+    },
+    "value": {
+     "t": "2",
+     "i": 178,
+     "j": 179,
+     "num": 2.0
+    }
+   },
+   "metric": "energy",
+   "value": 2.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2020,
+   "title": "Dietary fibre intake and its associations with depressive symptoms in a prospective adolescent cohort",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W3083403891",
+   "page": 10,
+   "span": "Commonwealth Scientific and Industrial Research Organisation (CSIRO) food frequency questionnaire against weighed dietary intakes. J Hum Nutr Diet 22, 559–566.",
+   "fields": {
+    "metric": {
+     "t": "dietary intake",
+     "i": 114,
+     "j": 128,
+     "num": null,
+     "which": "food intake"
+    },
+    "value": {
+     "t": "22",
+     "i": 147,
+     "j": 149,
+     "num": 22.0
+    }
+   },
+   "metric": "food intake",
+   "value": 22.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2020,
+   "title": "Dietary fibre intake and its associations with depressive symptoms in a prospective adolescent cohort",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W3002136943",
+   "page": 7,
+   "span": "(MDS) was additionally adjusted for total energy intake; model 3 (total energy intake) was additionally adjusted for alcohol consumption.",
+   "fields": {
+    "metric": {
+     "t": "energy intake",
+     "i": 42,
+     "j": 55,
+     "num": null,
+     "which": "energy"
+    },
+    "value": {
+     "t": "3",
+     "i": 63,
+     "j": 64,
+     "num": 3.0
+    }
+   },
+   "metric": "energy",
+   "value": 3.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2020,
+   "title": "Does food intake mediate the association between mindful eating and change in depressive symptoms?",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W3002136943",
+   "page": 10,
+   "span": "focused attention whilst eating on later snack food intake: two laboratory experiments. Appetite 128, 188–196.",
+   "fields": {
+    "metric": {
+     "t": "food intake",
+     "i": 47,
+     "j": 58,
+     "num": null,
+     "which": "food intake"
+    },
+    "value": {
+     "t": "128",
+     "i": 97,
+     "j": 100,
+     "num": 128.0
+    }
+   },
+   "metric": "food intake",
+   "value": 128.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2020,
+   "title": "Does food intake mediate the association between mindful eating and change in depressive symptoms?",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W3002136943",
+   "page": 10,
+   "span": "Adherence to the Mediterranean food pattern predicts the prevalence of hypertension, hypercholesterolemia, diabetes and obesity, among healthy adults; the accuracy of the MedDietScore. Prev Med 44, 335–340.",
+   "fields": {
+    "metric": {
+     "t": "accuracy",
+     "i": 155,
+     "j": 163,
+     "num": null,
+     "which": "accuracy"
+    },
+    "value": {
+     "t": "44",
+     "i": 194,
+     "j": 196,
+     "num": 44.0
+    }
+   },
+   "metric": "accuracy",
+   "value": 44.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2020,
+   "title": "Does food intake mediate the association between mindful eating and change in depressive symptoms?",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W3002136943",
+   "page": 11,
+   "span": "Stroebele N & de Castro JM (2006) Listening to music while eating is related to increases in people’s food intake and meal duration. Appetite 47, 285–289.",
+   "fields": {
+    "metric": {
+     "t": "food intake",
+     "i": 102,
+     "j": 113,
+     "num": null,
+     "which": "food intake"
+    },
+    "value": {
+     "t": "47",
+     "i": 142,
+     "j": 144,
+     "num": 47.0
+    }
+   },
+   "metric": "food intake",
+   "value": 47.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2020,
+   "title": "Does food intake mediate the association between mindful eating and change in depressive symptoms?",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7117314075",
+   "page": 14,
+   "span": "of a food frequency questionnaire as a measure of recent dietary intake in young adults. PLoS One 8, e75156.",
+   "fields": {
+    "metric": {
+     "t": "dietary intake",
+     "i": 57,
+     "j": 71,
+     "num": null,
+     "which": "food intake"
+    },
+    "value": {
+     "t": "8",
+     "i": 98,
+     "j": 99,
+     "num": 8.0
+    }
+   },
+   "metric": "food intake",
+   "value": 8.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "Polyphenol intake and depressive symptoms in young adults: evidence from a population-based longitudinal study",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7117314075",
+   "page": 14,
+   "span": "depends how you define the familywise error rate. Rev General Psychol 21,",
+   "fields": {
+    "metric": {
+     "t": "error rate",
+     "i": 38,
+     "j": 48,
+     "num": null,
+     "which": "error rate"
+    },
+    "value": {
+     "t": "21",
+     "i": 70,
+     "j": 72,
+     "num": 21.0
+    }
+   },
+   "metric": "error rate",
+   "value": 21.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "Polyphenol intake and depressive symptoms in young adults: evidence from a population-based longitudinal study",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7130727902",
+   "page": 8,
+   "span": "抑郁症患者自杀风险的分类模型, 在鉴别具有自杀倾 向的患者方面诊断准确率超过70%. 研究还发现, 脑脊 液体积、灰质体积及白质体积等特征对建模和分类具 有显著贡献.",
+   "fields": {
+    "metric": {
+     "t": "准确率",
+     "i": 33,
+     "j": 36,
+     "num": null,
+     "which": "accuracy"
+    },
+    "value": {
+     "t": "70",
+     "i": 38,
+     "j": 40,
+     "num": 70.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 40,
+     "j": 41,
+     "num": null
+    }
+   },
+   "metric": "accuracy",
+   "value": 70.0,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Research progresses on molecular mechanisms and analytical technologies of depression",
+   "score": 6
+  },
+  {
+   "work": "https://openalex.org/W7130727902",
+   "page": 8,
+   "span": "深度学习模型, 从大脑功能连接拓扑特征中实现对抑 郁症的准确分类, 其分类器在测试数据集上的准确率 达到93%, 显示出卓越的诊断潜力和实际应用前景.",
+   "fields": {
+    "metric": {
+     "t": "准确率",
+     "i": 46,
+     "j": 49,
+     "num": null,
+     "which": "accuracy"
+    },
+    "value": {
+     "t": "93",
+     "i": 52,
+     "j": 54,
+     "num": 93.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 54,
+     "j": 55,
+     "num": null
+    },
+    "model": {
+     "t": "深度学习",
+     "i": 0,
+     "j": 4,
+     "num": null
+    },
+    "dataset": {
+     "t": "其分类器在测试数据集",
+     "i": 34,
+     "j": 44,
+     "num": null
+    }
+   },
+   "metric": "accuracy",
+   "value": 93.0,
+   "unit": "%",
+   "model": "深度学习",
+   "dataset": "其分类器在测试数据集",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Research progresses on molecular mechanisms and analytical technologies of depression",
+   "score": 5
+  },
+  {
+   "work": "https://openalex.org/W7130727902",
+   "page": 6,
+   "span": "0.95, 显示出较高的诊断准确率.",
+   "fields": {
+    "metric": {
+     "t": "准确率",
+     "i": 14,
+     "j": 17,
+     "num": null,
+     "which": "accuracy"
+    },
+    "value": {
+     "t": "0.95",
+     "i": 0,
+     "j": 4,
+     "num": 0.95
+    }
+   },
+   "metric": "accuracy",
+   "value": 0.95,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Research progresses on molecular mechanisms and analytical technologies of depression",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7130727902",
+   "page": 12,
+   "span": "41 Harris J J, Jolivet R, Attwell D. Synaptic energy use and supply. Neuron, 2012, 75: 762–777",
+   "fields": {
+    "metric": {
+     "t": "energy use",
+     "i": 46,
+     "j": 56,
+     "num": null,
+     "which": "energy"
+    },
+    "value": {
+     "t": "777",
+     "i": 91,
+     "j": 94,
+     "num": 777.0
+    }
+   },
+   "metric": "energy",
+   "value": 777.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "Research progresses on molecular mechanisms and analytical technologies of depression",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W2948377211",
+   "page": 3,
+   "span": "(24.8±0.5)~( 28.8±0.6) g, 体重增加缓慢且与模型组无",
+   "fields": {
+    "metric": {
+     "t": "体重",
+     "i": 26,
+     "j": 28,
+     "num": null,
+     "which": "body weight"
+    },
+    "value": {
+     "t": "0.6",
+     "i": 18,
+     "j": 21,
+     "num": 0.6
+    },
+    "dir": {
+     "t": "增加",
+     "i": 28,
+     "j": 30,
+     "num": null,
+     "which": "up"
+    }
+   },
+   "metric": "body weight",
+   "value": 0.6,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "up",
+   "year": 2019,
+   "title": "Preliminary mechanism analysis on the hypoglycemic effect of mannan-oligosaccharides",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7220495710",
+   "page": 6,
+   "span": "散经 Lactobacillus plantarum 发酵后在黄羽 肉鸡模型(用于评价益生菌–中药互作对肠道菌 群及屏障功能的影响)中可提升 Shannon 指数 30%,提高 GSH(glutathione)与 SOD(superoxide dismutase)活性 25–28%,并降低 DAO(diamine oxidase)与 D-LA(D-lactic acid)血清指标 40%。",
+   "fields": {
+    "metric": {
+     "t": "Shannon 指数",
+     "i": 71,
+     "j": 81,
+     "num": null,
+     "which": "Shannon index"
+    },
+    "value": {
+     "t": " 30",
+     "i": 81,
+     "j": 84,
+     "num": 30.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 84,
+     "j": 85,
+     "num": null
+    },
+    "dir": {
+     "t": "提高",
+     "i": 86,
+     "j": 88,
+     "num": null,
+     "which": "up"
+    }
+   },
+   "metric": "Shannon index",
+   "value": 30.0,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "up",
+   "year": 2025,
+   "title": "从“肝主疏泄”探讨中医调节肠–肝轴干预炎症的作用机制",
+   "score": 6
+  },
+  {
+   "work": "https://openalex.org/W7220495710",
+   "page": 6,
+   "span": "IL-6 水平下降约 35–50%;小檗碱通过抑制",
+   "fields": {
+    "metric": {
+     "t": "IL-6",
+     "i": 0,
+     "j": 4,
+     "num": null,
+     "which": "interleukin"
+    },
+    "value": {
+     "t": "50",
+     "i": 14,
+     "j": 16,
+     "num": 50.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 16,
+     "j": 17,
+     "num": null
+    },
+    "dir": {
+     "t": "下降",
+     "i": 7,
+     "j": 9,
+     "num": null,
+     "which": "down"
+    }
+   },
+   "metric": "interleukin",
+   "value": 50.0,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "down",
+   "year": 2025,
+   "title": "从“肝主疏泄”探讨中医调节肠–肝轴干预炎症的作用机制",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W7220495710",
+   "page": 6,
+   "span": "THP1 模型中能上调 ZO-1 与 Occludin mRNA 表达(>2倍),同时降低 IL-6、TNF-α水平约 35–40%。",
+   "fields": {
+    "metric": {
+     "t": "IL-6",
+     "i": 46,
+     "j": 50,
+     "num": null,
+     "which": "interleukin"
+    },
+    "value": {
+     "t": "40",
+     "i": 63,
+     "j": 65,
+     "num": 40.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 65,
+     "j": 66,
+     "num": null
+    },
+    "dir": {
+     "t": "降低",
+     "i": 43,
+     "j": 45,
+     "num": null,
+     "which": "down"
+    }
+   },
+   "metric": "interleukin",
+   "value": 40.0,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "down",
+   "year": 2025,
+   "title": "从“肝主疏泄”探讨中医调节肠–肝轴干预炎症的作用机制",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W7220615057",
+   "page": 3,
+   "span": "RCT,n=62 总有效率 96.77%,显著高于西药组 77.42%",
+   "fields": {
+    "metric": {
+     "t": "总有效率",
+     "i": 9,
+     "j": 13,
+     "num": null,
+     "which": "effective rate"
+    },
+    "value": {
+     "t": " 96.77",
+     "i": 13,
+     "j": 19,
+     "num": 96.77
+    },
+    "unit": {
+     "t": "%",
+     "i": 19,
+     "j": 20,
+     "num": null
+    },
+    "n": {
+     "t": "62",
+     "i": 6,
+     "j": 8,
+     "num": 62.0
+    }
+   },
+   "metric": "effective rate",
+   "value": 96.77,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": 62.0,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "中药对消化道病理的影响及研究进展",
+   "score": 4
+  },
+  {
+   "work": "https://openalex.org/W7220615057",
+   "page": 3,
+   "span": "加味参苓白术散+电针 RCT,n=70 总有效率 97.10%,与西药组差异无统计学意义",
+   "fields": {
+    "metric": {
+     "t": "总有效率",
+     "i": 20,
+     "j": 24,
+     "num": null,
+     "which": "effective rate"
+    },
+    "value": {
+     "t": " 97.10",
+     "i": 24,
+     "j": 30,
+     "num": 97.1
+    },
+    "unit": {
+     "t": "%",
+     "i": 30,
+     "j": 31,
+     "num": null
+    },
+    "n": {
+     "t": "70",
+     "i": 17,
+     "j": 19,
+     "num": 70.0
+    }
+   },
+   "metric": "effective rate",
+   "value": 97.1,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": 70.0,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "中药对消化道病理的影响及研究进展",
+   "score": 4
+  },
+  {
+   "work": "https://openalex.org/W7220615057",
+   "page": 2,
+   "span": "效果比最佳(C/E=1.69),显示其在降低治疗成本、",
+   "fields": {
+    "metric": {
+     "t": "成本",
+     "i": 24,
+     "j": 26,
+     "num": null,
+     "which": "cost"
+    },
+    "value": {
+     "t": "1.69",
+     "i": 10,
+     "j": 14,
+     "num": 1.69
+    },
+    "dir": {
+     "t": "降低",
+     "i": 20,
+     "j": 22,
+     "num": null,
+     "which": "down"
+    }
+   },
+   "metric": "cost",
+   "value": 1.69,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "down",
+   "year": 2025,
+   "title": "中药对消化道病理的影响及研究进展",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7117385189",
+   "page": 5,
+   "span": "点刺放血治疗急性化脓性扁桃体炎患者30例,并与 阿莫西林克拉维酸钾颗粒30例做对照。结果治疗组 总有效率为96.70%,对照组为90.0%,表明凉膈散 加减配合少商、商阳点刺放血治疗急性化脓性扁桃 体炎临床疗效显著。",
+   "fields": {
+    "metric": {
+     "t": "总有效率",
+     "i": 48,
+     "j": 52,
+     "num": null,
+     "which": "effective rate"
+    },
+    "value": {
+     "t": "96.70",
+     "i": 53,
+     "j": 58,
+     "num": 96.7
+    },
+    "unit": {
+     "t": "%",
+     "i": 58,
+     "j": 59,
+     "num": null
+    }
+   },
+   "metric": "effective rate",
+   "value": 96.7,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "连翘及其相关方剂治疗急性化脓性扁桃体炎的研究进展",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W7117385189",
+   "page": 4,
+   "span": "毒饮联合青霉素钠作为观察组,青霉素钠单独使用 作为对照组,治疗AST患儿,连续给药5天后比较二 者的疗效,结果表明观察组总有效率明显高于对照",
+   "fields": {
+    "metric": {
+     "t": "总有效率",
+     "i": 60,
+     "j": 64,
+     "num": null,
+     "which": "effective rate"
+    },
+    "value": {
+     "t": "5",
+     "i": 41,
+     "j": 42,
+     "num": 5.0
+    }
+   },
+   "metric": "effective rate",
+   "value": 5.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "连翘及其相关方剂治疗急性化脓性扁桃体炎的研究进展",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7117385189",
+   "page": 5,
+   "span": "30例和治疗组30例,治疗组则采用凉膈散化裁治疗, 对照组根据患儿体重予以头孢曲松钠静脉滴注治 疗。治疗后结果表明治疗组总有效率高于对照组, 且患儿脓点消失时间及患儿发热消退情况均优于",
+   "fields": {
+    "metric": {
+     "t": "体重",
+     "i": 33,
+     "j": 35,
+     "num": null,
+     "which": "body weight"
+    },
+    "value": {
+     "t": "30",
+     "i": 7,
+     "j": 9,
+     "num": 30.0
+    }
+   },
+   "metric": "body weight",
+   "value": 30.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2025,
+   "title": "连翘及其相关方剂治疗急性化脓性扁桃体炎的研究进展",
+   "score": 2
+  },
+  {
+   "work": "https://openalex.org/W7202387729",
+   "page": 4,
+   "span": "每6 d 为一疗程。连续治疗3 个疗程后,疗效显著,总有效率为93.3%。",
+   "fields": {
+    "metric": {
+     "t": "总有效率",
+     "i": 26,
+     "j": 30,
+     "num": null,
+     "which": "effective rate"
+    },
+    "value": {
+     "t": "93.3",
+     "i": 31,
+     "j": 35,
+     "num": 93.3
+    },
+    "unit": {
+     "t": "%",
+     "i": 35,
+     "j": 36,
+     "num": null
+    }
+   },
+   "metric": "effective rate",
+   "value": 93.3,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "The Latest Progress of Traditional Chinese Medicine in the Treatment of Leukorrheal Diseases",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W7202387729",
+   "page": 5,
+   "span": "清洁度,提高阴道健康水平,提升临床疗效,总有效率94%。",
+   "fields": {
+    "metric": {
+     "t": "总有效率",
+     "i": 20,
+     "j": 24,
+     "num": null,
+     "which": "effective rate"
+    },
+    "value": {
+     "t": "94",
+     "i": 24,
+     "j": 26,
+     "num": 94.0
+    },
+    "unit": {
+     "t": "%",
+     "i": 26,
+     "j": 27,
+     "num": null
+    },
+    "dir": {
+     "t": "提升",
+     "i": 13,
+     "j": 15,
+     "num": null,
+     "which": "up"
+    }
+   },
+   "metric": "effective rate",
+   "value": 94.0,
+   "unit": "%",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "up",
+   "year": 2026,
+   "title": "The Latest Progress of Traditional Chinese Medicine in the Treatment of Leukorrheal Diseases",
+   "score": 3
+  },
+  {
+   "work": "https://openalex.org/W7202387729",
+   "page": 4,
+   "span": "连续治疗2 个疗程,可有效改善中医证候评分和阴道健康评分、总有效率高于单纯使用甲硝唑,且复发",
+   "fields": {
+    "metric": {
+     "t": "总有效率",
+     "i": 29,
+     "j": 33,
+     "num": null,
+     "which": "effective rate"
+    },
+    "value": {
+     "t": "2",
+     "i": 4,
+     "j": 5,
+     "num": 2.0
+    }
+   },
+   "metric": "effective rate",
+   "value": 2.0,
+   "unit": "",
+   "model": "",
+   "dataset": "",
+   "n": null,
+   "delta": null,
+   "dir": "",
+   "year": 2026,
+   "title": "The Latest Progress of Traditional Chinese Medicine in the Treatment of Leukorrheal Diseases",
+   "score": 2
+  }
+ ],
+ "problems": []
+}

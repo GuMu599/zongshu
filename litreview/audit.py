@@ -12,6 +12,7 @@
 import json
 import os
 import re
+import subprocess
 from urllib.parse import urlparse
 
 from . import config as C
@@ -20,6 +21,7 @@ from . import evidence
 from . import fetch
 from . import fetchtest
 from . import gate
+from . import inbox
 from . import sweep
 from . import verify
 
@@ -148,6 +150,57 @@ def check_secrets():
     return dirty, len(files) + len(names)
 
 
+def check_inbox_private():
+    """自备文献通道的两条硬约束：使用者的 PDF 不进版本库、`.gitignore` 规则还在。
+
+    入库就等于把"某个人 downloaded 的文献"变成仓库体积与他人的下载痕迹；
+    `.gitignore` 规则被删则下一份 PDF 会静默进 git，两者都得有机检。
+    """
+    bad, how = [], ""
+    gi = os.path.join(C.ROOT, ".gitignore")
+    txt = open(gi, encoding="utf-8", errors="ignore").read() if os.path.exists(gi) else ""
+    if "litreview_inbox/*" not in txt:
+        bad.append(".gitignore 缺少 litreview_inbox/* 规则")
+    how = "gitignore 规则 %s" % ("在" if "litreview_inbox/*" in txt else "缺")
+    try:
+        r = subprocess.run(["git", "ls-files", "-z", inbox.INBOX], cwd=C.ROOT,
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if r.returncode != 0:
+            return bad + ["git ls-files 失败：%s" % (r.stderr or "").strip()[:80]], how
+        tracked = [p for p in (r.stdout or "").split("\0") if p]
+        leak = [p for p in tracked if not p.replace("\\", "/").endswith("README.md")]
+        if leak:
+            bad.append("版本库里出现自备文献文件：%s" % leak[:4])
+        how += "；已跟踪 %d 个（只允许 README）" % len(tracked)
+    except OSError as e:
+        bad.append("git 不可用，无法证明未入库：%s" % e)
+    return bad, how
+
+
+def check_slices_no_abstract():
+    """网络检索切片不得带顶层 `abstract` 字段。
+
+    `gate.abstract_text()` 在倒排缺失时兜底读 `work["abstract"]`，这条兜底只为自备文献的
+    侧车元数据服务。一旦 OpenAlex 的 select 字段表加上 abstract（或有人改了切片形状），
+    摘要档就会在没读全文的情况下静默扩量——所以兜底的"不影响网络侧档位"必须机检，不能靠记忆。
+    """
+    files = []
+    if os.path.isdir(sweep.ROWS_DIR):
+        files = [os.path.join(sweep.ROWS_DIR, f) for f in sorted(os.listdir(sweep.ROWS_DIR))
+                 if f.endswith(".json")]
+    n_rows, offenders = 0, []
+    for f in files:
+        try:
+            blob = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        for row in blob.get("rows") or []:
+            n_rows += 1
+            if isinstance(row, dict) and (row.get("abstract") or "").strip():
+                offenders.append("%s:%s" % (os.path.basename(f), str(row.get("id"))[-12:]))
+    return offenders, len(files), n_rows
+
+
 def run(full=False, audit_cells=10):
     st = sweep.load_state()
     checks = []
@@ -245,6 +298,17 @@ def run(full=False, audit_cells=10):
     dirty, nf = check_secrets()
     checks.append(_chk("凭证不出现在交付产物里", not dirty,
                        "扫 %d 个产物文件未发现 api_key / mailto%s" % (nf, ("；违规：" + str(dirty)) if dirty else "")))
+
+    bad_inbox, how_inbox = check_inbox_private()
+    checks.append(_chk(
+        "使用者自备文献（litreview_inbox/）不进版本库", not bad_inbox,
+        "%s；违规 %s" % (how_inbox, bad_inbox or "无")))
+
+    abs_off, n_files, n_rows = check_slices_no_abstract()
+    checks.append(_chk(
+        "网络切片不带 abstract 字段（摘要兜底只作用于自备文献）", not abs_off,
+        "复算 %d 份检索切片、%d 条记录：带非空顶层 abstract %d 条%s" % (
+            n_files, n_rows, len(abs_off), ("；例：%s" % abs_off[:3]) if abs_off else "")))
 
     L = ["", "=" * 96, "目标验收审计  （只读复算，不联网）  %s" % ("--full" if full else ""), "=" * 96]
     for c in checks:

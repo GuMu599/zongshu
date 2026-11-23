@@ -1,6 +1,6 @@
 ---
 name: litreview-fulltext-gate
-description: 用 litreview 的 gate + fetch 两层判断「一篇文献到底能不能拿到可用全文」。下载前闸门（已知 403 主机、pdf_url 实为 HTML、低信号中文出版商、主机信誉黑名单）决定要不要排队下载，下载后按四重校验（%PDF 魔数 / %%EOF / 页数>0 / 正文≥400 字）与六类互不合并的判定（ok blocked not_pdf partial scanned error）给出档位。当用户问「这个 PDF 为什么不算拿到了」「这批失败是不是同一类」「慢站被误判成不可得」「某个主机该不该进黑名单」「XML 通道能不能当全文」时使用。不用于抽取论点句子（litreview-intent-claims），不用于学科覆盖率数字（litreview-coverage-sweep）。
+description: 用 litreview 的 gate + fetch 两层判断「一篇文献到底能不能拿到可用全文」。下载前闸门（已知 403 主机、pdf_url 实为 HTML、低信号中文出版商、主机信誉黑名单）决定要不要排队下载，下载后按四重校验（%PDF 魔数 / %%EOF / 页数>0 / 正文≥400 字）与六类互不合并的判定（ok blocked not_pdf partial scanned error）给出档位；使用者自备 PDF 走 `litreview_inbox/` 的同一条判定（`LOCAL-<sha8>` + `local://`，含入池去重与缓存落点）。当用户问「这个 PDF 为什么不算拿到了」「这批失败是不是同一类」「慢站被误判成不可得」「某个主机该不该进黑名单」「XML 通道能不能当全文」「自己下的论文放进去算不算全文」时使用。不用于抽取论点句子（litreview-intent-claims），不用于学科覆盖率数字（litreview-coverage-sweep）。
 ---
 
 # 全文可得性判定：闸门前置 + 四重校验
@@ -14,6 +14,8 @@ description: 用 litreview 的 gate + fetch 两层判断「一篇文献到底能
 
 ```bash
 PYTHONIOENCODING=utf-8 python -m litreview fetchtest          # 离线自证 12 例（不联网、不花额度）
+PYTHONIOENCODING=utf-8 python -m litreview inbox   [--dir X] [--json]  # 自备 PDF 逐份四重校验结论（不联网）
+PYTHONIOENCODING=utf-8 python -m litreview inboxtest          # 自备通道自检 51 条、8 例（含空文件夹零影响与写作层落点）
 PYTHONIOENCODING=utf-8 python -m litreview key               # key 是否激活 + 剩余额度
 PYTHONIOENCODING=utf-8 python -m litreview check --cell 材料|zh   # 真语料复算判定
 ```
@@ -59,6 +61,31 @@ PYTHONIOENCODING=utf-8 python -m litreview check --cell 材料|zh   # 真语料�
 - `gate.SLOW`（4 个慢站，含 `www.sci-open.net`、`cjl.lightpublishing.cn`）：读超时放宽到
   `read_to_retry=120s`。
 - 零被引且非新文标"信号存疑"，发表不足 2 年按新文豁免。
+
+## 自备文献分支（硬规则 21）：同一条判定，不是第二条
+
+使用者自己下的 PDF 放 `litreview_inbox/`（递归收 `.pdf`，跳过 `.` 与 `~$` 开头），
+判定链**一个字不改**地复用上面那套：
+
+- `gate.LOCAL_SCHEME = "local://"`，`gate.is_local(url)` 是 `screen` 里的独立分支：
+  直接返回 `GateResult("fulltext", "local", …)`，**不参与下载排队**、不查黑名单、不算信誉。
+  它的 `abstract_inverted_index` 来自同名 `<名>.meta.json` 侧车（`inbox.read_meta`），
+  所以侧车写坏会点名而不是静默变空（`_meta_error`）。
+- `review.judge` 只认 `cache_path()` 找不找得到文件，所以 `inbox.merge_into` **必须在并池那一刻**
+  调 `inbox.stage()` 把字节复制进 `litreview_cache/`（落点由 `fetch._path(local_url(sha8), ".pdf")`
+  算，与网络文献同一个命名函数）。没铺字节 → 一律 `not_cached` 降档 → 「自备文献能升到原文级」落空。
+  这是 v3 实测抓到的缺陷，不是理论风险。
+- `stage` 目标已存在但内容对不上这个 `sha8` → 返回 `conflict` 并**拒绝并入**（宁可少一篇，
+  也不能让 `LOCAL-<sha8>` 挂到另一篇文献的字节上）；复制后还会复算一次 SHA，不符就删掉副本报 `copy_mismatch`。
+- `merge_into` 同时做**同 DOI 去重**（`_norm_doi` 剥掉 `https://doi.org/`、`doi:` 前缀并小写）：
+  网络切片已有这篇就不再并第二条，否则同一项发现会被计两遍。
+- 四重校验与降档口径完全同网络侧：`verdict=ok` 且正文 ≥400 字才 `fulltext`；
+  扫描件只有侧车摘要 → `abstract`；两者都没有 → `metadata`（只进参考文献）。
+  `inbox.render_report` 把每条降档原因与缺哪项著录逐条打出来。
+- **文件夹为空 = 零影响**（评审冷启动的硬约束）：不新增池条目、不动档位、不进 `signature`，
+  `ledger` 不出现 `local` 键、不落 `local_meta.json`。`inboxtest` 的 `empty_folder_is_a_no_op`
+  用合成语料跑两遍（一遍经本通道、一遍 `--no-local`），断言三份产物**字节相等**；
+  真语料（已发货的肠道菌群主题）另用 SHA256 复算过一致性，见 `交接文档.md` §八之二。
 
 ## 主机信誉回灌（硬规则 6）
 
