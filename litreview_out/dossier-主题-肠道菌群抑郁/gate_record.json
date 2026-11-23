@@ -366,8 +366,8 @@
  "ledger_sha256": "4e594e98a94e8f67888dc6d52fb459a04c8e0db4f5fb032a03f849e844a2c93f",
  "note": "全量 strict 依赖 litreview_cache/ 的原文；本记录是它在作者机的结论，克隆态复算的是 claims_sha256 与本文件的自洽（见 release_gate.py check）。",
  "rules": "2026-11-23d",
- "rules_from": "review_study/qa_rules.py（import）",
- "run_at": "2026-11-23T23:24:04+08:00",
+ "rules_from": "qa_rules.py（import）",
+ "run_at": "2026-11-23T23:28:12+08:00",
  "theme": "肠道菌群抑郁",
  "total": 170
 }

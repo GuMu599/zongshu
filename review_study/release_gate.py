@@ -34,6 +34,9 @@ try:  # 作为包成员被 import：`import review_study.release_gate`
 except ImportError:  # 作为脚本直跑：`python review_study/release_gate.py`
     import qa_rules
 
+if not __package__:  # 脚本直跑时把仓库根挂上 sys.path：`record` 子命令要 import litreview
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 RELEASE = ("draft.json", "anchors.json", "extract.json", "article.md")
 RELEASE_DIRKEY = {"draft.json": "dossier", "anchors.json": "dossier",
                   "article.md": "dossier", "extract.json": "extract"}
@@ -100,15 +103,18 @@ def manifest_path(root):
 
 
 def rules_ver(root):
-    """读当前判据版本号：优先 import qa_rules，退回按字面 grep 源文件。
+    """读当前判据版本号：取本模块真正 import 进来跑检查的那份 qa_rules，
+    拿不到才退回按字面 grep 源文件。
 
     不写死行号，也不许在本文件里另存一份版本号——那是 v4 被判过的第二份真相。
+    第九轮冷启动补的一课：原先这里自己再 `from review_study import` 一次，
+    脚本直跑时包名不在 sys.path、沙箱根下又没有 review_study/ 目录，两条路同时走空，
+    于是自测在克隆态把基线判红——"版本号"必须是正在跑的那段代码，而不是某个路径。
     """
-    try:
-        from review_study import qa_rules
-        return str(qa_rules.RULES_VER), "review_study/qa_rules.py（import）"
-    except Exception:
-        pass
+    ver = str(getattr(qa_rules, "RULES_VER", ""))
+    if ver:
+        src = os.path.basename(getattr(qa_rules, "__file__", "") or "qa_rules.py")
+        return ver, "%s（import）" % src
     for f in ("review_study/qa_rules.py", "review_study/review_qa.py"):
         p = os.path.join(root, f)
         if os.path.isfile(p):
