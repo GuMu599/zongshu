@@ -31,12 +31,14 @@ PYTHONPATH=. python review_study/release_gate.py record --theme <短名>     # �
 PYTHONPATH=. python review_study/release_gate.py manifest --theme <短名>   # 钉死发布集字节
 PYTHONPATH=. python review_study/release_gate.py check --theme <短名>      # 发布前判据，两种环境都能跑
 PYTHONPATH=. python review_study/build_site.py --theme <短名>              # 发布集 + web/src → web/dist（页面数据唯一生成入口）
-PYTHONPATH=. python review_study/release_gate.py check --theme <短名> --dist web/dist   # 上站字节也要复算（11 项判据）
-PYTHONPATH=. python review_study/release_gate_selftest.py                  # 反例自证：13 类注入逐个打红 + 1 类必须保持绿
+PYTHONPATH=. python review_study/release_gate.py check --theme <短名> --dist web/dist   # 上站字节也要复算（12 项判据）
+PYTHONPATH=. python review_study/release_gate_selftest.py                  # 反例自证：14 类注入逐个打红 + 1 类必须保持绿
 ```
 
-`web/dist/` 是构建产物、不入库（`.gitignore`），克隆后跑上面第二条即可重建，且输出与作者机逐字节相同
-（指纹走 `qa_rules.canon_bytes`，CRLF/LF 检出行尾不算内容差异）。
+`web/dist/` 是构建产物、不入库（`.gitignore`），克隆后跑上面第二条即可重建。重建是**可复现**的：页面里的
+打包时刻取自清单钉定的 `run_at`（不是跑脚本那一刻的墙钟），所以另一台机器上构建出的两份 HTML 与作者机
+**逐字节相同**（11-23 干净克隆实测 `cmp -l` 差异 0 字节），且发布闸第 12 项就判这件事。指纹同样走
+`qa_rules.canon_bytes`（CRLF/LF 检出行尾不算内容差异），否则作者机与克隆态当场对不上。
 
 ## 自备文献
 
