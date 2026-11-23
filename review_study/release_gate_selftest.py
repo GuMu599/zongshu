@@ -40,7 +40,10 @@ import shutil
 import sys
 import tempfile
 
-from review_study import release_gate as rg
+try:  # 作为包成员被 import：`PYTHONPATH=. python review_study/release_gate_selftest.py`
+    from review_study import release_gate as rg
+except ImportError:  # 作为脚本直跑：`python review_study/release_gate_selftest.py`
+    import release_gate as rg
 
 THEME = os.environ.get("LR_RG_THEME", "肠道菌群抑郁")
 KEEP = ("README.md", "requirements.txt")

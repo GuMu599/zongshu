@@ -28,7 +28,10 @@ import os
 import re
 import sys
 
-from review_study import release_gate as rg
+try:  # 作为包成员被 import：`python -m review_study.build_site`
+    from review_study import release_gate as rg
+except ImportError:  # 作为脚本直跑：`python review_study/build_site.py`（冷启动第二种写法）
+    import release_gate as rg
 
 DRAFT_KEYS = ("cell", "references", "rules", "sections", "title")
 ANCHOR_KEYS = ("id", "work", "title", "year", "page", "kind", "tier", "need", "literal", "tokens")
