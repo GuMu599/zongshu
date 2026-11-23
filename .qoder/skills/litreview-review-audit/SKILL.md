@@ -15,7 +15,8 @@ python review_study/review_qa.py "litreview_out/dossier-主题-X/article.md" \
 退出码：0 = PASS；1 = NEEDS-POLISH 或 FAIL（便于脚本门禁）。
 `review_qa.json` 里每条检查都有 `status / evidence / fix`，可直接喂给修改流程。
 
-**判据有版本，产物必须带戳。** 顶层 `RULES_VER`（当前 `2026-11-23c`）会写进
+**判据有版本，产物必须带戳。** 顶层 `RULES_VER`（当前 `2026-11-23d`，核对用
+`grep -n "^RULES_VER" review_study/qa_rules.py`，别信任何文档里抄的行号）会写进
 `review_qa.json` 的 `rules` 字段：改任何一条判据（含阈值与正则口径）都要 bump 它并重跑全部成品，
 构建方（如站点发布脚本）拒收 `rules` 与当前值不符的产物。理由是用实测换来的——
 判据升级后磁盘上留着一份 11-20 生成的旧 `review_qa.json`（当时那条「参考文献已作者化」只查 `W\d`、
@@ -28,7 +29,7 @@ python review_study/review_qa.py "litreview_out/dossier-主题-X/article.md" \
 还要拿要发布的那份 `article.md` 重算 sha256 与字段比对，不等即拒收；`sha256sum` 与 Python
 `hashlib` 对同一文件给出同值，已实测三个主题一致。这三个字段一起才把「判据版本 + 判的是哪份稿 + 何时判的」钉死。
 
-## 判什么（12 条，按三组）
+## 判什么（14 条，按结构/语域/纪律/文风/体量/标题/参考七组；第 14 条只报数、不计入判定）
 
 **项目标准 = 样本的去极值均值**（2026-11-22 用户定）：每个指标去掉一个最小值、一个最大值，其余取平均；中英文分开算。复跑命令：`python review_study/qa_calibration.py`。
 
@@ -49,13 +50,14 @@ python review_study/review_qa.py "litreview_out/dossier-主题-X/article.md" \
 | 结构 | 有摘要与关键词 | 标题/正文 | WARN |
 | 结构 | 结果章有对照表 | ≥3 行表格 | WARN |
 | 纪律 | 正文无过程信息 | 锚点/缺口编号、素材包、契约、覆盖率、本轮、可回溯、**四重校验/闸门/摘要档/全文档/结论级/档位/可核** | FAIL |
-| 纪律 | 参考文献已作者化 | 不以 `W\d+` 开头 | FAIL |
+| 纪律 | 参考文献已作者化 | 条目不以 `W\d`（OpenAlex ID）或 `LOCAL-`（自备文献编号）开头（`qa_rules.RAW_REF_IDS_PAT`） | FAIL |
 | 纪律 | 正文 [n] 与参考文献闭合 | 集合相等 | FAIL |
 | 文风 | 无 AI 味高频词 | 值得注意的是/综上所述/赋能/闭环/抓手/成对排比 | WARN |
 | 体量 | 正文长度 | 中文 ≥7698 字；英文 ≥11018 词（去极值均值） | FAIL |
 | 体量 | 参考文献条数 | 中文 ≥55；英文 ≥116（去极值均值） | FAIL |
 | 结构 | 结果章二级小节数 | ≥3（去极值均值） | FAIL |
 | 标题 | 一级标题 3–9 条、无疑问句 | 样本范围；仅提示 | WARN |
+| 参考 | 结果章段落数 | 只报数（`res_paras`），**不计入判定**——早期版本曾用它设过「≥8」，那条无任何样本依据，已删 | 不参与 |
 
 样本原始分布（17 篇可匹配，2026-11-22）：参考文献 min 4 / 中位 85 / max 329；中文正文汉字 min 4678 / 中位约 7459 / max 13335；英文正文词 min 3943 / 中位 7681 / max 16641；结果章二级小节 min 0 / 中位 2 / max 35；页数 3–43。
 
