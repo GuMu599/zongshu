@@ -4,7 +4,8 @@
 即**判据写出来了却没人读**。这个脚本就是"读"的那一层——它在临时沙箱里复制一份最小发布环境，
 逐项注入破坏，断言 `release_gate.py check` 既给出退出码 1、又点名**正确的那条判据**变红。
 
-十三类注入（每类只破坏一件事，且都断言"变红的判据名"而不是只看退出码——只看退出码会掩盖串味）：
+十四类判定 = 十三类注入（每类只破坏一件事，且都断言"变红的判据名"而不是只看退出码——只看退出码会掩盖串味）
++ 一类反向对照（必须保持绿，证明指纹判据钉的是内容而不是行尾）：
   1 基线必须过（退出码 0），否则后面的红都不值钱
   2 发布集改 1 个字节        → 清单字节相符
   3 QA 戳 rules 改旧版号     → QA 戳三件一起判
@@ -23,6 +24,8 @@
     第八轮复评 Z1 的对应物：11-22「HTML 下线」只删了老目录那一份，新主题目录里的 19,521 B 残留
     在仓里躺到今日，说明"禁非 Markdown 导出物"这条项目规则一直没有机器判据。现在它有了。
  13 删掉 README.md / 清单    → 前者退出码 1、后者退出码 3（区分"数据没了"与"闸坏了"）
+ 14 反向对照：发布集换成 CRLF 检出态 → 必须仍绿（第九轮真克隆测出的洞：按原始字节钉清单时，
+    作者机 CRLF / 克隆态 LF 让 7 项指纹与 QA 戳当场对不上，评审在任何别的机器上都跑不通）
 
 用法（仓库根）：
   PYTHONIOENCODING=utf-8 PYTHONPATH=. python review_study/release_gate_selftest.py
@@ -115,8 +118,21 @@ def main():
         shutil.rmtree(os.path.dirname(tmp), ignore_errors=True)
 
     rel_dossier = os.path.join("litreview_out", "dossier-主题-" + THEME)
+
+    def to_crlf(t):
+        """反向对照：发布集检出态从 LF 换成 CRLF，内容一个字没变，指纹必须照样成立。
+        第九轮冷启动实测：按原始字节钉清单时，这一换就红 7 项——评审在别的机器上必然撞上。
+        作者机上这些文件本来就是 CRLF，所以先归一再换，否则造出 \r\r\n 就成了真改动。"""
+        for n in ("article.md", "draft.json", "anchors.json"):
+            p = os.path.join(t, rel_dossier, n)
+            with open(p, "rb") as fh:
+                blob = fh.read()
+            with open(p, "wb") as fh:
+                fh.write(blob.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+
     inject("发布集改 1 个字节", 1, "清单里每个输入字节复算相符",
            lambda t: append_text(os.path.join(t, rel_dossier, "draft.json"), " "))
+    inject("发布集改写成 CRLF（反向对照：必须仍绿）", 0, None, to_crlf)
     inject("QA 戳 rules 改旧版号", 1, "QA 戳三件一起判",
            lambda t: patch_json(os.path.join(t, rel_dossier, "review_qa.json"),
                                 lambda o: o.__setitem__("rules", "2026-11-23a")))
@@ -195,7 +211,10 @@ def main():
     if bad:
         print("发布闸有 %d 类注入打不红：判据形同虚设，不许发布。" % bad)
         return 1
-    print("PASS：%d 类注入全部按预期打红（基线仍为绿），断言不是恒真式。" % (len(cases) - 1))
+    red = sum(1 for c in cases[1:] if c[1] != 0)
+    green = sum(1 for c in cases[1:] if c[1] == 0)
+    print("PASS：%d 类注入全部按预期打红、%d 类反向对照全部保持绿（基线仍为绿），断言不是恒真式。"
+          % (red, green))
     return 0
 
 

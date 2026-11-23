@@ -363,11 +363,11 @@
  "corpus_loaded": 70,
  "gate": "strict",
  "ledger": "litreview_out/review-主题-肠道菌群抑郁/review_ledger.json",
- "ledger_sha256": "072e79d5f2553ea0302afdcd091969c0ded376af9801176c68d1028be7c80b71",
+ "ledger_sha256": "4e594e98a94e8f67888dc6d52fb459a04c8e0db4f5fb032a03f849e844a2c93f",
  "note": "全量 strict 依赖 litreview_cache/ 的原文；本记录是它在作者机的结论，克隆态复算的是 claims_sha256 与本文件的自洽（见 release_gate.py check）。",
- "rules": "2026-11-23c",
- "rules_from": "review_study/review_qa.py（字面 grep）",
- "run_at": "2026-11-23T20:23:56+08:00",
+ "rules": "2026-11-23d",
+ "rules_from": "review_study/qa_rules.py（import）",
+ "run_at": "2026-11-23T23:24:04+08:00",
  "theme": "肠道菌群抑郁",
  "total": 170
 }

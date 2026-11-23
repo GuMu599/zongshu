@@ -1,8 +1,8 @@
 {
  "file": "litreview_out/dossier-主题-肠道菌群抑郁/article.md",
- "rules": "2026-11-23c",
- "run_at": "2026-11-23T20:28:23+08:00",
- "sha256": "9e34f2009636ad4f534e3cf8eb755fab781d2e8bc5613575912a77825c7295b8",
+ "rules": "2026-11-23d",
+ "run_at": "2026-11-23T23:23:54+08:00",
+ "sha256": "189ec716e1e1f3d616dfda6b42ada0c4d980da907b6d0ce8828f77cbb9f43de3",
  "verdict": "PASS",
  "cjk": 13083,
  "words": 2190,

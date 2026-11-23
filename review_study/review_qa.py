@@ -30,7 +30,7 @@ VERDICT_CN = {"PASS": "合格", "FAIL": "不合格：先改 FAIL 项",
 
 def run(md_path, out_json=""):
     """跑全部检查，返回写进 `review_qa.json` 的那份 dict（不打印、不退出）。"""
-    md_bytes = open(md_path, "rb").read()
+    md_bytes = qa_rules.canon_bytes(open(md_path, "rb").read())
     md_sha256 = hashlib.sha256(md_bytes).hexdigest()
     run_at = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
 

@@ -1,47 +1,48 @@
 {
+ "canon": "sha256/size 走 qa_rules.canon_bytes（CRLF→LF），行尾不影响指纹",
  "files": [
   {
    "path": "litreview_out/dossier-主题-肠道菌群抑郁/draft.json",
-   "sha256": "9c8346b9525a1f2aa884b1591c5ccaf798e72ae9cd468628b93a77d8090de45f",
-   "size": 55120
+   "sha256": "b3b28a3991a3d03ff2abcb73ebb6d6762f431cf379802ee229f33e41a9e16490",
+   "size": 54025
   },
   {
    "path": "litreview_out/dossier-主题-肠道菌群抑郁/anchors.json",
-   "sha256": "17928612fe47cc12c3d6e4b31c931c1c53a6bf490023adfaa57a97ed9ced8db8",
-   "size": 228462
+   "sha256": "5695097bb66aed67fe1635978eea7a71e5a828aa73fbb43edd4e8b075d4a9ce1",
+   "size": 220510
   },
   {
    "path": "litreview_out/extract-主题-肠道菌群抑郁/extract.json",
-   "sha256": "a241f216790cb49b11d2c924aace18ecede8ffee10ad01eeeeea962af9850b57",
-   "size": 63363
+   "sha256": "e9de5a4ddc400c12178638cd2ec8b3c895e9d1ca0feb7749b9b2679380ba4188",
+   "size": 60549
   },
   {
    "path": "litreview_out/dossier-主题-肠道菌群抑郁/article.md",
-   "sha256": "9e34f2009636ad4f534e3cf8eb755fab781d2e8bc5613575912a77825c7295b8",
-   "size": 64359
+   "sha256": "189ec716e1e1f3d616dfda6b42ada0c4d980da907b6d0ce8828f77cbb9f43de3",
+   "size": 63943
   }
  ],
  "inputs": [
   {
    "path": "litreview_out/dossier-主题-肠道菌群抑郁/gate_record.json",
-   "sha256": "82f138bfcc9f749189a45266b0484006303f24520b0028331558a531cd071c0e",
-   "size": 15366
+   "sha256": "fb06019a84d79f41b56243244b0be748ce2a2d7c7db6e1c004652a5a6dac4773",
+   "size": 14987
   },
   {
    "path": "litreview_out/dossier-主题-肠道菌群抑郁/review_qa.json",
-   "sha256": "aa73e18df711ce203e72bf10985efb2c57e44bac1b0f18e86760b1eae991f5a9",
-   "size": 4541
+   "sha256": "acd00c189b0ee6d1ba274d7756edb4a44801f85934435b49dfdaf684e3d1c317",
+   "size": 4434
   },
   {
    "path": "litreview_out/review-主题-肠道菌群抑郁/review_ledger.json",
-   "sha256": "072e79d5f2553ea0302afdcd091969c0ded376af9801176c68d1028be7c80b71",
-   "size": 410766
+   "sha256": "4e594e98a94e8f67888dc6d52fb459a04c8e0db4f5fb032a03f849e844a2c93f",
+   "size": 405261
   }
  ],
  "release_dir": "litreview_out/dossier-主题-肠道菌群抑郁",
- "rules": "2026-11-23c",
+ "rules": "2026-11-23d",
  "rules_from": "review_study/qa_rules.py（import）",
- "run_at": "2026-11-23T23:17:30+08:00",
+ "run_at": "2026-11-23T23:24:04+08:00",
  "stats": {
   "anchors_cited": 139,
   "anchors_cited_tier": {
@@ -57,5 +58,5 @@
   "slice_ok": 210
  },
  "theme": "肠道菌群抑郁",
- "total_bytes": 411304
+ "total_bytes": 399027
 }

@@ -29,6 +29,11 @@ import os
 import re
 import sys
 
+try:  # 作为包成员被 import：`import review_study.release_gate`
+    from review_study import qa_rules
+except ImportError:  # 作为脚本直跑：`python review_study/release_gate.py`
+    import qa_rules
+
 RELEASE = ("draft.json", "anchors.json", "extract.json", "article.md")
 RELEASE_DIRKEY = {"draft.json": "dossier", "anchors.json": "dossier",
                   "article.md": "dossier", "extract.json": "extract"}
@@ -45,9 +50,25 @@ BINARY_EXT = (".docx", ".pdf", ".zip", ".qoder.site")
 SITE_TEXT_EXT = (".html", ".htm", ".js", ".css", ".md", ".txt", ".json")
 
 
+def read_canon(path):
+    """发布集指纹一律走 canon_bytes：作者机 CRLF、克隆态检出 LF，
+    同一份内容两种字节。行尾不参与指纹，清单才可能在评审机上复算成立。"""
+    with open(path, "rb") as fh:
+        return qa_rules.canon_bytes(fh.read())
+
+
 def sha256_file(path):
+    return hashlib.sha256(read_canon(path)).hexdigest()
+
+
+def sha256_raw(path):
+    """缓存 PDF 的指纹保持原始字节：那些文件不在仓库里，行尾归一化只会把指纹算歪。"""
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
+
+
+def size_file(path):
+    return len(read_canon(path))
 
 
 def rel(root, path):
@@ -195,7 +216,7 @@ def cmd_record(root, theme, _args):
         p = e.get("path") or ""
         if p and os.path.isfile(p):
             files.append({"name": os.path.basename(p), "size": os.path.getsize(p),
-                          "sha256": sha256_file(p)})
+                          "sha256": sha256_raw(p)})
     rec = {
         "theme": theme, "gate": "strict",
         "ledger": rel(root, lp), "ledger_sha256": sha256_file(lp),
@@ -237,11 +258,12 @@ def cmd_manifest(root, theme, args):
         return 3
     ver, src = rules_ver(root)
     m = {"theme": theme, "rules": ver, "rules_from": src, "run_at": now_iso(),
+         "canon": "sha256/size 走 qa_rules.canon_bytes（CRLF→LF），行尾不影响指纹",
          "release_dir": "litreview_out/dossier-主题-%s" % theme,
          "files": [{"path": rel(root, release_path(root, theme, n)),
-                    "size": os.path.getsize(release_path(root, theme, n)),
+                    "size": size_file(release_path(root, theme, n)),
                     "sha256": sha256_file(release_path(root, theme, n))} for n in RELEASE],
-         "inputs": [{"path": rel(root, p), "size": os.path.getsize(p),
+         "inputs": [{"path": rel(root, p), "size": size_file(p),
                      "sha256": sha256_file(p)} for p in aux if os.path.isfile(p)],
          "stats": draft_stats(root, theme)}
     m["total_bytes"] = sum(f["size"] for f in m["files"])
@@ -346,7 +368,8 @@ def cmd_check(root, theme, args):
             elif sha256_file(p) != item["sha256"]:
                 grp.append("%s 字节与清单不符" % item["path"])
     n = len(man.get("files") or []) + len(man.get("inputs") or [])
-    out.append(("清单里每个输入字节复算相符（§4.4-6）", not grp, grp or "%d 件全等" % n))
+    out.append(("清单里每个输入字节复算相符（§4.4-6）", not grp,
+                grp or "%d 件全等（指纹走 canon_bytes，行尾不算内容差异）" % n))
 
     rp = record_path(root, theme)
     if os.path.isfile(rp):
@@ -431,13 +454,13 @@ def cmd_check(root, theme, args):
     # 今日实测 scan_forbidden 对 draft.json 给 181、anchors.json 给 252，命中全是锚点编号
     # 本身（N0003/S0012…）——编号是 UI 的把手，规则管的是"正文里不许出现裸编号"，
     # 扫数据文件会把证据链自己判成违规（v4 的断言 1 就是这么自红的，同一个错不犯第二次）。
-    try:
-        from review_study import qa_rules
-    except Exception:
-        qa_rules = None
-    if qa_rules is None:
+    # 词表只许有 qa_rules 一份：模块顶部那条 import 同时支持包内 import 与脚本直跑
+    # （sys.path[0]=review_study），所以 `python review_study/release_gate.py` 不带
+    # PYTHONPATH 也不再被判红——第八轮之后冷启动测出来的第二个坑就是这个写法差异。
+    groups = getattr(qa_rules, "LEXICON_GROUPS", ())
+    if not groups or "LEXICONS" in globals():
         out.append(("投稿黑名单词表来自可 import 的 qa_rules（§4.4-2）", False,
-                    "review_study/qa_rules.py 不可 import：本条按未实现记，不许退回构建器自带词表"))
+                    "本文件里出现了第二份词表，或 qa_rules 没给出词表：本条按未实现记"))
     else:
         prose = list(dist_prose)
         if os.path.isfile(ap):

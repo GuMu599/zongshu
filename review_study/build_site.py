@@ -46,11 +46,6 @@ def read_text(path):
         return fh.read()
 
 
-def read_bytes(path):
-    with open(path, "rb") as fh:
-        return fh.read()
-
-
 def hexof(text):
     return text.encode("utf-8").hex()
 
@@ -63,7 +58,7 @@ def build_payloads(root, theme):
     dirs = rg.theme_dirs(root, theme)
     draft = load(os.path.join(dirs["dossier"], "draft.json"))
     anchors = load(os.path.join(dirs["dossier"], "anchors.json"))["anchors"]
-    article = read_bytes(os.path.join(dirs["dossier"], "article.md"))
+    article = rg.read_canon(os.path.join(dirs["dossier"], "article.md"))
     extract = load(os.path.join(dirs["extract"], "extract.json"))
 
     cited = set()

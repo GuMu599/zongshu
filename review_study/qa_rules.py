@@ -62,6 +62,7 @@ __all__ = [
     "MATERIAL_PAT", "INCLUSION_PAT", "ABSTRACT_PAT", "KEYWORDS_PAT",
     "METHOD_SECTION_PAT", "RESULT_SECTION_PAT",
     "scan_forbidden", "ai_flavor_hits", "process_info_hits", "ledger_term_hits",
+    "canon_bytes",
     "has_raw_ref_entry_ids",
     "headings", "chap", "first_chapter_no", "has_heading", "has_core_blocks",
     "first_level_titles", "first_level_titles_ok",
@@ -79,7 +80,15 @@ __all__ = [
 # 是本轮真实踩过的坑（方案 §4.5）。
 # 但光有版本号判不了「这份 PASS 说的是不是手上这份稿子」：2026-11-23c 起同时写
 # run_at 与被审 article.md 的 sha256，构建方拿稿子复算哈希比对，稿子改过一个字节就拒收。
-RULES_VER = "2026-11-23c"
+# 2026-11-23d：那个 sha256 按原始字节算，作者机是 CRLF、克隆态检出 LF，
+# 冷启动复算当场对不上（本机首次真克隆测出）。指纹一律改走 canon_bytes，行尾不参与。
+RULES_VER = "2026-11-23d"
+
+
+def canon_bytes(data):
+    """把 CRLF 折成 LF 再进指纹与站点负载：管线在 Windows 上写 CRLF，
+    `.gitattributes` 检出 LF，同一份内容两种字节。行尾不是内容，不该让它决定判红。"""
+    return data.replace(b"\r\n", b"\n")
 
 # ---------------------------------------------------------------- 阈值（样本去极值均值）
 REF_STD_ZH, REF_STD_EN = 55, 116      # 参考文献条数下限
