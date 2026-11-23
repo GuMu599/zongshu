@@ -17,6 +17,9 @@ litreview_inbox/*
 # 站点构建产物（公开交付物，源在 web/，产物不入库）
 web/dist/
 
+# Sites 本地描述符（工具生成，含账号侧标识；既不入库，也绝不进 web/dist 与发布包）
+*.qoder.site
+
 # 上游技能仓库解压副本（69 MB，技能已移植进 .qoder/skills/）与早期探测实验（120 MB）
 _vendor/
 probe/
