@@ -489,6 +489,26 @@ def cmd_check(root, theme, args):
                 not d_bad, d_bad or "工作树扫 %d 个文件（作用域排除：%s）0 违规"
                 % (d_n, "、".join(DELIVERABLE_EXEMPT_DIRS))))
 
+    # §八-10 可复现构建：页面里的"打包时刻"必须等于清单钉定的 run_at。构建器若取跑脚本那一刻
+    # 的墙钟，克隆重建就与作者机差在几分钟里的几个字节上——"换台机器重建出同一份字节"这句
+    # 话只有取 run_at 才成立，所以给它一条判据，而不是靠同一分钟内的运气。
+    stamp_want = str(man.get("run_at") or "")[:16].replace("T", " ")
+    RE_STAMP = re.compile(r"打包于 (\d{4}-\d\d-\d\d \d\d:\d\d)")
+
+    def page_stamp(text):
+        m = RE_STAMP.search(text)
+        return m.group(1) if m else None
+
+    stamps = [(rp, page_stamp(text)) for rp, text in dist_prose]
+    if not stamps:
+        out.append(("站点页的打包时刻取自清单 run_at（§八-10 可复现构建）", True,
+                    "web/dist 未构建，本条待跑过 build_site.py 后生效（不适用不等于成立）"))
+    else:
+        wrong = ["%s 页面上是「%s」，清单 run_at 是「%s」" % (rp, got, stamp_want)
+                 for rp, got in stamps if got != stamp_want]
+        out.append(("站点页的打包时刻取自清单 run_at（§八-10 可复现构建）", not wrong,
+                    wrong or "%d 页同为「%s」（换成墙钟即不可复现）" % (len(stamps), stamp_want)))
+
     w = max(len(n) for n, _ok, _d in out)
     bad = 0
     for name, ok, detail in out:

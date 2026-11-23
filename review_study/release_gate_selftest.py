@@ -4,7 +4,7 @@
 即**判据写出来了却没人读**。这个脚本就是"读"的那一层——它在临时沙箱里复制一份最小发布环境，
 逐项注入破坏，断言 `release_gate.py check` 既给出退出码 1、又点名**正确的那条判据**变红。
 
-十四类判定 = 十三类注入（每类只破坏一件事，且都断言"变红的判据名"而不是只看退出码——只看退出码会掩盖串味）
+十五类判定 = 十四类注入（每类只破坏一件事，且都断言"变红的判据名"而不是只看退出码——只看退出码会掩盖串味）
 + 一类反向对照（必须保持绿，证明指纹判据钉的是内容而不是行尾）：
   1 基线必须过（退出码 0），否则后面的红都不值钱
   2 发布集改 1 个字节        → 清单字节相符
@@ -24,7 +24,10 @@
     第八轮复评 Z1 的对应物：11-22「HTML 下线」只删了老目录那一份，新主题目录里的 19,521 B 残留
     在仓里躺到今日，说明"禁非 Markdown 导出物"这条项目规则一直没有机器判据。现在它有了。
  13 删掉 README.md / 清单    → 前者退出码 1、后者退出码 3（区分"数据没了"与"闸坏了"）
- 14 反向对照：发布集换成 CRLF 检出态 → 必须仍绿（第九轮真克隆测出的洞：按原始字节钉清单时，
+ 14 页面「打包于 …」与清单 run_at 不符 → 可复现构建（§八-10）
+    第十轮冷启动实测的第五处破口：构建器原先取跑脚本那一刻的墙钟，克隆重建与作者机就差这一分钟里
+    的两个字节——"换台机器重建出同一份字节"当时只在同一分钟内成立过。改成取 run_at 并给它一条判据。
+ 15 反向对照：发布集换成 CRLF 检出态 → 必须仍绿（第九轮真克隆测出的洞：按原始字节钉清单时，
     作者机 CRLF / 克隆态 LF 让 7 项指纹与 QA 戳当场对不上，评审在任何别的机器上都跑不通）
 
 用法（仓库根）：
@@ -36,6 +39,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -75,6 +79,11 @@ def build_sandbox(root):
     if os.path.isfile(src_m):
         os.makedirs(os.path.join(tmp, "web"), exist_ok=True)
         shutil.copy(src_m, src_m.replace(root, tmp))
+    # 作者机上 dist 在盘上就一起带进沙箱：基线因此能判满 12 项（含"打包时刻取自清单 run_at"）。
+    # 干净克隆里没有它（dist 不入库），那条自动作「不适用」，基线照样绿——两者都是真的跑出来的状态。
+    src_d = os.path.join(root, "web", "dist")
+    if os.path.isdir(src_d):
+        shutil.copytree(src_d, os.path.join(tmp, "web", "dist"))
     return tmp
 
 
@@ -150,6 +159,21 @@ def main():
     inject("站点目录放一份 .docx", 1, "发布集与站点目录不含",
            lambda t: (os.makedirs(os.path.join(t, "web", "dist"), exist_ok=True),
                       open(os.path.join(t, "web", "dist", "成品.docx"), "wb").write(b"PK\x03\x04")))
+
+    def wrong_stamp(t):
+        """页面里的「打包于 …」被改成与清单 run_at 不同的值。
+        第十轮冷启动实测：构建器原先取跑脚本那一刻的墙钟，克隆重建与作者机就只差这一分钟里的
+        两个字节——「换台机器重建出同一份字节」当时只在同一分钟内成立过。"""
+        d = os.path.join(t, "web", "dist")
+        os.makedirs(d, exist_ok=True)
+        p = os.path.join(d, "index.html")
+        old = open(p, encoding="utf-8").read() if os.path.isfile(p) else "<!doctype html><html><body>"
+        text = re.sub(r"打包于 \d{4}-\d\d-\d\d \d\d:\d\d", "打包于 1970-01-01 00:00", old)
+        if text == old:  # 干净克隆里没有 dist：造一条带错时刻的页面，本条照样得红
+            text += "<span>发布集 7 件字节校验通过 · 数据随文件打包于 1970-01-01 00:00</span>"
+        with open(p, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    inject("页面打包时刻与清单 run_at 不符", 1, "打包时刻取自清单 run_at", wrong_stamp)
 
     def bump_offset(t):
         def m(o):

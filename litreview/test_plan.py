@@ -7,12 +7,20 @@
 import json
 import os
 import shutil
+import sys
 import tempfile
 
-from . import config as C
-from . import gate
-from . import plan
-from . import review
+try:  # 作为包成员运行：`python -m litreview plan --plantest` / `python -m litreview.test_plan`
+    from . import config as C
+    from . import gate
+    from . import plan
+    from . import review
+except ImportError:  # 作为脚本直跑：`python litreview/test_plan.py`（本文件末尾有 __main__ 入口）
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from litreview import config as C
+    from litreview import gate
+    from litreview import plan
+    from litreview import review
 
 
 def case(fn):

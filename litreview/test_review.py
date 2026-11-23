@@ -8,12 +8,20 @@ import json
 import os
 import re
 import shutil
+import sys
 import tempfile
 
-from . import evidence
-from . import fetch
-from . import review
-from . import verify
+try:  # 作为包成员运行：`python -m litreview reviewtest` / `python -m litreview.test_review`
+    from . import evidence
+    from . import fetch
+    from . import review
+    from . import verify
+except ImportError:  # 作为脚本直跑：`python litreview/test_review.py`（本文件末尾有 __main__ 入口）
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from litreview import evidence
+    from litreview import fetch
+    from litreview import review
+    from litreview import verify
 
 ABSTRACT = ("This paper studies retrieval augmentation for low-resource Chinese tasks. "
             "Accuracy improves 12.4 points on four benchmarks.")

@@ -7,9 +7,14 @@
 import json
 import os
 import shutil
+import sys
 import tempfile
 
-from . import analysis
+try:  # 作为包成员运行：`python -m litreview analyzetest` / `python -m litreview.test_analysis`
+    from . import analysis
+except ImportError:  # 作为脚本直跑：`python litreview/test_analysis.py`（本文件末尾有 __main__ 入口）
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from litreview import analysis
 
 
 def rec(work, page, metric, value, unit, span, year=2025, model="", dataset="",

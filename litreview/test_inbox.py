@@ -12,15 +12,26 @@ import json
 import os
 import re
 import shutil
+import sys
 import tempfile
 
-from . import dossier
-from . import fetch
-from . import gate
-from . import inbox
-from . import review
-# PDF 生成器复用 review 自检里的那份：两份各写一套字体/排版参数，等于两份不同的"样本制备"口径
-from . import test_review
+
+try:  # 作为包成员运行：`python -m litreview inboxtest` / `python -m litreview.test_inbox`
+    from . import dossier
+    from . import fetch
+    from . import gate
+    from . import inbox
+    from . import review
+    # PDF 生成器复用 review 自检里的那份：两份各写一套字体/排版参数，等于两份不同的"样本制备"口径
+    from . import test_review
+except ImportError:  # 作为脚本直跑：`python litreview/test_inbox.py`（本文件末尾有 __main__ 入口）
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from litreview import dossier
+    from litreview import fetch
+    from litreview import gate
+    from litreview import inbox
+    from litreview import review
+    from litreview import test_review
 
 META = {"title": "Local copy of a routing study", "author": ["张三", "Li, W."], "year": 2025,
         "journal": "测试学报", "volume": "12", "issue": "3", "pages": "45-58",

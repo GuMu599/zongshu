@@ -12,10 +12,17 @@
 import copy
 import json
 import os
+import sys
 
-from . import config as C
-from . import dossier
-from . import fetch
+try:  # 作为包成员运行：`python -m litreview dossiertest` / `python -m litreview.test_dossier`
+    from . import config as C
+    from . import dossier
+    from . import fetch
+except ImportError:  # 作为脚本直跑：`python litreview/test_dossier.py`（本文件末尾有 __main__ 入口）
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from litreview import config as C
+    from litreview import dossier
+    from litreview import fetch
 
 MIN_TEXT = fetch.MIN_TEXT
 W1 = "https://openalex.org/W1"

@@ -30,7 +30,13 @@ PYTHONPATH=. python review_study/evidence_gate_selftest.py     # 引文闸自证
 PYTHONPATH=. python review_study/release_gate.py record --theme <短名>     # 作者机：全量 strict 结论落盘
 PYTHONPATH=. python review_study/release_gate.py manifest --theme <短名>   # 钉死发布集字节
 PYTHONPATH=. python review_study/release_gate.py check --theme <短名>      # 发布前判据，两种环境都能跑
+PYTHONPATH=. python review_study/build_site.py --theme <短名>              # 发布集 + web/src → web/dist（页面数据唯一生成入口）
+PYTHONPATH=. python review_study/release_gate.py check --theme <短名> --dist web/dist   # 上站字节也要复算（11 项判据）
+PYTHONPATH=. python review_study/release_gate_selftest.py                  # 反例自证：13 类注入逐个打红 + 1 类必须保持绿
 ```
+
+`web/dist/` 是构建产物、不入库（`.gitignore`），克隆后跑上面第二条即可重建，且输出与作者机逐字节相同
+（指纹走 `qa_rules.canon_bytes`，CRLF/LF 检出行尾不算内容差异）。
 
 ## 自备文献
 

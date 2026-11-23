@@ -14,12 +14,20 @@ import json
 import os
 import re
 import shutil
+import sys
 import tempfile
 
-from . import evidence
-from . import extract
-from . import fetch
-from . import review
+try:  # 作为包成员运行：`python -m litreview extracttest` / `python -m litreview.test_extract`
+    from . import evidence
+    from . import extract
+    from . import fetch
+    from . import review
+except ImportError:  # 作为脚本直跑：`python litreview/test_extract.py`（本文件末尾有 __main__ 入口）
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from litreview import evidence
+    from litreview import extract
+    from litreview import fetch
+    from litreview import review
 
 ABSTRACT = ("This paper studies drone delivery routing. Total travel distance falls "
             "14.2 percent on eight instances.")

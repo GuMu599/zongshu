@@ -127,7 +127,8 @@ def build_stats(root, theme, payloads):
         "metric_works": len({r["work"] for r in recs}),
         "span_chars": sum(len(r.get("span") or "") for r in recs),
         "release_files": len(manifest.get("files") or rg.RELEASE),
-        "build_at": rg.now_iso()[:16].replace("T", " "),
+        # 取清单钉定的 run_at 而不是跑脚本的这一分钟：否则"克隆重建=逐字节相同"只在同一分钟内成立
+        "build_at": (manifest.get("run_at") or rg.now_iso())[:16].replace("T", " "),
     }
     return st
 
