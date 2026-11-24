@@ -93,6 +93,201 @@
     return { narr, weakSent, absFrags, absWorks: absWorks.size };
   }
 
+  /* -------- 框选改稿：改动只存这台浏览器的本地存储，不上传 */
+
+  const LS = "zongji.read.edits";
+
+  function fp() {
+    return [String(READ.draft && READ.draft.title || "").slice(0, 40),
+            (READ.draft && READ.draft.sections || []).length,
+            String(READ.article || "").length].join("|");
+  }
+
+  function loadEdits() {
+    READ.edits = [];
+    READ.lsKey = LS + ":" + fp();
+    try { const raw = localStorage.getItem(READ.lsKey); if (raw) READ.edits = JSON.parse(raw) || []; } catch (e) {}
+    if (!Array.isArray(READ.edits)) READ.edits = [];
+  }
+
+  function saveEdits() {
+    try { localStorage.setItem(READ.lsKey, JSON.stringify(READ.edits)); } catch (e) {}
+  }
+
+  function editedSegments(n, base) {
+    const segs = [{ t: base, c: false }];
+    let applied = 0;
+    READ.edits.forEach((e) => {
+      if (e.n !== n) return;
+      for (let i = 0; i < segs.length; i += 1) {
+        if (segs[i].c) continue;
+        const k = segs[i].t.indexOf(e.from);
+        if (k < 0) continue;
+        const cut = [];
+        if (k) cut.push({ t: segs[i].t.slice(0, k), c: false });
+        if (e.to) cut.push({ t: e.to, c: true });
+        const rest = segs[i].t.slice(k + e.from.length);
+        if (rest) cut.push({ t: rest, c: false });
+        segs.splice(i, 1, ...cut);
+        applied += 1;
+        break;
+      }
+    });
+    return { segs, applied };
+  }
+
+  let PICK = null;
+  let EDITOR = null;
+
+  function sentOf(node) {
+    while (node && node.nodeName !== "P") node = node.parentNode;
+    return node && node.classList && node.classList.contains("sent") ? node : null;
+  }
+
+  function hidePick() {
+    PICK = null;
+    const bar = q("#pick");
+    if (bar) bar.hidden = true;
+  }
+
+  function showPick(rect) {
+    const bar = q("#pick");
+    if (!bar) return;
+    bar.hidden = false;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const left = Math.max(8, Math.min(vw - bar.offsetWidth - 8, rect.left));
+    const top = Math.max(8, Math.min(vh - bar.offsetHeight - 8, rect.bottom + 6));
+    bar.style.left = left + "px";
+    bar.style.top = top + "px";
+  }
+
+  function pickSelection() {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return hidePick();
+    const txt = sel.toString();
+    if (!txt || !/\S/.test(txt)) return hidePick();
+    const a = sentOf(sel.anchorNode), b = sentOf(sel.focusNode);
+    if (!a || a !== b) return hidePick();
+    const n = Number(String(a.id || "").replace("sent-", ""));
+    const row = READ.rows && READ.rows.get(n);
+    if (!row) return hidePick();
+    PICK = { n, from: txt, el: a, row };
+    const hint = q("#pick-hint");
+    if (hint) hint.textContent = "已选 " + txt.length + " 字";
+    const r = sel.getRangeAt(0).getBoundingClientRect();
+    showPick(r);
+  }
+
+  function closeEditor() {
+    if (EDITOR && EDITOR.parentNode) EDITOR.parentNode.removeChild(EDITOR);
+    EDITOR = null;
+  }
+
+  function openEditor() {
+    if (!PICK) return;
+    closeEditor();
+    const div = document.createElement("div");
+    div.className = "editor";
+    const ta = document.createElement("textarea");
+    ta.rows = 3;
+    ta.value = PICK.from;
+    const row = document.createElement("div");
+    row.className = "row";
+    const save = document.createElement("button");
+    save.type = "button";
+    save.className = "btn mini";
+    save.textContent = "保存";
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "btn mini ghost";
+    cancel.textContent = "取消";
+    const revert = document.createElement("button");
+    revert.type = "button";
+    revert.className = "btn mini ghost";
+    revert.textContent = "还原这句";
+    const note = document.createElement("span");
+    note.className = "note";
+    note.textContent = "框住的内容会原样替换，不改其他部分。";
+    row.appendChild(save);
+    row.appendChild(cancel);
+    row.appendChild(revert);
+    row.appendChild(note);
+    div.appendChild(ta);
+    div.appendChild(row);
+    PICK.el.parentNode.insertBefore(div, PICK.el.nextSibling);
+    EDITOR = div;
+    ta.focus();
+    save.addEventListener("click", () => {
+      const to = ta.value;
+      if (to === PICK.from) { closeEditor(); return; }
+      const base = PICK.row.s.s;
+      if (base.indexOf(PICK.from) < 0) {
+        note.textContent = "框住的内容跨了改动边界，请重新框住要替换的整段。";
+        return;
+      }
+      READ.edits.push({ n: PICK.n, from: PICK.from, to });
+      saveEdits();
+      closeEditor();
+      closeDrawer();
+      buildReading();
+      buildIssues();
+      updateBar();
+    });
+    cancel.addEventListener("click", closeEditor);
+    revert.addEventListener("click", () => {
+      READ.edits = READ.edits.filter((e) => e.nn !== PICK.n || e.from !== PICK.from);
+      saveEdits();
+      closeEditor();
+      buildReading();
+      buildIssues();
+      updateBar();
+    });
+  }
+
+  function updateBar() {
+    const state = q("#edit-state");
+    const reset = q("#reset-edits");
+    const n = (READ.edits || []).length;
+    if (state) state.textContent = n ? "已改 " + n + " 处" : "";
+    if (reset) reset.hidden = !n;
+  }
+
+  function exportMarkdown() {
+    const art = String(READ.article || "");
+    if (!art) return;
+    let out = art, hit = 0, miss = 0;
+    READ.edits.forEach((e) => {
+      const k = out.indexOf(e.from);
+      if (k < 0) { miss += 1; return; }
+      out = out.slice(0, k) + e.to + out.slice(k + e.from.length);
+      hit += 1;
+    });
+    const title = String(READ.draft && READ.draft.title || "综述").replace(/[\\/:*?"<>|]+/g, "").slice(0, 60);
+    const blob = new Blob([out], { type: "text/markdown;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = title + ".md";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    const state = q("#edit-state");
+    if (state) {
+      state.textContent = "已导出 " + title + ".md（含你改的 " + hit + " 处）"
+        + (miss ? "；另有 " + miss + " 处改动在成稿原文里找不到，没进这个文件。" : "。");
+    }
+  }
+
+  function resetAllEdits() {
+    READ.edits = [];
+    saveEdits();
+    closeEditor();
+    hidePick();
+    buildReading();
+    buildIssues();
+    updateBar();
+  }
+
   /* -------- 原文片段抽屉 */
 
   let lastTrigger = null;
@@ -169,6 +364,7 @@
     if (!toc || !body) return;
     body.innerHTML = "";
     toc.innerHTML = "";
+    READ.rows = new Map();
     const h1 = document.createElement("h1");
     h1.textContent = READ.draft.title || "";
     body.appendChild(h1);
@@ -196,8 +392,10 @@
 
       rows.forEach((r) => {
         const st = strength(r.ids);
+        const ed = editedSegments(r.n, r.s.s);
         const p = document.createElement("p");
-        p.className = "sent" + (r.ids.length ? " has-ev" : "") + (st === "weak" ? " weak" : "");
+        p.className = "sent" + (r.ids.length ? " has-ev" : "") + (st === "weak" ? " weak" : "")
+          + (ed.applied ? " edited" : "");
         p.id = "sent-" + r.n;
         if (r.ids.length) {
           const span = document.createElement("span");
@@ -206,11 +404,20 @@
           span.setAttribute("role", "button");
           span.setAttribute("aria-controls", "drawer");
           span.title = "点开看这句话引的原文";
-          span.textContent = r.s.s;
+          ed.segs.forEach((sg) => {
+            if (sg.c) {
+              const m = document.createElement("mark");
+              m.className = "did";
+              m.textContent = sg.t;
+              span.appendChild(m);
+            } else {
+              span.appendChild(document.createTextNode(sg.t));
+            }
+          });
           p.appendChild(span);
           const tag = document.createElement("span");
-          tag.className = "tag" + (st === "weak" ? " weak" : "");
-          tag.textContent = st === "weak" ? "只有摘要" : r.ids.length + " 段原文";
+          tag.className = "tag" + (st === "weak" ? " weak" : "") + (ed.applied ? " edited" : "");
+          tag.textContent = ed.applied ? "你改过" : (st === "weak" ? "只有摘要" : r.ids.length + " 段原文");
           p.appendChild(tag);
           const fire = () => openDrawer(r.ids, span, r.s.s);
           span.addEventListener("click", fire);
@@ -221,13 +428,23 @@
             }
           });
         } else {
-          p.appendChild(document.createTextNode(r.s.s));
+          ed.segs.forEach((sg) => {
+            if (sg.c) {
+              const m = document.createElement("mark");
+              m.className = "did";
+              m.textContent = sg.t;
+              p.appendChild(m);
+            } else {
+              p.appendChild(document.createTextNode(sg.t));
+            }
+          });
           const tag = document.createElement("span");
-          tag.className = "tag narr";
-          tag.textContent = "自己的归纳";
+          tag.className = "tag narr" + (ed.applied ? " edited" : "");
+          tag.textContent = ed.applied ? "你改过" : "自己的归纳";
           p.appendChild(tag);
         }
         body.appendChild(p);
+        READ.rows.set(r.n, { s: r.s, ids: r.ids, p, applied: ed.applied });
       });
     });
   }
@@ -253,6 +470,15 @@
     if (fields !== fieldsOk) {
       items.push(["数值对不上", fields + " 个数值位置里有 " + (fields - fieldsOk)
         + " 个切不出与原文相同的字符串——这类句子不能当证据引用。"]);
+    }
+    if (READ.rows) {
+      let editedSent = 0;
+      READ.rows.forEach((row) => { if (row.applied) editedSent += 1; });
+      if (editedSent) {
+        items.push(["你改过的句子", "这一版里你手工改了 " + editedSent + " 句（共 "
+          + READ.edits.length + " 处）。改动只存在这台浏览器的本地存储里，不上传、不写回仓内文件；"
+          + "导出 Markdown 时会带上它们，但改过的句子不再等于成稿里那句原文，页面上用黄底标出。"]);
+      }
     }
     if (!items.length) {
       host.innerHTML = '<p class="issue ok">这一版没有发现「只有摘要」「未挂原文」「数值对不上」这三类问题。</p>';
@@ -347,20 +573,40 @@
       sayFallback();
       return;
     }
+    loadEdits();
     buildReading();
     buildIssues();
     buildFulltext();
+    updateBar();
 
     const toggle = q("#only-soft");
     if (toggle) {
       toggle.addEventListener("change", () => document.body.classList.toggle("hide-soft", toggle.checked));
     }
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && drawerOpen()) closeDrawer();
+      if (e.key === "Escape") {
+        if (drawerOpen()) closeDrawer();
+        if (EDITOR) closeEditor();
+        hidePick();
+      }
     });
     const x = q("#drawer-x");
     if (x) x.addEventListener("click", closeDrawer);
     qa(".nav a").forEach((a) => a.addEventListener("click", closeDrawer));
+
+    document.addEventListener("mouseup", () => setTimeout(pickSelection, 0));
+    document.addEventListener("keyup", (e) => {
+      if (e.shiftKey) setTimeout(pickSelection, 0);
+    });
+    const pickBtn = q("#pick-edit");
+    if (pickBtn) pickBtn.addEventListener("click", openEditor);
+
+    const exportBtn = q("#export-md");
+    if (exportBtn) exportBtn.addEventListener("click", exportMarkdown);
+    const resetBtn = q("#reset-edits");
+    if (resetBtn) resetBtn.addEventListener("click", () => {
+      if (confirm("还原全部改动？改动只存在这台浏览器的本地存储里，确认后会清掉。")) resetAllEdits();
+    });
   }
 
   /* ============================================================ 使用页（对话式，不滚动） */

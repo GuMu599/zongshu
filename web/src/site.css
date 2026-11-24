@@ -265,6 +265,53 @@ h3 { font-family: var(--serif); font-size: 19px; margin: 26px 0 10px; }
 .legend em { font-style: normal; }
 .swatch-ev { border-bottom: 2px solid var(--accent-2); padding-bottom: 1px; }
 .swatch-narr { color: var(--ink-3); }
+.swatch-did { background: var(--mark); padding: 0 3px; border-radius: 3px; }
+
+.readbar .acts { display: flex; gap: 10px; align-items: center; margin-left: auto; flex-wrap: wrap; }
+
+/* 框选改稿：跟随选区的小条 + 就地编辑框 */
+.pick {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 5px 9px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.editor {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 12px 14px;
+  margin: 4px 0 16px;
+}
+
+.editor textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+  resize: vertical;
+}
+
+.editor .row { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.editor .note { font-size: 13px; color: var(--ink-3); }
+mark.did { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 3px; }
+.tag.edited { color: var(--alert); background: var(--alert-soft); }
 
 .read {
   display: grid;

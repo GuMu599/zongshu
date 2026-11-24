@@ -37,11 +37,22 @@
       <em><span class="swatch-ev">带下划线</span>：点开看原文与页码</em>
       <em class="swatch-weak">「只有摘要」：只陈述结论，没有正文页</em>
       <em class="swatch-narr">「自己的归纳」：多篇合并，没挂原文</em>
+      <em class="swatch-did">黄底：你改过的部分</em>
     </div>
     <label class="mini"><input type="checkbox" id="only-soft"> 只看得过原句的句子</label>
+    <div class="acts">
+      <button class="btn mini" id="export-md" type="button">导出 Markdown</button>
+      <button class="btn mini ghost" id="reset-edits" type="button" hidden>还原全部改动</button>
+      <span class="mini" id="edit-state"></span>
+    </div>
   </div>
 
   <section id="issues" class="issues"></section>
+
+  <div class="pick" id="pick" hidden>
+    <button class="btn mini" id="pick-edit" type="button">改这里</button>
+    <span class="mini" id="pick-hint"></span>
+  </div>
 
   <div class="read">
     <nav class="toc card" id="toc" aria-label="章节目录"></nav>
