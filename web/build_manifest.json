@@ -25,7 +25,7 @@
  "inputs": [
   {
    "path": "litreview_out/dossier-主题-肠道菌群抑郁/gate_record.json",
-   "sha256": "62d05302fa470f0b6392200ec20d1d82189bc80495d57589b088a02b8ff838b3",
+   "sha256": "7c8bf98255682459fbfb1d0820a4a3fc6d5185681dab6262885dab7214c7bb75",
    "size": 14974
   },
   {
@@ -42,7 +42,7 @@
  "release_dir": "litreview_out/dossier-主题-肠道菌群抑郁",
  "rules": "2026-11-23d",
  "rules_from": "qa_rules.py（import）",
- "run_at": "2026-11-23T23:28:12+08:00",
+ "run_at": "2026-11-24T21:17:37+08:00",
  "stats": {
   "anchors_cited": 139,
   "anchors_cited_tier": {
