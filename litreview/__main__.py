@@ -153,7 +153,7 @@ def main(argv=None):
         from . import test_inbox
         res = test_inbox.run(quiet=True)
         print(json.dumps(res, ensure_ascii=False, indent=1))
-        print("结论：%s" % ("自备文献通道自检通过：入池、档位、逐字回溯、同 DOI 去重、空文件夹零影响全部对上"
+        print("结论：%s" % ("自备文献通道自检通过：入池、档位、逐字回溯、同 DOI 与同字节去重、空文件夹零影响全部对上"
                           if not res["failed"] else "未通过 %d 项" % res["failed"]))
         return 1 if res["failed"] else 0
     if a.cmd == "report":

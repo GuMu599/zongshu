@@ -202,15 +202,39 @@ def check(d=None, stage_files=True):
     return rows
 
 
+def _net_sizes(pool):
+    """池内网络文献在缓存里的字节指纹：`{文件大小: [(池内编号, 路径)]}`。
+
+    只用 size 分桶、不逐一打开——同尺寸才值得算一次 sha8。本地条目（`local://`）不进这个表：
+    它们的落点本来就由内容哈希决定，比对自已等于 `wid in pool` 那条检查。
+    """
+    idx = {}
+    for wid, e in pool.items():
+        url = gate.pdf_url((e or {}).get("work") or {})
+        if not url or url.startswith(gate.LOCAL_SCHEME):
+            continue
+        p = fetch._path(url, ".pdf")
+        try:
+            size = os.path.getsize(p)
+        except OSError:
+            continue
+        idx.setdefault(size, []).append((wid, p))
+    return idx
+
+
 def merge_into(pool, d=None):
     """把文件夹里的文献并进候选池，返回 (并了几条, 未并入的 `编号#原因`)。
 
-    两件事必须在这里做，而不是留给下游：
+    三件事必须在这里做，而不是留给下游：
     1. **同 DOI 去重**——网络切片里已经有这篇、文件夹里又放一份，池子就会把它当成两个
        独立来源，综述里同一项发现被计入两遍；
-    2. **把字节铺进缓存**（`stage`）——`review.judge` 只认 `cache_path()` 找不找得到文件，
+    2. **同字节去重**——侧车没写 DOI 时（使用者大多不写）第 1 条形同不存在，而同一篇论文
+       从出版商站点和本地文件夹拿到的是同一份字节：按内容寻址的 sha8 兜住这种重复；
+    3. **把字节铺进缓存**（`stage`）——`review.judge` 只认 `cache_path()` 找不找得到文件，
        不铺就一律 `not_cached` 降档，"自备文献升到原文级"就落空了。缓存落点已存在但
        内容对不上这个 sha8（`conflict`）时**不并入**：那会把证据链挂到另一篇文献上。
+
+    冷启动：文件夹里没有 PDF 时一个文件都不 stat，池子与纯切片逐条一致。
     """
     have = set()
     for e in pool.values():
@@ -218,13 +242,21 @@ def merge_into(pool, d=None):
         if doi:
             have.add(doi)
     added, skipped = 0, []
-    for pdf in pdf_files(d):
+    files = pdf_files(d)
+    idx = _net_sizes(pool) if files else {}
+    for pdf in files:
         w = work_for(pdf)
         wid = w["id"]
         if wid in pool:
             continue
         if w["doi"] and w["doi"] in have:
             skipped.append(wid + "#same_doi")
+            continue
+        sha = wid[len(PREFIX):]
+        dup = next((wid2 for wid2, p in idx.get(os.path.getsize(pdf), ())
+                    if sha8(p) == sha), "")
+        if dup:
+            skipped.append(wid + "#same_bytes:" + dup)
             continue
         path, note = stage(pdf)
         if not path:

@@ -179,6 +179,29 @@ def same_doi_enters_once():
 
 
 @case
+def same_bytes_enters_once():
+    """侧车不写 DOI 也认得出同一篇：字节与池内某条缓存 PDF 相同就不重复入池。"""
+    tmp = _tmp()
+    sb = _sandbox(tmp)
+    try:
+        net = "https://openalex.org/WB7"
+        net_url = "https://example.org/wb7.pdf"
+        pdf = _put_pdf(sb["idir"], "copy.pdf", LINES, meta={"title": "同一篇，没写 DOI"})
+        with open(fetch._path(net_url, ".pdf"), "wb") as f:
+            f.write(open(pdf, "rb").read())
+        pool = {net: {"work": {"id": net, "doi": "", "title": "net copy",
+                               "best_oa_location": {"pdf_url": net_url}}, "sides": {"en"}}}
+        added, skipped = inbox.merge_into(pool)
+        return [("同字节被跳过并点名池内编号",
+                 len(skipped) == 1 and "#same_bytes:" in skipped[0] and net in skipped[0]),
+                ("没有新增条目", added == 0 and len(pool) == 1),
+                ("缓存里没铺出第二份字节", len(os.listdir(sb["cdir"])) == 1)]
+    finally:
+        _release(sb)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@case
 def empty_folder_is_a_no_op():
     """文件夹为空时对产物逐字节零影响——冷启动硬约束的证据，不是口头承诺。"""
     tmp = _tmp()
