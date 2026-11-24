@@ -118,7 +118,7 @@
 
 ## 五、连带要改的东西（不改就会自我矛盾）
 
-1. **`review_study/build_site.py` 的输入集合**：现在它把发布集 4 件（`draft.json` / `anchors.json` / `extract.json` / `article.md`）+ `web/src` 拼成 `web/dist`。三页改版后 `metric.html` 的去留会改变产物清单，构建器与 `web/build_manifest.json` 的 `files/inputs` 必须同步，否则发布闸第 3 项「清单字节复算」直接红。
+1. **`review_study/build_site.py` 的输入集合**：现在它把发布集 4 件（`draft.json` / `anchors.json` / `extract.json` / `article.md`）+ `web/src` 拼成 `web/dist`。三页改版去掉了 `metric.html` 与上站的 `extract.json`，但**清单钉的是发布集 4 件与 3 件构建输入，不钉 dist 页面**，所以 `web/build_manifest.json` 无需重钉——第 3 项「清单字节复算」与第 12 项「打包时刻取自 `run_at`」在重建后实测仍 13 项 0 不成立。若哪天把 dist 也钉进清单，这一条要重写。
 2. **发布闸判据的作用域**：第 11 项（发布集与站点目录不含路径/凭证/工具名/二进制）、第 13 项（构建输入件的绝对路径只指取证目录，**今日新加**：`review_ledger.json` 里 70 条带盘符的缓存指针全部放行、指到用户主目录即红）、第 12 项（页面 `打包于 <时刻>` 必须等于清单 `run_at`）都会随页面结构变化。反例自测 `release_gate_selftest.py` 现为 **15 类注入 + 1 类反向对照**，页面集合一变就要重跑并核对。
 3. **项目规则 3 的语言隔离仍然管着站点文字**：站点上"零外部请求/断网可用/字节校验/复算"这类过程自述，按规则精神不该出现在面向读者的文案里；T1 就是清这个。**注意**：`qa_rules.journal_register` 词表只扫上站正文文字（`article.md` + `web/dist` 页面文案），T1 删掉的正是它管不到的外壳自述——所以这条要人判，机器判不了，别以为 QA 绿了就干净。
 4. **大赛目标模式已停**（使用者 11-24 指示）：不再派独立子代理评分，不再"过线即自动部署并公开"。已登记的 Task #3（第九轮评分）、#4（部署并公开）作废，改造为本文档的 T1~T4。部署仍留在 Qoder Sites 这条官方指定路径上（`webDirectory=web/dist` 的口径不变），只是**发布动作等你说做再做**。
