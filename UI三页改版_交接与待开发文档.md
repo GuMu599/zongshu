@@ -39,13 +39,13 @@
 ---
 
 
-### 一附、T1 + T2 + T3 落地后的实况（11-24 重建并实测）
+### 一附、T1 + T2 + T3 + Task#8 落地后的实况（11-24 重建并实测）
 
 | 项 | 现在磁盘/浏览器里是什么 |
 | --- | --- |
-| `web/src/` 5 件 | `index.html` 6,052 B（Hero + 三步用法 + 取 key 教程 + 凭什么信，**不带数据**）、`use.html` 3,790 B、`read.html` 3,983 B、`site.css` 16,290 B、`site.js` 25,588 B = **55,703 B**；`metric.html` 已删 |
+| `web/src/` 5 件 | `index.html` 6,052 B（Hero + 三步用法 + 取 key 教程 + 凭什么信，**不带数据**）、`use.html` 3,790 B、`read.html` 3,983 B、`site.css` 16,996 B（含 `--site-*` 设计变量）、`site.js` 25,588 B = **56,409 B**；`metric.html` 已删 |
 | 构建器 | `review_study/build_site.py` 由 9,406 B 增到 **14,060 B**（新增 `run_payload()` 与三页 `pages`） |
-| `web/dist/` 3 件 | `index.html` 22,395 + `read.html` 411,191 + `use.html` 50,152 = **483,738 B**（read 负载 draft 48,833 / anchors 69,909 / article 63,943，hex 后各 2 倍） |
+| `web/dist/` 3 件 | `index.html` 23,101 + `read.html` 411,897 + `use.html` 50,858 = **485,856 B**（read 负载 draft 48,833 / anchors 69,909 / article 63,943，hex 后各 2 倍） |
 | 导航 | 三项：首页 / 开始使用 / 文章预览；`site.js` 按 `document.body.dataset.page` 分派 |
 | 首页教学区 | 三步用法卡 + 取 key 教程两卡（OpenAlex 与「换成别的库」，含自备 PDF 走收件文件夹）+ 凭什么信两卡（句子强度不同 / 数字要能读回去） |
 | 使用页 | 100vh 不滚动两栏：左表单（key 只做本地校验、不写入文件、不外发）右会话；会话回放六段，每段末尾一句真数；**Q2 未答 = 回放档**，页面写明真跑命令 |
@@ -54,5 +54,6 @@
 | 目录计数 | 原 `摘要0/21` 改成「可点开原文句数 / 本节句数」，逐节如 `3/21` |
 | 预览页框选改稿（T3 新增） | 选中正文句子里的文字 → 浮出「改这里」小条 → 点击后就地弹出编辑器（左侧绿色竖线标识）→ 保存后该句标黄底、tag 变「你改过」、问题区加一条「你改过的句子」。改动只存这台浏览器的 localStorage（key 按标题+节数+正文长度分派），不上传、不写回仓内文件 |
 | 预览页导出（T3 新增） | 「导出 Markdown」按钮把成稿原文按用户改动应用后，以 Blob URL 触发浏览器下载，文件名取综述标题；「还原全部改动」清掉本地存储并重建页面 |
+| Sites 设计变量（Task#8 新增） | `site.css` :root 新增 `--site-bg/fg/accent/on-accent/surface/muted/border/font/radius/space/type`，默认值等于当前外观；dark mode 同步覆盖。`body/.card/.btn/.nav` 高频规则改消费 `--site-*` 变量，为 Sites 部署做准备 |
 | 冷启动复算 | 11-24 干净克隆（无缓存、无 `.env`、无 dist）重建三页与作者机 `cmp -l` 差异 **0 字节**；`check --dist` 13 项 0 不成立；自备文献通道在空文件夹下对结果零影响（`inboxtest` 54 项断言 0 失败）——改版没破坏「评审冷启动无需自带数据」 |
-| 仍未做 | T4（使用页真链路）：等 Q1/Q2 定案——Q1 key 教程指的是谁的 key（本仓只用 OpenAlex），Q2 使用页是真跑管线 / 半真 / 回放演示（决定要不要后端） |
+| 仍未做 | T4（使用页真链路）：等 Q1/Q2 定案——Q1 key 教程指的是谁的 key（本仓只用 OpenAlex），Q2 使用页是真跑管线 / 半真 / 回放演示（决定要不要后端）；部署到 Qoder Sites：Sites MCP 工具本会话不可达 |
