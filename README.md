@@ -6,7 +6,8 @@
 
 本文件只写「怎么跑起来」；项目的完整背景、实测数字与剩余待办以 [`交接文档.md`](交接文档.md) 为唯一权威状态源，
 参赛接入方案与机器断言见 [`大赛对接_要求差距与接入方案.md`](大赛对接_要求差距与接入方案.md)，
-参赛者本人要做的四项待办与可直接粘贴的作品帖见 [`大赛对接_作品帖草稿与用户侧待办.md`](大赛对接_作品帖草稿与用户侧待办.md)。
+参赛者本人要做的四项待办与可直接粘贴的作品帖见 [`大赛对接_作品帖草稿与用户侧待办.md`](大赛对接_作品帖草稿与用户侧待办.md)，
+站点改版为「三页」的规格与开发计划见 [`UI三页改版_交接与待开发文档.md`](UI三页改版_交接与待开发文档.md)（11-24 定案，现站点结构按此重做）。
 
 ## 装
 
@@ -32,8 +33,8 @@ PYTHONPATH=. python review_study/release_gate.py record --theme <短名>     # �
 PYTHONPATH=. python review_study/release_gate.py manifest --theme <短名>   # 钉死发布集字节
 PYTHONPATH=. python review_study/release_gate.py check --theme <短名>      # 发布前判据，两种环境都能跑
 PYTHONPATH=. python review_study/build_site.py --theme <短名>              # 发布集 + web/src → web/dist（页面数据唯一生成入口）
-PYTHONPATH=. python review_study/release_gate.py check --theme <短名> --dist web/dist   # 上站字节也要复算（12 项判据）
-PYTHONPATH=. python review_study/release_gate_selftest.py                  # 反例自证：14 类注入逐个打红 + 1 类必须保持绿
+PYTHONPATH=. python review_study/release_gate.py check --theme <短名> --dist web/dist   # 上站字节也要复算（13 项判据）
+PYTHONPATH=. python review_study/release_gate_selftest.py                  # 反例自证：15 类注入逐个打红 + 1 类必须保持绿
 ```
 
 `web/dist/` 是构建产物、不入库（`.gitignore`），克隆后跑上面第二条即可重建。重建是**可复现**的：页面里的
