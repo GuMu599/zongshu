@@ -352,6 +352,47 @@ def scan_deliverables(root):
     return n, bad
 
 
+# 清单的构建输入件（gate_record / review_qa / review_ledger）不进站点，但进版本库、评审会逐个读。
+# 本条不能套 §4.4-1 那句"禁一切盘符"：账本记下每份 PDF 落在缓存的哪个字节上，是证据链可复核的
+# 前提，而那条路径在作者机之外本来就是死的——实测肠道菌群账本里 70 条盘符全指 litreview_cache/。
+# 所以判据要问"指向哪儿"而不是"有没有"：只许指向被 .gitignore 排除的取证目录，
+# 指到用户主目录或仓内别处即判红（后者意味着产物里躺着只在这台机器上存在的工作文件）。
+INPUT_ABS = (
+    re.compile(r"(?<![A-Za-z0-9+])[A-Za-z]:[\\/][^\"'\s,)\]}]*"),
+    re.compile(r"(?:^|[\s\"'(,])(/(?:Users|home)/[^\s\"'\t,)\]}]*)"),
+)
+PROVENANCE_TAILS = ("/litreview_cache/", "/litreview_inbox/")
+
+
+def scan_inputs(root, man, env_vals):
+    """扫清单登记的构建输入件。返回 (件数, 违规清单)。"""
+    n, bad = 0, []
+    for item in man.get("inputs") or []:
+        p = os.path.join(root, *item["path"].split("/"))
+        if not os.path.isfile(p):
+            bad.append("%s：清单登记为构建输入，但盘上没有" % item["path"])
+            continue
+        n += 1
+        text = open(p, encoding="utf-8", errors="replace").read()
+        stray = []
+        for rx in INPUT_ABS:
+            for tok in rx.findall(text):
+                norm = re.sub(r"/{2,}", "/", tok.replace("\\\\", "/").replace("\\", "/"))
+                if any(t in norm for t in PROVENANCE_TAILS):
+                    continue
+                stray.append(norm[:70])
+        for label, val in env_vals:
+            if val and val in text:
+                stray.append("凭证值（%s）" % label)
+        nt = len(TOOL_FORMS.findall(text))
+        if nt:
+            stray.append("第三方工具名 %d 处" % nt)
+        if stray:
+            bad.append("%s：%d 处绝对路径落在取证目录之外，例如 %s"
+                       % (item["path"], len(stray), "、".join(stray[:3])))
+    return n, bad
+
+
 def cmd_check(root, theme, args):
     """两种环境通用：只读字节，不装载 PDF。返回 0 才允许发布。"""
     out, need3 = [], []
@@ -483,6 +524,11 @@ def cmd_check(root, theme, args):
     out.append(("发布集与站点目录不含路径/凭证/工具名/二进制（§4.4-1/9/10）", not hits,
                 hits or "清单 %d 件 + 站点目录 %d 个文件全干净（扫描集=%d 项形态 + .env %d 个非空值）"
                 % (len(man.get("files") or []), dist_n, len(PATH_FORMS), len(env_vals))))
+
+    in_n, in_bad = scan_inputs(root, man, env_vals)
+    out.append(("构建输入件里的绝对路径只指向取证目录（§4.4-1 补集）", not in_bad,
+                in_bad or "%d 件构建输入（gate_record/review_qa/账本）的盘符全部指 litreview_cache/ "
+                         "或 litreview_inbox/，无主目录、无凭证值、无工具名" % in_n))
 
     d_n, d_bad = scan_deliverables(root)
     out.append(("交付形态：仓内除最终文章 Word 与 web/ 例外，无 html/pdf/pptx 导出物（AGENTS.md 规则 1）",

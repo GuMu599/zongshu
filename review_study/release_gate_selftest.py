@@ -79,7 +79,7 @@ def build_sandbox(root):
     if os.path.isfile(src_m):
         os.makedirs(os.path.join(tmp, "web"), exist_ok=True)
         shutil.copy(src_m, src_m.replace(root, tmp))
-    # 作者机上 dist 在盘上就一起带进沙箱：基线因此能判满 12 项（含"打包时刻取自清单 run_at"）。
+    # 作者机上 dist 在盘上就一起带进沙箱：基线因此能判满 13 项（含"打包时刻取自清单 run_at"）。
     # 干净克隆里没有它（dist 不入库），那条自动作「不适用」，基线照样绿——两者都是真的跑出来的状态。
     src_d = os.path.join(root, "web", "dist")
     if os.path.isdir(src_d):
@@ -213,6 +213,15 @@ def main():
         with open(os.path.join(d, "review_chain.html"), "w", encoding="utf-8") as fh:
             fh.write("<!doctype html><html><body>证据链图（第八轮 Z1 的那份残留形态）</body></html>\n")
     inject("主题目录留一份 HTML 交付物", 1, "交付形态：仓内除最终文章 Word 与 web/ 例外", inject_deliverable)
+
+    def stray_abs(t):
+        """账本必须记每份 PDF 落在哪，但只许记被排除的取证目录；把一条指到用户主目录，
+        就等于把"这台机器上还有个工作文件"写进评审会读的版本库产物里。"""
+        p = os.path.join(t, "litreview_out", "review-主题-" + THEME, "review_ledger.json")
+        bs = chr(92)
+        bad = "C:" + bs + "Users" + bs + "someone" + bs + "Desktop" + bs + "x.pdf"
+        patch_json(p, lambda o: o["records"][0].__setitem__("path", bad))
+    inject("账本取证路径改指用户主目录", 1, "构建输入件里的绝对路径只指向取证目录", stray_abs)
 
     inject("删掉 README.md", 1, "仓库根有 README.md",
            lambda t: os.remove(os.path.join(t, "README.md")))

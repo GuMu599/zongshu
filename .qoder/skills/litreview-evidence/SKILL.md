@@ -37,7 +37,7 @@ description: litreview 包的入口与总纲——「可验证证据链」综述
 | `dossiertest` | 否 | 契约层自证（编号稳定、坏草稿逐条抓、渲染可复算） | dossier |
 | `check --cell 材料\|zh` | 可选 `--live` | 真语料引文基线 | citation-audit |
 | （写作规范，非命令） | — | 综述章节骨架、什么能进正文、去 AI 味、投稿前 15 条自检 | review-writing |
-| `python review_study/review_qa.py <article.md>` | 否 | 成品合格性检查（12 项，PASS/NEEDS-POLISH/FAIL + 修法） | review-audit |
+| `python review_study/review_qa.py <article.md>` | 否 | 成品合格性检查（14 条，PASS/NEEDS-POLISH/FAIL + 修法） | review-audit |
 | `python review_study/md2docx.py <article.md> <out.docx>` | 否 | 按中文论文规范落版（字体/字号/行距/缩进/参考文献悬挂/页码） | word-format |
 | `sweep [--only …]` / `--from-rows --force` | 是 / 否 | 40 学科矩阵扫描 / 离线复判存量 | coverage-sweep |
 | `report` | 否 | 只重画矩阵表 | coverage-sweep |
@@ -96,7 +96,7 @@ description: litreview 包的入口与总纲——「可验证证据链」综述
 
 19. **写作契约层只验引用关系，不写正文；池是备料不是配额。** `dossier` 把 review/extract/analysis 装配成 `S####`（论点句）/`N####`（数值）锚点池与契约，正文由 agent 写（硬规则 16）。锚点编号只由（文献, 页码, 字面串）决定，重跑不跳号。草稿只允许 `detail`（必须引 `tier=fulltext` 锚点）与 `conclusion`（摘要档只能到这一档）两种表述强度，14 类违规码逐条可复算：正文里的每个数字必须能在**所引锚点**的字面串里读回（`4,777.05` 与 `4777.05` 同值放行，锚点字面一个字不改；年份由锚点 `year` 背书，但 `2025 次` 这种计数不许靠年份蒙混），`min_cites` 按**本簇文献**计，`reference_uncited` 只查草稿**列进参考文献**却没被正文引用的条目（素材池里没引的条目不是违规），禁用词只在主题/对照节判（Z1/B1/G1 允许交代检索范围）。过检后 `check()` 直接渲染 `article.md`：引用编号按参考文献顺序、一句多锚点合并成一个编号、缺口逐条落成文字——渲染只做映射，不改写句子。
 
-20. **入口约束：没有具体方向不开工，方向不明就追问到明确为止。** 用户只报「某门学科的综述」不算方向明确。学科尺度上本管线无法自证代表性：`search.py` 只落 `n_returned`，从不记 OpenAlex 的 `meta.count`，所以"看了该学科多少分之一"在磁盘上答不出来；实测能答的只有窄主题——中学物理教材 80/1099=7.3%、无人机配送 40/400=10.0%。开工的最低信息是**一个范围可判定的问句**（对象 + 要比较的方面 + 可选年份/语种侧重），不是学科名。缺就一次问全，不许先花额度跑起来再回头猜。定好方向后按 `sweep_state.json` 的实测全文率配 `queries` 条数与 `sample.limit`：无人机配送当时 `limit=12`、只下 15 篇 → 38 篇参考文献判 QA FAIL，而闸门候选 323 篇根本没用完——**体量不足是参数没给够，不是数据不给，不许拿它当降级理由**。出稿时必须向使用者申报全文档锚点占比（`anchors.json` 里 `tier=fulltext` 的比例）：QA 那 12 项既测不到代表性、也测不到档位比例（`档位/全文档/可核` 还是正文禁词），**PASS 不等于高质量**。
+20. **入口约束：没有具体方向不开工，方向不明就追问到明确为止。** 用户只报「某门学科的综述」不算方向明确。学科尺度上本管线无法自证代表性：`search.py` 只落 `n_returned`，从不记 OpenAlex 的 `meta.count`，所以"看了该学科多少分之一"在磁盘上答不出来；实测能答的只有窄主题——中学物理教材 80/1099=7.3%、无人机配送 40/400=10.0%。开工的最低信息是**一个范围可判定的问句**（对象 + 要比较的方面 + 可选年份/语种侧重），不是学科名。缺就一次问全，不许先花额度跑起来再回头猜。定好方向后按 `sweep_state.json` 的实测全文率配 `queries` 条数与 `sample.limit`：无人机配送当时 `limit=12`、只下 15 篇 → 38 篇参考文献判 QA FAIL，而闸门候选 323 篇根本没用完——**体量不足是参数没给够，不是数据不给，不许拿它当降级理由**。出稿时必须向使用者申报全文档锚点占比（`anchors.json` 里 `tier=fulltext` 的比例）：QA 那 14 条既测不到代表性、也测不到档位比例（`档位/全文档/可核` 还是正文禁词），**PASS 不等于高质量**。
 
 21. **自备文献走的是同一条证据链，不是第二条。** 使用者把手里的 PDF 放进 `litreview_inbox/`（子目录也收），管线**不新增证据类型**：`inbox.work_for` 按文件内容 `sha8` 造一条 `LOCAL-<sha8>` 记录（形状与 OpenAlex 切片同构，`pdf_url = local://<sha8>.pdf`），`merge_into` 在并池那一刻做两件下游补不了的事——同 DOI 去重、`stage` 把字节复制进 `litreview_cache/`（用 `fetch._path` 既有命名，不自己拼路径）。漏掉 `stage`，`review.judge` 找不到缓存文件就一律 `not_cached` 降档，「自备文献能升到原文级」这句卖点当场落空（v3 评审实测抓到）。档位、逐字回溯、页码判定全部沿用 `fetch.MIN_TEXT`/`evidence`，网络侧的名单与判定一个字不改。三条硬约束：① **冷启动零影响**——文件夹为空时不得新增字段、不得改档位，产物与不经过本通道时逐字节相同（`inboxtest` 用合成语料跑两遍断言三份产物字节相等；真语料另以 SHA256 复算，见 `交接文档.md` §八之二。`sig["local"]`/`ledger["local"]`/`local_meta.json` 只在真并进来时才出现）；② **不进版本库**——`.gitignore` 排除 `litreview_inbox/*` 只留 README，`audit` 用 `git ls-files` 机检；③ **编号不出成品**——`LOCAL-*` 只活在账本，参考文献由 `postprocess_article.py --local-meta` 离线作者化（缺项按 GB/T 7714 省略，绝不联网查不存在的 id，也不编造刊名）。附带一条：网络检索切片**禁止**带顶层 `abstract` 字段（`gate.abstract_text` 的兜底只服务侧车元数据），否则摘要档会在没读全文的情况下静默扩量，同样由 `audit` 机检。详见 `litreview-fulltext-gate`。
 
