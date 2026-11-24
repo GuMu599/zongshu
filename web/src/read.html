@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>综迹 · @@V:title@@（文章预览）</title>
+<meta name="description" content="综述成品预览：每句结论点开可见原文段落与页码，只有摘要的句子逐条标明，参考文献每条都能跳。">
+<style>@@TOKEN_CSS@@</style>
+</head>
+<body data-page="read">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+        <circle cx="6" cy="6" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="20" cy="13" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="8" cy="21" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8.6 7.4 17.4 11.6M18.4 15.6 9.8 19.6" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      </svg>
+      <b>综迹</b><span>文章预览</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="index.html">首页</a>
+      <a href="use.html">开始使用</a>
+      <a href="read.html" aria-current="page">文章预览</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <p class="fallback" id="fallback" hidden>正文数据没读出来：这份文件可能被截断，请用完整发布版。</p>
+
+  <div class="readbar card">
+    <div class="legend">
+      <em><span class="swatch-ev">带下划线</span>：点开看原文与页码</em>
+      <em class="swatch-weak">「只有摘要」：只陈述结论，没有正文页</em>
+      <em class="swatch-narr">「自己的归纳」：多篇合并，没挂原文</em>
+    </div>
+    <label class="mini"><input type="checkbox" id="only-soft"> 只看得过原句的句子</label>
+  </div>
+
+  <section id="issues" class="issues"></section>
+
+  <div class="read">
+    <nav class="toc card" id="toc" aria-label="章节目录"></nav>
+    <article class="paper card" id="body"></article>
+  </div>
+
+  <section id="fulltext" class="fulltext">
+    <p class="kicker">成稿</p>
+    <h2>整篇与参考文献</h2>
+    <p class="lead">正文按成稿顺序给出，含对照表；末尾每条参考文献都带出链——优先DOI，没有DOI的给文献库记录地址。</p>
+    <div id="fulltext-body"></div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" data-open="0" aria-hidden="true" role="complementary" aria-labelledby="drawer-title">
+  <header>
+    <h2 id="drawer-title">这句话引用的原文</h2>
+    <button class="x" id="drawer-x" type="button" aria-label="关闭原文抽屉">关闭 Esc</button>
+  </header>
+  <div class="body" id="drawer-body"></div>
+</aside>
+
+<footer class="foot">
+  <div class="footer-in">
+    <span>综迹 · 主题「@@V:theme@@」成品</span>
+    <span>正文与原文数据随页面打包于 @@V:build_at@@</span>
+  </div>
+</footer>
+
+<script type="application/json" id="read-stats"
+  data-sentences="@@V:sentences@@" data-anchored="@@V:anchored@@"
+  data-fields="@@V:fields@@" data-fields-ok="@@V:fields_ok@@">{}</script>
+<script type="application/octet-stream" id="pkg-draft">@@TOKEN_DRAFT@@</script>
+<script type="application/octet-stream" id="pkg-anchors">@@TOKEN_ANCHORS@@</script>
+<script type="application/octet-stream" id="pkg-article">@@TOKEN_ARTICLE@@</script>
+<script>@@TOKEN_JS@@</script>
+</body>
+</html>

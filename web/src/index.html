@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>综迹 · @@V:title@@</title>
-<meta name="description" content="把研究方向跑成一篇可验证的综述：每句结论点开可见原文逐字片段与页码，每个数字可在浏览器里按位置切回原文。">
+<meta name="description" content="给一个研究方向，跑出一篇每句话都能点开看原文的文献综述：结论带逐字片段与页码，拿不到正文的研究只陈述结论，自己的归纳逐句标明。">
 <style>@@TOKEN_CSS@@</style>
 </head>
 <body data-page="index">
@@ -12,120 +12,104 @@
 
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#home" data-view="home">
+    <a class="brand" href="index.html">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
         <circle cx="6" cy="6" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
         <circle cx="20" cy="13" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
         <circle cx="8" cy="21" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
         <path d="M8.6 7.4 17.4 11.6M18.4 15.6 9.8 19.6" stroke="currentColor" stroke-width="1.5" fill="none"/>
       </svg>
-      <b>综迹</b><span>可验证证据链 · 综述成品</span>
+      <b>综迹</b><span>把研究方向跑成一篇站得住的综述</span>
     </a>
     <nav class="nav" aria-label="页面导航">
-      <a href="#home" data-view="home">首页</a>
-      <a href="#reading" data-view="reading">综述</a>
-      <a href="metric.html">指标对照</a>
-      <a href="#composition" data-view="composition">证据构成</a>
-      <a href="#method" data-view="method">方法与局限</a>
-      <a href="#fulltext" data-view="fulltext">成稿全文</a>
+      <a href="index.html" aria-current="page">首页</a>
+      <a href="use.html">开始使用</a>
+      <a href="read.html">文章预览</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <p class="fallback" id="fallback" hidden>页面数据没能解开：这份文件可能被截断，请用原始发布目录里的 index.html。</p>
 
-  <section id="view-home" class="view">
-    <div class="hero card">
-      <p class="kicker">@@V:theme@@ · 一份跑到底的综述</p>
-      <h1>@@V:title@@</h1>
-      <p class="hero-pos">输入一个研究方向，得到一篇每句结论都能点开看原文片段与页码、每个数字都能当场按位置切回原文的综述。取不到正文页的研究只按摘要陈述，细节一律不给；没挂片段的句子在页面上明说是综合叙述。</p>
-      <div class="figs">
-        <div class="fig"><b>@@V:sentences@@</b><i>正文句子</i></div>
-        <div class="fig"><b>@@V:anchored@@</b><i>挂了原文片段</i></div>
-        <div class="fig"><b>@@V:fragments@@</b><i>独立片段，@@V:full@@ 条来自正文页</i></div>
-        <div class="fig"><b>@@V:works@@</b><i>被引用的研究</i></div>
-        <div class="fig"><b>@@V:fields@@</b><i>数值位置逐条复算</i></div>
+  <section class="hero card" id="home">
+    <p class="kicker">文献综述 · 证据可查</p>
+    <h1>@@V:title@@</h1>
+    <p class="hero-pos">你给它一个研究方向，它交付一篇可以当众被追问的综述：正文里的结论句子点开就是它引用的原文段落和页码；只拿到摘要的研究只陈述结论、不编细节；自己合并出来的话会标出来。@@V:sentences@@ 句正文里，@@V:anchored@@ 句挂着原文。</p>
+    <div class="figs">
+      <div class="fig"><b>@@V:sentences@@</b><i>正文句子</i></div>
+      <div class="fig"><b>@@V:anchored@@</b><i>句能点开看原文</i></div>
+      <div class="fig"><b>@@V:fragments@@</b><i>逐字片段</i></div>
+      <div class="fig"><b>@@V:works@@</b><i>篇被引用的研究</i></div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="use.html">用你的方向跑一次</a>
+      <a class="btn ghost" href="read.html">先看这篇成品</a>
+    </div>
+  </section>
+
+  <section id="steps">
+    <p class="kicker">怎么用</p>
+    <h2>三步，从一句话到一个成品</h2>
+    <div class="steps">
+      <div class="card step">
+        <b>1　说清方向</b>
+        <p>一句「肠道菌群与抑郁」就能开跑。有偏好就一并写进去，例如「多讲机制、少讲临床」或「只看近五年的干预研究」——方向会改变后面挑哪几句原文，不是装饰。</p>
       </div>
-      <div class="cta">
-        <button class="btn" type="button" data-goto="reading">开始读综述</button>
-        <button class="btn ghost" type="button" data-goto="composition">先看分母</button>
-        <button class="btn ghost" type="button" id="jump-metric">指标对照与复算</button>
+      <div class="card step">
+        <b>2　给文献库的钥匙</b>
+        <p>在使用页填你的 API key 和接口地址（默认 OpenAlex）。工具读的是公开文献索引，钥匙是你自己的，只留在你这台机器上。没有 key 的取法见下一节。</p>
+      </div>
+      <div class="card step">
+        <b>3　读、改、导</b>
+        <p>拿到综述后到预览页读：哪句有原文、哪句只有摘要、哪句是自己的归纳，一眼看得见。框住不满意的句子改它，改完再导出。参考文献每一条都带着能跳过去的链接。</p>
       </div>
     </div>
+  </section>
 
+  <section id="key">
+    <p class="kicker">前提条件</p>
+    <h2>取一个文献库的 key（约两分钟）</h2>
     <div class="two-col">
       <div class="note card">
-        <h3>怎么用（30 秒）</h3>
-        <p>综述页里带下划线的句子背后有逐字片段，点一下就在右侧抽屉里列出出处、页码与原文；标着「综合叙述」的句子没有片段，页面如实留着。</p>
-        <p>指标对照页点任意一个字段，页面把它在原文区间里的位置高亮出来，并现场比较切出来的字符串与该字段的字面串。</p>
+        <h3>OpenAlex（本项目默认用的这个）</h3>
+        <p>1．打开 openalex.org，右下角 <b>Sign in</b>，用邮箱或 ORCID 注册；2．登录后进 <b>Settings → API keys</b>，复制那串 key；3．把注册邮箱一并填上——公开接口按邮箱排队，留了邮箱请求才稳。</p>
+        <p>它能给元数据和摘要，并指出全文在哪个仓库。全文能不能真拿到，取决于出版商开不开放；拿不到的部分，工具降一级表述，而不是干脆不提。</p>
       </div>
       <div class="note card">
-        <h3>同一批数，两处各算一次</h3>
-        <p>句子数、片段数、数字位置数由发布前的检查从成品重算后写进页面，页面在浏览器里再算一遍并排显示；两个值不同就是异常。</p>
-        <p>数据随文件打包，不发任何网络请求：断网、清缓存、换一台机器打开同一份文件，看到的句子与数字完全相同。</p>
+        <h3>换成别的库</h3>
+        <p>PubMed、Crossref、Semantic Scholar、arXiv 的公开接口都不收费，各自在自己的官网申请或直接在接口地址上用。把地址填在使用页的「接口地址」栏即可，key 一栏留空表示这个库不需要 key。</p>
+        <p>知网、万方这类要机构账号的库不走这条路：它们按 IP 拦批量抓取，风险落在你学校的出口上。自己手上有 PDF 的话，丢进工具的收件文件夹，它们会一起进证据链。</p>
       </div>
     </div>
   </section>
 
-  <section id="view-reading" class="view" hidden>
-    <div class="readbar card">
-      <div class="legend">
-        <em><span class="swatch-ev">带下划线的句子</span>：可点开原文片段</em>
-        <em class="swatch-narr">「综合叙述」：本页未挂片段</em>
-        <em>@@V:anchored@@ / @@V:sentences@@ 句有出处</em>
+  <section id="trust">
+    <p class="kicker">凭什么信</p>
+    <h2>成品自己会交代底细</h2>
+    <div class="two-col">
+      <div class="note card">
+        <h3>每句话的强度不一样</h3>
+        <p>挂着正文页片段的句子，能证明原文确实这么写；只取自摘要的句子，只能证明摘要这么写，页面上逐条打了标记，不会伪装成前者。两类的措辞强度也不一样——有全文的才给细节，没有的不猜。</p>
       </div>
-      <label class="mini"><input type="checkbox" id="only-ev"> 只读有出处的句子</label>
+      <div class="note card">
+        <h3>数字要能读回去</h3>
+        <p>文中出现的效应量、样本量、比例，都从原文那一段里按位置切出来，切出来的字符串要和记录的字面一致；不一致就是问题，会写在预览页「哪里不够硬」那一栏里。@@V:fields_ok@@ / @@V:fields@@ 个数值位置在发布前逐条比过。</p>
+      </div>
     </div>
-    <div class="read">
-      <nav class="toc card" id="toc" aria-label="章节目录"></nav>
-      <article class="paper card" id="body"></article>
+    <div class="cta">
+      <a class="btn" href="use.html">去使用页</a>
+      <a class="btn ghost" href="read.html">读这篇 @@V:theme@@ 综述</a>
     </div>
   </section>
 
-  <section id="view-composition" class="view" hidden>
-    <p class="kicker">分母如实</p>
-    <h1>证据构成</h1>
-    <div id="composition"></div>
-  </section>
-
-  <section id="view-method" class="view" hidden>
-    <p class="kicker">研究程序与边界</p>
-    <h1>方法与局限</h1>
-    <div id="method"></div>
-  </section>
-
-  <section id="view-fulltext" class="view" hidden>
-    <p class="kicker">成稿</p>
-    <h1>综述全文</h1>
-    <div id="fulltext"></div>
-  </section>
 </main>
-
-<aside class="drawer" id="drawer" data-open="0" aria-hidden="true" role="complementary" aria-labelledby="drawer-title">
-  <header>
-    <h2 id="drawer-title">这句话引用的原文片段</h2>
-    <button class="x" id="drawer-x" type="button" aria-label="关闭原文片段抽屉">关闭 Esc</button>
-  </header>
-  <div class="body" id="drawer-body"></div>
-</aside>
 
 <footer class="foot">
   <div class="footer-in">
-    <span>综迹 · 主题「@@V:theme@@」成品</span>
-    <span>发布集 @@V:release_files@@ 件字节校验通过 · 数据随文件打包于 @@V:build_at@@</span>
-    <span>本页零外部请求，断网可用</span>
+    <span>综迹 · 主题「@@V:theme@@」</span>
+    <span>成品数据随页面打包于 @@V:build_at@@</span>
   </div>
 </footer>
 
-<script type="application/json" id="build-stats"
-  data-sentences="@@V:sentences@@" data-anchored="@@V:anchored@@" data-narrative="@@V:narrative@@"
-  data-refs="@@V:refs@@" data-fragments="@@V:fragments@@" data-works="@@V:works@@"
-  data-full="@@V:full@@" data-abstract="@@V:abstract@@" data-fields="@@V:fields@@"
-  data-ok="@@V:fields_ok@@" data-records="@@V:records@@">{}</script>
-<script type="application/octet-stream" id="pkg-draft">@@TOKEN_DRAFT@@</script>
-<script type="application/octet-stream" id="pkg-anchors">@@TOKEN_ANCHORS@@</script>
-<script type="application/octet-stream" id="pkg-article">@@TOKEN_ARTICLE@@</script>
-<script>@@TOKEN_JS@@</script>
 </body>
 </html>

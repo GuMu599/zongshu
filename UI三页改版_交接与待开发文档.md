@@ -1,6 +1,6 @@
 # UI 三页改版 · 交接与待开发文档
 
-> 使用者口述定案于 2026-11-24（对话原话已在 §〇 逐条转写）。本文档是**改版后的唯一规格来源**；项目当前状态仍以 [`交接文档.md`](交接文档.md) 为准，大赛接入方案 [`大赛对接_要求差距与接入方案.md`](大赛对接_要求差距与接入方案.md) 的**独立评分与自动部署链路已按使用者指示停止**（见 §五之四）。
+> 使用者口述定案于 2026-11-24（对话原话已在 §〇 逐条转写）。本文档是**改版后的唯一规格来源**；**T1（三页结构）与 T2（预览页）已于 11-24 落地，落地后的实况见 §一附与 §四的「已完成」**；项目当前状态仍以 [`交接文档.md`](交接文档.md) 为准，大赛接入方案 [`大赛对接_要求差距与接入方案.md`](大赛对接_要求差距与接入方案.md) 的**独立评分与自动部署链路已按使用者指示停止**（见 §五之四）。
 > 本文档只写 Markdown（项目规则 1）。里面提到的 `html/js/css` 全部指 `web/` 目录内的站点源与产物，属于规则 1 的例外。
 
 ---
@@ -19,9 +19,9 @@
 
 ---
 
-## 一、现状与差距（磁盘实测，2026-11-24）
+## 一、现状与差距（改版前磁盘实测，2026-11-24 上午；改版后实况见 §一附）
 
-站点源 `web/src/`：`index.html` 6,405 B、`metric.html` 4,966 B、`site.css` 14,544 B、`site.js` 24,652 B；构建器 `review_study/build_site.py` 9,406 B；产物 `web/dist/`：`index.html` 410,834 B、`metric.html` 139,912 B。当前 `index.html` 是**同一份数据的多视图外壳**（`#home` / `#reading` / `#composition` / `#method` / `#fulltext`），不是三页。
+改版前站点源 `web/src/`：`index.html` 6,405 B、`metric.html` 4,966 B、`site.css` 14,544 B、`site.js` 24,652 B；构建器 `review_study/build_site.py` 9,406 B；产物 `web/dist/`：`index.html` 410,834 B、`metric.html` 139,912 B。当时 `index.html` 是**同一份数据的多视图外壳**（`#home` / `#reading` / `#composition` / `#method` / `#fulltext`），不是三页。
 
 | 规格要的东西 | 今天磁盘上有什么 | 差距 |
 | --- | --- | --- |
@@ -37,6 +37,22 @@
 | 页脚 | 三行可见：主题成品 / **「发布集 4 件字节校验通过 · 数据随文件打包于 2026-11-23 23:28」** / **「本页零外部请求，断网可用」** | 后两行是工程台账，删（保留打包时刻即可，见 §五之四） |
 
 ---
+
+
+### 一附、T1 + T2 落地后的实况（11-24 重建并实测）
+
+| 项 | 现在磁盘/浏览器里是什么 |
+| --- | --- |
+| `web/src/` 5 件 | `index.html` 6,052 B（Hero + 三步用法 + 取 key 教程 + 凭什么信，**不带数据**）、`use.html` 3,790 B、`read.html` 3,479 B、`site.css` 15,021 B、`site.js` 17,050 B = **45,392 B**；`metric.html` 已删 |
+| 构建器 | `review_study/build_site.py` 由 9,406 B 增到 **14,060 B**（新增 `run_payload()` 与三页 `pages`） |
+| `web/dist/` 3 件 | `index.html` 21,126 + `read.html` 400,880 + `use.html` 40,345 = **462,351 B**（read 负载 draft 48,833 / anchors 69,909 / article 63,943，hex 后各 2 倍） |
+| 导航 | 三项：首页 / 开始使用 / 文章预览；`site.js` 按 `document.body.dataset.page` 分派 |
+| 首页教学区 | 三步用法卡 + 取 key 教程两卡（OpenAlex 与「换成别的库」，含自备 PDF 走收件文件夹）+ 凭什么信两卡（句子强度不同 / 数字要能读回去） |
+| 使用页 | 100vh 不滚动两栏：左表单（key 只做本地校验、不写入文件、不外发）右会话；会话回放六段，每段末尾一句真数；**Q2 未答 = 回放档**，页面写明真跑命令 |
+| 预览页「哪里不好」 | 汇总块「这篇还有哪些地方不够硬」，只列成立的两类：30 段片段只有摘要支撑（涉及 30 篇研究）、39 句是合并叙述；210/210 数值位置可比故第三类不显示 |
+| 预览页参考文献 | 81 条**全部有出链**：77 条 `https://doi.org/…`（著录自己点名的 DOI）+ 4 条回退 `draft.json` 的 `references`（公开记录地址），0 条缺链；正文 121 个 `[n]` 角标变锚点 |
+| 目录计数 | 原 `摘要0/21` 改成「可点开原文句数 / 本节句数」，逐节如 `3/21` |
+| 仍未做 | 框选修改与页内导出（T3，等 Q3/Q4）、使用页真链路（T4，等 Q1/Q2）、`site.css` 的 `--site-*` 设计变量（Task #8） |
 
 ## 二、逐页规格
 
@@ -91,8 +107,8 @@
 
 | 阶段 | 内容 | 完成的判据（磁盘/浏览器里能看见） |
 | --- | --- | --- |
-| **T1 结构改版**（纯静态，最先做） | 导航收成三项；`#composition` 与 `metric.html` 按 §五之四 处置；页脚两行工程文案删掉；首页 Hero 文案改成人话 + 教学三块 | 浏览器里逐屏看：没有"发布集/字节/校验/重算/断网/分母"字样；首页可滚、使用页不滚；`web/dist` 仍能 `file://` 打开且零外部请求 |
-| **T2 预览页成形** | 句子级标记 + 那条"哪里不好"窄条 + 参考文献 81 条全部可点击跳转 | 随机点 10 条参考文献，链接指向的页面标题与该条著录的文献一致；窄条的三个数能对上 `anchors.json` 的 `tier` 计数与正文句数 |
+| **T1 结构改版 ✅（11-24）** | 导航收成三项；`metric.html` 与 `#composition` 已删；页脚两行工程文案删掉；首页改成 Hero + 教学三块 | 已实测：页面文案 0 处「发布集/字节/校验/重算/断网/分母/下载/摘要档/时间窗」；首页可滚、使用页不滚动（视口 785×785，会话区内部滚动）；`release_gate.py check --dist web/dist` 13 项 0 不成立 |
+| **T2 预览页成形 ✅（11-24）** | 句子级三类标记 + 「哪里不够硬」汇总 + 参考文献 81 条全部可点击跳转 | 已实测：117 句 / 78 句挂原文 / 8 句只有摘要 / 39 句归纳 / 28 个目录项；81 条参考文献 0 条缺链；点开一句抽屉给出 2 段原文与页码；console 无报错 |
 | **T3 编辑与导出**（依赖 Q3/Q4） | 框选浮层 → 回写 → 校验 → 导出 | 改一句措辞后导出，正文与导出文件逐字一致；试图改一个数字时，被拒绝的提示说得出原因（哪个数字、哪个锚点、字面串是什么） |
 | **T4 使用页**（依赖 Q1/Q2） | 对话式生成台 + key 教程浮层 | 按选定路线给出一条端到端记录：从输入方向到产出预览页链接，中间每一步都有真实数据或真实日志，**不许有假进度条** |
 
@@ -115,7 +131,7 @@
 ```bash
 cd /e/Qoder/黑客松作品 && export PYTHONIOENCODING=utf-8
 # 站点源与产物字节
-python -c "import os;[print(p,os.path.getsize(p)) for p in ('web/src/index.html','web/src/metric.html','web/src/site.css','web/src/site.js','review_study/build_site.py','web/dist/index.html','web/dist/metric.html')]"
+python -c "import os;[print(p,os.path.getsize(p)) for p in ('web/src/index.html','web/src/use.html','web/src/read.html','web/src/site.css','web/src/site.js','review_study/build_site.py','web/dist/index.html','web/dist/use.html','web/dist/read.html')]"
 # 正文句数 / 挂片段句数 / 档位计数
 python -c "import json;a=json.load(open('litreview_out/dossier-主题-肠道菌群抑郁/anchors.json',encoding='utf-8'));print(type(a).__name__)"
 # 参考文献条数与链接原料
@@ -126,7 +142,8 @@ PYTHONPATH=. python review_study/release_gate.py check --theme 肠道菌群抑�
 PYTHONPATH=. python review_study/release_gate_selftest.py
 # 页面真实渲染结构（内置浏览器需置前，或本地直接打开）
 #   file:///E:/Qoder/黑客松作品/web/dist/index.html
-#   file:///E:/Qoder/黑客松作品/web/dist/metric.html
+#   file:///E:/Qoder/黑客松作品/web/dist/use.html
+#   file:///E:/Qoder/黑客松作品/web/dist/read.html
 ```
 
-句数 117、挂片段 78、独立片段 139、被引研究 81、数值位置 210、参考文献 81 条、`ledger` 100 条记录 / 270 处 `openalex.org` / 98 处 `doi.org`——这些是 11-24 磁盘实测，改版后每个都要重测一遍再写进新页面。
+句数 117、挂片段 78、独立片段 139、被引研究 81、数值位置 210、参考文献 81 条、`ledger` 100 条记录 / 270 处 `openalex.org` / 98 处 `doi.org`——这些是 11-24 磁盘实测。改版后又测一遍并写进上表与 `交接文档.md` §八之五：句 117 / 挂原文 78 / 归纳 39 / 弱句 8 / 片段 139（正文 109 + 摘要 30，摘要涉及 30 篇）/ 参考文献 81 条全出链 / 数值位置 210 全可比；页面字节见 §一附。

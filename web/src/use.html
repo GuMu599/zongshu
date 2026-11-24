@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>综迹 · 开始使用</title>
+<meta name="description" content="填上你的文献库 API key 和接口地址，说一个研究方向，看这篇综述是怎么一步步跑出来的。">
+<style>@@TOKEN_CSS@@</style>
+</head>
+<body data-page="use">
+<a class="skip" href="#chat">跳到对话</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+        <circle cx="6" cy="6" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="20" cy="13" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="8" cy="21" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8.6 7.4 17.4 11.6M18.4 15.6 9.8 19.6" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      </svg>
+      <b>综迹</b><span>把研究方向跑成一篇站得住的综述</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="index.html">首页</a>
+      <a href="use.html" aria-current="page">开始使用</a>
+      <a href="read.html">文章预览</a>
+    </nav>
+  </div>
+</header>
+
+<div class="use">
+
+  <aside class="side card">
+    <h2>连上你的文献库</h2>
+    <label class="fld">API key
+      <input type="password" id="apikey" autocomplete="off" spellcheck="false" placeholder="留空表示这个库不需要 key">
+    </label>
+    <label class="fld">接口地址
+      <input type="text" id="apiurl" value="https://api.openalex.org" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="fld">联系邮箱（公开接口按邮箱排队）
+      <input type="text" id="mailto" autocomplete="off" spellcheck="false" placeholder="you@example.com">
+    </label>
+    <p class="state" id="key-state" role="status"></p>
+    <button class="lnk" type="button" id="key-help" aria-expanded="false" aria-controls="key-doc">没有 key？看怎么取</button>
+    <div id="key-doc" hidden>
+      <p>OpenAlex：openalex.org 右下角 Sign in，用邮箱或 ORCID 注册 → 登录后进 Settings → API keys 复制那串 key。约两分钟，不收费。</p>
+      <p>PubMed、Crossref、Semantic Scholar、arXiv 的公开接口同样免费，把地址填在「接口地址」栏即可。知网、万方这类机构库不走这条路（按 IP 拦批量抓取）；自己手上有 PDF 就丢进工具的收件文件夹，它们会一起进证据链。</p>
+      <p>key 只写在这一个输入框里：不落盘、不进浏览器存储、不随页面发布。这一页带的是「@@V:theme@@」这一趟的完整过程，用来演示工具会怎么读你的方向。</p>
+    </div>
+  </aside>
+
+  <section class="chatwrap card">
+    <div class="chatbar">
+      <label class="grow">研究方向
+        <input type="text" id="ask" placeholder="例如：肠道菌群与抑郁">
+      </label>
+      <button class="btn" type="button" id="run">跑这一趟</button>
+    </div>
+    <div class="chat" id="chat" aria-live="polite" aria-label="工具执行过程"></div>
+    <p class="fallback" id="fallback" hidden>这一趟的过程数据没读出来：这份文件可能不是完整发布版。</p>
+  </section>
+
+</div>
+
+<footer class="foot">
+  <div class="footer-in">
+    <span>综迹 · 主题「@@V:theme@@」</span>
+    <span>演示数据随页面打包于 @@V:build_at@@</span>
+  </div>
+</footer>
+
+<script type="application/json" id="run-stats"
+  data-records="@@V:records@@" data-fields="@@V:fields@@"></script>
+<script type="application/octet-stream" id="pkg-run">@@TOKEN_RUN@@</script>
+<script>@@TOKEN_JS@@</script>
+</body>
+</html>

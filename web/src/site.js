@@ -1,11 +1,24 @@
-/* 综迹 · 站点脚本
-   成品数据在打包时被编码成十六进制放进页面的 inert script 标签里，因此本页不发任何网络请求。 */
+/* 综迹 · 站点脚本（三个页面共用：首页 index / 使用 use / 文章预览 read） */
 (function () {
   "use strict";
 
   const PAGE = document.body.dataset.page || "index";
 
-  /* -------------------------------------------------------------- 打包内容解码 */
+  const q = (sel) => document.querySelector(sel);
+  const qa = (sel) => Array.prototype.slice.call(document.querySelectorAll(sel));
+
+  function esc(v) {
+    return String(v === null || v === undefined ? "" : v)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function clip(value, n) {
+    const t = String(value || "");
+    return t.length > n ? t.slice(0, n - 1) + "…" : t;
+  }
 
   function textOf(id) {
     const node = document.getElementById(id);
@@ -29,111 +42,58 @@
     }
   }
 
-  const DRAFT = jsonOf("pkg-draft");
-  const FRAGS = jsonOf("pkg-anchors");
-  const ARTICLE = textOf("pkg-article");
-  const RECORDS = jsonOf("pkg-extract");
-  const STATS = (document.getElementById("build-stats") || {}).dataset || {};
-  const BY_ID = new Map();
-  (FRAGS || []).forEach((f) => BY_ID.set(f.id, f));
-
-  /* -------------------------------------------------------------- 小工具 */
-
-  const q = (sel) => document.querySelector(sel);
-  const qa = (sel) => Array.prototype.slice.call(document.querySelectorAll(sel));
-
-  function esc(v) {
-    return String(v === null || v === undefined ? "" : v)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  function sayFallback() {
+    const f = q("#fallback");
+    if (f) f.hidden = false;
   }
 
-  function clip(value, n) {
-    const t = String(value || "");
-    return t.length > n ? t.slice(0, n - 1) + "…" : t;
+  /* ============================================================ 文章预览页 */
+
+  const READ = {};
+
+  function readInit() {
+    READ.draft = jsonOf("pkg-draft");
+    READ.frags = jsonOf("pkg-anchors");
+    READ.article = textOf("pkg-article");
+    if (!READ.draft || !READ.frags) return false;
+    READ.byId = new Map();
+    READ.frags.forEach((f) => READ.byId.set(f.id, f));
+    return true;
   }
 
   function idsOf(sent) {
     return (sent.anchors || []).map((a) => (typeof a === "string" ? a : a && a.id)).filter(Boolean);
   }
 
-  function allSentences() {
-    const out = [];
-    ((DRAFT && DRAFT.sections) || []).forEach((sec) => {
-      (sec.sentences || []).forEach((s) => out.push({ sec, s, ids: idsOf(s) }));
-    });
-    return out;
+  /* 一句话的证据强度：全部片段都来自摘要 → weak；有正文页片段 → full；没片段 → none */
+  function strength(ids) {
+    if (!ids.length) return "none";
+    const tiers = ids.map((i) => (READ.byId.get(i) || {}).tier);
+    return tiers.every((t) => t === "abstract") ? "weak" : "full";
   }
 
-  /* 浏览器侧独立重算：句子总数、带片段的句子、引用次数、独立片段数、涉及的文献数 */
-  function recount() {
-    const seen = new Set();
-    let sentences = 0;
-    let anchored = 0;
-    let refs = 0;
-    allSentences().forEach((row) => {
-      sentences += 1;
-      if (row.ids.length) {
-        anchored += 1;
-        refs += row.ids.length;
-        row.ids.forEach((i) => seen.add(i));
+  function countIssues() {
+    let weakSent = 0;
+    let narr = 0;
+    let absFrags = 0;
+    const absWorks = new Set();
+    ((READ.draft.sections) || []).forEach((sec) => {
+      (sec.sentences || []).forEach((s) => {
+        const st = strength(idsOf(s));
+        if (st === "none") narr += 1;
+        if (st === "weak") weakSent += 1;
+      });
+    });
+    READ.frags.forEach((f) => {
+      if (f.tier === "abstract") {
+        absFrags += 1;
+        absWorks.add(f.work);
       }
     });
-    let full = 0;
-    let brief = 0;
-    const works = new Set();
-    seen.forEach((i) => {
-      const f = BY_ID.get(i);
-      if (!f) return;
-      if (f.tier === "abstract") brief += 1; else full += 1;
-      works.add(f.work);
-    });
-    return {
-      sentences, anchored, narrative: sentences - anchored, refs,
-      fragments: seen.size, full, abstract: brief, works: works.size
-    };
+    return { narr, weakSent, absFrags, absWorks: absWorks.size };
   }
 
-  /* 句子里的数字串能不能在所引片段原文里读到（按字面包含，不做归一化） */
-  function numberEcho(sentence, ids) {
-    const nums = String(sentence).match(/[0-9]+(?:[.,][0-9]+)?/g) || [];
-    if (!nums.length) return null;
-    const pool = ids.map((i) => (BY_ID.get(i) || {}).literal || "").join("\n");
-    const hit = nums.filter((n) => pool.indexOf(n) >= 0);
-    return { total: nums.length, found: hit.length, miss: nums.filter((n) => hit.indexOf(n) < 0) };
-  }
-
-  /* -------------------------------------------------------------- 视图切换 */
-
-  const VIEWS = ["home", "reading", "composition", "method", "fulltext"];
-
-  function show(name, keepScroll) {
-    const target = VIEWS.indexOf(name) >= 0 ? name : "home";
-    VIEWS.forEach((v) => {
-      const node = document.getElementById("view-" + v);
-      if (node) node.hidden = v !== target;
-    });
-    qa(".nav a[data-view]").forEach((a) => {
-      if (a.dataset.view === target) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
-    });
-    if (!keepScroll) window.scrollTo(0, 0);
-    closeDrawer();
-  }
-
-  function route() {
-    const hash = decodeURIComponent(location.hash.replace(/^#/, "")).split("/")[0];
-    show(hash);
-    if (hash === "reading") {
-      const sec = location.hash.split("/")[1];
-      const node = sec && document.getElementById("sec-" + sec);
-      if (node) node.scrollIntoView({ block: "start" });
-    }
-  }
-
-  /* -------------------------------------------------------------- 原文片段抽屉 */
+  /* -------- 原文片段抽屉 */
 
   let lastTrigger = null;
 
@@ -155,40 +115,45 @@
   function badges(f) {
     const out = [];
     out.push(f.tier === "abstract"
-      ? '<span class="badge">摘要级 · 不给页码</span>'
-      : '<span class="badge full">全文级 · 第 ' + esc(f.page) + " 页</span>");
-    out.push(f.kind === "number" ? '<span class="badge">数值片段</span>' : '<span class="badge">叙述片段</span>');
+      ? '<span class="badge">只有摘要 · 不给页码</span>'
+      : '<span class="badge full">正文第 ' + esc(f.page) + " 页</span>");
     if (f.tier === "abstract" && /…\s*$/.test(String(f.literal || ""))) {
-      out.push('<span class="badge trunc">截断引文（前缀级比对）</span>');
+      out.push('<span class="badge trunc">摘要节选（前缀逐字）</span>');
     }
-    if (f.need === "conclusion") out.push('<span class="badge">支撑总结性表述</span>');
     return out.join("");
+  }
+
+  function numberEcho(sentence, ids) {
+    const nums = String(sentence).match(/[0-9]+(?:[.,][0-9]+)?/g) || [];
+    if (!nums.length) return null;
+    const pool = ids.map((i) => (READ.byId.get(i) || {}).literal || "").join("\n");
+    const hit = nums.filter((n) => pool.indexOf(n) >= 0);
+    return { total: nums.length, found: hit.length, miss: nums.filter((n) => hit.indexOf(n) < 0) };
   }
 
   function openDrawer(ids, trigger, text) {
     const d = q("#drawer");
     if (!d) return;
-    const items = ids.map((i) => BY_ID.get(i)).filter(Boolean);
+    const items = ids.map((i) => READ.byId.get(i)).filter(Boolean);
     if (!items.length) return;
     lastTrigger = trigger || null;
     const echo = numberEcho(text || "", ids);
-    const head = '<p class="hint">这句话引用了 ' + items.length + ' 段原文。片段是逐字截取，能证明所指研究里确有这段文字，'
-      + "不能保证整句到此为止；定位按归一化后的字面比对（跨行补空格、去连字符、剔除页眉页脚），"
-      + "页码沿用研究自己的排版。摘要级片段取自文献摘要，长度截到 200 字符左右，逐条打上标记。</p>";
+    const head = '<p class="hint">这句话引自下面 ' + items.length + ' 段原文。片段是一字一字截出来的，'
+      + "后面的页码是文献自己排的页码；「只有摘要」那条只能证明摘要里有这段，不能证明正文也这么写。</p>";
     const echoLine = echo
-      ? '<p class="hint">数字串回读：本句 ' + echo.total + " 个数字串里，" + echo.found + " 个能在上面片段的原文里读到"
+      ? '<p class="hint">数字对照：这句话里 ' + echo.total + " 个数字串，" + echo.found + " 个能在上面原文里读到"
         + (echo.miss.length
-          ? "；其余 " + echo.miss.length + " 个（" + esc(echo.miss.slice(0, 8).join("、")) + "）属于本句的综合表述或换算，不在片段字面里。</p>"
+          ? "；另外 " + echo.miss.length + " 个（" + esc(echo.miss.slice(0, 8).join("、")) + "）是本句自己的合并或换算，原文没有这个写法。</p>"
           : "。</p>")
       : "";
     q("#drawer-body").innerHTML = head + echoLine + items.map((f) => {
-      const toks = (f.tokens || []).length
-        ? '<p class="src">片段里的数字串：' + esc(f.tokens.slice(0, 14).join("、")) + "</p>"
+      const link = /^https?:\/\//.test(String(f.work || ""))
+        ? '<p class="src"><a href="' + esc(f.work) + '" target="_blank" rel="noopener">这篇研究的记录 ↗</a></p>'
         : "";
       return '<article class="quote">'
         + '<p class="src"><b>' + esc(clip(f.title, 170)) + "</b>（" + esc(f.year || "年份未标") + "）</p>"
         + '<p class="lit">' + esc(f.literal) + "</p>"
-        + '<div class="badges">' + badges(f) + "</div>" + toks + "</article>";
+        + '<div class="badges">' + badges(f) + "</div>" + link + "</article>";
     }).join("");
     d.dataset.open = "1";
     d.setAttribute("aria-hidden", "false");
@@ -196,7 +161,7 @@
     q("#drawer-x").focus();
   }
 
-  /* -------------------------------------------------------------- 阅读页 */
+  /* -------- 正文与目录 */
 
   function buildReading() {
     const toc = q("#toc");
@@ -205,10 +170,10 @@
     body.innerHTML = "";
     toc.innerHTML = "";
     const h1 = document.createElement("h1");
-    h1.textContent = DRAFT.title || "";
+    h1.textContent = READ.draft.title || "";
     body.appendChild(h1);
     let no = 0;
-    DRAFT.sections.forEach((sec) => {
+    READ.draft.sections.forEach((sec) => {
       const rows = (sec.sentences || []).map((s) => {
         no += 1;
         return { s, ids: idsOf(s), n: no };
@@ -223,20 +188,16 @@
       body.appendChild(h);
 
       const link = document.createElement("a");
-      link.href = "#reading/" + sec.id;
+      link.href = "#sec-" + sec.id;
       link.className = isSub ? "sub" : "";
       link.innerHTML = esc(isSub ? title.replace(/^\s*\d{1,2}[.．]\d{1,2}\s*/, "") : title)
         + '<span class="n">' + withEv + "/" + rows.length + "</span>";
       toc.appendChild(link);
 
-      const meta = document.createElement("p");
-      meta.className = "sec-meta";
-      meta.textContent = "本节 " + rows.length + " 句，" + withEv + " 句挂了原文片段";
-      body.appendChild(meta);
-
       rows.forEach((r) => {
+        const st = strength(r.ids);
         const p = document.createElement("p");
-        p.className = "sent" + (r.ids.length ? " has-ev" : "");
+        p.className = "sent" + (r.ids.length ? " has-ev" : "") + (st === "weak" ? " weak" : "");
         p.id = "sent-" + r.n;
         if (r.ids.length) {
           const span = document.createElement("span");
@@ -244,12 +205,12 @@
           span.tabIndex = 0;
           span.setAttribute("role", "button");
           span.setAttribute("aria-controls", "drawer");
-          span.title = "点开看这句话引用的原文片段";
+          span.title = "点开看这句话引的原文";
           span.textContent = r.s.s;
           p.appendChild(span);
           const tag = document.createElement("span");
-          tag.className = "tag";
-          tag.textContent = r.ids.length + " 段";
+          tag.className = "tag" + (st === "weak" ? " weak" : "");
+          tag.textContent = st === "weak" ? "只有摘要" : r.ids.length + " 段原文";
           p.appendChild(tag);
           const fire = () => openDrawer(r.ids, span, r.s.s);
           span.addEventListener("click", fire);
@@ -263,7 +224,7 @@
           p.appendChild(document.createTextNode(r.s.s));
           const tag = document.createElement("span");
           tag.className = "tag narr";
-          tag.textContent = "综合叙述";
+          tag.textContent = "自己的归纳";
           p.appendChild(tag);
         }
         body.appendChild(p);
@@ -271,90 +232,53 @@
     });
   }
 
-  /* -------------------------------------------------------------- 证据构成页 */
+  /* -------- 哪里还不好 */
 
-  function buildComposition() {
-    const host = q("#composition");
+  function buildIssues() {
+    const host = q("#issues");
     if (!host) return;
-    const r = recount();
-    const pct = r.sentences ? Math.round((r.anchored / r.sentences) * 1000) / 10 : 0;
-    const pairs = [
-      ["sentences", "正文句子"],
-      ["anchored", "挂了原文片段的句子"],
-      ["narrative", "综合叙述（未挂片段）"],
-      ["refs", "片段引用次数"],
-      ["fragments", "独立片段条数"],
-      ["works", "被引用的研究"]
-    ];
-    const agree = pairs.every((x) => String(r[x[0]]) === String(STATS[x[0]]));
-    const rows = [
-      ["正文句子", r.sentences, STATS.sentences, "全文按句切分，标题与参考文献条目不计入。"],
-      ["挂了原文片段的句子", r.anchored, STATS.anchored, "点开句子即可看到它引用的逐字片段与出处页码。"],
-      ["综合叙述（未挂片段）", r.narrative, STATS.narrative, "由多篇研究归纳而来、未挂片段的句子，页面上逐句标成「综合叙述」，不伪装成有出处。"],
-      ["片段引用次数", r.refs, STATS.refs, "同一段片段可以被多句引用，这里计引用总次数。"],
-      ["独立片段条数", r.fragments, STATS.fragments, "同一段被多句引用只算一条；其中 " + r.full + " 条取自已核验的正文页，" + r.abstract + " 条取自文献摘要并被截断。"],
-      ["被引用的研究", r.works, STATS.works, "以标题与年份标识。"],
-      ["数值字段位置", STATS.fields, STATS.fields, "指标对照页里每个数值的原文区间位置，发布前逐条比对 span.slice(i, j) 与字面串相等。"]
-    ];
-    host.innerHTML = '<p class="lead">这一页只报分母。证据强度不由形容词决定，由下面这几个数决定：'
-      + "同一批句子，发布前在本地重算一次，页面在浏览器里再重算一次，两个值必须相同。</p>"
-      + '<div class="meter">'
-      + '<div class="stat card"><b>' + r.anchored + " / " + r.sentences + "</b>"
-      + '<div class="bar"><i style="width:' + pct + '%"></i></div>'
-      + "<span>句子的片段标注率（" + pct + "%）</span></div>"
-      + '<div class="stat card"><b>' + r.fragments + "</b><span>独立片段条数</span></div>"
-      + '<div class="stat card"><b>' + r.full + " / " + r.abstract + "</b>"
-      + "<span>正文页来源 / 摘要来源（后者逐条带截断标记）</span></div>"
-      + "</div>"
-      + '<table><caption>分母一览</caption><thead><tr><th>口径</th><th>页面重算</th><th>本地记录</th><th>说明</th></tr></thead><tbody>'
-      + rows.map((x) => "<tr><td>" + esc(x[0]) + '</td><td class="num"><b>' + esc(x[1])
-        + "</b></td><td class=\"num\">" + esc(x[2]) + "</td><td>" + esc(x[3]) + "</td></tr>").join("")
-      + "</tbody></table>"
-      + '<p class="hint" style="margin-top:16px">页面重算与本地记录'
-      + (agree ? "同值。" : "不同值：请以本地记录为准，并把这一页当异常处理。") + "</p>";
+    const c = countIssues();
+    const st = (q("#read-stats") || {}).dataset || {};
+    const fields = Number(st.fields || 0);
+    const fieldsOk = Number(st.fieldsOk || 0);
+    const items = [];
+    if (c.absFrags) {
+      items.push(["只有摘要", "有 " + c.absFrags + " 段片段只来自文献摘要，涉及 " + c.absWorks
+        + " 篇研究。这些句子只陈述结论，正文里才有的细节（样本量、剂量、随访长度）不会出现在页面上。"]);
+    }
+    if (c.narr) {
+      items.push(["未挂原文", "有 " + c.narr + " 句是把多篇研究合在一起说，页面上标着「自己的归纳」，"
+        + "点开没有原文片段。要拿去用，建议回查它们合并的原始研究。"]);
+    }
+    if (fields !== fieldsOk) {
+      items.push(["数值对不上", fields + " 个数值位置里有 " + (fields - fieldsOk)
+        + " 个切不出与原文相同的字符串——这类句子不能当证据引用。"]);
+    }
+    if (!items.length) {
+      host.innerHTML = '<p class="issue ok">这一版没有发现「只有摘要」「未挂原文」「数值对不上」这三类问题。</p>';
+      return;
+    }
+    host.innerHTML = '<h2>这篇还有哪些地方不够硬</h2>'
+      + items.map((x) => '<div class="issue card"><b>' + esc(x[0]) + "</b><p>" + esc(x[1]) + "</p></div>").join("");
   }
 
-  /* -------------------------------------------------------------- 方法与局限页 */
+  /* -------- Markdown 成稿与参考文献出链 */
 
-  function sentencesOf(id) {
-    const sec = ((DRAFT && DRAFT.sections) || []).find((s) => s.id === id);
-    return sec ? (sec.sentences || []).map((x) => x.s) : [];
-  }
-
-  function buildMethod() {
-    const host = q("#method");
-    if (!host) return;
-    const meth = sentencesOf("M");
-    const lim = sentencesOf("G1");
-    const intro = sentencesOf("R0").slice(0, 1);
-    host.innerHTML =
-      '<h2>研究程序</h2>'
-      + meth.map((t) => '<p class="sent">' + esc(t) + "</p>").join("")
-      + "<h3>这批材料在页面里的组织方式</h3>"
-      + intro.map((t) => '<p class="sent">' + esc(t) + "</p>").join("")
-      + '<h2>这套页面能证明什么，不能证明什么</h2><div class="split">'
-      + '<div class="note card"><h3>能证明</h3>'
-      + "<p>每一句挂了片段的结论，点开就能看到它引用的逐字原文与所在页码。</p>"
-      + "<p>指标对照页里每个数值都带着它在原文区间中的起止位置，把区间按位置切出来与字面串逐字符相等；"
-      + "浏览器里当场可算，共 " + esc(STATS.records) + " 条记录、" + esc(STATS.fields) + " 个字段位置。</p>"
-      + "<p>数据随页面一起打包，断网、清缓存、换一台机器打开同一份文件，看到的句子与数字完全相同。</p>"
-      + '<p>页面显示的分母由页面自己重算，与发布前记录的数并排给出，读者可以直接比对。</p></div>'
-      + '<div class="note card"><h3>不能证明</h3>'
-      + "<p>片段是逐字截取，不保证整句到此为止。取自文献摘要的片段长度截到 200 字符左右、以省略号收尾，"
-      + "只能证明原文确有这段前缀，页面对每一条单独打标。</p>"
-      + "<p>效应量的计算不在页面里重做：页面复算的是数字与原文的对应关系，不是统计模型本身。</p>"
-      + "<p>" + esc(STATS.narrative) + " 句综合叙述没有挂片段，它们是多篇研究的归纳，按「综合叙述」标注，不当作证据呈现。</p>"
-      + "<p>材料只覆盖公开可获取的研究，未纳入的研究不在页面上。</p></div></div>"
-      + '<h2>局限</h2>'
-      + lim.map((t) => '<p class="sent">' + esc(t) + "</p>").join("");
-  }
-
-  /* -------------------------------------------------------------- 成稿对照页 */
+  const RE_DOI = /DOI[:：]\s*(10\.\d{4,9}\/[^\s"'<>;]+)/i;
 
   function inlineMd(s) {
     return esc(s)
-      .replace(/&lt;sup&gt;(\[[0-9]{1,3}\])&lt;\/sup&gt;/g, "<sup>$1</sup>")
+      .replace(/&lt;sup&gt;(\[[0-9]{1,3}\])&lt;\/sup&gt;/g,
+        '<sup><a href="#ref-$1">$1</a></sup>')
       .replace(/\*/g, "");
+  }
+
+  /* 一条参考文献的出链：页码里已点名的 DOI 优先，其次这篇在文献库里的记录地址 */
+  function refLink(line, idx) {
+    const doi = (line.match(RE_DOI) || [])[1];
+    if (doi) return "https://doi.org/" + doi;
+    const alt = String((READ.draft.references || [])[idx - 1] || "");
+    return /^https?:\/\/[^\s"'<>]+$/.test(alt) ? alt : "";
   }
 
   function mdToHtml(md) {
@@ -362,6 +286,7 @@
     const out = [];
     let table = [];
     let inRefs = false;
+    let refNo = 0;
 
     function flushTable() {
       if (table.length > 1) {
@@ -387,13 +312,20 @@
         out.push("<h3>" + inlineMd(line.slice(4)) + "</h3>");
       } else if (/^## /.test(line)) {
         if (inRefs) { out.push("</ol>"); inRefs = false; }
-        out.push("<h2>" + inlineMd(line.slice(3)) + "</h2>");
+        out.push("<h2 id=\"" + (line.indexOf("参考文献") >= 0 ? "refs" : "h") + "\">" + inlineMd(line.slice(3)) + "</h2>");
       } else if (/^# /.test(line)) {
         if (inRefs) { out.push("</ol>"); inRefs = false; }
         out.push("<h1>" + inlineMd(line.slice(2)) + "</h1>");
       } else if (/^\[(\d{1,3})\]\s/.test(line)) {
         if (!inRefs) { out.push('<ol class="refs">'); inRefs = true; }
-        out.push("<li>" + inlineMd(line.replace(/^\[(\d{1,3})\]\s*/, "")) + "</li>");
+        refNo += 1;
+        const n = (line.match(/^\[(\d{1,3})\]/) || [])[1];
+        const url = refLink(line, Number(n) || refNo);
+        const txt = line.replace(/^\[(\d{1,3})\]\s*/, "");
+        out.push('<li id="ref-' + esc(n) + '">' + inlineMd(txt)
+          + (url ? ' <a class="ref-out" href="' + esc(url) + '" target="_blank" rel="noopener">原文记录 ↗</a>'
+            : ' <span class="mini">（这篇没有公开记录地址）</span>')
+          + "</li>");
       } else {
         if (inRefs) { out.push("</ol>"); inRefs = false; }
         out.push("<p>" + inlineMd(line) + "</p>");
@@ -405,166 +337,120 @@
   }
 
   function buildFulltext() {
-    const host = q("#fulltext");
-    if (!host || !ARTICLE) return;
-    host.innerHTML = '<div class="readbar card"><span>成稿全文与阅读页是同一批句子：这里按成稿顺序给出，含对照表与参考文献条目。</span>'
-      + '<button class="btn mini ghost" id="as-text" type="button" aria-pressed="false">按纯文本查看</button></div>'
-      + '<article class="paper card md">' + mdToHtml(ARTICLE) + "</article>";
-    let plain = false;
-    q("#as-text").addEventListener("click", (e) => {
-      plain = !plain;
-      e.currentTarget.textContent = plain ? "按版式查看" : "按纯文本查看";
-      e.currentTarget.setAttribute("aria-pressed", plain ? "true" : "false");
-      q("#fulltext .paper").innerHTML = plain ? '<pre class="pre">' + esc(ARTICLE) + "</pre>" : mdToHtml(ARTICLE);
-    });
+    const host = q("#fulltext-body");
+    if (!host || !READ.article) return;
+    host.innerHTML = '<article class="paper card md">' + mdToHtml(READ.article) + "</article>";
   }
 
-  /* -------------------------------------------------------------- 指标对照页 */
-
-  const FIELD_LABEL = {
-    metric: "指标", value: "数值", unit: "单位", dir: "变化方向", n: "样本量",
-    model: "方法", dataset: "数据集"
-  };
-
-  function sliceOf(rec, key) {
-    const f = (rec.fields || {})[key] || {};
-    const span = rec.span || "";
-    const i = f.i;
-    const j = f.j;
-    const t = f.t;
-    const got = span.slice(i, j);
-    return { i, j, t, got, ok: typeof i === "number" && typeof j === "number" && got === t };
-  }
-
-  function tallyFields(recs) {
-    let total = 0;
-    let ok = 0;
-    recs.forEach((r) => {
-      Object.keys(r.fields || {}).forEach((k) => {
-        const f = r.fields[k];
-        if (f && typeof f.i === "number" && typeof f.j === "number") {
-          total += 1;
-          if (sliceOf(r, k).ok) ok += 1;
-        }
-      });
-    });
-    return { total, ok };
-  }
-
-  function paintSpan(rec, key, host) {
-    const res = sliceOf(rec, key);
-    host.innerHTML = '<p class="span-box"><span class="off">区间 [' + res.i + ", " + res.j + "]　"
-      + esc(FIELD_LABEL[key] || key) + "</span>"
-      + esc((rec.span || "").slice(0, res.i)) + "<mark>" + esc((rec.span || "").slice(res.i, res.j)) + "</mark>"
-      + esc((rec.span || "").slice(res.j)) + "</p>"
-      + '<p class="verdict ' + (res.ok ? "ok" : "no") + '">span.slice(' + res.i + ", " + res.j + ') === "'
-      + esc(String(res.t)) + '"　→　' + (res.ok ? "成立：高亮就是命中区间" : "不成立") + "</p>";
-  }
-
-  function buildMetric() {
-    const host = q("#records");
-    if (!host) return;
-    const tally = tallyFields(RECORDS);
-    const same = tally.ok === tally.total && String(tally.total) === String(STATS.fields);
-    const line = q("#tally");
-    line.className = "bar-note " + (same ? "good" : "bad");
-    line.innerHTML = "浏览器重算：<b>" + tally.ok + " / " + tally.total + "</b> 个字段位置成立；发布前记录 "
-      + esc(STATS.ok) + " / " + esc(STATS.fields) + "。" + (same ? "两侧同值。" : "两侧不同值，请勿上线。");
-
-    const cards = RECORDS.map((rec) => {
-      const keys = Object.keys(rec.fields || {}).filter((k) => {
-        const f = rec.fields[k];
-        return f && typeof f.i === "number" && typeof f.j === "number";
-      });
-      const wrap = document.createElement("div");
-      wrap.className = "rec";
-      const meta = [rec.value === null || rec.value === undefined ? "" : "报告值 " + rec.value,
-        rec.unit ? "单位 " + rec.unit : "",
-        rec.n ? "样本量 " + rec.n : "",
-        rec.dir ? "方向 " + rec.dir : "",
-        rec.model ? "方法 " + clip(rec.model, 46) : "",
-        rec.dataset ? "数据集 " + clip(rec.dataset, 46) : ""].filter(Boolean).join(" ｜ ");
-      const panel = document.createElement("div");
-      wrap.innerHTML = '<div class="rec-h"><div class="rec-t">' + esc(clip(rec.title, 130))
-        + ' <span class="y">（' + esc(rec.year || "年份未标")
-        + (rec.page ? "，第 " + esc(rec.page) + " 页" : "") + "）</span></div>"
-        + '<div class="num">' + esc(rec.metric || "") + "</div></div>"
-        + (meta ? '<p class="rec-m">' + esc(meta) + "</p>" : "")
-        + '<div class="chips">' + keys.map((k) => {
-          const f = rec.fields[k];
-          return '<button type="button" class="chip" data-k="' + esc(k) + '">'
-            + esc(FIELD_LABEL[k] || k) + "：<b>" + esc(clip(f.t, 30)) + "</b></button>";
-        }).join("") + "</div>";
-      wrap.appendChild(panel);
-      wrap.querySelectorAll(".chip").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          paintSpan(rec, btn.dataset.k, panel);
-          wrap.querySelectorAll(".chip").forEach((b) => b.classList.remove("on"));
-          btn.classList.add("on");
-        });
-      });
-      wrap.dataset.hay = String(rec.title + " " + rec.metric + " " + rec.unit + " " + rec.value).toLowerCase();
-      host.appendChild(wrap);
-      return wrap;
-    });
-
-    const search = q("#find");
-    if (search) {
-      const count = q("#count");
-      const refresh = () => {
-        const v = search.value.trim().toLowerCase();
-        let visible = 0;
-        cards.forEach((w) => {
-          const hit = !v || w.dataset.hay.indexOf(v) >= 0;
-          w.hidden = !hit;
-          if (hit) visible += 1;
-        });
-        count.textContent = visible + " / " + cards.length + " 条";
-      };
-      search.addEventListener("input", refresh);
-      refresh();
-    }
-    const all = q("#check-all");
-    if (all) {
-      all.addEventListener("click", () => {
-        const t = tallyFields(RECORDS);
-        line.className = "bar-note " + (t.ok === t.total ? "good" : "bad");
-        line.innerHTML = "浏览器全量重算：<b>" + t.ok + " / " + t.total + "</b> 个字段位置成立（发布前记录 "
-          + esc(STATS.ok) + " / " + esc(STATS.fields) + "）。";
-      });
-    }
-  }
-
-  /* -------------------------------------------------------------- 启动 */
-
-  function boot() {
-    const broken = PAGE === "index" ? (!DRAFT || !FRAGS) : !RECORDS;
-    if (broken) {
-      const f = q("#fallback");
-      if (f) f.hidden = false;
+  function bootRead() {
+    if (!readInit()) {
+      sayFallback();
       return;
     }
-    if (PAGE === "index") {
-      buildReading();
-      buildComposition();
-      buildMethod();
-      buildFulltext();
-      qa(".nav a[data-view]").forEach((a) => a.addEventListener("click", closeDrawer));
-      qa("[data-goto]").forEach((b) => b.addEventListener("click", () => { location.hash = "#" + b.dataset.goto; }));
-      const only = q("#only-ev");
-      if (only) only.addEventListener("change", () => document.body.classList.toggle("only-evidence", only.checked));
-      const jump = q("#jump-metric");
-      if (jump) jump.addEventListener("click", () => { location.href = "metric.html"; });
-      window.addEventListener("hashchange", route);
-      route();
-    } else {
-      buildMetric();
+    buildReading();
+    buildIssues();
+    buildFulltext();
+
+    const toggle = q("#only-soft");
+    if (toggle) {
+      toggle.addEventListener("change", () => document.body.classList.toggle("hide-soft", toggle.checked));
     }
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && drawerOpen()) closeDrawer();
     });
     const x = q("#drawer-x");
     if (x) x.addEventListener("click", closeDrawer);
+    qa(".nav a").forEach((a) => a.addEventListener("click", closeDrawer));
+  }
+
+  /* ============================================================ 使用页（对话式，不滚动） */
+
+  const RUN = jsonOf("pkg-run");
+
+  function bubble(role, html) {
+    return '<div class="msg ' + role + '">' + html + "</div>";
+  }
+
+  function useReplay() {
+    const log = q("#chat");
+    if (!log) return;
+    const ask = q("#ask").value.trim();
+    log.innerHTML = "";
+    log.insertAdjacentHTML("beforeend",
+      bubble("me", "<p>" + esc(ask || "（没填方向，这里用示例主题）</p>")));
+    const steps = (RUN && RUN.steps) || [];
+    const type = (RUN && RUN.theme) || "";
+    if (ask && type && ask !== type) {
+      log.insertAdjacentHTML("beforeend",
+        bubble("bot", "<p>这个页面带的是「" + esc(type) + "」这一趟的完整过程，用来演示工具会怎么读你的方向。"
+          + "换成你的方向要真跑一次，命令在每条回答末尾。</p>"));
+    }
+    steps.forEach((st, i) => {
+      log.insertAdjacentHTML("beforeend", bubble("bot",
+        '<p class="st-h"><b>' + (i + 1) + "　" + esc(st.title) + "</b></p>"
+        + "<p>" + esc(st.body) + "</p>"
+        + (st.fact ? '<p class="fact">' + esc(st.fact) + "</p>" : "")));
+    });
+    log.insertAdjacentHTML("beforeend", bubble("bot",
+      '<p>成品在这里，可以直接改：<a href="read.html">读这篇综述</a>。</p>'
+      + '<p class="fact">真跑一次（本机）：python -m litreview plan --topic &lt;方向&gt; --requirements "&lt;你的要求&gt;"'
+      + "，然后 review → extract → analyze → dossier。</p>"));
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function bootUse() {
+    const ask = q("#ask");
+    const run = q("#run");
+    if (!ask || !run) return;
+    if (RUN) ask.value = RUN.theme || "";
+    run.addEventListener("click", useReplay);
+    ask.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        useReplay();
+      }
+    });
+
+    const key = q("#apikey");
+    const url = q("#apiurl");
+    const mail = q("#mailto");
+    const hint = q("#key-state");
+    const check = () => {
+      const k = (key.value || "").trim();
+      const u = (url.value || "").trim();
+      const m = (mail.value || "").trim();
+      const bad = [];
+      if (!k) bad.push("API key 还没填");
+      else if (!/^https?:\/\//.test(u)) bad.push("接口地址要写成 http(s):// 开头");
+      else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) bad.push("建议填注册邮箱：公开接口按邮箱排队，留了邮箱请求才稳");
+      hint.textContent = bad.length
+        ? bad.join("；") + "。补齐之后这一趟才连得上文献库。"
+        : "填全了。key 只留在这个页面里，不写进文件、不发给本站以外的任何地址。";
+    };
+    [key, url, mail].forEach((n) => {
+      if (n) {
+        n.addEventListener("input", check);
+        n.addEventListener("change", check);
+      }
+    });
+    check();
+
+    const fold = q("#key-help");
+    if (fold) {
+      fold.addEventListener("click", () => {
+        const open = fold.getAttribute("aria-expanded") === "true";
+        fold.setAttribute("aria-expanded", open ? "false" : "true");
+        q("#key-doc").hidden = open;
+      });
+    }
+    useReplay();
+  }
+
+  /* ============================================================ 启动 */
+
+  function boot() {
+    if (PAGE === "read") bootRead();
+    else if (PAGE === "use") bootUse();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

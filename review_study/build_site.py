@@ -13,12 +13,17 @@
   pkg-draft     `draft.json` 的 cell/references/rules/sections/title 五键，逐字不改
   pkg-anchors   `anchors.json` 中**被正文引用**的那些条，按源文件顺序，每条只留页面用到的 10 键
   pkg-article   `article.md` 全文件**二进制**读入后转 hex——换行一个字节都不改，负载解出来与清单钉的字节同值
-  pkg-extract   `extract.json` 的全部 records，每条去掉页面不展示的 `score`，其余原样（含 `fields` 偏移）
+  pkg-run       使用页那趟过程的六段叙述，字段全部从发布集与 `review_qa.json` / `gate_record.json` 的
+                **标量**现算；两份记录里的 `file` / `ledger` / `corpus_files` 是路径，一个都不进页面
+                （第 11 项判据扫 `web/dist`，带路径即红）
+
+页面只有三张：`index.html` 首页（Hero + 教学，不带数据）、`use.html` 使用页（对话式，带 pkg-run）、
+`read.html` 预览页（带 draft/anchors/article，正文、问题标记与参考文献出链都在这张）。
 
 用法（仓库根）：
   PYTHONIOENCODING=utf-8 PYTHONPATH=. python review_study/build_site.py --theme 肠道菌群抑郁
   ... --out web/dist --print-only          # 只报字节，不落盘
-退出码：0 = 两份页面都写出且无残留占位符；3 = 输入缺失（主题目录/模板/清单）。
+退出码：0 = 三份页面都写出且无残留占位符；3 = 输入缺失（主题目录/模板/清单）。
 构建完必须再跑 `release_gate.py check --theme <主题> --dist web/dist`（退出码 0 才算能发布）。
 """
 
@@ -133,6 +138,74 @@ def build_stats(root, theme, payloads):
     return st
 
 
+QA_SCALARS = ("verdict", "cjk", "refs", "tables")
+GATE_SCALARS = ("corpus_loaded", "claims_total", "claims_no_quote")
+
+
+def run_payload(root, theme, stats):
+    """使用页那趟过程的六段话：只准用标量，路径字段（file/ledger/corpus_files）一律不进页面。"""
+    dirs = rg.theme_dirs(root, theme)
+    qa, gate = {}, {}
+    for name, dst in (("review_qa.json", qa), ("gate_record.json", gate)):
+        p = os.path.join(dirs["dossier"], name)
+        if os.path.isfile(p):
+            src = load(p)
+            keep = QA_SCALARS if dst is qa else GATE_SCALARS
+            for k in keep:
+                v = src.get(k)
+                if isinstance(v, (int, float, str)) and len(str(v)) < 24:
+                    dst[k] = v
+
+    def num(d, k, default=0):
+        return d.get(k, default)
+
+    steps = [
+        {
+            "title": "先弄清这个方向上到底有什么研究",
+            "body": "把你的方向写成中英两组检索式打到文献库，命中的记录合并去重，再按标题和摘要判相关性。"
+                    "这一步决定后面能看到什么，所以检索式和纳入排除都会留在工程目录里，不藏在话术里。",
+            "fact": "这趟最终引用了 %d 篇研究。" % stats["works"],
+        },
+        {
+            "title": "全文到底拿不拿得到",
+            "body": "公开 OA 池里中文文献的全文比英文稀得多，同一篇的 pdf 链接还可能其实是个网页。"
+                    "所以下载之前先过闸门，下载之后按魔数、结尾标记、页数、正文字数四道验，验不过的不算拿到。",
+            "fact": "进入综合的材料里，%d 篇取到了可核验的正文页；其余按摘要陈述，不编细节。"
+                    % num(gate, "corpus_loaded", stats["full"]),
+        },
+        {
+            "title": "每句话按字面回到原文",
+            "body": "论点不是转述出来的，是从已核验的那一页里按字符位置截出来的，连页码一起记着。"
+                    "只拿到摘要的，截的是摘要，页面会标成「只有摘要」。",
+            "fact": "%d 句正文里 %d 句挂着原文，共 %d 段逐字片段（%d 段来自正文页，%d 段来自摘要）；"
+                    "%d 句是自己的归纳，页面上如实留着这个标记。"
+                    % (stats["sentences"], stats["anchored"], stats["fragments"],
+                       stats["full"], stats["abstract"], stats["narrative"]),
+        },
+        {
+            "title": "数字要能读回去",
+            "body": "综述里的效应量、样本量、比例，从原文那一段按起止位置切出来，切出的字符串要和记录的字面一致；"
+                    "不一致就不许当证据用。抽取层不产生原文之外的任何字符串。",
+            "fact": "%d 条数值记录、%d 个字段位置，逐条比对 %d 个成立。"
+                    % (stats["records"], stats["fields"], stats["fields_ok"]),
+        },
+        {
+            "title": "成稿：章节跟着证据走",
+            "body": "先按结局类型与机制链条分章，再让每节去领它该领的论点锚点；一节里没证据可挂，就宁可没有这一节。"
+                    "跨研究只在同指标、同量纲之间比，对不上就写「口径未对齐」，不写成结论冲突。",
+            "fact": "正文 %s 字，参考文献 %d 条，对照表 %d 行。"
+                    % ("{:,}".format(num(qa, "cjk")), num(qa, "refs", stats["works"]), num(qa, "tables")),
+        },
+        {
+            "title": "交出去之前自己先查一遍",
+            "body": "成稿要过成品检查：章节结构、方法章写法、参考文献著录、数字能不能回溯、语域里有没有过程信息。"
+                    "不过就不导出 Word。",
+            "fact": "这一版的检查结论：%s。" % num(qa, "verdict", "未记录"),
+        },
+    ]
+    return json.dumps({"theme": theme, "steps": steps}, ensure_ascii=False)
+
+
 def render(tpl, values, tokens):
     out = tpl
     for k, v in sorted(values.items()):
@@ -156,7 +229,7 @@ def main(argv=None):
 
     root = os.path.abspath(args.root)
     src = os.path.join(root, args.src)
-    for f in ("index.html", "metric.html", "site.css", "site.js"):
+    for f in ("index.html", "use.html", "read.html", "site.css", "site.js"):
         if not os.path.isfile(os.path.join(src, f)):
             print("输入缺失：模板 %s 不存在" % os.path.join(args.src, f))
             return 3
@@ -166,17 +239,20 @@ def main(argv=None):
 
     payloads = build_payloads(root, args.theme)
     stats = build_stats(root, args.theme, payloads)
+    run = run_payload(root, args.theme, stats)
     css = read_text(os.path.join(src, "site.css"))
     js = read_text(os.path.join(src, "site.js"))
     shared = {"TOKEN_CSS": css, "TOKEN_JS": js}
 
     pages = {
-        "index.html": (read_text(os.path.join(src, "index.html")),
-                       dict(shared, TOKEN_DRAFT=hexof(payloads["draft"]),
-                            TOKEN_ANCHORS=hexof(payloads["anchors"]),
-                            TOKEN_ARTICLE=payloads["article_hex"])),
-        "metric.html": (read_text(os.path.join(src, "metric.html")),
-                        dict(shared, TOKEN_EXTRACT=hexof(payloads["extract"]))),
+        # 首页只讲用法与前提，不带数据：它滚动，是门面
+        "index.html": (read_text(os.path.join(src, "index.html")), dict(shared)),
+        "use.html": (read_text(os.path.join(src, "use.html")),
+                     dict(shared, TOKEN_RUN=hexof(run))),
+        "read.html": (read_text(os.path.join(src, "read.html")),
+                      dict(shared, TOKEN_DRAFT=hexof(payloads["draft"]),
+                           TOKEN_ANCHORS=hexof(payloads["anchors"]),
+                           TOKEN_ARTICLE=payloads["article_hex"])),
     }
     if not args.print_only:
         os.makedirs(os.path.join(root, args.out), exist_ok=True)
@@ -188,10 +264,10 @@ def main(argv=None):
         n = len(html.encode("utf-8"))
         total += n
         print("  %-12s %9d B　负载 %s" % (name, n, {
-            "index.html": "draft %d / anchors %d / article %d（hex 后 2 倍）" % tuple(
+            "index.html": "无（静态文案）",
+            "use.html": "run %d B（六段过程，路径 0 处）" % len(run.encode("utf-8")),
+            "read.html": "draft %d / anchors %d / article %d（hex 后 2 倍）" % tuple(
                 len(payloads[k].encode("utf-8")) for k in ("draft", "anchors", "article")),
-            "metric.html": "extract %d（%d 条记录 / %d 个字段位置）" % (
-                len(payloads["extract"].encode("utf-8")), stats["records"], stats["fields"]),
         }[name]))
         if not args.print_only:
             with open(os.path.join(root, args.out, name), "w", encoding="utf-8", newline="\n") as fh:
