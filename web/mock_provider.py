@@ -21,6 +21,12 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        if urlparse(self.path).path == "/v1/models":
+            if self.headers.get("Authorization") != "Bearer test-only-model-key":
+                self.send_error(401)
+                return
+            self.send_json({"data": [{"id": "mock-model"}, {"id": "mock-reasoner"}]})
+            return
         if urlparse(self.path).path != "/openalex/works":
             self.send_error(404)
             return

@@ -1,6 +1,10 @@
 """离线测试本机文献检索与摘要分析 API；所有服务端响应均为合成数据。"""
 
 import unittest
+import threading
+from unittest.mock import Mock, patch
+
+import requests
 
 import dev_server as service
 
@@ -93,6 +97,84 @@ class ResearchServiceTests(unittest.TestCase):
 
     def test_abstract_inverted_index_is_rebuilt_in_order(self):
         self.assertEqual(service.abstract_text({"text": [1], "A": [0]}), "A text")
+
+
+class ModelDiscoveryTests(unittest.TestCase):
+    def test_model_urls_and_authorization(self):
+        cases = {
+            "https://provider.example": "https://provider.example/models",
+            "https://provider.example/v1/": "https://provider.example/v1/models",
+            "https://provider.example/v1/chat/completions": "https://provider.example/v1/models",
+            "https://provider.example/v1/models": "https://provider.example/v1/models",
+        }
+        for base, expected in cases.items():
+            with self.subTest(base=base):
+                session = Mock()
+                session.get.return_value = FakeResponse({"data": [{"id": "model-a"}]})
+                self.assertEqual(service.discover_models({"ai_key": "test-key", "ai_url": base}, session), ["model-a"])
+                session.get.assert_called_once_with(expected, headers={"Authorization": "Bearer test-key"},
+                                                    timeout=(15, 30), allow_redirects=False)
+
+    def test_models_are_unique_valid_ids(self):
+        session = Mock()
+        session.get.return_value = FakeResponse({"data": [
+            {"id": "model-b"}, {"id": " model-a "}, {"id": "model-b"},
+            {"id": ""}, {"id": 4}, {}, None, {"id": "x" * 161},
+        ]})
+        self.assertEqual(service.discover_models({"ai_key": "test-key", "ai_url": "https://provider.example/v1"}, session),
+                         ["model-b", "model-a"])
+
+    def test_invalid_credentials_or_endpoint_never_contact_provider(self):
+        session = Mock()
+        for payload in ([], {}, {"ai_key": "test-key", "ai_url": "http://provider.example/v1"},
+                        {"ai_key": "test-key", "ai_url": "https://provider.example/v1?key=secret"}):
+            with self.subTest(payload=payload), self.assertRaises(service.TaskError):
+                service.discover_models(payload, session)
+        session.get.assert_not_called()
+
+    def test_provider_errors_and_empty_results_remain_actionable(self):
+        for status, payload, expected in ((401, {}, "HTTP 401"), (404, {}, "未提供模型列表接口"),
+                                          (200, {}, "未返回兼容"), (200, {"data": []}, "未检测到可用模型")):
+            with self.subTest(status=status, payload=payload):
+                session = Mock()
+                session.get.return_value = FakeResponse(payload, status)
+                with self.assertRaisesRegex(service.TaskError, expected):
+                    service.discover_models({"ai_key": "test-key", "ai_url": "https://provider.example/v1"}, session)
+
+
+class ModelEndpointTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = service.ThreadingHTTPServer(("127.0.0.1", 0), service.Handler)
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.url = "http://127.0.0.1:%d/api/models" % cls.server.server_port
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.thread.join(timeout=2)
+
+    def test_json_contract_and_no_store(self):
+        with patch.object(service, "discover_models", return_value=["model-a", "model-b"]):
+            response = requests.post(self.url, json={"ai_key": "test-key", "ai_url": "https://provider.example/v1"}, timeout=3)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"models": ["model-a", "model-b"]})
+        self.assertEqual(response.headers["Cache-Control"], "no-store")
+
+    def test_unexpected_upstream_errors_do_not_echo_credentials(self):
+        with patch.object(service, "discover_models", side_effect=requests.Timeout("private-test-key")):
+            response = requests.post(self.url, json={"ai_key": "private-test-key"}, timeout=3)
+        self.assertEqual(response.status_code, 502)
+        self.assertIn("error", response.json())
+        self.assertNotIn("private-test-key", response.text)
+
+    def test_cross_origin_request_never_contacts_provider(self):
+        with patch.object(service, "discover_models") as discover:
+            response = requests.post(self.url, json={}, headers={"Origin": "https://other.example"}, timeout=3)
+        self.assertEqual(response.status_code, 403)
+        discover.assert_not_called()
 
 
 if __name__ == "__main__":

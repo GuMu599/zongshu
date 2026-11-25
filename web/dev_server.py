@@ -40,6 +40,37 @@ def completion_url(base_url: str) -> str:
     return base_url if base_url.lower().endswith("/chat/completions") else base_url + "/chat/completions"
 
 
+def discover_models(payload, session=None):
+    if not isinstance(payload, dict):
+        raise TaskError("请求内容必须是 JSON 对象。")
+    key = str(payload.get("ai_key") or "").strip()
+    if not key or len(key) > 4096:
+        raise TaskError("请先填写有效的 AI 服务商 API key。")
+    base = safe_endpoint(payload.get("ai_url") or "", "AI 服务地址")
+    if base.lower().endswith("/chat/completions"):
+        base = base[:-len("/chat/completions")]
+    url = base if base.lower().endswith("/models") else base + "/models"
+    session = session or requests.Session()
+    response = session.get(url, headers={"Authorization": "Bearer " + key},
+                           timeout=(15, 30), allow_redirects=False)
+    if response.status_code == 404:
+        raise TaskError("该服务未提供模型列表接口，可继续手动填写模型名称。")
+    if not response.ok:
+        raise TaskError("模型检测失败（HTTP %d），请检查 AI 服务商 Key 和 baseURL。" % response.status_code)
+    try:
+        data = response.json().get("data")
+    except (ValueError, AttributeError):
+        raise TaskError("服务未返回兼容的模型列表，可继续手动填写模型名称。") from None
+    if not isinstance(data, list):
+        raise TaskError("服务未返回兼容的模型列表，可继续手动填写模型名称。")
+    models = list(dict.fromkeys(item["id"].strip() for item in data
+                              if isinstance(item, dict) and isinstance(item.get("id"), str)
+                              and 0 < len(item["id"].strip()) <= 160))
+    if not models:
+        raise TaskError("未检测到可用模型，可继续手动填写模型名称。")
+    return models
+
+
 def abstract_text(inverted_index) -> str:
     if not isinstance(inverted_index, dict):
         return ""
@@ -233,8 +264,18 @@ class Handler(SimpleHTTPRequestHandler):
     def _emit(self, kind, **fields):
         self._line({"type": kind, **fields})
 
+    def _json(self, status, payload):
+        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(data)
+
     def do_POST(self):
-        if self.path != "/api/research":
+        if self.path not in ("/api/research", "/api/models"):
             self.send_error(404)
             return
         origin = self.headers.get("Origin")
@@ -256,6 +297,18 @@ class Handler(SimpleHTTPRequestHandler):
             payload = json.loads(self.rfile.read(size))
         except (ValueError, UnicodeDecodeError):
             self.send_error(400)
+            return
+        if self.path == "/api/models":
+            try:
+                models = discover_models(payload)
+            except TaskError as exc:
+                self._json(400, {"error": str(exc)})
+            except requests.RequestException:
+                self._json(502, {"error": "连接模型服务失败，请检查网络和 baseURL。"})
+            except Exception:
+                self._json(500, {"error": "模型检测失败，请稍后重试。"})
+            else:
+                self._json(200, {"models": models})
             return
         self.send_response(200)
         self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")

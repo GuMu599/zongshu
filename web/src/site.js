@@ -345,6 +345,7 @@
     const libSave = q("#lib-save");
     const libSkip = q("#lib-skip");
     const libHelp = q("#lib-help");
+    const libClose = q("#lib-close");
     const paperDir = q("#paperdir");
     const paperDirPicker = q("#paperdir-picker");
     const paperDirBrowse = q("#paperdir-browse");
@@ -367,6 +368,103 @@
       return el ? String(el.value || "") : "";
     }
 
+    const modelInput = q("#aimodel");
+    const modelSelect = q("#aimodel-select");
+    const modelLabel = q("#aimodel-label");
+    const detectModels = q("#detect-models");
+    const modelState = q("#model-state");
+    let modelRequest = 0;
+    let modelController = null;
+
+    function showManualModel() {
+      modelInput.hidden = false;
+      modelSelect.hidden = true;
+      modelLabel.htmlFor = "aimodel";
+    }
+
+    function invalidateModels() {
+      modelRequest += 1;
+      if (modelController) modelController.abort();
+      showManualModel();
+      modelState.hidden = true;
+      detectModels.disabled = false;
+      detectModels.removeAttribute("aria-busy");
+    }
+
+    ["#aikey", "#aiurl"].forEach((selector) => {
+      q(selector).addEventListener("input", invalidateModels);
+    });
+    modelSelect.addEventListener("change", () => {
+      modelInput.value = modelSelect.value;
+      libCheck();
+      modelSelect.scrollIntoView({ block: "nearest" });
+    });
+    detectModels.addEventListener("click", async () => {
+      const key = val("#aikey").trim() || (SESSION_CONFIG && SESSION_CONFIG.aiKey);
+      const url = val("#aiurl").trim() || (SESSION_CONFIG && SESSION_CONFIG.aiUrl);
+      modelState.hidden = false;
+      modelState.dataset.error = "true";
+      if (!key || !validServiceUrl(url || "")) {
+        modelState.textContent = "请先填写 AI 服务商 API key 和有效的 baseURL。";
+        return;
+      }
+      const request = ++modelRequest;
+      if (modelController) modelController.abort();
+      const controller = new AbortController();
+      modelController = controller;
+      detectModels.disabled = true;
+      detectModels.setAttribute("aria-busy", "true");
+      modelState.dataset.error = "false";
+      modelState.textContent = "正在检测模型名称…";
+      try {
+        const response = await fetch("/api/models", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ai_key: key, ai_url: url }),
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(50000)]),
+        });
+        if (request !== modelRequest) return;
+        if ((response.headers.get("Content-Type") || "").indexOf("application/json") < 0) {
+          throw new Error("模型检测服务未就绪，请重启本机服务后重试。");
+        }
+        const payload = await response.json();
+        if (request !== modelRequest) return;
+        if (!response.ok) throw new Error(payload.error || "模型检测失败，可继续手动填写模型名称。");
+        const models = payload.models;
+        if (!Array.isArray(models) || !models.length || models.some((id) => typeof id !== "string" || !id.trim())) {
+          throw new Error("未检测到可用模型，可继续手动填写模型名称。");
+        }
+        const current = modelInput.value.trim();
+        const choices = current && !models.includes(current) ? [current].concat(models) : models;
+        modelSelect.replaceChildren();
+        choices.forEach((id) => {
+          const option = document.createElement("option");
+          option.value = id;
+          option.textContent = id;
+          modelSelect.appendChild(option);
+        });
+        modelSelect.value = current || models[0];
+        modelInput.value = modelSelect.value;
+        modelInput.hidden = true;
+        modelSelect.hidden = false;
+        modelLabel.htmlFor = "aimodel-select";
+        modelState.textContent = "检测到 " + models.length + " 个模型";
+        modelSelect.dispatchEvent(new Event("change"));
+      } catch (error) {
+        if (request !== modelRequest) return;
+        showManualModel();
+        modelState.dataset.error = "true";
+        modelState.textContent = error.name === "TimeoutError" ? "模型检测超时，可重试或手动填写名称。"
+          : (error.message || "模型检测失败，可继续手动填写模型名称。");
+      } finally {
+        if (request === modelRequest) {
+          detectModels.disabled = false;
+          detectModels.removeAttribute("aria-busy");
+          modelController = null;
+        }
+      }
+    });
+
     function libCheck() {
       const bad = [];
       const openalexKey = val("#apikey").trim() || (SESSION_CONFIG && SESSION_CONFIG.openalexKey);
@@ -387,7 +485,7 @@
       const el = q(sel);
       if (el) el.addEventListener("input", () => {
         libCheck();
-        el.scrollIntoView({ block: "nearest" });
+        (el.hidden ? modelSelect : el).scrollIntoView({ block: "nearest" });
       });
     });
 
@@ -409,6 +507,7 @@
       });
     }
     if (libSkip) libSkip.addEventListener("click", () => closeModal("lib-modal"));
+    if (libClose) libClose.addEventListener("click", () => closeModal("lib-modal"));
     if (libHelp) libHelp.addEventListener("click", () => openModal("tut-modal"));
     const tutClose = q("#tut-close");
     if (tutClose) tutClose.addEventListener("click", () => closeModal("tut-modal"));

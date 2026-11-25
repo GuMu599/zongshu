@@ -1599,6 +1599,14 @@ body[data-page="use"] .nav { gap: 16px; }
 .settings-actions .modal-state { margin-top: 0; min-height: 0; }
 .settings-actions .modal-state:empty { display: none; }
 .settings-actions .modal-row { margin-top: 0; }
+.settings-close { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink-3); cursor: pointer; transition: color .18s ease, background-color .18s ease; }
+.settings-close:hover { color: var(--accent); background: var(--accent-soft); }
+.model-field { display: flex; align-items: stretch; gap: 8px; margin-top: 6px; }
+.model-field input, .model-field select { flex: 1; min-width: 0; width: 0; margin: 0; height: 46px; }
+.model-field select { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 14px; background: var(--paper); color: var(--ink); }
+.model-field .btn { flex: none; margin: 0; height: 46px; }
+.model-state { margin: 8px 0 0; color: var(--ink-3); font-size: 12.5px; }
+.model-state[data-error="true"] { color: var(--alert); }
 .set-block-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 6px; }
 .set-block .set-block-head h3 { margin: 0; }
 .directory-field { position: relative; margin-top: 6px; }
