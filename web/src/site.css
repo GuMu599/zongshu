@@ -1500,14 +1500,14 @@ body[data-page="use"] .nav { gap: 16px; }
 .ds-tool:focus-visible { outline-offset: 1px; }
 .ds-fold-arrows { display: block; transform: rotate(0deg); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
 .ds.collapsed .ds-fold-arrows { transform: rotate(180deg); }
-.ds-list li { align-items: center; transition: background-color .2s ease; }
+.ds-list li { align-items: center; padding-block: 4px; transition: background-color .2s ease; }
 .ds-list li.on { background: transparent; color: var(--ink-2); }
 .ds-list li:hover, .ds-list li:focus-within { background: var(--accent-soft); }
 .ds-item-t { flex: 1; min-width: 0; }
 .ds-list .ds-trash { flex: none; }
 
 .ds-side-foot { gap: 7px; }
-.ds-side-foot .ds-settings {
+.ds-side-foot .ds-link {
   min-height: 42px;
   display: flex;
   align-items: center;
@@ -1520,7 +1520,7 @@ body[data-page="use"] .nav { gap: 16px; }
   box-shadow: none;
   transition: box-shadow .22s ease, background-color .22s ease, color .22s ease;
 }
-.ds-side-foot .ds-settings:hover {
+.ds-side-foot .ds-link:hover {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 14%, transparent),
@@ -1613,5 +1613,5 @@ body[data-page="use"] .nav { gap: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ds-toolbar, .ds-fold-arrows, .ds-list li, .ds-side-foot .ds-settings { transition: none; }
+  .ds-toolbar, .ds-fold-arrows, .ds-list li, .ds-side-foot .ds-link { transition: none; }
 }
