@@ -22,14 +22,21 @@
 
 <div class="ds">
 
-  <aside class="ds-side" id="side" aria-label="我的综述">
-    <div class="ds-side-top">
+  <div class="ds-toolbar" aria-label="侧边栏快捷操作">
       <a class="ds-brand" href="index.html">
         <img class="brand-logo" width="22" height="22" alt="" src="data:image/png;base64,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">
         <b>综枢</b>
       </a>
-      <button class="ds-fold" id="side-toggle" type="button" aria-label="收起侧边栏" aria-expanded="true">«</button>
+      <button class="ds-tool" id="search-open" type="button" aria-label="搜索综述" title="搜索综述">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <button class="ds-tool ds-fold" id="side-toggle" type="button" aria-label="收起侧边栏" title="收起侧边栏" aria-expanded="true" aria-controls="side">
+        <svg class="ds-fold-arrows" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m11 7-5 5 5 5m7-10-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
+
+  <aside class="ds-side" id="side" aria-label="我的综述">
+
 
     <button class="ds-new" id="new-chat" type="button">＋　新文章</button>
 
@@ -50,7 +57,7 @@
 
     <div class="ds-side-foot">
       <button class="ds-link ds-settings" type="button" data-settings="all">
-        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm0-5 .7 2.1a6.6 6.6 0 0 1 1.7.7l2-1 2.1 2.1-1 2a6.6 6.6 0 0 1 .7 1.7l2.1.7v3l-2.1.7a6.6 6.6 0 0 1-.7 1.7l1 2-2.1 2.1-2-1a6.6 6.6 0 0 1-1.7.7L12 23l-3-.7-.7-2.1a6.6 6.6 0 0 1-1.7-.7l-2 1-2.1-2.1 1-2a6.6 6.6 0 0 1-.7-1.7L.7 14v-3l2.1-.7a6.6 6.6 0 0 1 .7-1.7l-1-2 2.1-2.1 2 1a6.6 6.6 0 0 1 1.7-.7L9 3.5h3Z" transform="translate(1.3 -1.2) scale(.94)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
         <span>设置</span>
       </button>
       <a class="ds-link" href="read.html">打开这篇的产出</a>
@@ -58,14 +65,7 @@
     </div>
   </aside>
 
-  <div class="ds-float-tools" id="collapsed-tools" aria-label="侧边栏快捷操作">
-    <button class="ds-tool" id="side-open" type="button" aria-label="展开侧边栏" title="展开侧边栏">
-      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 4v16" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-    </button>
-    <button class="ds-tool" id="search-open" type="button" aria-label="搜索综述" title="搜索综述">
-      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-    </button>
-  </div>
+
 
   <main class="ds-main">
     <section class="ds-chat" id="chat" aria-live="polite"></section>

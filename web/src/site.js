@@ -88,16 +88,21 @@
   function bootUse() {
     const ds = q(".ds");
     const sideToggle = q("#side-toggle");
-    const sideOpen = q("#side-open");
+    const side = q("#side");
 
     function setSide(collapsed) {
       if (!ds) return;
       ds.classList.toggle("collapsed", collapsed);
-      if (sideToggle) sideToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      if (side) side.inert = collapsed;
+      if (sideToggle) {
+        sideToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        const label = collapsed ? "展开侧边栏" : "收起侧边栏";
+        sideToggle.setAttribute("aria-label", label);
+        sideToggle.title = label;
+      }
     }
 
-    if (sideToggle) sideToggle.addEventListener("click", () => setSide(true));
-    if (sideOpen) sideOpen.addEventListener("click", () => setSide(false));
+    if (sideToggle) sideToggle.addEventListener("click", () => setSide(!ds.classList.contains("collapsed")));
 
     /* 我的综述：悬停出垃圾桶，删掉进垃圾桶，可还原 */
     const history = q("#history");
