@@ -142,6 +142,39 @@ class ModelDiscoveryTests(unittest.TestCase):
                     service.discover_models({"ai_key": "test-key", "ai_url": "https://provider.example/v1"}, session)
 
 
+class RewriteTests(unittest.TestCase):
+    def setUp(self):
+        self.payload = {"text": "研究纳入 20 例。", "instruction": "使表达更简洁。", "config": {
+            "ai_key": "test-only-key", "ai_url": "https://provider.example/v1", "model": "model-a"}}
+
+    def test_sends_selected_text_and_requirements_to_configured_model(self):
+        session = Mock()
+        session.post.return_value = FakeResponse({"choices": [{"message": {"content": "纳入 20 例。"}}]})
+        self.assertEqual(service.rewrite_text(self.payload, session), "纳入 20 例。")
+        args, kwargs = session.post.call_args
+        self.assertEqual(args[0], "https://provider.example/v1/chat/completions")
+        self.assertEqual(kwargs["headers"], {"Authorization": "Bearer test-only-key"})
+        self.assertEqual(kwargs["json"]["model"], "model-a")
+        self.assertEqual(service.json.loads(kwargs["json"]["messages"][1]["content"]),
+                         {"text": "研究纳入 20 例。", "instruction": "使表达更简洁。"})
+        self.assertFalse(kwargs["allow_redirects"])
+
+    def test_invalid_selection_or_config_never_calls_provider(self):
+        session = Mock()
+        for payload in ([], {}, {**self.payload, "text": ""}, {**self.payload, "text": "x" * 12001},
+                        {**self.payload, "instruction": "x" * 1201}, {**self.payload, "config": {}},
+                        {**self.payload, "config": {**self.payload["config"], "ai_url": "http://provider.example"}}):
+            with self.subTest(payload_type=type(payload).__name__), self.assertRaises(service.TaskError):
+                service.rewrite_text(payload, session)
+        session.post.assert_not_called()
+
+    def test_empty_model_output_is_rejected(self):
+        session = Mock()
+        session.post.return_value = FakeResponse({"choices": [{"message": {"content": " "}}]})
+        with self.assertRaisesRegex(service.TaskError, "没有返回可用文本"):
+            service.rewrite_text(self.payload, session)
+
+
 class ModelEndpointTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -175,6 +208,19 @@ class ModelEndpointTests(unittest.TestCase):
             response = requests.post(self.url, json={}, headers={"Origin": "https://other.example"}, timeout=3)
         self.assertEqual(response.status_code, 403)
         discover.assert_not_called()
+
+    def test_rewrite_response_is_plain_text_in_json_and_not_cached(self):
+        with patch.object(service, "rewrite_text", return_value="待确认的修改内容。"):
+            response = requests.post(self.url.replace("models", "rewrite"), json={}, timeout=3)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"text": "待确认的修改内容。"})
+        self.assertEqual(response.headers["Cache-Control"], "no-store")
+
+    def test_rewrite_errors_do_not_echo_credentials(self):
+        with patch.object(service, "rewrite_text", side_effect=requests.Timeout("private-test-key")):
+            response = requests.post(self.url.replace("models", "rewrite"), json={}, timeout=3)
+        self.assertEqual(response.status_code, 502)
+        self.assertNotIn("private-test-key", response.text)
 
 
 if __name__ == "__main__":

@@ -261,7 +261,11 @@
     const m = q("#" + id);
     if (!m) return;
     m.hidden = true;
-    document.body.classList.remove("modal-open");
+    if (id === "edit-modal") {
+      cancelAIRewrite();
+      EDIT = null;
+    }
+    if (!qa(".modal").some((modal) => !modal.hidden)) document.body.classList.remove("modal-open");
   }
 
   function bootUse() {
@@ -862,6 +866,19 @@
         if (segs[i].c) continue;
         const k = segs[i].t.indexOf(e.from);
         if (k < 0) continue;
+        if (e.from === base && segs.length === 1) {
+          let start = 0;
+          let end = 0;
+          while (start < base.length && start < e.to.length && base[start] === e.to[start]) start += 1;
+          while (end < base.length - start && end < e.to.length - start &&
+            base[base.length - end - 1] === e.to[e.to.length - end - 1]) end += 1;
+          segs.splice(0, 1,
+            { t: e.to.slice(0, start), c: false },
+            { t: e.to.slice(start, e.to.length - end), c: true },
+            { t: end ? e.to.slice(-end) : "", c: false });
+          applied += 1;
+          break;
+        }
         const cut = [];
         if (k) cut.push({ t: segs[i].t.slice(0, k), c: false });
         if (e.to) cut.push({ t: e.to, c: true });
@@ -1009,7 +1026,7 @@
           } else if (st === "none") {
             const sup = document.createElement("sup");
             sup.className = "mk narr";
-            sup.textContent = "归纳";
+            sup.textContent = "AI 归纳";
             p.appendChild(sup);
           }
           if (idx < rows.length - 1) p.appendChild(document.createTextNode(" "));
@@ -1099,17 +1116,38 @@
   }
 
   let EDIT = null;
+  let EDIT_AI_CONTROLLER = null;
 
-  function openEdit(selText, row) {
-    EDIT = { text: selText, row: row };
-    q("#edit-orig").textContent = selText;
-    q("#edit-text").value = selText;
+  function cancelAIRewrite() {
+    if (EDIT_AI_CONTROLLER) EDIT_AI_CONTROLLER.abort();
+    EDIT_AI_CONTROLLER = null;
+    const run = q("#edit-ai-run");
+    if (run) { run.disabled = false; run.removeAttribute("aria-busy"); }
+    const save = q("#edit-save");
+    if (save) save.disabled = false;
+    const text = q("#edit-text");
+    if (text) text.readOnly = false;
+  }
+
+  function openEdit(hit) {
+    cancelAIRewrite();
+    EDIT = hit;
+    q("#selection-edit").hidden = true;
+    q("#edit-orig").textContent = hit.text;
+    q("#edit-text").value = hit.text;
+    q("#edit-orig").scrollTop = 0;
+    q("#edit-text").scrollTop = 0;
+    q("#edit-ai-panel").hidden = true;
+    q("#edit-ai-toggle").textContent = "让 AI 改";
+    q("#edit-ai-toggle").setAttribute("aria-expanded", "false");
+    q("#edit-ai-instruction").value = "";
     const rev = q("#edit-revert");
-    const has = READ.edits.some((e) => e.n === row.n && e.from === selText);
+    const has = READ.edits.some((e) => e.n === hit.row.n);
     if (rev) rev.hidden = !has;
     const st = q("#edit-state2");
     if (st) st.textContent = "";
     openModal("edit-modal");
+    q("#edit-text").focus({ preventScroll: true });
   }
 
   function closeEdit() {
@@ -1122,15 +1160,25 @@
     if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
     const text = sel.toString();
     if (!text || !/\S/.test(text)) return null;
-    let node = sel.anchorNode;
-    if (node && node.nodeType === 3) node = node.parentNode;
-    while (node && !(node.classList && node.classList.contains("sent"))) node = node.parentNode;
-    if (!node) return null;
+    const range = sel.getRangeAt(0);
+    const elementOf = (node) => node.nodeType === 1 ? node : node.parentElement;
+    const start = elementOf(range.startContainer);
+    const end = elementOf(range.endContainer);
+    const body = q("#body");
+    if (!body.contains(start) || !body.contains(end)) return null;
+    const rect = range.getBoundingClientRect();
+    const node = start.closest(".sent");
+    if (!node || node !== end.closest(".sent")) {
+      return { error: "请在同一句正文内选择要修改的内容", rect };
+    }
     const n = Number(node.dataset.n);
     const row = READ.rows.find((r) => r.n === n);
     if (!row) return null;
-    if (String(row.s.s || "").indexOf(text) < 0) return null;
-    return { text: text, row: row };
+    const prefix = range.cloneRange();
+    prefix.selectNodeContents(node);
+    prefix.setEnd(range.startContainer, range.startOffset);
+    const offset = prefix.toString().length;
+    return { text, row, start: offset, before: node.textContent, rect };
   }
 
   function updateBar() {
@@ -1190,13 +1238,88 @@
         const ids = idsOf(row.s);
         if (ids.length) openDrawer(ids, row.s.s || "");
       });
-      body.addEventListener("mouseup", () => {
-        setTimeout(() => {
-          const hit = selectionInSentence();
-          if (hit) openEdit(hit.text, hit.row);
-        }, 0);
+      const prompt = q("#selection-edit");
+      const editOpen = q("#selection-edit-open");
+      let pendingSelection = null;
+      let selectionTimer;
+      const showSelection = () => {
+        if (!q("#edit-modal").hidden) { prompt.hidden = true; return; }
+        const hit = selectionInSentence();
+        pendingSelection = hit && !hit.error ? hit : null;
+        if (!hit || hit.rect.bottom < 0 || hit.rect.top > window.innerHeight) { prompt.hidden = true; return; }
+        q("#selection-edit-message").textContent = hit.error || "已选中 " + hit.text.length + " 字，可以修改";
+        editOpen.hidden = !!hit.error;
+        prompt.hidden = false;
+        const box = prompt.getBoundingClientRect();
+        prompt.style.left = Math.max(12, Math.min(hit.rect.left, window.innerWidth - box.width - 12)) + "px";
+        const below = hit.rect.bottom + 10;
+        prompt.style.top = Math.max(12, Math.min(below + box.height < window.innerHeight - 12 ? below : hit.rect.top - box.height - 10,
+          window.innerHeight - box.height - 12)) + "px";
+      };
+      document.addEventListener("selectionchange", () => {
+        clearTimeout(selectionTimer);
+        selectionTimer = setTimeout(showSelection, 100);
+      });
+      document.addEventListener("pointerup", showSelection);
+      document.addEventListener("keyup", showSelection);
+      window.addEventListener("scroll", showSelection, { passive: true });
+      window.addEventListener("resize", showSelection);
+      editOpen.addEventListener("pointerdown", (event) => event.preventDefault());
+      editOpen.addEventListener("click", () => {
+        if (pendingSelection) openEdit(pendingSelection);
       });
     }
+
+    const aiToggle = q("#edit-ai-toggle");
+    aiToggle.addEventListener("click", () => {
+      const panel = q("#edit-ai-panel");
+      panel.hidden = !panel.hidden;
+      aiToggle.textContent = panel.hidden ? "让 AI 改" : "手动修改";
+      aiToggle.setAttribute("aria-expanded", String(!panel.hidden));
+      if (panel.hidden) cancelAIRewrite();
+      else q("#edit-ai-instruction").focus();
+    });
+    q("#edit-ai-run").addEventListener("click", async () => {
+      if (!EDIT || EDIT_AI_CONTROLLER) return;
+      const state = q("#edit-state2");
+      const key = q("#edit-ai-key").value.trim();
+      const url = q("#edit-ai-url").value.trim();
+      const model = q("#edit-ai-model").value.trim();
+      if (!key || !validServiceUrl(url) || !model) {
+        state.textContent = "请先填写 AI 服务的 API key、有效 baseURL 和模型名称。";
+        q("#edit-ai-settings").open = true;
+        return;
+      }
+      const editing = EDIT;
+      const controller = new AbortController();
+      EDIT_AI_CONTROLLER = controller;
+      const run = q("#edit-ai-run");
+      run.disabled = true;
+      run.setAttribute("aria-busy", "true");
+      q("#edit-save").disabled = true;
+      q("#edit-text").readOnly = true;
+      state.textContent = "AI 正在改写…";
+      try {
+        const response = await fetch("/api/rewrite", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: editing.text, instruction: q("#edit-ai-instruction").value.trim(),
+            config: { ai_key: key, ai_url: url, model } }),
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(150000)]),
+        });
+        if ((response.headers.get("Content-Type") || "").indexOf("application/json") < 0) throw new Error("改写服务未就绪，请重启本机服务后重试。");
+        const payload = await response.json();
+        if (EDIT !== editing || controller.signal.aborted) return;
+        if (!response.ok) throw new Error(payload.error || "AI 改写失败。");
+        if (typeof payload.text !== "string" || !payload.text.trim()) throw new Error("AI 没有返回可用的改写内容。");
+        q("#edit-text").value = payload.text;
+        state.textContent = "AI 改写已生成，请核对后保存；也可以继续手动调整。";
+      } catch (error) {
+        if (EDIT !== editing || controller.signal.aborted) return;
+        state.textContent = error.name === "TimeoutError" ? "AI 改写超时，请重试。" : "AI 改写失败：" + error.message;
+      } finally {
+        if (EDIT_AI_CONTROLLER === controller) cancelAIRewrite();
+      }
+    });
 
     const save = q("#edit-save");
     if (save) {
@@ -1212,7 +1335,10 @@
           closeEdit();
           return;
         }
-        READ.edits.push({ n: EDIT.row.n, from: EDIT.text, to: to });
+        const before = EDIT.before;
+        const replacement = before.slice(0, EDIT.start) + to + before.slice(EDIT.start + EDIT.text.length);
+        READ.edits = READ.edits.filter((edit) => edit.n !== EDIT.row.n);
+        READ.edits.push({ n: EDIT.row.n, from: String(EDIT.row.s.s || ""), to: replacement });
         saveEdits();
         closeEdit();
         buildPaper();
@@ -1225,7 +1351,7 @@
     if (revert) {
       revert.addEventListener("click", () => {
         if (!EDIT) return;
-        READ.edits = READ.edits.filter((e) => !(e.n === EDIT.row.n && e.from === EDIT.text));
+        READ.edits = READ.edits.filter((e) => e.n !== EDIT.row.n);
         saveEdits();
         closeEdit();
         buildPaper();

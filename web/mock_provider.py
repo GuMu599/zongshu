@@ -48,7 +48,10 @@ class Handler(BaseHTTPRequestHandler):
         size = int(self.headers.get("Content-Length", "0"))
         payload = json.loads(self.rfile.read(size))
         system = payload["messages"][0]["content"]
-        if "检索规划助手" in system:
+        if "学术文字改写助手" in system:
+            request = json.loads(payload["messages"][1]["content"])
+            content = "改写测试：" + request["text"]
+        elif "检索规划助手" in system:
             topic = payload["messages"][1]["content"]
             content = json.dumps({
                 "english_query": topic + " evidence",

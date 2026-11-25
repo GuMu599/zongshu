@@ -72,7 +72,7 @@
     <div class="legend-card">
       <p><span class="sw-ev"></span>有正文</p>
       <p><span class="sw-weak"></span>仅摘要</p>
-      <p><span class="sw-narr"></span>作者归纳</p>
+      <p><span class="sw-narr"></span>AI 归纳</p>
       <p class="legend-did"><span class="sw-did"></span>已改写</p>
     </div>
   </aside>
@@ -96,15 +96,37 @@
 </aside>
 
 <!-- 选中后改这一处 -->
+<div class="selection-edit" id="selection-edit" role="region" aria-label="选中文字操作" hidden>
+  <span id="selection-edit-message" role="status"></span>
+  <button class="lnk" id="selection-edit-open" type="button">修改内容</button>
+</div>
 <div class="modal" id="edit-modal" hidden>
-  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="edit-title">
-    <h2 id="edit-title">改这一处</h2>
-    <p class="modal-lead">左边是原文里被选中的部分，右边写你想换成的话。改动只影响这一段显示与导出，不会动引用编号。</p>
-    <div class="edit-grid">
-      <div><span class="edit-label">选中的原文</span><p class="edit-orig" id="edit-orig"></p></div>
-      <div><span class="edit-label">改成</span><textarea id="edit-text" rows="5"></textarea></div>
+  <div class="modal-card wide edit-card" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+    <div class="modal-head">
+      <h2 id="edit-title">改这一处</h2>
+      <button class="lnk edit-ai-toggle" id="edit-ai-toggle" type="button" aria-expanded="false" aria-controls="edit-ai-panel">让 AI 改</button>
     </div>
-    <p class="modal-state" id="edit-state2"></p>
+    <p class="modal-lead">左边是原文里被选中的部分，右边写你想换成的话。改动只影响这一段显示与导出，不会动引用编号。</p>
+    <div class="edit-scroll">
+      <div class="edit-grid">
+        <div><span class="edit-label">选中的原文</span><p class="edit-orig" id="edit-orig" tabindex="0"></p></div>
+        <div><label class="edit-label" for="edit-text">改成</label><textarea id="edit-text" rows="8"></textarea></div>
+      </div>
+      <section class="edit-ai-panel" id="edit-ai-panel" hidden>
+        <label class="fld">修改要求<textarea id="edit-ai-instruction" rows="2" maxlength="1200" placeholder="例如：更简洁，保持学术表达"></textarea></label>
+        <details id="edit-ai-settings" open>
+          <summary>AI 服务设置</summary>
+          <p class="mini">仅在当前页面内存使用；选中文字和修改要求会发送到你配置的 AI 服务。</p>
+          <div class="edit-ai-config">
+            <label class="fld">API key<input id="edit-ai-key" type="password" autocomplete="off" placeholder="粘贴 AI 服务商的 key"></label>
+            <label class="fld">baseURL<input id="edit-ai-url" type="url" autocomplete="off" placeholder="OpenAI 兼容 Chat Completions baseURL"></label>
+            <label class="fld">模型名称<input id="edit-ai-model" type="text" autocomplete="off" placeholder="填写服务商提供的模型名称"></label>
+          </div>
+        </details>
+        <button class="btn mini" id="edit-ai-run" type="button">生成改写</button>
+      </section>
+    </div>
+    <p class="modal-state" id="edit-state2" role="status"></p>
     <div class="modal-row">
       <button class="btn" id="edit-save" type="button">保存改动</button>
       <button class="btn ghost" id="edit-cancel" type="button">取消</button>
