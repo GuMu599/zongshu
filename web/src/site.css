@@ -1681,3 +1681,44 @@ body[data-page="use"] .nav { gap: 16px; }
 .run-state { font-size: 12px; color: var(--ink-3); }
 .ds-chat .run-detail { font-size: 13px; color: var(--ink-3); line-height: 1.7; margin-top: 6px; }
 @keyframes run-spin { to { transform: rotate(360deg); } }
+
+/* 产出页：目录贴近页面左缘，正文获得更宽的阅读区域。 */
+body[data-page="read"] .readwrap {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 clamp(16px, 2vw, 36px) 70px;
+}
+body[data-page="read"] .readwrap:not(.collapsed) {
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+  gap: clamp(20px, 2vw, 36px);
+}
+body[data-page="read"] .readwrap.collapsed {
+  grid-template-columns: 0 minmax(0, 1fr);
+}
+body[data-page="read"] .paper-col { width: 100%; max-width: 1320px; min-width: 0; }
+body[data-page="read"] .pb-title {
+  color: var(--ink-2);
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: .01em;
+}
+body[data-page="read"] .legend-card { gap: 9px; }
+body[data-page="read"] .legend-card p { white-space: nowrap; }
+body[data-page="read"] .legend-did { border-top: 0; padding-top: 0; }
+body[data-page="read"] .sent.weak:hover {
+  color: var(--alert);
+  background: var(--alert-soft);
+  border-bottom-color: var(--alert);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--alert);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  body[data-page="read"] .readwrap:not(.collapsed) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
