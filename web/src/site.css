@@ -998,6 +998,7 @@ body.modal-open { overflow: hidden; }
 .sec-rule { height: 1px; background: var(--line); margin: 10px 0 18px; }
 .paper p.para { margin: 0 0 14px; text-indent: 2em; font-family: var(--serif); font-size: 16.5px; line-height: 2.02; color: var(--ink); }
 .sent { cursor: pointer; }
+.sent.edited { white-space: pre-wrap; }
 .sent.has-ev { border-bottom: 1.5px solid color-mix(in srgb, var(--accent) 46%, transparent); }
 .sent.has-ev:hover { background: var(--accent-soft); }
 .sent.weak { border-bottom-style: dashed; border-bottom-color: color-mix(in srgb, var(--alert) 55%, transparent); }

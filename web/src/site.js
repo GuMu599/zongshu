@@ -845,6 +845,12 @@
     return (sent.anchors || []).map((a) => (typeof a === "string" ? a : a && a.id)).filter(Boolean);
   }
 
+  function sourceIdsOfRow(row) {
+    const edit = READ.edits.find((entry) => entry.n === row.n && Array.isArray(entry.sourceRows));
+    const rows = edit ? READ.rows.filter((source) => edit.sourceRows.includes(source.n)) : [row];
+    return Array.from(new Set(rows.flatMap((source) => idsOf(source.s))));
+  }
+
   function strength(ids) {
     if (!ids.length) return "none";
     const tiers = ids.map((i) => (READ.byId.get(i) || {}).tier);
@@ -999,9 +1005,10 @@
         const p = document.createElement("p");
         p.className = "para";
         rows.forEach((r, idx) => {
-          const ids = idsOf(r.s);
+          const ids = sourceIdsOfRow(r);
           const st = strength(ids);
           const ed = editedParts(r.n, r.s.s || "");
+          if (!ed.segs.some((segment) => segment.t)) return;
           const span = document.createElement("span");
           span.className = "sent" + (ids.length ? " has-ev" : "") + (st === "weak" ? " weak" : "")
             + (st === "none" ? " narr" : "") + (ed.applied ? " edited" : "");
@@ -1142,7 +1149,7 @@
     q("#edit-ai-toggle").setAttribute("aria-expanded", "false");
     q("#edit-ai-instruction").value = "";
     const rev = q("#edit-revert");
-    const has = READ.edits.some((e) => e.n === hit.row.n);
+    const has = READ.edits.some((e) => hit.parts.some((part) => part.row.n === e.n));
     if (rev) rev.hidden = !has;
     const st = q("#edit-state2");
     if (st) st.textContent = "";
@@ -1155,11 +1162,10 @@
     closeModal("edit-modal");
   }
 
-  function selectionInSentence() {
+  function selectionInPaper() {
     const sel = window.getSelection();
     if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
-    const text = sel.toString();
-    if (!text || !/\S/.test(text)) return null;
+    if (!/\S/.test(sel.toString())) return null;
     const range = sel.getRangeAt(0);
     const elementOf = (node) => node.nodeType === 1 ? node : node.parentElement;
     const start = elementOf(range.startContainer);
@@ -1167,18 +1173,28 @@
     const body = q("#body");
     if (!body.contains(start) || !body.contains(end)) return null;
     const rect = range.getBoundingClientRect();
-    const node = start.closest(".sent");
-    if (!node || node !== end.closest(".sent")) {
-      return { error: "请在同一句正文内选择要修改的内容", rect };
-    }
-    const n = Number(node.dataset.n);
-    const row = READ.rows.find((r) => r.n === n);
-    if (!row) return null;
-    const prefix = range.cloneRange();
-    prefix.selectNodeContents(node);
-    prefix.setEnd(range.startContainer, range.startOffset);
-    const offset = prefix.toString().length;
-    return { text, row, start: offset, before: node.textContent, rect };
+    const parts = [];
+    body.querySelectorAll(".sent").forEach((node) => {
+      if (!range.intersectsNode(node)) return;
+      const selected = document.createRange();
+      selected.selectNodeContents(node);
+      if (range.compareBoundaryPoints(Range.START_TO_START, selected) > 0) {
+        selected.setStart(range.startContainer, range.startOffset);
+      }
+      if (range.compareBoundaryPoints(Range.END_TO_END, selected) < 0) {
+        selected.setEnd(range.endContainer, range.endOffset);
+      }
+      const text = selected.toString();
+      if (!text) return;
+      const row = READ.rows.find((entry) => entry.n === Number(node.dataset.n));
+      if (!row) return;
+      const prefix = document.createRange();
+      prefix.selectNodeContents(node);
+      prefix.setEnd(selected.startContainer, selected.startOffset);
+      parts.push({ row, text, start: prefix.toString().length, before: node.textContent });
+    });
+    if (!parts.length) return null;
+    return { text: parts.map((part) => part.text).join("\n\n"), parts, rect };
   }
 
   function updateBar() {
@@ -1235,20 +1251,21 @@
         const n = Number(sent.dataset.n);
         const row = READ.rows.find((r) => r.n === n);
         if (!row) return;
-        const ids = idsOf(row.s);
+        const ids = sourceIdsOfRow(row);
         if (ids.length) openDrawer(ids, row.s.s || "");
       });
       const prompt = q("#selection-edit");
       const editOpen = q("#selection-edit-open");
       let pendingSelection = null;
       let selectionTimer;
-      const showSelection = () => {
+      const showSelection = (event) => {
+        if (event && event.target instanceof Node && prompt.contains(event.target)) return;
         if (!q("#edit-modal").hidden) { prompt.hidden = true; return; }
-        const hit = selectionInSentence();
-        pendingSelection = hit && !hit.error ? hit : null;
+        const hit = selectionInPaper();
+        pendingSelection = hit;
         if (!hit || hit.rect.bottom < 0 || hit.rect.top > window.innerHeight) { prompt.hidden = true; return; }
-        q("#selection-edit-message").textContent = hit.error || "已选中 " + hit.text.length + " 字，可以修改";
-        editOpen.hidden = !!hit.error;
+        q("#selection-edit-message").textContent = "已选中 " + hit.text.length + " 字，可以修改";
+        editOpen.hidden = false;
         prompt.hidden = false;
         const box = prompt.getBoundingClientRect();
         prompt.style.left = Math.max(12, Math.min(hit.rect.left, window.innerWidth - box.width - 12)) + "px";
@@ -1264,7 +1281,7 @@
       document.addEventListener("keyup", showSelection);
       window.addEventListener("scroll", showSelection, { passive: true });
       window.addEventListener("resize", showSelection);
-      editOpen.addEventListener("pointerdown", (event) => event.preventDefault());
+      prompt.addEventListener("pointerdown", (event) => event.preventDefault());
       editOpen.addEventListener("click", () => {
         if (pendingSelection) openEdit(pendingSelection);
       });
@@ -1328,17 +1345,31 @@
         const to = (q("#edit-text").value || "").trim();
         const st = q("#edit-state2");
         if (!to) {
-          if (st) st.textContent = "先写一句要换成的话。";
+          if (st) st.textContent = "请先填写修改后的内容。";
           return;
         }
         if (to === EDIT.text) {
           closeEdit();
           return;
         }
-        const before = EDIT.before;
-        const replacement = before.slice(0, EDIT.start) + to + before.slice(EDIT.start + EDIT.text.length);
-        READ.edits = READ.edits.filter((edit) => edit.n !== EDIT.row.n);
-        READ.edits.push({ n: EDIT.row.n, from: String(EDIT.row.s.s || ""), to: replacement });
+        const parts = EDIT.parts;
+        const selectedRows = new Set(parts.map((part) => part.row.n));
+        const previous = READ.edits.filter((edit) => selectedRows.has(edit.n));
+        const batches = new Set(previous.map((edit) => edit.batch).filter(Boolean));
+        const batch = "edit-" + Date.now();
+        const sourceRows = Array.from(new Set(parts.map((part) => part.row.n)
+          .concat(previous.flatMap((edit) => edit.sourceRows || [edit.n]))));
+        // 保留逐段输出；合并/增删段落时，将替换内容放在选区起点，末尾未选文字留在原处。
+        const paragraphs = to.split(/\n\s*\n/);
+        const splitByRow = paragraphs.length === parts.length;
+        READ.edits = READ.edits.filter((edit) => !selectedRows.has(edit.n));
+        READ.edits.forEach((edit) => { if (batches.has(edit.batch)) edit.batch = batch; });
+        parts.forEach((part, index) => {
+          const content = splitByRow ? paragraphs[index] : index === 0 ? to : "";
+          const replacement = part.before.slice(0, part.start) + content + part.before.slice(part.start + part.text.length);
+          const from = String(part.row.s.s || "");
+          if (replacement !== from) READ.edits.push({ n: part.row.n, from, to: replacement, batch, sourceRows });
+        });
         saveEdits();
         closeEdit();
         buildPaper();
@@ -1351,7 +1382,9 @@
     if (revert) {
       revert.addEventListener("click", () => {
         if (!EDIT) return;
-        READ.edits = READ.edits.filter((e) => e.n !== EDIT.row.n);
+        const selected = new Set(EDIT.parts.map((part) => part.row.n));
+        const batches = new Set(READ.edits.filter((edit) => selected.has(edit.n)).map((edit) => edit.batch).filter(Boolean));
+        READ.edits = READ.edits.filter((edit) => !selected.has(edit.n) && !batches.has(edit.batch));
         saveEdits();
         closeEdit();
         buildPaper();

@@ -174,6 +174,15 @@ class RewriteTests(unittest.TestCase):
         with self.assertRaisesRegex(service.TaskError, "没有返回可用文本"):
             service.rewrite_text(self.payload, session)
 
+    def test_multi_paragraph_selection_is_sent_and_returned_together(self):
+        selected = "第一段正文。\n\n第二段有两句话。下一句仍在第二段。\n\n第三段正文。"
+        rewritten = "第一段修改。\n\n第二段修改。\n\n第三段修改。"
+        session = Mock()
+        session.post.return_value = FakeResponse({"choices": [{"message": {"content": rewritten}}]})
+        self.assertEqual(service.rewrite_text({**self.payload, "text": selected}, session), rewritten)
+        messages = session.post.call_args.kwargs["json"]["messages"]
+        self.assertEqual(service.json.loads(messages[1]["content"])["text"], selected)
+
 
 class ModelEndpointTests(unittest.TestCase):
     @classmethod

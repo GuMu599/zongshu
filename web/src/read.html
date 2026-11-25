@@ -106,7 +106,7 @@
       <h2 id="edit-title">改这一处</h2>
       <button class="lnk edit-ai-toggle" id="edit-ai-toggle" type="button" aria-expanded="false" aria-controls="edit-ai-panel">让 AI 改</button>
     </div>
-    <p class="modal-lead">左边是原文里被选中的部分，右边写你想换成的话。改动只影响这一段显示与导出，不会动引用编号。</p>
+    <p class="modal-lead">左边是选中的正文，右边写修改后的内容，可一次修改多句、多段。章节标题与引用标记保留，改动同步到页面和导出。</p>
     <div class="edit-scroll">
       <div class="edit-grid">
         <div><span class="edit-label">选中的原文</span><p class="edit-orig" id="edit-orig" tabindex="0"></p></div>
@@ -130,7 +130,7 @@
     <div class="modal-row">
       <button class="btn" id="edit-save" type="button">保存改动</button>
       <button class="btn ghost" id="edit-cancel" type="button">取消</button>
-      <button class="lnk" id="edit-revert" type="button" hidden>还原这句</button>
+      <button class="lnk" id="edit-revert" type="button" hidden>还原这次修改</button>
     </div>
   </div>
 </div>
