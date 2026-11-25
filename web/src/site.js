@@ -1017,10 +1017,19 @@
     if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
     const rw = q(".readwrap");
-    const tocOpen = q("#toc-open");
-    const tocClose = q("#toc-close");
-    if (rw && tocOpen) tocOpen.addEventListener("click", () => rw.classList.remove("collapsed"));
-    if (rw && tocClose) tocClose.addEventListener("click", () => rw.classList.add("collapsed"));
+    const tocToggle = q("#toc-toggle");
+    const tocSide = q("#toc-side");
+    if (rw && tocToggle && tocSide) {
+      const setTocCollapsed = (collapsed) => {
+        rw.classList.toggle("collapsed", collapsed);
+        tocSide.inert = collapsed;
+        tocToggle.setAttribute("aria-expanded", String(!collapsed));
+        tocToggle.setAttribute("aria-label", collapsed ? "展开目录" : "收起目录");
+        tocToggle.title = collapsed ? "展开目录" : "收起目录";
+      };
+      setTocCollapsed(window.matchMedia("(max-width: 900px)").matches);
+      tocToggle.addEventListener("click", () => setTocCollapsed(!rw.classList.contains("collapsed")));
+    }
 
     const x = q("#drawer-x");
     if (x) x.addEventListener("click", closeDrawer);

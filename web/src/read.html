@@ -27,12 +27,13 @@
 <main id="main" class="readwrap">
   <p class="fallback" id="fallback" hidden>正文数据没读出来：这份文件可能被截断，请用完整发布版。</p>
 
-  <button class="rs-open" id="toc-open" type="button" aria-label="展开目录" aria-controls="toc-side">☰</button>
+  <button class="rs-toggle" id="toc-toggle" type="button" aria-label="收起目录" title="收起目录" aria-expanded="true" aria-controls="toc-side">
+    <svg class="rs-fold-arrows" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m11 7-5 5 5 5m7-10-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
 
   <aside class="read-side" id="toc-side" aria-label="目录">
     <div class="rs-head">
       <b>目录</b>
-      <button class="rs-fold" id="toc-close" type="button" aria-label="收起目录">«</button>
     </div>
     <nav class="toc" id="toc"></nav>
   </aside>
