@@ -1200,7 +1200,7 @@ body[data-page="use"] .top.island .top-in { max-width: max-content; margin-left:
   .hero-sub { font-size: 19px; }
   .hero-deco { max-width: 40ch; margin-top: 12px; font-size: 14px; }
   .hero-cta { margin-top: 20px; }
-  .how-band { padding: 34px 18px 38px; }
+  .how-band { margin-inline: -20px; padding: 34px 18px 38px; }
   .how-band h2 { font-size: 24px; }
   .step { padding: 18px; }
   .step-b { font-size: 14px; }
@@ -1372,20 +1372,50 @@ body[data-page="use"] .top-in { max-width: none; }
 /* ---------------------------------------------------------------- 最终视口微调 */
 .top.island .top-in {
   transform: translateY(5px);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--card) 94%, transparent);
-  box-shadow: 0 8px 24px -20px rgba(24, 40, 34, .4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.25);
-  backdrop-filter: blur(14px) saturate(1.25);
+  border: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 76%, transparent);
+  box-shadow: 0 12px 32px -22px rgba(24, 40, 34, .42), inset 0 1px 0 color-mix(in srgb, white 52%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.55);
+  backdrop-filter: blur(22px) saturate(1.55);
 }
 .nav:hover a, .nav a:hover, .nav:hover a > span, .nav a:hover > span { transform: none; opacity: 1; }
 .nav a { min-height: 40px; display: inline-flex; align-items: center; padding: 5px 2px; font-size: 14px; letter-spacing: 0; }
 .nav a::after { bottom: 1px; height: 2px; border-radius: 1px; }
 .step { border-radius: 8px; }
 .step .step-b { font-size: 14px; line-height: 1.85; }
+.step .step-t { margin-left: 18px; }
 .modal-card { max-height: calc(100svh - 24px); display: flex; flex-direction: column; overflow: hidden; border-radius: 8px; }
 .modal-scroll { max-height: none; min-height: 0; flex: 1; }
+
+footer.foot {
+  max-width: 1180px;
+  margin: 28px auto 0;
+  padding: 24px 20px 34px;
+  border-top: 1px solid var(--line);
+}
+.contact-head h2 { margin: 0 0 14px; font-family: var(--font-cn); font-size: 18px; font-weight: 700; }
+.contacts { justify-content: flex-start; flex-wrap: wrap; gap: 10px; }
+.contact-link {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .18s ease, border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.contact-link svg { flex: none; }
+.contact-link:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 52%, var(--line)); transform: translateY(-1px); }
+.contact-copy { text-align: left; }
+.contact-copy[data-copied="true"] { color: var(--accent); border-color: var(--accent); }
 
 @media (max-width: 760px) {
   .paperbar { align-items: flex-start; }
@@ -1395,4 +1425,8 @@ body[data-page="use"] .top-in { max-width: none; }
   .legend-did { border-top: 0; padding-top: 0; }
   .to-top { flex: none; }
   .modal-card { max-height: calc(100svh - 20px); }
+}
+
+@media (max-width: 420px) {
+  .contact-link { max-width: 100%; overflow-wrap: anywhere; }
 }
