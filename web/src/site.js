@@ -5,6 +5,7 @@
   const PAGE = document.body.dataset.page || "index";
   const q = (sel) => document.querySelector(sel);
   const qa = (sel) => Array.prototype.slice.call(document.querySelectorAll(sel));
+  const remPixels = (value) => value * parseFloat(getComputedStyle(document.documentElement).fontSize);
 
   function esc(v) {
     return String(v === null || v === undefined ? "" : v)
@@ -112,7 +113,7 @@
       });
     };
     const onScroll = () => {
-      const island = window.scrollY > 40;
+      const island = window.scrollY > remPixels(2.5);
       const positions = paperbar && island !== paperInIsland ?
         new Map(movingControls.map((element) => [element, element.getBoundingClientRect()])) : null;
       top.classList.toggle("island", island);
@@ -213,7 +214,7 @@
         link.appendChild(title);
         if (isCurrentPaper(paper)) {
           link.setAttribute("aria-current", "page");
-          link.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+          link.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 20 20" width="1rem" height="1rem" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>');
           link.addEventListener("click", (event) => { event.preventDefault(); close(true); });
         }
         row.appendChild(link);
@@ -224,7 +225,7 @@
       button.setAttribute("aria-expanded", "true");
       list.querySelector("a").focus({ preventScroll: true });
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        drawer.animate([{ opacity: 0, transform: "translate(-50%, calc(-50% - 8px))" }, { opacity: 1, transform: "translate(-50%, -50%)" }],
+        drawer.animate([{ opacity: 0, transform: "translate(-50%, calc(-50% - .5rem))" }, { opacity: 1, transform: "translate(-50%, -50%)" }],
           { duration: 200, easing: "ease-out" });
       }
     }
@@ -311,7 +312,7 @@
         btn.type = "button";
         btn.setAttribute("aria-label", paper.archived ? "还原这篇综述" : "归档这篇综述");
         btn.title = paper.archived ? "还原" : "归档";
-        btn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 12H7L6 9Zm4 2v8h1.5v-8H10Zm3.5 0v8H15v-8h-1.5Z"/></svg>';
+        btn.innerHTML = '<svg viewBox="0 0 24 24" width="0.9375rem" height="0.9375rem" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 12H7L6 9Zm4 2v8h1.5v-8H10Zm3.5 0v8H15v-8h-1.5Z"/></svg>';
         btn.addEventListener("click", (event) => {
           event.stopPropagation();
           archivePaper(paper.id, !paper.archived);
@@ -614,7 +615,7 @@
     function autosize() {
       if (!ask) return;
       ask.style.height = "auto";
-      ask.style.height = Math.min(ask.scrollHeight, 180) + "px";
+      ask.style.height = Math.min(ask.scrollHeight, parseFloat(getComputedStyle(ask).maxHeight)) + "px";
     }
 
     function addMessage(role) {
@@ -945,7 +946,7 @@
         toggle.setAttribute("aria-expanded", "true");
         toggle.setAttribute("aria-label", "收起下级目录：" + item.title);
         toggle.title = "收起下级目录";
-        toggle.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        toggle.innerHTML = '<svg viewBox="0 0 16 16" width="0.875rem" height="0.875rem" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         const children = document.createElement("div");
         children.className = "toc-children";
         item.children.forEach((child) => children.appendChild(makeLink(child, true)));
@@ -1268,10 +1269,12 @@
         editOpen.hidden = false;
         prompt.hidden = false;
         const box = prompt.getBoundingClientRect();
-        prompt.style.left = Math.max(12, Math.min(hit.rect.left, window.innerWidth - box.width - 12)) + "px";
-        const below = hit.rect.bottom + 10;
-        prompt.style.top = Math.max(12, Math.min(below + box.height < window.innerHeight - 12 ? below : hit.rect.top - box.height - 10,
-          window.innerHeight - box.height - 12)) + "px";
+        const edge = remPixels(.75);
+        const gap = remPixels(.625);
+        prompt.style.left = Math.max(edge, Math.min(hit.rect.left, window.innerWidth - box.width - edge)) + "px";
+        const below = hit.rect.bottom + gap;
+        prompt.style.top = Math.max(edge, Math.min(below + box.height < window.innerHeight - edge ? below : hit.rect.top - box.height - gap,
+          window.innerHeight - box.height - edge)) + "px";
       };
       document.addEventListener("selectionchange", () => {
         clearTimeout(selectionTimer);
@@ -1418,7 +1421,7 @@
         tocToggle.setAttribute("aria-label", collapsed ? "展开目录" : "收起目录");
         tocToggle.title = collapsed ? "展开目录" : "收起目录";
       };
-      setTocCollapsed(window.matchMedia("(max-width: 900px)").matches);
+      setTocCollapsed(window.matchMedia("(max-width: 56.25rem)").matches);
       tocToggle.addEventListener("click", () => setTocCollapsed(!rw.classList.contains("collapsed")));
     }
 
