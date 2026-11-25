@@ -1599,7 +1599,12 @@ body[data-page="use"] .nav { gap: 16px; }
 .settings-actions .modal-state { margin-top: 0; min-height: 0; }
 .settings-actions .modal-state:empty { display: none; }
 .settings-actions .modal-row { margin-top: 0; }
-#paperdir[readonly] { cursor: pointer; }
+.set-block-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 6px; }
+.set-block .set-block-head h3 { margin: 0; }
+.directory-field { position: relative; margin-top: 6px; }
+.directory-field input { margin-top: 0; padding-right: 52px; }
+.directory-browse { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--ink-3); cursor: pointer; transition: color .18s ease, background-color .18s ease; }
+.directory-browse:hover { color: var(--accent); background: var(--accent-soft); }
 #tut-close {
   flex: none;
   min-height: 40px;

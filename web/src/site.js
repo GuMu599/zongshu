@@ -347,9 +347,9 @@
     const libHelp = q("#lib-help");
     const paperDir = q("#paperdir");
     const paperDirPicker = q("#paperdir-picker");
+    const paperDirBrowse = q("#paperdir-browse");
 
-    if (paperDir && paperDirPicker) {
-      const pickDirectory = () => paperDirPicker.click();
+    if (paperDir && paperDirPicker && paperDirBrowse) {
       paperDirPicker.addEventListener("change", () => {
         const first = paperDirPicker.files[0];
         if (first) {
@@ -359,13 +359,7 @@
         }
         paperDirPicker.value = "";
       });
-      paperDir.addEventListener("click", pickDirectory);
-      paperDir.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          pickDirectory();
-        }
-      });
+      paperDirBrowse.addEventListener("click", () => paperDirPicker.click());
     }
 
     function val(sel) {

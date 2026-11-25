@@ -80,13 +80,15 @@
   <div class="modal-card wide settings-card" role="dialog" aria-modal="true" aria-labelledby="lib-title">
     <div class="modal-head">
       <h2 id="lib-title">设置</h2>
-      <button class="lnk" id="lib-help" type="button">没有 Key 怎么获取</button>
     </div>
     <p class="modal-lead">密钥只在本页内存与本机服务请求期间使用，不会写入浏览器存储或生成文件；方向与摘要会发送到你配置的模型服务商。</p>
 
     <div class="modal-scroll" id="lib-scroll">
       <section class="set-block" id="set-lib">
-        <h3>文献库 API key</h3>
+        <div class="set-block-head">
+          <h3>文献库 API key</h3>
+          <button class="lnk" id="lib-help" type="button">没有 Key 怎么获取</button>
+        </div>
         <label class="fld">API key
           <input type="password" id="apikey" autocomplete="off" spellcheck="false" placeholder="粘贴你的 key">
         </label>
@@ -115,9 +117,15 @@
       <section class="set-block" id="set-dir">
         <h3>本地文件夹路径</h3>
         <p class="mini">本页任务仅分析在线摘要，不读取本地文件夹。自备文献请通过本机文献流程处理。</p>
-        <label class="fld">文件夹
-          <input type="text" id="paperdir" autocomplete="off" spellcheck="false" placeholder="papers" readonly aria-haspopup="dialog">
-        </label>
+        <div class="fld">
+          <label for="paperdir">文件夹</label>
+          <div class="directory-field">
+            <input type="text" id="paperdir" autocomplete="off" spellcheck="false" placeholder="papers">
+            <button class="directory-browse" id="paperdir-browse" type="button" aria-label="选择文件夹" title="选择文件夹" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7Zm0 2h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
         <input type="file" id="paperdir-picker" webkitdirectory multiple hidden>
       </section>
 
