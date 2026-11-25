@@ -252,6 +252,7 @@ def main(argv=None):
         "read.html": (read_text(os.path.join(src, "read.html")),
                       dict(shared, TOKEN_DRAFT=hexof(payloads["draft"]),
                            TOKEN_ANCHORS=hexof(payloads["anchors"]),
+                           TOKEN_RUN=hexof(run),
                            TOKEN_ARTICLE=payloads["article_hex"])),
     }
     if not args.print_only:
@@ -266,8 +267,9 @@ def main(argv=None):
         print("  %-12s %9d B　负载 %s" % (name, n, {
             "index.html": "无（静态文案）",
             "use.html": "run %d B（六段过程，路径 0 处）" % len(run.encode("utf-8")),
-            "read.html": "draft %d / anchors %d / article %d（hex 后 2 倍）" % tuple(
-                len(payloads[k].encode("utf-8")) for k in ("draft", "anchors", "article")),
+            "read.html": "draft %d / anchors %d / article %d（hex 后 2 倍）+ run %d B" % (
+                tuple(len(payloads[k].encode("utf-8")) for k in ("draft", "anchors", "article"))
+                + (len(run.encode("utf-8")),)),
         }[name]))
         if not args.print_only:
             with open(os.path.join(root, args.out, name), "w", encoding="utf-8", newline="\n") as fh:

@@ -1372,12 +1372,12 @@ body[data-page="use"] .top-in { max-width: none; }
 /* ---------------------------------------------------------------- 最终视口微调 */
 .top.island .top-in {
   transform: translateY(5px);
-  border: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 46%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--card) 76%, transparent);
-  box-shadow: 0 12px 32px -22px rgba(24, 40, 34, .42), inset 0 1px 0 color-mix(in srgb, white 52%, transparent);
-  -webkit-backdrop-filter: blur(22px) saturate(1.55);
-  backdrop-filter: blur(22px) saturate(1.55);
+  background: color-mix(in srgb, var(--card) 8%, transparent);
+  box-shadow: 0 12px 32px -22px rgba(24, 40, 34, .24), inset 0 1px 0 color-mix(in srgb, white 34%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.5);
+  backdrop-filter: blur(10px) saturate(1.5);
 }
 .nav:hover a, .nav a:hover, .nav:hover a > span, .nav a:hover > span { transform: none; opacity: 1; }
 .nav a { min-height: 40px; display: inline-flex; align-items: center; padding: 5px 2px; font-size: 14px; letter-spacing: 0; }

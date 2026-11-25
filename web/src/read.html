@@ -3,83 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>综迹 · @@V:title@@（文章预览）</title>
-<meta name="description" content="综述成品预览：每句结论点开可见原文段落与页码，只有摘要的句子逐条标明，参考文献每条都能跳。">
+<title>@@V:title@@ · 论文</title>
+<meta name="description" content="这篇综述的正文：每句结论都能点回它引用的那一页；文末按章节列出用到的论文，每条都能跳转。">
 <style>@@TOKEN_CSS@@</style>
 </head>
 <body data-page="read">
-<a class="skip" href="#main">跳到正文</a>
+<a class="skip" href="#body">跳到正文</a>
 
 <header class="top">
   <div class="top-in">
     <a class="brand" href="index.html">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
-        <circle cx="6" cy="6" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        <circle cx="20" cy="13" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        <circle cx="8" cy="21" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        <path d="M8.6 7.4 17.4 11.6M18.4 15.6 9.8 19.6" stroke="currentColor" stroke-width="1.5" fill="none"/>
-      </svg>
-      <b>综迹</b><span>文章预览</span>
+      <img class="brand-logo" width="26" height="26" alt="" src="data:image/png;base64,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">
+      <b>综枢</b><span class="brand-tag">论文</span>
     </a>
     <nav class="nav" aria-label="页面导航">
-      <a href="index.html">首页</a>
-      <a href="use.html">开始使用</a>
-      <a href="read.html" aria-current="page">文章预览</a>
+      <a href="index.html"><span>首页</span></a>
+      <a href="use.html"><span>写作</span></a>
+      <a href="read.html" aria-current="page"><span>论文</span></a>
     </nav>
   </div>
 </header>
 
-<main id="main">
+<main id="main" class="readwrap">
   <p class="fallback" id="fallback" hidden>正文数据没读出来：这份文件可能被截断，请用完整发布版。</p>
 
-  <div class="readbar card">
-    <div class="legend">
-      <em><span class="swatch-ev">带下划线</span>：点开看原文与页码</em>
-      <em class="swatch-weak">「只有摘要」：只陈述结论，没有正文页</em>
-      <em class="swatch-narr">「自己的归纳」：多篇合并，没挂原文</em>
-      <em class="swatch-did">黄底：你改过的部分</em>
+  <button class="rs-open" id="toc-open" type="button" aria-label="展开目录" aria-controls="toc-side">☰</button>
+
+  <aside class="read-side" id="toc-side" aria-label="目录">
+    <div class="rs-head">
+      <b>目录</b>
+      <button class="rs-fold" id="toc-close" type="button" aria-label="收起目录">«</button>
     </div>
-    <label class="mini"><input type="checkbox" id="only-soft"> 只看得过原句的句子</label>
-    <div class="acts">
-      <button class="btn mini" id="export-md" type="button">导出 Markdown</button>
-      <button class="btn mini ghost" id="reset-edits" type="button" hidden>还原全部改动</button>
-      <span class="mini" id="edit-state"></span>
+    <nav class="toc" id="toc"></nav>
+  </aside>
+
+  <div class="paper-col">
+    <div class="paperbar" id="paperbar">
+      <span class="pb-title" id="paper-title">@@V:title@@</span>
+      <div class="pb-actions">
+        <button class="btn mini" id="export-md" type="button">导出</button>
+        <button class="btn mini ghost" id="reset-edits" type="button" hidden>还原改动</button>
+        <span class="pb-state mini" id="edit-state"></span>
+      </div>
     </div>
+
+    <article id="body" class="paper"></article>
+
+    <section class="refs" id="refs">
+      <h2>参考文献</h2>
+      <p class="refs-lead">按正文用到的章节分组，每一类下面是可以直接点开的论文。</p>
+      <div id="refs-body"></div>
+    </section>
   </div>
 
-  <section id="issues" class="issues"></section>
-
-  <div class="pick" id="pick" hidden>
-    <button class="btn mini" id="pick-edit" type="button">改这里</button>
-    <span class="mini" id="pick-hint"></span>
-  </div>
-
-  <div class="read">
-    <nav class="toc card" id="toc" aria-label="章节目录"></nav>
-    <article class="paper card" id="body"></article>
-  </div>
-
-  <section id="fulltext" class="fulltext">
-    <p class="kicker">成稿</p>
-    <h2>整篇与参考文献</h2>
-    <p class="lead">正文按成稿顺序给出，含对照表；末尾每条参考文献都带出链——优先DOI，没有DOI的给文献库记录地址。</p>
-    <div id="fulltext-body"></div>
-  </section>
+  <aside class="floats" aria-label="标记说明">
+    <button class="to-top" id="to-top" type="button" aria-label="回到最顶">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 19V5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <path d="M6.6 10.4 12 5l5.4 5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </button>
+    <div class="legend-card">
+      <p><span class="sw-ev"></span>带下划线</p>
+      <p><span class="sw-weak"></span>只有摘要</p>
+      <p><span class="sw-narr"></span>自己的归纳</p>
+      <p class="legend-did"><span class="sw-did"></span>黄底：你改过的部分</p>
+    </div>
+  </aside>
 </main>
 
 <aside class="drawer" id="drawer" data-open="0" aria-hidden="true" role="complementary" aria-labelledby="drawer-title">
   <header>
-    <h2 id="drawer-title">这句话引用的原文</h2>
+    <h2 id="drawer-title">这句引用的原文</h2>
     <button class="x" id="drawer-x" type="button" aria-label="关闭原文抽屉">关闭 Esc</button>
   </header>
   <div class="body" id="drawer-body"></div>
 </aside>
 
-<footer class="foot">
-  <div class="footer-in">
-    <span>综迹 · 主题「@@V:theme@@」成品</span>
-    <span>正文与原文数据随页面打包于 @@V:build_at@@</span>
+<!-- 选中后改这一处 -->
+<div class="modal" id="edit-modal" hidden>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+    <h2 id="edit-title">改这一处</h2>
+    <p class="modal-lead">左边是原文里被选中的部分，右边写你想换成的话。改动只影响这一段显示与导出，不会动引用编号。</p>
+    <div class="edit-grid">
+      <div><span class="edit-label">选中的原文</span><p class="edit-orig" id="edit-orig"></p></div>
+      <div><span class="edit-label">改成</span><textarea id="edit-text" rows="5"></textarea></div>
+    </div>
+    <p class="modal-state" id="edit-state2"></p>
+    <div class="modal-row">
+      <button class="btn" id="edit-save" type="button">保存改动</button>
+      <button class="btn ghost" id="edit-cancel" type="button">取消</button>
+      <button class="lnk" id="edit-revert" type="button" hidden>还原这句</button>
+    </div>
   </div>
+</div>
+
+<footer class="foot">
+  <div class="contacts">
+    <a class="icon-btn square mail-link" data-user="3492160186" data-domain="qq.com" href="#" aria-label="邮件联系">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.4 1.5L12 12l7.6-5.5H4.4ZM3.5 8.1V17h17V8.1l-7.9 5.7a1 1 0 0 1-1.2 0L3.5 8.1Z"/></svg>
+    </a>
+    <a class="icon-btn squircle" href="https://github.com/GuMu599" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+  </div>
+  <!-- 打包于 @@V:build_at@@ -->
 </footer>
 
 <script type="application/json" id="read-stats"
@@ -87,6 +115,7 @@
   data-fields="@@V:fields@@" data-fields-ok="@@V:fields_ok@@">{}</script>
 <script type="application/octet-stream" id="pkg-draft">@@TOKEN_DRAFT@@</script>
 <script type="application/octet-stream" id="pkg-anchors">@@TOKEN_ANCHORS@@</script>
+<script type="application/octet-stream" id="pkg-run">@@TOKEN_RUN@@</script>
 <script type="application/octet-stream" id="pkg-article">@@TOKEN_ARTICLE@@</script>
 <script>@@TOKEN_JS@@</script>
 </body>
