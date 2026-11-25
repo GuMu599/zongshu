@@ -211,8 +211,6 @@ body {
   font-weight: 600;
 }
 
-.nav a[aria-current="page"]::after { transform: scaleX(1); }
-
 
 
 /* ---------------------------------------------------------------- 版面 */
@@ -938,7 +936,7 @@ body.modal-open { overflow: hidden; }
 .paperbar { position: sticky; top: var(--nav-h, 54px); z-index: 32; display: flex; align-items: center; gap: 12px; padding: 9px 12px; margin: 0 -12px; border-bottom: 1px solid transparent; background: color-mix(in srgb, var(--paper) 72%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .paperbar.on { border-bottom-color: var(--line); background: color-mix(in srgb, var(--paper) 88%, transparent); }
 .paperbar-slot { display: block; width: 100%; }
-.top-in.read-paper-island { width: min(1540px, calc(100% - 32px)); max-width: 1540px; flex-wrap: nowrap; gap: clamp(10px, 1.3vw, 22px); padding: 4px 14px; }
+.top-in.read-paper-island { flex-wrap: nowrap; gap: clamp(10px, 1.3vw, 22px); padding: 4px 14px; }
 .paperbar.in-island, .paperbar.in-island.on { position: static; flex: 1 1 auto; width: auto; max-width: none; min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transform: none; }
 .pb-toc { display: none; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
 .pb-title { flex: 1; min-width: 0; font-size: 13px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
