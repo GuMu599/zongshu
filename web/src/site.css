@@ -934,6 +934,7 @@ body.modal-open { overflow: hidden; }
 /* ============================================================ 产出页 */
 .readwrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 70px; }
 .paperbar { position: sticky; top: var(--nav-h, 54px); z-index: 32; display: flex; align-items: center; gap: 12px; padding: 9px 12px; margin: 0 -12px; border-bottom: 1px solid transparent; background: color-mix(in srgb, var(--paper) 72%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.paperbar { transition: margin-left .28s cubic-bezier(.2,.8,.2,1), margin-right .28s cubic-bezier(.2,.8,.2,1); }
 .paperbar.on { border-bottom-color: var(--line); background: color-mix(in srgb, var(--paper) 88%, transparent); }
 .paperbar-slot { display: block; width: 100%; }
 .top-in.read-paper-island { flex-wrap: nowrap; gap: clamp(10px, 1.3vw, 22px); padding: 4px 14px; }
@@ -1712,12 +1713,19 @@ body[data-page="read"] .readwrap:not(.collapsed) {
 body[data-page="read"] .readwrap.collapsed {
   grid-template-columns: 0 minmax(0, 1fr);
 }
-body[data-page="read"] .paper-col { width: 100%; max-width: 1320px; min-width: 0; }
+body[data-page="read"] .paper-col {
+  width: 100%;
+  max-width: 1320px;
+  min-width: 0;
+  transition: margin-left .28s cubic-bezier(.2,.8,.2,1), margin-right .28s cubic-bezier(.2,.8,.2,1), width .28s cubic-bezier(.2,.8,.2,1);
+}
 body[data-page="read"] .readwrap.collapsed .paper-col {
   width: auto;
   max-width: none;
-  margin-left: calc(260px + clamp(20px, 2vw, 36px));
+  margin-left: 0;
+  margin-right: clamp(88px, 5.5vw, 110px);
 }
+body[data-page="read"] .readwrap.collapsed .paperbar { margin-left: 16px; margin-right: -12px; }
 body[data-page="read"] .readwrap.collapsed .rs-open {
   z-index: 45;
   width: 40px;
@@ -1727,6 +1735,7 @@ body[data-page="read"] .readwrap.collapsed .rs-open {
   padding: 0;
   box-shadow: var(--shadow);
 }
+body[data-page="read"] .floats { right: 14px; }
 body[data-page="read"] .pb-title {
   color: var(--ink-2);
   font-size: 16px;
@@ -1751,4 +1760,8 @@ body[data-page="read"] .sent.weak:hover {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
+}
+@media (max-width: 760px) {
+  body[data-page="read"] .readwrap.collapsed .paper-col { margin-right: 0; }
+  body[data-page="read"] .readwrap.collapsed .paperbar { margin-left: 36px; }
 }
