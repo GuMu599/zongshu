@@ -80,20 +80,40 @@
   function bootNav() {
     const top = q(".top");
     if (!top) return;
-    const onScroll = () => {
-      if (window.scrollY > 40) top.classList.add("island");
-      else top.classList.remove("island");
-    };
     const setVar = () => document.documentElement.style.setProperty("--nav-h", top.offsetHeight + "px");
+    const paperbar = PAGE === "read" ? q("#paperbar") : null;
+    const topIn = top.querySelector(".top-in");
+    const nav = topIn && topIn.querySelector(".nav");
+    const paperSlot = paperbar ? document.createElement("div") : null;
+    if (paperSlot) paperSlot.className = "paperbar-slot";
+    let paperInIsland = false;
+    const onScroll = () => {
+      const island = window.scrollY > 40;
+      top.classList.toggle("island", island);
+      if (paperbar && topIn && nav && paperSlot) {
+        if (island && !paperInIsland) {
+          paperSlot.style.height = paperbar.offsetHeight + "px";
+          paperbar.parentNode.insertBefore(paperSlot, paperbar);
+          topIn.insertBefore(paperbar, nav);
+          topIn.classList.add("read-paper-island");
+          paperbar.classList.add("in-island");
+          paperInIsland = true;
+          setVar();
+        } else if (!island && paperInIsland) {
+          paperSlot.parentNode.insertBefore(paperbar, paperSlot);
+          paperSlot.remove();
+          topIn.classList.remove("read-paper-island");
+          paperbar.classList.remove("in-island");
+          paperInIsland = false;
+          setVar();
+        }
+        paperbar.classList.toggle("on", island);
+      }
+    };
     setVar();
     window.addEventListener("resize", setVar);
-    const bar = q(".paperbar");
-    const tick = () => {
-      if (bar) bar.classList.toggle("on", window.scrollY > 8);
-    };
-    tick();
     onScroll();
-    window.addEventListener("scroll", () => { onScroll(); tick(); }, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
   }
 
   /* ================================================================ 使用页 */
@@ -632,57 +652,88 @@
     h1.textContent = READ.draft.title || "";
     host.appendChild(h1);
 
+    let currentTop = null;
     READ.draft.sections.forEach((sec) => {
       const title = sec.title || "";
       const isSub = /^\s*\d{1,2}[.．]\d{1,2}/.test(title);
+      if (!isSub) currentTop = null;
+      const level = isSub ? 3 : 2;
+      const section = document.createElement("section");
+      section.className = "read-section level-" + level;
       const h = document.createElement(isSub ? "h3" : "h2");
       h.id = "sec-" + sec.id;
-      h.textContent = title;
-      host.appendChild(h);
+      h.className = "read-section-title";
+      const titleText = document.createElement("span");
+      titleText.textContent = title;
+      h.appendChild(titleText);
+      const content = document.createElement("div");
+      content.className = "read-section-content";
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "section-toggle";
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "收起下方内容：" + title);
+      toggle.title = "收起下方内容";
+      toggle.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      h.appendChild(toggle);
+      toggle.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", expanded ? "false" : "true");
+        toggle.setAttribute("aria-label", (expanded ? "展开下方内容：" : "收起下方内容：") + title);
+        toggle.title = expanded ? "展开下方内容" : "收起下方内容";
+        content.hidden = expanded;
+      });
+      section.appendChild(h);
+      section.appendChild(content);
       if (!isSub) {
         const rule = document.createElement("div");
         rule.className = "sec-rule";
-        host.appendChild(rule);
+        content.appendChild(rule);
+        currentTop = section;
       }
+      const parent = isSub && currentTop ? currentTop.querySelector(":scope > .read-section-content") : host;
+      parent.appendChild(section);
 
       const rows = READ.rows.filter((r) => r.sec === sec);
-      if (!rows.length) return;
-      const p = document.createElement("p");
-      p.className = "para";
-      rows.forEach((r, idx) => {
-        const ids = idsOf(r.s);
-        const st = strength(ids);
-        const ed = editedParts(r.n, r.s.s || "");
-        const span = document.createElement("span");
-        span.className = "sent" + (ids.length ? " has-ev" : "") + (st === "weak" ? " weak" : "")
-          + (st === "none" ? " narr" : "") + (ed.applied ? " edited" : "");
-        span.id = "sent-" + r.n;
-        span.dataset.n = r.n;
-        ed.segs.forEach((sg) => {
-          if (sg.c) {
-            const m = document.createElement("mark");
-            m.className = "did";
-            m.textContent = sg.t;
-            span.appendChild(m);
-          } else {
-            span.appendChild(document.createTextNode(sg.t));
+      if (rows.length) {
+        const p = document.createElement("p");
+        p.className = "para";
+        rows.forEach((r, idx) => {
+          const ids = idsOf(r.s);
+          const st = strength(ids);
+          const ed = editedParts(r.n, r.s.s || "");
+          const span = document.createElement("span");
+          span.className = "sent" + (ids.length ? " has-ev" : "") + (st === "weak" ? " weak" : "")
+            + (st === "none" ? " narr" : "") + (ed.applied ? " edited" : "");
+          span.id = "sent-" + r.n;
+          span.dataset.n = r.n;
+          ed.segs.forEach((sg) => {
+            if (sg.c) {
+              const m = document.createElement("mark");
+              m.className = "did";
+              m.textContent = sg.t;
+              span.appendChild(m);
+            } else {
+              span.appendChild(document.createTextNode(sg.t));
+            }
+          });
+          p.appendChild(span);
+          if (st === "weak") {
+            const sup = document.createElement("sup");
+            sup.className = "mk weak";
+            sup.textContent = "摘要";
+            p.appendChild(sup);
+          } else if (st === "none") {
+            const sup = document.createElement("sup");
+            sup.className = "mk narr";
+            sup.textContent = "归纳";
+            p.appendChild(sup);
           }
+          if (idx < rows.length - 1) p.appendChild(document.createTextNode(" "));
         });
-        p.appendChild(span);
-        if (st === "weak") {
-          const sup = document.createElement("sup");
-          sup.className = "mk weak";
-          sup.textContent = "摘要";
-          p.appendChild(sup);
-        } else if (st === "none") {
-          const sup = document.createElement("sup");
-          sup.className = "mk narr";
-          sup.textContent = "归纳";
-          p.appendChild(sup);
-        }
-        if (idx < rows.length - 1) p.appendChild(document.createTextNode(" "));
-      });
-      host.appendChild(p);
+        content.appendChild(p);
+      }
     });
   }
 
