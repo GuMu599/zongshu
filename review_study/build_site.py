@@ -229,7 +229,7 @@ def main(argv=None):
 
     root = os.path.abspath(args.root)
     src = os.path.join(root, args.src)
-    for f in ("index.html", "use.html", "read.html", "site.css", "site.js"):
+    for f in ("index.html", "use.html", "read.html", "site.css", "site.js", "latex.js"):
         if not os.path.isfile(os.path.join(src, f)):
             print("输入缺失：模板 %s 不存在" % os.path.join(args.src, f))
             return 3
@@ -243,7 +243,8 @@ def main(argv=None):
     css = read_text(os.path.join(src, "site.css"))
     vendor = os.path.join(root, "web", "vendor")
     js = "\n;\n".join(read_text(os.path.join(vendor, name)) for name in
-                         ("marked.js", "dompurify.js")) + "\n;\n" + read_text(os.path.join(src, "site.js"))
+                         ("marked.js", "dompurify.js")) + "\n;\n" + "\n;\n".join(
+                             read_text(os.path.join(src, name)) for name in ("latex.js", "site.js"))
     shared = {"TOKEN_CSS": css, "TOKEN_JS": js}
 
     pages = {

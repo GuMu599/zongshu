@@ -1206,7 +1206,7 @@
     if (reset) reset.hidden = !n;
   }
 
-  function exportMarkdown() {
+  function exportArticle(format) {
     const art = String(READ.article || "");
     if (!art) return;
     let out = art;
@@ -1219,16 +1219,25 @@
       hit += 1;
     });
     const title = String((READ.draft && READ.draft.title) || "综述").replace(/[\\/:*?"<>|]+/g, "").slice(0, 60);
-    const blob = new Blob([out], { type: "text/markdown;charset=utf-8" });
+    const latex = format === "latex";
+    const extension = latex ? ".tex" : ".md";
+    const state = q("#edit-state");
+    let content;
+    try {
+      content = latex ? window.ZongshuLatex(out, (READ.draft && READ.draft.title) || "综述") : out;
+    } catch (_error) {
+      if (state) state.textContent = "导出失败，请重试。";
+      return;
+    }
+    const blob = new Blob([content], { type: (latex ? "application/x-tex" : "text/markdown") + ";charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = title + ".md";
+    a.download = title + extension;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    const state = q("#edit-state");
-    if (state) state.textContent = "已导出 " + title + ".md（含改动 " + hit + " 处"
+    if (state) state.textContent = "已导出 " + title + extension + "（含改动 " + hit + " 处"
       + (miss ? "，另有 " + miss + " 处没找到原文" : "") + "）";
   }
 
@@ -1395,8 +1404,37 @@
       });
     }
 
-    const exportBtn = q("#export-md");
-    if (exportBtn) exportBtn.addEventListener("click", exportMarkdown);
+    const exportBtn = q("#export-open");
+    const exportMenu = q("#export-menu");
+    if (exportBtn && exportMenu) {
+      exportMenu.addEventListener("beforetoggle", (event) => {
+        if (event.newState === "open") exportMenu.style.visibility = "hidden";
+      });
+      exportMenu.addEventListener("toggle", (event) => {
+        const open = event.newState === "open";
+        exportBtn.setAttribute("aria-expanded", String(open));
+        if (!open) return;
+        const trigger = exportBtn.getBoundingClientRect();
+        const menu = exportMenu.getBoundingClientRect();
+        const edge = remPixels(.75);
+        const gap = remPixels(.5);
+        exportMenu.style.left = Math.max(edge, Math.min(trigger.right - menu.width, window.innerWidth - menu.width - edge)) + "px";
+        exportMenu.style.top = Math.max(edge, trigger.bottom + gap + menu.height <= window.innerHeight - edge
+          ? trigger.bottom + gap : trigger.top - menu.height - gap) + "px";
+        exportMenu.style.visibility = "visible";
+        exportMenu.querySelector("button").focus({ preventScroll: true });
+      });
+      exportMenu.addEventListener("click", (event) => {
+        const option = event.target.closest("[data-export]");
+        if (!option) return;
+        exportMenu.hidePopover();
+        exportBtn.focus({ preventScroll: true });
+        exportArticle(option.dataset.export);
+      });
+      const closeExport = () => { if (exportMenu.matches(":popover-open")) exportMenu.hidePopover(); };
+      window.addEventListener("scroll", closeExport, { passive: true });
+      window.addEventListener("resize", closeExport);
+    }
     const resetBtn = q("#reset-edits");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {

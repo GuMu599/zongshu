@@ -989,6 +989,11 @@ body.modal-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .pb-switch::after, .paper-picker-list a { transition: none; } }
 .pb-actions { display: flex; gap: 0.5rem; align-items: center; }
+.export-menu { position: fixed; inset: auto; margin: 0; width: min(14rem, calc(100vw - 1.5rem)); padding: .375rem; border: .0625rem solid var(--line); border-radius: .625rem; background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.export-menu:popover-open { display: grid; gap: .125rem; }
+.export-menu button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 2.75rem; padding: .625rem .75rem; border: 0; border-radius: .375rem; background: transparent; color: var(--ink-2); font: .875rem var(--font-cn); text-align: left; cursor: pointer; transition: color .18s ease, background-color .18s ease; }
+.export-menu button span { color: var(--ink-3); font: .75rem var(--mono); }
+.export-menu button:hover, .export-menu button:focus-visible { color: var(--accent); background: var(--accent-soft); }
 .pb-state { color: var(--ink-3); }
 
 .paper-grid { display: grid; grid-template-columns: 14.75rem minmax(0, 1fr); gap: 1.875rem; margin-top: 1.25rem; align-items: start; }

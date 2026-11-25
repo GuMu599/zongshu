@@ -47,7 +47,11 @@
         </button>
       </div>
       <div class="pb-actions">
-        <button class="btn mini" id="export-md" type="button">导出</button>
+        <button class="btn mini" id="export-open" type="button" popovertarget="export-menu" aria-expanded="false" aria-controls="export-menu">导出</button>
+        <div class="export-menu" id="export-menu" popover role="group" aria-label="导出格式">
+          <button id="export-md" type="button" data-export="markdown">Markdown <span>.md</span></button>
+          <button id="export-latex" type="button" data-export="latex">LaTeX <span>.tex</span></button>
+        </div>
         <button class="btn mini ghost" id="reset-edits" type="button" hidden>还原改动</button>
         <span class="pb-state mini" id="edit-state"></span>
       </div>
