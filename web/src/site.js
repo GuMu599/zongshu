@@ -89,7 +89,7 @@
     let paperInIsland = false;
     const movingControls = paperbar && topIn && nav ? [
       topIn.querySelector(".brand"), nav,
-      paperbar.querySelector(".pb-title"), paperbar.querySelector(".pb-actions"),
+      paperbar.querySelector(".pb-heading"), paperbar.querySelector(".pb-actions"),
     ].filter(Boolean) : [];
     const controlAnimations = new Map();
     const animateControlsMove = (positions) => {

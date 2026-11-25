@@ -40,7 +40,12 @@
 
   <div class="paper-col">
     <div class="paperbar" id="paperbar">
-      <span class="pb-title" id="paper-title">@@V:title@@</span>
+      <div class="pb-heading">
+        <span class="pb-title" id="paper-title">@@V:title@@</span>
+        <button class="pb-switch" id="paper-switch" type="button" aria-label="切换论文" title="切换论文">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
       <div class="pb-actions">
         <button class="btn mini" id="export-md" type="button">导出</button>
         <button class="btn mini ghost" id="reset-edits" type="button" hidden>还原改动</button>

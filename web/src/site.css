@@ -940,6 +940,12 @@ body.modal-open { overflow: hidden; }
 .paperbar.in-island, .paperbar.in-island.on { position: static; flex: 1 1 auto; width: auto; max-width: none; min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transform: none; }
 .pb-toc { display: none; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
 .pb-title { flex: 1; min-width: 0; font-size: 13px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-heading { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.pb-heading > .pb-title { flex: 0 1 auto; }
+.pb-switch { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink-3); cursor: pointer; transition: color .18s ease, background-color .18s ease; }
+.pb-switch svg { display: block; }
+.pb-switch:hover { color: var(--accent); background: var(--accent-soft); }
+.pb-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pb-actions { display: flex; gap: 8px; align-items: center; }
 .pb-state { color: var(--ink-3); }
 
