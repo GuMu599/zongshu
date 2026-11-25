@@ -42,7 +42,7 @@
     <div class="paperbar" id="paperbar">
       <div class="pb-heading">
         <span class="pb-title" id="paper-title">@@V:title@@</span>
-        <button class="pb-switch" id="paper-switch" type="button" aria-label="切换论文" title="切换论文">
+        <button class="pb-switch" id="paper-switch" type="button" aria-label="切换论文" aria-expanded="false" aria-controls="paper-picker" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
@@ -77,6 +77,15 @@
     </div>
   </aside>
 </main>
+
+<aside class="paper-picker" id="paper-picker" role="dialog" aria-labelledby="paper-picker-title" hidden>
+  <header>
+    <h2 id="paper-picker-title">切换论文</h2>
+    <button class="x" id="paper-picker-close" type="button" aria-label="关闭论文列表">关闭 Esc</button>
+  </header>
+  <ul class="paper-picker-list" id="paper-picker-list"></ul>
+</aside>
+<p class="paper-switch-notice" id="paper-switch-notice" role="status" hidden></p>
 
 <aside class="drawer" id="drawer" data-open="0" aria-hidden="true" role="complementary" aria-labelledby="drawer-title">
   <header>

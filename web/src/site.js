@@ -143,6 +143,107 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  /* 写作侧栏与阅读抽屉共用同一份论文目录；只保存题目、页面地址和归档状态。 */
+  const PAPERS_KEY = "zongshu.papers";
+  const DEFAULT_PAPERS = [{ id: "gut", title: "肠道菌群与抑郁 · 证据版图", href: "read.html" }];
+  let paperLibrary = DEFAULT_PAPERS;
+
+  function loadPapers() {
+    try {
+      const raw = localStorage.getItem(PAPERS_KEY);
+      if (raw === null) paperLibrary = DEFAULT_PAPERS;
+      else {
+        const stored = JSON.parse(raw);
+        if (Array.isArray(stored)) paperLibrary = stored;
+      }
+    } catch (_error) { /* 浏览器禁用存储时，本页仍可使用目录。 */ }
+    return paperLibrary.filter((paper) => {
+      if (!paper || typeof paper.id !== "string" || typeof paper.title !== "string" || !paper.title.trim()
+          || typeof paper.href !== "string") return false;
+      try {
+        const url = new URL(paper.href, location.href);
+        return url.origin === location.origin && /^(https?:|file:)$/.test(url.protocol);
+      } catch (_error) { return false; }
+    });
+  }
+
+  function archivePaper(id, archived) {
+    paperLibrary = loadPapers().map((paper) => paper.id === id ? { ...paper, archived } : paper);
+    try { localStorage.setItem(PAPERS_KEY, JSON.stringify(paperLibrary)); } catch (_error) { /* 仅内存保存 */ }
+  }
+
+  function isCurrentPaper(paper) {
+    const url = new URL(paper.href, location.href);
+    return url.pathname === location.pathname && url.search === location.search;
+  }
+
+  function bootPaperPicker() {
+    const button = q("#paper-switch");
+    const drawer = q("#paper-picker");
+    const list = q("#paper-picker-list");
+    const notice = q("#paper-switch-notice");
+    if (!button || !drawer || !list || !notice) return;
+    let noticeTimer;
+
+    function close(restoreFocus) {
+      drawer.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+      if (restoreFocus) button.focus({ preventScroll: true });
+    }
+
+    function open() {
+      const papers = loadPapers().filter((paper) => !paper.archived);
+      clearTimeout(noticeTimer);
+      notice.hidden = true;
+      if (!papers.some((paper) => !isCurrentPaper(paper))) {
+        close(false);
+        notice.textContent = "暂无可切换论文，请前往写作页面进行编写。";
+        notice.hidden = false;
+        noticeTimer = setTimeout(() => { notice.hidden = true; }, 5000);
+        return;
+      }
+      list.replaceChildren();
+      papers.forEach((paper) => {
+        const row = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = paper.href;
+        link.title = paper.title;
+        const title = document.createElement("span");
+        title.textContent = paper.title;
+        link.appendChild(title);
+        if (isCurrentPaper(paper)) {
+          link.setAttribute("aria-current", "page");
+          link.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+          link.addEventListener("click", (event) => { event.preventDefault(); close(true); });
+        }
+        row.appendChild(link);
+        list.appendChild(row);
+      });
+      drawer.hidden = false;
+      list.scrollTop = 0;
+      button.setAttribute("aria-expanded", "true");
+      list.querySelector("a").focus({ preventScroll: true });
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        drawer.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: 200, easing: "ease-out" });
+      }
+    }
+
+    button.addEventListener("click", () => drawer.hidden ? open() : close(true));
+    q("#paper-picker-close").addEventListener("click", () => close(true));
+    document.addEventListener("click", (event) => {
+      if (!drawer.hidden && !drawer.contains(event.target) && !button.contains(event.target)) close(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") { close(!drawer.hidden); notice.hidden = true; }
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === PAPERS_KEY || event.key === null) {
+        if (!drawer.hidden) open();
+      }
+    });
+  }
+
   /* ================================================================ 使用页 */
   const RUN = (PAGE === "use") ? jsonOf("pkg-run") : null;
   let SESSION_CONFIG = null;
@@ -187,34 +288,46 @@
     const trash = q("#trash");
     const trashBlock = q("#trash-block");
 
-    function wireItem(li, canDelete) {
-      const btn = li.querySelector(".ds-trash");
-      if (!btn) return;
-      btn.hidden = false;
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (canDelete) {
-          li.remove();
-          if (trash) {
-            const copy = li.cloneNode(true);
-            const t = copy.querySelector(".ds-trash");
-            if (t) { t.setAttribute("aria-label", "还原这篇综述"); t.title = "还原"; }
-            trash.appendChild(copy);
-            wireItem(copy, false);
-          }
-          if (trashBlock) trashBlock.hidden = false;
-        } else {
-          li.remove();
-          if (history && !history.children.length) {
-            const empty = document.createElement("li");
-            empty.className = "empty";
-            empty.innerHTML = "<span>还没有别的综述</span>";
-            history.appendChild(empty);
-          }
-        }
+    function renderHistory() {
+      if (!history || !trash) return;
+      const selected = history.querySelector("li.on");
+      const selectedId = selected ? selected.dataset.id : "gut";
+      history.replaceChildren();
+      trash.replaceChildren();
+      loadPapers().forEach((paper) => {
+        const li = document.createElement("li");
+        li.dataset.id = paper.id;
+        li.classList.toggle("on", paper.id === selectedId && !paper.archived);
+        const title = document.createElement("span");
+        title.className = "ds-item-t";
+        title.textContent = paper.title;
+        li.appendChild(title);
+        const btn = document.createElement("button");
+        btn.className = "ds-trash";
+        btn.type = "button";
+        btn.setAttribute("aria-label", paper.archived ? "还原这篇综述" : "归档这篇综述");
+        btn.title = paper.archived ? "还原" : "归档";
+        btn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 12H7L6 9Zm4 2v8h1.5v-8H10Zm3.5 0v8H15v-8h-1.5Z"/></svg>';
+        btn.addEventListener("click", (event) => {
+          event.stopPropagation();
+          archivePaper(paper.id, !paper.archived);
+          renderHistory();
+        });
+        li.appendChild(btn);
+        (paper.archived ? trash : history).appendChild(li);
       });
+      if (!history.children.length) {
+        const empty = document.createElement("li");
+        empty.className = "empty";
+        empty.textContent = "还没有别的综述";
+        history.appendChild(empty);
+      }
+      if (trashBlock) trashBlock.hidden = !trash.children.length;
     }
-    qa("#history li[data-id]").forEach((li) => wireItem(li, true));
+    renderHistory();
+    window.addEventListener("storage", (event) => {
+      if (event.key === PAPERS_KEY || event.key === null) renderHistory();
+    });
 
     /* 设置入口：统一打开完整设置页；兼容带具体分区的数据入口 */
     const sections = { lib: "#set-lib", ai: "#set-ai", dir: "#set-dir" };
@@ -937,6 +1050,7 @@
   }
 
   function bootRead() {
+    bootPaperPicker();
     if (!readInit()) {
       sayFallback();
       return;
