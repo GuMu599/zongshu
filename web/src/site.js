@@ -839,6 +839,17 @@
       READ.edits = [];
     }
     if (!Array.isArray(READ.edits)) READ.edits = [];
+    READ.undo = READ.edits.length ? [[]] : [];
+    READ.redo = [];
+    try {
+      const history = JSON.parse(localStorage.getItem(READ.lsKey + ".history"));
+      if (history && history.article === READ.article && JSON.stringify(history.current) === JSON.stringify(READ.edits)
+          && Array.isArray(history.undo) && history.undo.every(Array.isArray)
+          && Array.isArray(history.redo) && history.redo.every(Array.isArray)) {
+        READ.undo = history.undo;
+        READ.redo = history.redo;
+      }
+    } catch (_error) { /* 旧改动仍可整体撤销，新修改按保存顺序记录。 */ }
     return true;
   }
 
@@ -861,7 +872,28 @@
   function saveEdits() {
     try {
       localStorage.setItem(READ.lsKey, JSON.stringify(READ.edits));
+      localStorage.setItem(READ.lsKey + ".history", JSON.stringify({
+        article: READ.article, current: READ.edits, undo: READ.undo, redo: READ.redo,
+      }));
     } catch (e) {}
+  }
+
+  function recordEdit() {
+    READ.undo.push(JSON.parse(JSON.stringify(READ.edits)));
+    READ.redo = [];
+  }
+
+  function restoreEdit(direction) {
+    const source = direction === "undo" ? READ.undo : READ.redo;
+    const target = direction === "undo" ? READ.redo : READ.undo;
+    if (!source.length) return;
+    target.push(JSON.parse(JSON.stringify(READ.edits)));
+    READ.edits = source.pop();
+    saveEdits();
+    buildPaper();
+    updateBar();
+    q("#selection-edit").hidden = true;
+    q("#edit-state").textContent = direction === "undo" ? "已撤销修改" : "已重做修改";
   }
 
   function editedParts(n, base) {
@@ -1199,11 +1231,8 @@
   }
 
   function updateBar() {
-    const state = q("#edit-state");
-    const reset = q("#reset-edits");
-    const n = (READ.edits || []).length;
-    if (state) state.textContent = n ? "已改 " + n + " 处" : "";
-    if (reset) reset.hidden = !n;
+    q("#undo-edit").disabled = !READ.undo.length;
+    q("#redo-edit").disabled = !READ.redo.length;
   }
 
   function exportArticle(format) {
@@ -1374,6 +1403,7 @@
         // 保留逐段输出；合并/增删段落时，将替换内容放在选区起点，末尾未选文字留在原处。
         const paragraphs = to.split(/\n\s*\n/);
         const splitByRow = paragraphs.length === parts.length;
+        recordEdit();
         READ.edits = READ.edits.filter((edit) => !selectedRows.has(edit.n));
         READ.edits.forEach((edit) => { if (batches.has(edit.batch)) edit.batch = batch; });
         parts.forEach((part, index) => {
@@ -1396,6 +1426,7 @@
         if (!EDIT) return;
         const selected = new Set(EDIT.parts.map((part) => part.row.n));
         const batches = new Set(READ.edits.filter((edit) => selected.has(edit.n)).map((edit) => edit.batch).filter(Boolean));
+        recordEdit();
         READ.edits = READ.edits.filter((edit) => !selected.has(edit.n) && !batches.has(edit.batch));
         saveEdits();
         closeEdit();
@@ -1435,15 +1466,8 @@
       window.addEventListener("scroll", closeExport, { passive: true });
       window.addEventListener("resize", closeExport);
     }
-    const resetBtn = q("#reset-edits");
-    if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        READ.edits = [];
-        saveEdits();
-        buildPaper();
-        updateBar();
-      });
-    }
+    q("#undo-edit").addEventListener("click", () => restoreEdit("undo"));
+    q("#redo-edit").addEventListener("click", () => restoreEdit("redo"));
 
     const toTop = q("#to-top");
     if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));

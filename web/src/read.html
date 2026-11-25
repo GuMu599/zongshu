@@ -52,8 +52,12 @@
           <button id="export-md" type="button" data-export="markdown">Markdown <span>.md</span></button>
           <button id="export-latex" type="button" data-export="latex">LaTeX <span>.tex</span></button>
         </div>
-        <button class="btn mini ghost" id="reset-edits" type="button" hidden>还原改动</button>
-        <span class="pb-state mini" id="edit-state"></span>
+        <button class="edit-history-action" id="undo-edit" type="button" aria-label="撤销" title="撤销" disabled>
+          <svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" aria-hidden="true"><path d="M9 4 4 9l5 5M4 9h9a7 7 0 0 1 7 7v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="edit-history-action" id="redo-edit" type="button" aria-label="重做" title="重做" disabled>
+          <svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" aria-hidden="true"><path d="m15 4 5 5-5 5m5-5h-9a7 7 0 0 0-7 7v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
     </div>
 
@@ -81,6 +85,7 @@
     </div>
   </aside>
 </main>
+<span class="sr-only" id="edit-state" role="status" aria-live="polite"></span>
 
 <aside class="paper-picker" id="paper-picker" role="dialog" aria-labelledby="paper-picker-title" hidden>
   <header>
