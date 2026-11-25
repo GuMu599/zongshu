@@ -87,8 +87,29 @@
     const paperSlot = paperbar ? document.createElement("div") : null;
     if (paperSlot) paperSlot.className = "paperbar-slot";
     let paperInIsland = false;
+    const animatePaperbarMove = (from) => {
+      if (!from || !paperbar || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      paperbar.style.transition = "none";
+      paperbar.style.transform = "none";
+      const to = paperbar.getBoundingClientRect();
+      const dx = from.left - to.left;
+      const dy = from.top - to.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      paperbar.style.transform = "translate3d(" + dx + "px," + dy + "px,0)";
+      paperbar.getBoundingClientRect();
+      requestAnimationFrame(() => {
+        paperbar.style.transition = "transform .34s cubic-bezier(.22,.8,.24,1)";
+        paperbar.style.transform = "translate3d(0,0,0)";
+      });
+      paperbar.addEventListener("transitionend", (event) => {
+        if (event.propertyName !== "transform") return;
+        paperbar.style.transition = "";
+        paperbar.style.transform = "";
+      }, { once: true });
+    };
     const onScroll = () => {
       const island = window.scrollY > 40;
+      const from = paperbar && island !== paperInIsland ? paperbar.getBoundingClientRect() : null;
       top.classList.toggle("island", island);
       if (paperbar && topIn && nav && paperSlot) {
         if (island && !paperInIsland) {
@@ -108,6 +129,7 @@
           setVar();
         }
         paperbar.classList.toggle("on", island);
+        animatePaperbarMove(from);
       }
     };
     setVar();
