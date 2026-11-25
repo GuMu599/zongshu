@@ -655,19 +655,60 @@
     const body = q("#body");
     if (!toc || !body) return;
     toc.innerHTML = "";
+    const groups = [];
+    let currentGroup = null;
     READ.draft.sections.forEach((sec) => {
-      const title = sec.title || "";
-      const isSub = /^\s*\d{1,2}[.．]\d{1,2}/.test(title);
+      const item = { sec, title: sec.title || "", children: [] };
+      const isSub = /^\s*\d{1,2}[.．]\d{1,2}/.test(item.title);
+      if (isSub && currentGroup) currentGroup.children.push(item);
+      else {
+        groups.push(item);
+        currentGroup = isSub ? null : item;
+      }
+    });
+    const makeLink = (item, isSub) => {
       const a = document.createElement("a");
-      a.href = "#sec-" + sec.id;
+      a.href = "#sec-" + item.sec.id;
       a.className = isSub ? "sub" : "";
-      a.textContent = title;
+      a.textContent = item.title;
       a.addEventListener("click", () => {
         document.body.classList.remove("toc-open");
         const t = q("#toc-toggle");
         if (t) t.setAttribute("aria-expanded", "false");
       });
-      toc.appendChild(a);
+      return a;
+    };
+    groups.forEach((item) => {
+      const group = document.createElement("div");
+      group.className = "toc-group";
+      const row = document.createElement("div");
+      row.className = "toc-row";
+      row.appendChild(makeLink(item, false));
+      if (item.children.length) {
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "toc-toggle";
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.setAttribute("aria-label", "收起下级目录：" + item.title);
+        toggle.title = "收起下级目录";
+        toggle.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        const children = document.createElement("div");
+        children.className = "toc-children";
+        item.children.forEach((child) => children.appendChild(makeLink(child, true)));
+        toggle.addEventListener("click", () => {
+          const expanded = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", expanded ? "false" : "true");
+          toggle.setAttribute("aria-label", (expanded ? "展开下级目录：" : "收起下级目录：") + item.title);
+          toggle.title = expanded ? "展开下级目录" : "收起下级目录";
+          children.hidden = expanded;
+        });
+        row.appendChild(toggle);
+        group.appendChild(row);
+        group.appendChild(children);
+      } else {
+        group.appendChild(row);
+      }
+      toc.appendChild(group);
     });
   }
 
@@ -689,28 +730,11 @@
       section.className = "read-section level-" + level;
       const h = document.createElement(isSub ? "h3" : "h2");
       h.id = "sec-" + sec.id;
-      h.className = "read-section-title";
       const titleText = document.createElement("span");
       titleText.textContent = title;
       h.appendChild(titleText);
       const content = document.createElement("div");
       content.className = "read-section-content";
-      const toggle = document.createElement("button");
-      toggle.type = "button";
-      toggle.className = "section-toggle";
-      toggle.setAttribute("aria-expanded", "true");
-      toggle.setAttribute("aria-label", "收起下方内容：" + title);
-      toggle.title = "收起下方内容";
-      toggle.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      h.appendChild(toggle);
-      toggle.addEventListener("click", (event) => {
-        event.stopPropagation();
-        const expanded = toggle.getAttribute("aria-expanded") === "true";
-        toggle.setAttribute("aria-expanded", expanded ? "false" : "true");
-        toggle.setAttribute("aria-label", (expanded ? "展开下方内容：" : "收起下方内容：") + title);
-        toggle.title = expanded ? "展开下方内容" : "收起下方内容";
-        content.hidden = expanded;
-      });
       section.appendChild(h);
       section.appendChild(content);
       if (!isSub) {
