@@ -43,17 +43,18 @@ class Handler(BaseHTTPRequestHandler):
         payload = json.loads(self.rfile.read(size))
         system = payload["messages"][0]["content"]
         if "检索规划助手" in system:
+            topic = payload["messages"][1]["content"]
             content = json.dumps({
-                "english_query": "mock research workflow",
-                "chinese_query": "模拟研究流程",
+                "english_query": topic + " evidence",
+                "chinese_query": topic,
             }, ensure_ascii=False)
         else:
             request = json.loads(payload["messages"][1]["content"])
             ids = [work["id"] for work in request["works"]]
             content = json.dumps({
-                "summary": "This is a synthetic integration response.",
+                "summary": "## 输入主题分析\n\n本次回答基于 **测试输入**。\n\n- 发现一：题录包含摘要\n- 发现二：引用与记录对应\n\n| 项目 | 状态 |\n| --- | --- |\n| 输入 | 已接收 |\n| 引用 | 可跳转 |",
                 "findings": [{
-                    "text": "The supplied mock abstract describes a test-only workflow.",
+                    "text": "摘要描述了**测试流程**，不是正式结论。\n\n> 仅用于显示格式。",
                     "work_ids": ids[:1],
                 }],
                 "limitations": "Synthetic test data only; not a real research result.",

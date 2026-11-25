@@ -241,7 +241,9 @@ def main(argv=None):
     stats = build_stats(root, args.theme, payloads)
     run = run_payload(root, args.theme, stats)
     css = read_text(os.path.join(src, "site.css"))
-    js = read_text(os.path.join(src, "site.js"))
+    vendor = os.path.join(root, "web", "vendor")
+    js = "\n;\n".join(read_text(os.path.join(vendor, name)) for name in
+                         ("marked.js", "dompurify.js")) + "\n;\n" + read_text(os.path.join(src, "site.js"))
     shared = {"TOKEN_CSS": css, "TOKEN_JS": js}
 
     pages = {

@@ -67,7 +67,9 @@ class ResearchServiceTests(unittest.TestCase):
                              lambda kind, **fields: events.append((kind, fields)), session)
         self.assertEqual(session.post_count, 2)
         self.assertEqual(session.get_count, 2)
-        self.assertEqual([kind for kind, _ in events], ["stage", "stage", "stage", "stage", "result"])
+        self.assertEqual([kind for kind, _ in events], ["stage"] * 8 + ["result"])
+        self.assertEqual([fields["status"] for kind, fields in events if kind == "stage"],
+                         ["running", "done"] * 4)
         result = events[-1][1]["result"]
         self.assertEqual(result["search_count"], 1)
         self.assertEqual(result["analysis_count"], 1)

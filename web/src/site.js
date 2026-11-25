@@ -51,6 +51,26 @@
     }
   }
 
+  function addMarkdown(parent, value) {
+    const node = document.createElement("div");
+    node.className = "markdown-body";
+    node.innerHTML = DOMPurify.sanitize(marked.parse(String(value || ""), { gfm: true }), {
+      ALLOWED_TAGS: ["p", "br", "strong", "em", "del", "h1", "h2", "h3", "h4", "h5", "h6",
+        "ul", "ol", "li", "blockquote", "pre", "code", "hr", "a", "table", "thead", "tbody", "tr", "th", "td"],
+      ALLOWED_ATTR: ["href", "title", "start", "align"],
+    });
+    node.querySelectorAll("a").forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      if (!/^(https?:|mailto:|#)/i.test(href)) link.removeAttribute("href");
+      if (/^https?:/i.test(href)) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+    });
+    parent.appendChild(node);
+    return node;
+  }
+
   function sayFallback() {
     const node = q("#fallback");
     if (node) node.hidden = false;
@@ -244,8 +264,7 @@
           + (st.fact ? '<p class="fact">' + esc(st.fact) + "</p>" : "")));
       });
       chat.insertAdjacentHTML("beforeend", bubble("bot",
-        '<p class="fact">这是固定案例，不代表新任务已运行。输入一个具体研究方向并配置服务后，才会开始真实检索。</p>'
-        + '<p><a href="read.html">查看演示案例成稿</a></p>'));
+        '<a class="demo-result" href="read.html">查看演示案例成稿<span aria-hidden="true">↗</span></a>'));
     }
 
     function renderNewChat() {
@@ -331,10 +350,33 @@
       return node;
     }
 
-    function setTaskStage(node, title, detail) {
-      addText(node, "p", title, "say st");
-      if (detail) addText(node, "p", detail, "fact");
+    function setTaskStage(node, event) {
+      const list = node.querySelector(".run-list");
+      let row = Array.from(list.children).find((item) => item.dataset.step === event.id);
+      if (!row) {
+        row = document.createElement("li");
+        row.dataset.step = event.id;
+        list.appendChild(row);
+      }
+      row.dataset.state = event.status;
+      row.replaceChildren();
+      const heading = addText(row, "div", "", "run-heading");
+      addText(heading, "span", "", "run-icon").setAttribute("aria-hidden", "true");
+      addText(heading, "strong", event.title);
+      addText(heading, "span", event.status === "done" ? "已完成" : event.status === "error" ? "未完成" : "进行中", "run-state");
+      if (event.detail) addText(row, "p", event.detail, "run-detail");
+      node.querySelector("summary").textContent = "正在处理 · " + event.title;
       chat.scrollTop = chat.scrollHeight;
+    }
+
+    function finishProgress(node, failed) {
+      const running = node.querySelector('li[data-state="running"]');
+      if (running && failed) {
+        running.dataset.state = "error";
+        running.querySelector(".run-state").textContent = "未完成";
+      }
+      node.querySelector("summary").textContent = failed ? "任务已停止 · 查看过程" : "处理已完成 · 查看过程";
+      node.open = !!failed;
     }
 
     function renderAnalysis(parent, result, works, queryInfo) {
@@ -342,15 +384,15 @@
       addText(parent, "p", "本次实际检索：英文「" + queryInfo.english + "」与中文「" + queryInfo.chinese
         + "」；合并重复记录后有 " + result.search_count + " 篇含摘要条目，其中 " + result.analysis_count
         + " 篇参与分析，引用 " + works.length + " 篇。OpenAlex 搜索预计费用约 $0.002。", "fact");
-      addText(parent, "p", result.summary, "say");
+      addMarkdown(parent, result.summary);
       const used = new Set();
       (Array.isArray(result.findings) ? result.findings : []).forEach((finding) => {
         if (!finding || typeof finding.text !== "string") return;
         const cited = (Array.isArray(finding.work_ids) ? finding.work_ids : []).filter((id) => known.has(id));
         if (!cited.length) return;
-        const row = document.createElement("p");
-        row.className = "say";
-        row.textContent = finding.text + " ";
+        const row = addMarkdown(parent, finding.text);
+        const citations = document.createElement("div");
+        citations.className = "finding-sources";
         cited.forEach((id) => {
           used.add(id);
           const work = known.get(id);
@@ -359,13 +401,12 @@
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           link.textContent = "[" + work.year + "，" + clip(work.title, 64) + "]";
-          row.appendChild(link);
-          row.appendChild(document.createTextNode(" "));
+          citations.appendChild(link);
         });
-        parent.appendChild(row);
+        row.appendChild(citations);
       });
       if (!used.size) throw new Error("模型没有引用本次检索到的论文；任务已停止，不展示无来源结论。");
-      if (result.limitations) addText(parent, "p", "阅读边界：" + result.limitations, "fact");
+      if (result.limitations) addMarkdown(parent, "阅读边界：" + result.limitations).classList.add("fact");
       addText(parent, "p", "当前结果仅依据公开题录与摘要；未获取或核验全文，不是可直接投稿的完整综述。", "fact");
       const refs = document.createElement("div");
       refs.className = "result-refs";
@@ -411,9 +452,10 @@
       progress.className = "run-steps";
       progress.open = true;
       addText(progress, "summary", "运行过程");
+      addText(progress, "ol", "", "run-list");
       output.appendChild(progress);
       try {
-        setTaskStage(progress, "正在启动真实任务…", "密钥仅随本次本机请求传递；文献搜索最多两次，预计 OpenAlex 费用约 $0.002。模型费用由服务商计费。");
+        progress.querySelector("summary").textContent = "正在连接任务服务…";
         const response = await fetch("/api/research", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/x-ndjson" },
@@ -443,7 +485,7 @@
           for (const line of lines) {
             if (!line.trim()) continue;
             const event = JSON.parse(line);
-            if (event.type === "stage") setTaskStage(progress, event.title, event.detail);
+            if (event.type === "stage") setTaskStage(progress, event);
             else if (event.type === "result") result = event.result;
             else if (event.type === "error") throw new Error(event.message || "任务失败。");
           }
@@ -455,11 +497,11 @@
           else if (event.type === "error") throw new Error(event.message || "任务失败。");
         }
         if (!result) throw new Error("任务服务未返回最终结果；任务已停止。");
-        progress.open = false;
         addText(output, "p", "本次检索与分析已完成", "say st");
         renderAnalysis(output, result, result.works || [], result.query || { english: "", chinese: "" });
+        finishProgress(progress, false);
       } catch (error) {
-        progress.open = false;
+        finishProgress(progress, true);
         addText(output, "p", "本次任务已停止，没有使用固定案例替代。", "say st");
         addText(output, "p", error && error.message ? error.message : "请求失败。请检查设置、网络或服务商兼容性后重试。", "fact");
       } finally {

@@ -113,7 +113,7 @@ def run_research(payload, emit, session=None):
         raise TaskError("联系邮箱格式无效。")
 
     session = session or requests.Session()
-    emit("stage", title="拆解研究方向", detail="向配置的模型请求一组英文和一组中文检索词。")
+    emit("stage", id="plan", status="running", title="拆解研究方向", detail="生成中英文检索词。")
     plan_content = model_text(session, {"ai_url": ai_url, "ai_key": ai_key, "model": model}, [
         {"role": "system", "content": (
             "你是学术检索规划助手。将用户研究方向改写成适用于 OpenAlex works search 的中英短查询，"
@@ -127,8 +127,7 @@ def run_research(payload, emit, session=None):
     if not english or not chinese or len(english) > 240 or len(chinese) > 240:
         raise TaskError("模型没有生成有效的中英文检索词；任务已停止。")
 
-    emit("stage", title="检索 OpenAlex", detail="执行两次检索（中、英文各一次），每次最多取 12 篇含摘要记录；预计检索费用约 $0.002。")
-    emit("stage", title="本次检索词", detail="英文：%s；中文：%s" % (english, chinese))
+    emit("stage", id="plan", status="done", title="拆解研究方向", detail="英文：%s；中文：%s" % (english, chinese))
     api_root = openalex_url[:-6] if openalex_url.lower().endswith("/works") else openalex_url
     params_base = {
         "filter": "has_abstract:true", "per-page": MAX_RESULTS,
@@ -139,7 +138,8 @@ def run_research(payload, emit, session=None):
     if mailto:
         params_base["mailto"] = mailto
     works_by_id = {}
-    for query in (english, chinese):
+    for step_id, title, query in (("search-en", "检索英文文献", english), ("search-zh", "检索中文文献", chinese)):
+        emit("stage", id=step_id, status="running", title=title, detail="检索词：" + query)
         params = dict(params_base, search=query)
         response = session.get(api_root + "/works", params=params, timeout=(15, 45), allow_redirects=False)
         if not response.ok:
@@ -166,11 +166,13 @@ def run_research(payload, emit, session=None):
                 "cited_by": int(work.get("cited_by_count") or 0),
                 "abstract": abstract,
             })
+        emit("stage", id=step_id, status="done", title=title,
+             detail="本次返回 %d 条记录，合并后累计 %d 篇含摘要论文。" % (len(results), len(works_by_id)))
     works = list(works_by_id.values())
     if not works:
         raise TaskError("两组检索都没有返回含摘要的论文；没有生成案例替代结果。请缩窄或改写方向。")
 
-    emit("stage", title="综合实际检索到的摘要", detail="已合并重复条目，共 %d 篇；本次仅分析摘要，不获取全文。" % len(works))
+    emit("stage", id="analysis", status="running", title="分析论文摘要", detail="共 %d 篇，仅分析摘要并核对引用来源。" % len(works))
     model_works = [{"id": work["id"], "title": work["title"], "year": work["year"],
                     "authors": work["authors"], "cited_by": work["cited_by"],
                     "abstract": work["abstract"][:2400]} for work in works[:16]]
@@ -200,6 +202,9 @@ def run_research(payload, emit, session=None):
             used_ids.update(ids)
     if not findings:
         raise TaskError("模型没有用本次检索论文 ID 支持发现；任务已停止，不展示无来源结论。")
+
+    emit("stage", id="analysis", status="done", title="分析论文摘要",
+         detail="已完成 %d 条发现，引用本次检索中的 %d 篇论文。" % (len(findings), len(used_ids)))
 
     emit("result", result={
         "query": {"english": english, "chinese": chinese},
