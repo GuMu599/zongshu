@@ -1381,7 +1381,7 @@ body[data-page="use"] .top-in { max-width: none; }
 }
 .nav:hover a, .nav a:hover, .nav:hover a > span, .nav a:hover > span { transform: none; opacity: 1; }
 .nav a { min-height: 40px; display: inline-flex; align-items: center; padding: 5px 2px; font-size: 14px; letter-spacing: 0; }
-.nav a::after { bottom: 1px; height: 2px; border-radius: 1px; }
+.nav a::after { bottom: 6px; height: 2px; border-radius: 1px; }
 .step { border-radius: 8px; }
 .step .step-b { font-size: 14px; line-height: 1.85; }
 .step .step-t { margin-left: 18px; }
