@@ -958,7 +958,7 @@ body.modal-open { overflow: hidden; }
 .paper-picker-list a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
 .paper-picker-list a span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .paper-picker-list a svg { flex: none; margin-left: auto; }
-.paper-switch-notice { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 100; width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 12px 18px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); color: var(--ink-2); box-shadow: var(--shadow); font-size: 14px; }
+.paper-switch-notice { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 100; width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 12px 18px; border: 2px solid var(--accent); border-radius: 12px; background: var(--card); color: var(--ink-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent), 0 12px 36px color-mix(in srgb, var(--ink) 16%, transparent); font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .pb-switch::after, .paper-picker-list a { transition: none; } }
 .pb-actions { display: flex; gap: 8px; align-items: center; }
 .pb-state { color: var(--ink-3); }
