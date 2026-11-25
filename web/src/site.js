@@ -224,7 +224,7 @@
       button.setAttribute("aria-expanded", "true");
       list.querySelector("a").focus({ preventScroll: true });
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        drawer.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "translateY(0)" }],
+        drawer.animate([{ opacity: 0, transform: "translate(-50%, calc(-50% - 8px))" }, { opacity: 1, transform: "translate(-50%, -50%)" }],
           { duration: 200, easing: "ease-out" });
       }
     }

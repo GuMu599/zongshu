@@ -949,7 +949,7 @@ body.modal-open { overflow: hidden; }
 .pb-switch::after { content: attr(aria-label); position: absolute; top: calc(100% + 8px); left: 50%; transform: translate(-50%, -3px); padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--card); color: var(--ink-2); box-shadow: var(--shadow); font: 12px var(--sans); white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .18s ease, transform .18s ease, visibility .18s ease; }
 .pb-switch:hover::after, .pb-switch:focus-visible::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .pb-switch[aria-expanded="true"]::after { visibility: hidden; opacity: 0; }
-.paper-picker { position: fixed; top: calc(var(--nav-h, 54px) + 16px); right: 24px; z-index: 90; width: min(380px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--line-2); border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: 0 12px 40px color-mix(in srgb, var(--ink) 14%, transparent); }
+.paper-picker { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 90; width: min(380px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--line-2); border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: 0 12px 40px color-mix(in srgb, var(--ink) 14%, transparent); }
 .paper-picker header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .paper-picker h2 { margin: 0; font-size: 15px; }
 .paper-picker-list { list-style: none; margin: 0; padding: 0; max-height: min(240px, calc(100svh - var(--nav-h, 54px) - 108px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
@@ -958,7 +958,7 @@ body.modal-open { overflow: hidden; }
 .paper-picker-list a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
 .paper-picker-list a span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .paper-picker-list a svg { flex: none; margin-left: auto; }
-.paper-switch-notice { position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 100; width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 12px 18px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); color: var(--ink-2); box-shadow: var(--shadow); font-size: 14px; }
+.paper-switch-notice { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 100; width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 12px 18px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); color: var(--ink-2); box-shadow: var(--shadow); font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .pb-switch::after, .paper-picker-list a { transition: none; } }
 .pb-actions { display: flex; gap: 8px; align-items: center; }
 .pb-state { color: var(--ink-3); }
