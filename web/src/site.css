@@ -1513,6 +1513,30 @@ body[data-page="use"] .nav { gap: 16px; }
 }
 
 .settings-card { width: min(780px, 100%); }
+#tut-close {
+  flex: none;
+  min-width: 72px;
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--accent-soft);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+#tut-close:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--accent) 15%, var(--card));
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  box-shadow: 0 5px 12px -7px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+#tut-close:active { transform: translateY(0); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  #tut-close { transition: none; }
+  #tut-close:hover { transform: none; }
+}
 .ds-search-card { width: min(520px, 100%); gap: 14px; }
 .ds-search-field {
   min-height: 46px;
