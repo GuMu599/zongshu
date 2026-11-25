@@ -94,7 +94,6 @@
       if (!ds) return;
       ds.classList.toggle("collapsed", collapsed);
       if (sideToggle) sideToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
-      if (sideOpen) sideOpen.hidden = !collapsed;
     }
 
     if (sideToggle) sideToggle.addEventListener("click", () => setSide(true));
@@ -134,12 +133,12 @@
     }
     qa("#history li[data-id]").forEach((li) => wireItem(li, true));
 
-    /* 设置入口：打开同一个弹窗并滚到对应小节 */
+    /* 设置入口：统一打开完整设置页；兼容带具体分区的数据入口 */
     const sections = { lib: "#set-lib", ai: "#set-ai", dir: "#set-dir" };
     qa("[data-settings]").forEach((btn) => {
       btn.addEventListener("click", () => {
         openModal("lib-modal");
-        const target = q(sections[btn.dataset.settings] || "#set-lib");
+        const target = q(sections[btn.dataset.settings]);
         if (target) {
           setTimeout(() => target.scrollIntoView({ block: "start", behavior: "smooth" }), 80);
         }
@@ -209,6 +208,54 @@
     }
 
     if (newChat) newChat.addEventListener("click", renderGreeting);
+
+    const searchOpen = q("#search-open");
+    const searchInput = q("#chat-search");
+    const searchResults = q("#search-results");
+
+    function renderSearchResults() {
+      if (!searchResults) return;
+      const query = (searchInput && searchInput.value || "").trim().toLocaleLowerCase();
+      const matches = qa("#history li[data-id]").filter((item) => {
+        const title = (item.querySelector(".ds-item-t") || item).textContent.trim().toLocaleLowerCase();
+        return !query || title.includes(query);
+      });
+      searchResults.replaceChildren();
+      if (!matches.length) {
+        const empty = document.createElement("p");
+        empty.className = "ds-search-empty";
+        empty.textContent = "没有找到匹配的综述";
+        searchResults.appendChild(empty);
+        return;
+      }
+      matches.forEach((item) => {
+        const result = document.createElement("button");
+        result.type = "button";
+        result.className = "ds-search-result";
+        result.setAttribute("role", "option");
+        result.textContent = (item.querySelector(".ds-item-t") || item).textContent.trim();
+        result.addEventListener("click", () => {
+          qa("#history li[data-id]").forEach((entry) => entry.classList.remove("on"));
+          item.classList.add("on");
+          closeModal("search-modal");
+          setSide(false);
+          if (chat && !chat.children.length) renderGreeting();
+        });
+        searchResults.appendChild(result);
+      });
+    }
+
+    if (searchOpen) {
+      searchOpen.addEventListener("click", () => {
+        if (searchInput) searchInput.value = "";
+        renderSearchResults();
+        openModal("search-modal");
+        if (searchInput) searchInput.focus();
+      });
+    }
+    if (searchInput) searchInput.addEventListener("input", renderSearchResults);
+    const searchClose = q("#search-close");
+    if (searchClose) searchClose.addEventListener("click", () => closeModal("search-modal"));
 
     const ask = q("#ask");
     const run = q("#run");
