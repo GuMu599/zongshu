@@ -116,17 +116,20 @@
         <h3>本地文件夹路径</h3>
         <p class="mini">本页任务仅分析在线摘要，不读取本地文件夹。自备文献请通过本机文献流程处理。</p>
         <label class="fld">文件夹
-          <input type="text" id="paperdir" autocomplete="off" spellcheck="false" placeholder="papers">
+          <input type="text" id="paperdir" autocomplete="off" spellcheck="false" placeholder="papers" readonly aria-haspopup="dialog">
         </label>
+        <input type="file" id="paperdir-picker" webkitdirectory multiple hidden>
       </section>
 
+    </div>
+
+    <footer class="settings-actions">
+      <p class="modal-state" id="lib-state" role="status"></p>
       <div class="modal-row">
         <button class="btn" id="lib-save" type="button">保存并开始</button>
         <button class="btn ghost" id="lib-skip" type="button">稍后再说</button>
       </div>
-    </div>
-
-    <p class="modal-state" id="lib-state" role="status"></p>
+    </footer>
   </div>
 </div>
 
