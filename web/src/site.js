@@ -41,6 +41,16 @@
     }
   }
 
+  function validServiceUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" ||
+        (url.protocol === "http:" && (url.hostname === "localhost" || url.hostname === "127.0.0.1"));
+    } catch (_error) {
+      return false;
+    }
+  }
+
   function sayFallback() {
     const node = q("#fallback");
     if (node) node.hidden = false;
@@ -68,6 +78,7 @@
 
   /* ================================================================ 使用页 */
   const RUN = (PAGE === "use") ? jsonOf("pkg-run") : null;
+  let SESSION_CONFIG = null;
 
   function openModal(id) {
     const m = q("#" + id);
@@ -162,16 +173,21 @@
 
     function libCheck() {
       const bad = [];
-      if (!val("#apikey").trim()) bad.push("文献库的 key 还没填");
-      if (!/^https?:\/\//.test(val("#apiurl").trim())) bad.push("文献库地址要以 http(s):// 开头");
-      if (val("#aikey").trim() && !/^https?:\/\//.test(val("#aiurl").trim())) {
-        bad.push("填了 AI 服务商的 key，就要一并填它的接口地址");
-      }
+      const openalexKey = val("#apikey").trim() || (SESSION_CONFIG && SESSION_CONFIG.openalexKey);
+      const openalexUrl = val("#apiurl").trim() || (SESSION_CONFIG && SESSION_CONFIG.openalexUrl);
+      const aiKey = val("#aikey").trim() || (SESSION_CONFIG && SESSION_CONFIG.aiKey);
+      const aiUrl = val("#aiurl").trim() || (SESSION_CONFIG && SESSION_CONFIG.aiUrl);
+      const model = val("#aimodel").trim() || (SESSION_CONFIG && SESSION_CONFIG.model);
+      if (!openalexKey) bad.push("文献库 API key 还没填写");
+      if (!validServiceUrl(openalexUrl || "")) bad.push("文献库地址必须使用 HTTPS（本机测试地址除外）");
+      if (!aiKey) bad.push("AI 服务商 API key 还没填写");
+      if (!validServiceUrl(aiUrl || "")) bad.push("AI 服务商地址必须使用 HTTPS（本机测试地址除外）");
+      if (!model) bad.push("AI 模型名称还没填写");
       if (libState) libState.textContent = bad.join("；") + (bad.length ? "。" : "");
       return bad.length === 0;
     }
 
-    ["#apikey", "#apiurl", "#aikey", "#aiurl", "#paperdir"].forEach((sel) => {
+    ["#apikey", "#apiurl", "#aikey", "#aiurl", "#aimodel", "#paperdir"].forEach((sel) => {
       const el = q(sel);
       if (el) el.addEventListener("input", libCheck);
     });
@@ -179,6 +195,16 @@
     if (libSave) {
       libSave.addEventListener("click", () => {
         if (!libCheck()) return;
+        SESSION_CONFIG = {
+          openalexKey: val("#apikey").trim() || (SESSION_CONFIG && SESSION_CONFIG.openalexKey),
+          openalexUrl: val("#apiurl").trim() || (SESSION_CONFIG && SESSION_CONFIG.openalexUrl) || "https://api.openalex.org",
+          mailto: val("#mailto").trim() || (SESSION_CONFIG && SESSION_CONFIG.mailto) || "",
+          aiKey: val("#aikey").trim() || (SESSION_CONFIG && SESSION_CONFIG.aiKey),
+          aiUrl: val("#aiurl").trim() || (SESSION_CONFIG && SESSION_CONFIG.aiUrl),
+          model: val("#aimodel").trim() || (SESSION_CONFIG && SESSION_CONFIG.model),
+        };
+        q("#apikey").value = "";
+        q("#aikey").value = "";
         ds.dataset.library = "on";
         closeModal("lib-modal");
       });
@@ -208,11 +234,30 @@
       if (!chat) return;
       chat.innerHTML = "";
       chat.insertAdjacentHTML("beforeend", bubble("bot",
-        '<p class="say">说一个具体方向，我来跑：找论文、核验原文、写成一篇。</p>'
-        + '<p class="say">下面是「' + esc((RUN && RUN.theme) || "示例主题") + '」这一趟的完整过程，每段末尾是这一趟的真数。</p>'));
+        '<p class="say"><b>固定演示案例 · ' + esc((RUN && RUN.theme) || "示例主题") + "</b></p>"
+        + "<p>以下六步来自已完成的演示任务，只用于展示流程，不是你当前输入的结果。</p>"));
+      chat.insertAdjacentHTML("beforeend", bubble("me", "<p>演示输入：" + esc((RUN && RUN.theme) || "示例主题") + "</p>"));
+      ((RUN && RUN.steps) || []).forEach((st, i) => {
+        chat.insertAdjacentHTML("beforeend", bubble("bot",
+          '<p class="say st"><b>' + (i + 1) + "　" + esc(st.title) + "</b></p>"
+          + "<p>" + esc(st.body) + "</p>"
+          + (st.fact ? '<p class="fact">' + esc(st.fact) + "</p>" : "")));
+      });
+      chat.insertAdjacentHTML("beforeend", bubble("bot",
+        '<p class="fact">这是固定案例，不代表新任务已运行。输入一个具体研究方向并配置服务后，才会开始真实检索。</p>'
+        + '<p><a href="read.html">查看演示案例成稿</a></p>'));
     }
 
-    if (newChat) newChat.addEventListener("click", renderGreeting);
+    function renderNewChat() {
+      if (!chat || taskRunning) return;
+      chat.innerHTML = "";
+      chat.insertAdjacentHTML("beforeend", bubble("bot",
+        '<p class="say">新任务已准备好。输入一个具体研究方向，提交后将按实际检索和模型返回结果展示过程。</p>'
+        + '<p class="fact">未配置文献库 key 与 AI 模型时不会启动任务。</p>'));
+      if (ask) ask.focus();
+    }
+
+    if (newChat) newChat.addEventListener("click", renderNewChat);
 
     const searchOpen = q("#search-open");
     const searchInput = q("#chat-search");
@@ -271,25 +316,157 @@
       ask.style.height = Math.min(ask.scrollHeight, 180) + "px";
     }
 
-    function send() {
-      if (!chat) return;
-      const text = (ask.value || "").trim();
-      chat.insertAdjacentHTML("beforeend", bubble("me", "<p>" + esc(text || "（空白，按演示主题跑）") + "</p>"));
-      const steps = (RUN && RUN.steps) || [];
-      steps.forEach((st, i) => {
-        chat.insertAdjacentHTML("beforeend", bubble("bot",
-          '<p class="say st"><b>' + (i + 1) + "　" + esc(st.title) + "</b></p>"
-          + "<p>" + esc(st.body) + "</p>"
-          + (st.fact ? '<p class="fact">' + esc(st.fact) + "</p>" : "")));
-      });
-      chat.insertAdjacentHTML("beforeend", bubble("bot",
-        '<p class="say">成稿在这边：<a href="read.html">打开这篇的产出</a>。换成你的方向，真跑的命令在这条下面。</p>'
-        + '<p class="fact">python -m litreview plan --topic &lt;方向&gt; --requirements "&lt;你的要求&gt;"'
-        + "，然后 review → extract → analyze → dossier。</p>"));
+    function addMessage(role) {
+      const node = document.createElement("div");
+      node.className = "msg " + role;
+      chat.appendChild(node);
+      return node;
+    }
+
+    function addText(parent, tag, value, className) {
+      const node = document.createElement(tag || "p");
+      if (className) node.className = className;
+      node.textContent = String(value || "");
+      parent.appendChild(node);
+      return node;
+    }
+
+    function setTaskStage(node, title, detail) {
+      addText(node, "p", title, "say st");
+      if (detail) addText(node, "p", detail, "fact");
       chat.scrollTop = chat.scrollHeight;
-      if (ask) {
-        ask.value = "";
-        autosize();
+    }
+
+    function renderAnalysis(parent, result, works, queryInfo) {
+      const known = new Map(works.map((work) => [work.id, work]));
+      addText(parent, "p", "本次实际检索：英文「" + queryInfo.english + "」与中文「" + queryInfo.chinese
+        + "」；合并重复记录后有 " + result.search_count + " 篇含摘要条目，其中 " + result.analysis_count
+        + " 篇参与分析，引用 " + works.length + " 篇。OpenAlex 搜索预计费用约 $0.002。", "fact");
+      addText(parent, "p", result.summary, "say");
+      const used = new Set();
+      (Array.isArray(result.findings) ? result.findings : []).forEach((finding) => {
+        if (!finding || typeof finding.text !== "string") return;
+        const cited = (Array.isArray(finding.work_ids) ? finding.work_ids : []).filter((id) => known.has(id));
+        if (!cited.length) return;
+        const row = document.createElement("p");
+        row.className = "say";
+        row.textContent = finding.text + " ";
+        cited.forEach((id) => {
+          used.add(id);
+          const work = known.get(id);
+          const link = document.createElement("a");
+          link.href = id;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "[" + work.year + "，" + clip(work.title, 64) + "]";
+          row.appendChild(link);
+          row.appendChild(document.createTextNode(" "));
+        });
+        parent.appendChild(row);
+      });
+      if (!used.size) throw new Error("模型没有引用本次检索到的论文；任务已停止，不展示无来源结论。");
+      if (result.limitations) addText(parent, "p", "阅读边界：" + result.limitations, "fact");
+      addText(parent, "p", "当前结果仅依据公开题录与摘要；未获取或核验全文，不是可直接投稿的完整综述。", "fact");
+      const refs = document.createElement("div");
+      refs.className = "result-refs";
+      addText(refs, "p", "本次引用的论文");
+      works.filter((work) => used.has(work.id)).forEach((work) => {
+        const link = document.createElement("a");
+        link.href = work.id;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = (work.authors.join("、") || "作者信息缺失") + "（" + work.year + "）· " + work.title;
+        refs.appendChild(link);
+      });
+      parent.appendChild(refs);
+    }
+
+    let taskRunning = false;
+    async function send() {
+      if (!chat || taskRunning) return;
+      const text = (ask && ask.value || "").trim();
+      if (!text) return;
+      chat.insertAdjacentHTML("beforeend", bubble("me", "<p>" + esc(text) + "</p>"));
+      if (ask) { ask.value = ""; autosize(); }
+      chat.scrollTop = chat.scrollHeight;
+
+      if (!SESSION_CONFIG || !SESSION_CONFIG.openalexKey || !SESSION_CONFIG.aiKey || !SESSION_CONFIG.model) {
+        const help = addMessage("bot");
+        addText(help, "p", "本次任务尚未运行：先配置文献库 API key、AI 服务商 API key 和模型名称，再重新发送。固定演示案例不会被当作本次输入的结果。", "say");
+        const configure = document.createElement("button");
+        configure.type = "button";
+        configure.className = "ds-config-cta";
+        configure.textContent = "打开设置";
+        configure.addEventListener("click", () => openModal("lib-modal"));
+        help.appendChild(configure);
+        chat.scrollTop = chat.scrollHeight;
+        return;
+      }
+
+      taskRunning = true;
+      if (run) run.disabled = true;
+      if (newChat) newChat.disabled = true;
+      const output = addMessage("bot");
+      const progress = document.createElement("details");
+      progress.className = "run-steps";
+      progress.open = true;
+      addText(progress, "summary", "运行过程");
+      output.appendChild(progress);
+      try {
+        setTaskStage(progress, "正在启动真实任务…", "密钥仅随本次本机请求传递；文献搜索最多两次，预计 OpenAlex 费用约 $0.002。模型费用由服务商计费。");
+        const response = await fetch("/api/research", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/x-ndjson" },
+          body: JSON.stringify({
+            topic: text,
+            config: {
+              openalex_key: SESSION_CONFIG.openalexKey,
+              openalex_url: SESSION_CONFIG.openalexUrl,
+              mailto: SESSION_CONFIG.mailto,
+              ai_key: SESSION_CONFIG.aiKey,
+              ai_url: SESSION_CONFIG.aiUrl,
+              model: SESSION_CONFIG.model,
+            },
+          }),
+          signal: AbortSignal.timeout(420000),
+        });
+        if (!response.ok || !response.body) throw new Error("本机任务服务未就绪，请重启综枢服务后重试。");
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let pending = "";
+        let result = null;
+        while (true) {
+          const chunk = await reader.read();
+          pending += decoder.decode(chunk.value || new Uint8Array(), { stream: !chunk.done });
+          const lines = pending.split("\n");
+          pending = lines.pop() || "";
+          for (const line of lines) {
+            if (!line.trim()) continue;
+            const event = JSON.parse(line);
+            if (event.type === "stage") setTaskStage(progress, event.title, event.detail);
+            else if (event.type === "result") result = event.result;
+            else if (event.type === "error") throw new Error(event.message || "任务失败。");
+          }
+          if (chunk.done) break;
+        }
+        if (pending.trim()) {
+          const event = JSON.parse(pending);
+          if (event.type === "result") result = event.result;
+          else if (event.type === "error") throw new Error(event.message || "任务失败。");
+        }
+        if (!result) throw new Error("任务服务未返回最终结果；任务已停止。");
+        progress.open = false;
+        addText(output, "p", "本次检索与分析已完成", "say st");
+        renderAnalysis(output, result, result.works || [], result.query || { english: "", chinese: "" });
+      } catch (error) {
+        progress.open = false;
+        addText(output, "p", "本次任务已停止，没有使用固定案例替代。", "say st");
+        addText(output, "p", error && error.message ? error.message : "请求失败。请检查设置、网络或服务商兼容性后重试。", "fact");
+      } finally {
+        taskRunning = false;
+        if (run) run.disabled = false;
+        if (newChat) newChat.disabled = false;
+        chat.scrollTop = chat.scrollHeight;
       }
     }
 

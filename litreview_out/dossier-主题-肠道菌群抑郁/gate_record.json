@@ -367,7 +367,7 @@
  "note": "全量 strict 依赖 litreview_cache/ 的原文；本记录是它在作者机的结论，克隆态复算的是 claims_sha256 与本文件的自洽（见 release_gate.py check）。",
  "rules": "2026-11-23d",
  "rules_from": "qa_rules.py（import）",
- "run_at": "2026-11-25T08:00:34+08:00",
+ "run_at": "2026-11-25T10:10:51+08:00",
  "theme": "肠道菌群抑郁",
  "total": 170
 }
