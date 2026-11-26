@@ -31,6 +31,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import sys
 
 try:  # 作为包成员被 import：`python -m review_study.build_site`
@@ -229,9 +230,18 @@ def main(argv=None):
 
     root = os.path.abspath(args.root)
     src = os.path.join(root, args.src)
-    for f in ("index.html", "use.html", "read.html", "site.css", "site.js", "latex.js"):
+    hero_media = (
+        ("dataflow-loop.mp4", "assets/dataflow-loop.mp4"),
+        ("dataflow-loop-720.mp4", "assets/dataflow-loop-720.mp4"),
+        ("dataflow-loop-poster.webp", "assets/dataflow-loop-poster.webp"),
+    )
+    for f in ("index.html", "use.html", "read.html", "site.css", "site.js", "latex.js", "hero.css", "hero-video.js"):
         if not os.path.isfile(os.path.join(src, f)):
             print("输入缺失：模板 %s 不存在" % os.path.join(args.src, f))
+            return 3
+    for source, _destination in hero_media:
+        if not os.path.isfile(os.path.join(root, "web", "dataflow-bg", "assets", source)):
+            print("输入缺失：首页背景媒体 %s 不存在" % source)
             return 3
     if not os.path.isfile(rg.release_path(root, args.theme, "draft.json")):
         print("输入缺失：主题「%s」的发布集不在盘上（先跑 dossier/extract）" % args.theme)
@@ -240,11 +250,11 @@ def main(argv=None):
     payloads = build_payloads(root, args.theme)
     stats = build_stats(root, args.theme, payloads)
     run = run_payload(root, args.theme, stats)
-    css = read_text(os.path.join(src, "site.css"))
+    css = read_text(os.path.join(src, "site.css")) + "\n" + read_text(os.path.join(src, "hero.css"))
     vendor = os.path.join(root, "web", "vendor")
     js = "\n;\n".join(read_text(os.path.join(vendor, name)) for name in
                          ("marked.js", "dompurify.js")) + "\n;\n" + "\n;\n".join(
-                             read_text(os.path.join(src, name)) for name in ("latex.js", "site.js"))
+                             read_text(os.path.join(src, name)) for name in ("hero-video.js", "latex.js", "site.js"))
     shared = {"TOKEN_CSS": css, "TOKEN_JS": js}
 
     pages = {
@@ -260,6 +270,11 @@ def main(argv=None):
     }
     if not args.print_only:
         os.makedirs(os.path.join(root, args.out), exist_ok=True)
+        for source, destination in hero_media:
+            target = os.path.join(root, args.out, destination)
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            shutil.copy2(os.path.join(root, "web", "dataflow-bg", "assets", source), target)
+            print("  %-12s %9d B　首页背景媒体" % (destination, os.path.getsize(target)))
 
     total = 0
     print("主题「%s」→ %s/" % (args.theme, args.out))

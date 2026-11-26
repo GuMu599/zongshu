@@ -27,7 +27,11 @@
 <section class="hero-full" id="home">
   <div class="hero-ui">
     <div class="hero-media" aria-hidden="true">
-      <!-- 背景视频位：拿到文生视频素材后，在这里放 <video autoplay muted loop playsinline> -->
+      <video id="hero-video" class="hero-video" muted playsinline loop preload="none"
+        poster="assets/dataflow-loop-poster.webp"
+        data-desktop-src="assets/dataflow-loop.mp4"
+        data-mobile-src="assets/dataflow-loop-720.mp4"></video>
+      <span class="hero-video-shade"></span>
     </div>
     <div class="hero-bg" aria-hidden="true">
       <span class="orb o1"></span>
@@ -40,13 +44,17 @@
     </div>
 
     <div class="hero-in">
-      <p class="eyebrow">文献综述一键生成</p>
+      <p class="eyebrow hero-kicker">EVIDENCE, IN CONTEXT</p>
       <h1>综枢</h1>
-      <p class="hero-sub">从一个具体的方向到一篇完整的综述</p>
-      <p class="hero-deco">每句结论都真实可查。每篇文章都是真实有依据的文章，内容不编撰，不造假。</p>
+      <p class="hero-sub">从一个具体的方向，到一篇完整的综述</p>
+      <p class="hero-english" lang="en">From a focused question to a review grounded in verifiable sources.</p>
+      <p class="hero-deco">引用片段可回到原文核对，摘要与 AI 归纳会明确标出。</p>
       <div class="hero-cta">
-        <a class="btn" href="use.html">用你的方向跑一次</a>
-        <a class="btn ghost" href="read.html">先看一篇成品</a>
+        <a class="hero-write-btn" href="use.html">用一个方向开始写作</a>
+      </div>
+      <div class="hero-sample">
+        <a href="read.html">查看一个样例 <span aria-hidden="true">↗</span></a>
+        <span class="hero-sample-topic">肠道菌群与抑郁 · 证据版图</span>
       </div>
     </div>
 
