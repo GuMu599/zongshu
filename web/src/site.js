@@ -493,6 +493,7 @@
         q("#aikey").value = "";
         ds.dataset.library = "on";
         closeModal("lib-modal");
+        if (!tourSeen) setTimeout(showTour, 260);
       });
     }
     if (libSkip) libSkip.addEventListener("click", () => closeModal("lib-modal"));
@@ -509,6 +510,148 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") qa(".modal").forEach((m) => { if (!m.hidden) closeModal(m.id); });
     });
+
+    const TOUR_KEY = "zongshu.tour.v1";
+    const TOUR_STEPS = [
+      { target: "#new-chat", step: "1-2", title: "新建文章", body: "在左上角新建一篇综述。" },
+      { target: "#ask", step: "2-2", title: "开始对话", body: "在底部输入方向并发送。" },
+    ];
+    let tourSeen = false;
+    try { tourSeen = localStorage.getItem(TOUR_KEY) === "1"; } catch (_error) {}
+    let tourEl = null;
+    let tourSpot = null;
+    let tourCard = null;
+    let tourIndex = 0;
+    let tourOpen = false;
+
+    function markTourSeen() {
+      tourSeen = true;
+      try { localStorage.setItem(TOUR_KEY, "1"); } catch (_error) {}
+    }
+
+    function placeTour() {
+      if (!tourOpen || !tourEl || !tourCard || !tourSpot) return;
+      const target = q(TOUR_STEPS[tourIndex].target);
+      const edge = 16;
+      const gap = 14;
+      if (!target) {
+        tourSpot.hidden = true;
+        tourCard.style.left = Math.max(edge, (innerWidth - tourCard.offsetWidth) / 2) + "px";
+        tourCard.style.top = Math.max(edge, (innerHeight - tourCard.offsetHeight) / 2) + "px";
+        return;
+      }
+      const rect = target.getBoundingClientRect();
+      const pad = 6;
+      tourSpot.hidden = false;
+      tourSpot.style.left = rect.left - pad + "px";
+      tourSpot.style.top = rect.top - pad + "px";
+      tourSpot.style.width = rect.width + pad * 2 + "px";
+      tourSpot.style.height = rect.height + pad * 2 + "px";
+      const w = tourCard.offsetWidth;
+      const h = tourCard.offsetHeight;
+      let left;
+      let top;
+      if (tourIndex === 0) {
+        left = rect.right + gap;
+        top = rect.top + (rect.height - h) / 2;
+        if (left + w > innerWidth - edge) {
+          if (rect.left - gap - w >= edge) {
+            left = rect.left - gap - w;
+          } else {
+            left = rect.left;
+            top = rect.bottom + gap;
+            if (top + h > innerHeight - edge) top = rect.top - h - gap;
+          }
+        }
+      } else {
+        left = rect.left + (rect.width - w) / 2;
+        top = rect.top - h - gap;
+        if (top < edge) top = rect.bottom + gap;
+      }
+      left = Math.min(Math.max(left, edge), innerWidth - w - edge);
+      top = Math.min(Math.max(top, edge), innerHeight - h - edge);
+      tourCard.style.left = left + "px";
+      tourCard.style.top = top + "px";
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourIndex];
+      tourEl.querySelector("#tour-step").textContent = step.step;
+      tourEl.querySelector("#tour-title").textContent = step.title;
+      tourEl.querySelector("#tour-body").textContent = step.body;
+      const next = tourEl.querySelector("#tour-next");
+      next.textContent = tourIndex === TOUR_STEPS.length - 1 ? "完成" : "下一步";
+      placeTour();
+      next.focus({ preventScroll: true });
+    }
+
+    function closeTour() {
+      if (!tourOpen) return;
+      tourOpen = false;
+      tourEl.hidden = true;
+      document.body.classList.remove("tour-open");
+      markTourSeen();
+      const target = q(TOUR_STEPS[tourIndex].target);
+      if (target) target.focus({ preventScroll: true });
+    }
+
+    function buildTour() {
+      if (tourEl) return;
+      tourEl = document.createElement("div");
+      tourEl.className = "tour";
+      tourEl.hidden = true;
+      tourEl.innerHTML = '<div class="tour-spot" aria-hidden="true"></div>'
+        + '<section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-body">'
+        + '<p class="tour-step" id="tour-step"></p>'
+        + '<h2 id="tour-title"></h2>'
+        + '<p id="tour-body"></p>'
+        + '<div class="tour-actions"><button class="tour-skip" id="tour-skip" type="button">跳过</button>'
+        + '<button class="btn tour-next" id="tour-next" type="button">下一步</button></div>'
+        + "</section>";
+      document.body.appendChild(tourEl);
+      tourSpot = tourEl.querySelector(".tour-spot");
+      tourCard = tourEl.querySelector(".tour-card");
+      tourEl.querySelector("#tour-skip").addEventListener("click", closeTour);
+      tourEl.querySelector("#tour-next").addEventListener("click", () => {
+        if (tourIndex === TOUR_STEPS.length - 1) {
+          closeTour();
+          return;
+        }
+        tourIndex += 1;
+        renderTourStep();
+      });
+      tourEl.addEventListener("keydown", (e) => {
+        if (e.key !== "Tab") return;
+        const skip = tourEl.querySelector("#tour-skip");
+        const next = tourEl.querySelector("#tour-next");
+        if (e.shiftKey && document.activeElement === skip) {
+          e.preventDefault();
+          next.focus();
+        } else if (!e.shiftKey && document.activeElement === next) {
+          e.preventDefault();
+          skip.focus();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!tourOpen || e.key !== "Escape") return;
+        e.preventDefault();
+        closeTour();
+      });
+      window.addEventListener("resize", placeTour);
+      window.addEventListener("scroll", placeTour, true);
+    }
+
+    function showTour() {
+      if (tourSeen || tourOpen) return;
+      if (ds && ds.classList.contains("collapsed")) setSide(false);
+      buildTour();
+      tourIndex = 0;
+      tourOpen = true;
+      tourEl.hidden = false;
+      document.body.classList.add("tour-open");
+      renderTourStep();
+      requestAnimationFrame(placeTour);
+    }
 
     const newChat = q("#new-chat");
     const chat = q("#chat");
