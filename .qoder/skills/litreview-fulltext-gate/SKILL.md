@@ -7,24 +7,24 @@ description: 用 litreview 的 gate + fetch 两层判断「一篇文献到底能
 
 > 「硬规则 N」的编号与全文只在总纲技能 `litreview-evidence` 里定义；运行环境（工作目录、`PYTHONIOENCODING=utf-8`、凭证键名）也以总纲为准。
 
-判定版本 `fetch.IMPL = 2026-11-19b`。**任何判定逻辑的改动都必须 bump IMPL 并复判存量**，
+判定版本 `fetch.IMPL = 2026-11-25a`。XML 以 well-formed `<article><body>…` 结构及正文 ≥400 字判定；仅摘要、错误根节点、截断 XML 均不算全文。**任何判定逻辑的改动都必须 bump IMPL 并复判存量**，
 否则同一张表里会混两套结论（硬规则 13）。
 
 ## 命令
 
 ```bash
-PYTHONIOENCODING=utf-8 python -m litreview fetchtest          # 离线自证 12 例（不联网、不花额度）
+PYTHONIOENCODING=utf-8 python -m litreview fetchtest          # 离线自证至少 22 例（有真扫描页缓存时 23；不联网、不花额度）
 PYTHONIOENCODING=utf-8 python -m litreview inbox   [--dir X] [--json]  # 自备 PDF 逐份四重校验结论（不联网）
 PYTHONIOENCODING=utf-8 python -m litreview inboxtest          # 自备通道自检 51 条、8 例（含空文件夹零影响与写作层落点）
 PYTHONIOENCODING=utf-8 python -m litreview key               # key 是否激活 + 剩余额度
 PYTHONIOENCODING=utf-8 python -m litreview check --cell 材料|zh   # 真语料复算判定
 ```
 
-`fetchtest` 的 12 例分两条同构的路，**改动任何一边都要同时验**：
+`fetchtest` 分文件复校、网络结果分类和实际下载入口三组同构用例，**改动任何一边都要同时验**：
 
-- 文件侧 6 例走 `fetch.inspect_file`：完整 / 截断 / HTML 冒充 PDF / 手绘无文本层 /
-  **真论文页栅格化扫描件** / 仅头 16 字节。
-- 网络侧 6 例走 `fetch.classify`：403 / 404 / 503 / 线程异常 / Europe PMC XML 成 / XML 败。
+- 文件侧至少 10 例走 `fetch.inspect_file`：PDF 完整/截断/非 PDF/扫描件/极短文件，以及 XML 完整/截断/仅摘要/短正文/错误根节点；若缓存有可栅格化真论文页，再加 1 例。
+- 网络侧 9 例走 `fetch.classify`：403 / 404 / 503 / 线程异常，以及 XML 成功、HTML/短文、截断、well-formed 与 malformed 结果。
+- 3 例通过实际 `try_xml` 下载入口校验：完整 XML 入缓存；截断响应和只有摘要的 XML 均拒绝且不入缓存。
 
 ## 六类判定绝不合并（硬规则 2）
 

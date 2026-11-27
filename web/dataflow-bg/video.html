@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#05040a" />
+    <meta
+      name="description"
+      content="A ten-second, seamlessly looping data-flow background rendered as an original video."
+    />
+    <title>Dataflow Loop — Intelligence Designed To Evolve</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="df-bg">
+      <video
+        class="df-bg__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="assets/dataflow-loop-poster.webp"
+        aria-hidden="true"
+        data-mobile-src="assets/dataflow-loop-720.mp4"
+      >
+        <source src="assets/dataflow-loop.mp4" type="video/mp4" />
+      </video>
+      <span class="df-bg__shade" aria-hidden="true"></span>
+    </div>
+
+    <div class="content">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span>Dataflow</span>
+        </div>
+        <div class="topbar__actions">
+          <a class="meta meta--link" href="index.html">Canvas version ↗</a>
+          <span class="meta">1920 × 1080 · 10s loop</span>
+          <a class="button button--ghost" href="assets/dataflow-loop.mp4" download>Download loop</a>
+        </div>
+      </header>
+
+      <main class="hero">
+        <p class="eyebrow">Rendered background / 02</p>
+        <h1>Intelligence<br />Designed To Evolve</h1>
+        <p class="lede">
+          A living data horizon — rendered frame by frame, with falling characters and a moving
+          wave of light.
+        </p>
+        <div class="hero__actions">
+          <button class="button button--solid" type="button" data-video-toggle>Pause motion</button>
+          <a class="text-link" href="README.md" target="_blank" rel="noreferrer"
+            >How it works <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>MP4 loop · 24 fps · seamless crossfade</p>
+        <p class="footer__right">No canvas overhead</p>
+      </footer>
+    </div>
+
+    <script>
+      (() => {
+        const video = document.querySelector("video");
+        const toggle = document.querySelector("[data-video-toggle]");
+        if (!video || !toggle) return;
+
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const mobileSrc = video.dataset.mobileSrc;
+        if (mobileSrc && window.matchMedia("(max-width: 720px)").matches) {
+          video.src = mobileSrc;
+          video.load();
+        }
+        if (reduce) {
+          video.pause();
+          toggle.textContent = "Play motion";
+        }
+
+        toggle.addEventListener("click", () => {
+          if (video.paused) {
+            const play = video.play();
+            if (play && typeof play.catch === "function") play.catch(() => {});
+            toggle.textContent = "Pause motion";
+          } else {
+            video.pause();
+            toggle.textContent = "Play motion";
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

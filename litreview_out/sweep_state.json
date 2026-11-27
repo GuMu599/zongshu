@@ -171,7 +171,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "计算机/AI",
   "side": "en",
   "query": "large language model agent",
@@ -468,7 +468,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "计算机/AI",
   "side": "zh",
   "query": "大模型智能体",
@@ -762,7 +762,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "生物医学",
   "side": "en",
   "query": "gut microbiota depression",
@@ -1058,7 +1058,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "生物医学",
   "side": "zh",
   "query": "肠道菌群 抑郁",
@@ -1354,7 +1354,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "心理学",
   "side": "en",
   "query": "mindfulness anxiety meta-analysis",
@@ -1650,7 +1650,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "心理学",
   "side": "zh",
   "query": "正念 焦虑 元分析",
@@ -1944,7 +1944,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "材料",
   "side": "en",
   "query": "perovskite solar cell stability",
@@ -2219,7 +2219,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "材料",
   "side": "zh",
   "query": "钙钛矿 太阳能电池 稳定",
@@ -2522,7 +2522,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "机械/制造",
   "side": "en",
   "query": "tool wear prediction",
@@ -2826,7 +2826,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "机械/制造",
   "side": "zh",
   "query": "刀具磨损 预测",
@@ -3078,7 +3078,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "经济金融",
   "side": "en",
   "query": "digital economy economic growth",
@@ -3374,7 +3374,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "经济金融",
   "side": "zh",
   "query": "数字经济 经济增长",
@@ -3669,7 +3669,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "教育学",
   "side": "en",
   "query": "blended learning engagement",
@@ -3965,7 +3965,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "教育学",
   "side": "zh",
   "query": "混合式教学 学习投入",
@@ -4261,7 +4261,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "法学",
   "side": "en",
   "query": "personal information protection law",
@@ -4535,7 +4535,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "法学",
   "side": "zh",
   "query": "个人信息保护 法律",
@@ -4815,7 +4815,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "社会学",
   "side": "en",
   "query": "population aging elderly care",
@@ -5110,7 +5110,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "社会学",
   "side": "zh",
   "query": "人口老龄化 养老服务",
@@ -5423,7 +5423,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "公共管理",
   "side": "en",
   "query": "grassroots governance community",
@@ -5664,7 +5664,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "公共管理",
   "side": "zh",
   "query": "基层治理 社区",
@@ -5937,7 +5937,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "数学",
   "side": "en",
   "query": "prime gaps analytic number theory",
@@ -6219,7 +6219,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "数学",
   "side": "zh",
   "query": "数论 素数 解析",
@@ -6500,7 +6500,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "物理学",
   "side": "en",
   "query": "topological quantum matter",
@@ -6819,7 +6819,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "物理学",
   "side": "zh",
   "query": "拓扑量子材料",
@@ -7080,7 +7080,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "化学",
   "side": "en",
   "query": "single atom catalyst CO2 reduction",
@@ -7383,7 +7383,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "化学",
   "side": "zh",
   "query": "单原子催化剂 二氧化碳还原",
@@ -7686,7 +7686,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "能源",
   "side": "en",
   "query": "lithium sodium battery degradation",
@@ -7982,7 +7982,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "能源",
   "side": "zh",
   "query": "锂电池 容量衰减 机理",
@@ -8234,7 +8234,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "环境",
   "side": "en",
   "query": "microplastic soil contamination",
@@ -8537,7 +8537,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "环境",
   "side": "zh",
   "query": "微塑料 土壤 污染",
@@ -8833,7 +8833,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "电气工程",
   "side": "en",
   "query": "grid-forming inverter stability",
@@ -9135,7 +9135,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "电气工程",
   "side": "zh",
   "query": "构网型逆变器 稳定性",
@@ -9398,7 +9398,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "电子信息/通信",
   "side": "en",
   "query": "reconfigurable intelligent surface",
@@ -9704,7 +9704,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "电子信息/通信",
   "side": "zh",
   "query": "智能超表面 无线通信",
@@ -10015,7 +10015,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "土木建筑",
   "side": "en",
   "query": "tunnel lining safety deep excavation",
@@ -10302,7 +10302,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "土木建筑",
   "side": "zh",
   "query": "深基坑 支护 安全",
@@ -10584,7 +10584,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "水利工程",
   "side": "en",
   "query": "reservoir sediment hydrological",
@@ -10879,7 +10879,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "水利工程",
   "side": "zh",
   "query": "水库 泥沙 水文",
@@ -11144,7 +11144,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "测绘遥感",
   "side": "en",
   "query": "remote sensing foundation model",
@@ -11453,7 +11453,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "测绘遥感",
   "side": "zh",
   "query": "遥感 大模型 解译",
@@ -11759,7 +11759,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "地理学",
   "side": "en",
   "query": "urban heat island remote sensing",
@@ -12054,7 +12054,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "地理学",
   "side": "zh",
   "query": "城市热岛 遥感",
@@ -12319,7 +12319,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "航空航天",
   "side": "en",
   "query": "hypersonic vehicle thermal protection",
@@ -12579,7 +12579,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "航空航天",
   "side": "zh",
   "query": "高超声速 热防护",
@@ -12884,7 +12884,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "农学",
   "side": "en",
   "query": "nitrogen use efficiency maize",
@@ -13180,7 +13180,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "农学",
   "side": "zh",
   "query": "氮肥利用率 玉米",
@@ -13443,7 +13443,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "林学",
   "side": "en",
   "query": "forest carbon stock remote sensing",
@@ -13739,7 +13739,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "林学",
   "side": "zh",
   "query": "森林 碳储量 遥感",
@@ -14046,7 +14046,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "畜牧兽医",
   "side": "en",
   "query": "antibiotic resistance swine gut",
@@ -14343,7 +14343,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "畜牧兽医",
   "side": "zh",
   "query": "耐药性 生猪 肠道",
@@ -14617,7 +14617,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "水产",
   "side": "en",
   "query": "recirculating aquaculture water quality",
@@ -14930,7 +14930,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "水产",
   "side": "zh",
   "query": "循环水养殖 水质",
@@ -15236,7 +15236,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "食品科学",
   "side": "en",
   "query": "gut microbiota dietary polysaccharide",
@@ -15540,7 +15540,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "食品科学",
   "side": "zh",
   "query": "膳食多糖 肠道菌群",
@@ -15850,7 +15850,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "药学",
   "side": "en",
   "query": "nanoparticle drug delivery tumor",
@@ -16146,7 +16146,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "药学",
   "side": "zh",
   "query": "纳米递药系统 肿瘤",
@@ -16460,7 +16460,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "公共卫生",
   "side": "en",
   "query": "air pollution mortality exposure",
@@ -16765,7 +16765,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "公共卫生",
   "side": "zh",
   "query": "大气污染 死亡率 暴露",
@@ -17071,7 +17071,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "临床医学",
   "side": "en",
   "query": "immune checkpoint inhibitor efficacy",
@@ -17379,7 +17379,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "临床医学",
   "side": "zh",
   "query": "免疫检查点抑制剂 疗效",
@@ -17686,7 +17686,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "护理学",
   "side": "en",
   "query": "handover nursing safety",
@@ -17918,7 +17918,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "护理学",
   "side": "zh",
   "query": "护理交接 患者安全",
@@ -18190,7 +18190,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "口腔医学",
   "side": "en",
   "query": "dental implant peri-implantitis",
@@ -18500,7 +18500,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "口腔医学",
   "side": "zh",
   "query": "种植牙 周围炎",
@@ -18755,7 +18755,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "政治学",
   "side": "en",
   "query": "democratic backsliding comparative",
@@ -19051,7 +19051,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "政治学",
   "side": "zh",
   "query": "民主回潮 比较政治",
@@ -19274,7 +19274,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "历史学",
   "side": "en",
   "query": "modern Chinese economic history",
@@ -19407,7 +19407,7 @@
  "历史学|zh": {
   "samples": [],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "历史学",
   "side": "zh",
   "query": "近代中国经济史",
@@ -19598,7 +19598,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "语言文学",
   "side": "en",
   "query": "second language writing feedback",
@@ -19900,7 +19900,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "语言文学",
   "side": "zh",
   "query": "二语写作 反馈",
@@ -20214,7 +20214,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "新闻传播",
   "side": "en",
   "query": "algorithmic recommendation media trust",
@@ -20518,7 +20518,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "新闻传播",
   "side": "zh",
   "query": "算法推荐 媒介信任",
@@ -20833,7 +20833,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "艺术设计",
   "side": "en",
   "query": "generative design evaluation",
@@ -21138,7 +21138,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "艺术设计",
   "side": "zh",
   "query": "生成式设计 评价",
@@ -21450,7 +21450,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "体育学",
   "side": "en",
   "query": "high intensity interval training",
@@ -21746,7 +21746,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "体育学",
   "side": "zh",
   "query": "高强度间歇训练",
@@ -22011,7 +22011,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "工商管理",
   "side": "en",
   "query": "firm innovation digital transformation",
@@ -22314,7 +22314,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "工商管理",
   "side": "zh",
   "query": "企业数字化转型 创新",
@@ -22608,7 +22608,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "图书情报",
   "side": "en",
   "query": "citation recommendation knowledge graph",
@@ -22904,7 +22904,7 @@
    }
   ],
   "signature": "sort=relevance_score:desc per_page=100 hosts=4 per_host=2 deadline=300 rows=复用首次落盘切片",
-  "impl": "2026-11-19b",
+  "impl": "2026-11-25a",
   "disc": "图书情报",
   "side": "zh",
   "query": "引文推荐 知识图谱",

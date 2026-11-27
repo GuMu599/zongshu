@@ -10,7 +10,9 @@
 import os
 import re
 import threading
+import tempfile
 import time
+import xml.etree.ElementTree as ET
 
 import requests
 
@@ -18,7 +20,7 @@ from . import config as C
 
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 # 判定实现版本：矩阵里每行都带它，跨版本混跑时报告能指出哪些行不是同一份判定逻辑。
-IMPL = "2026-11-19b"
+IMPL = "2026-11-25a"
 VERDICTS = ("ok", "blocked", "not_pdf", "partial", "scanned", "error")
 MIN_TEXT = 400
 BLOCKED_HTTP = (401, 402, 403, 404, 451)
@@ -71,6 +73,8 @@ def classify(res):
     if res.get("route") == "xml" or res.get("pmcid"):
         if res.get("complete") and (res.get("text_len") or 0) >= MIN_TEXT:
             return "ok"
+        if res.get("parse_error"):
+            return "error"
         return "error" if not res.get("bytes") else "not_pdf"
     http = res.get("http") or 0
     if http in BLOCKED_HTTP:
@@ -92,11 +96,24 @@ def inspect_file(path):
         return {"path": path, "route": "pdf", "bytes": 0, "is_pdf": False, "complete": False,
                 "pages": 0, "text_len": 0, "error": "文件不存在", "verdict": "error"}
     if path.endswith(".xml"):
-        raw = open(path, encoding="utf-8", errors="ignore").read()
-        res = {"path": path, "route": "xml", "bytes": len(raw.encode("utf-8", "ignore")),
-               "is_pdf": False, "complete": "<article" in raw[:3000], "pages": 0,
-               "text_len": len(_strip_xml(raw)), "error": "",
-               "pmcid": os.path.basename(path).rsplit(".xml", 1)[0]}
+        with open(path, "rb") as source:
+            data = source.read()
+        parse_error = ""
+        article_root = False
+        text_len = 0
+        try:
+            root = ET.fromstring(data)
+            article_root = root.tag.rsplit("}", 1)[-1].lower() == "article"
+            body = next((node for node in root if node.tag.rsplit("}", 1)[-1] == "body"), None)
+            if body is not None:
+                text_len = len(" ".join(" ".join(body.itertext()).split()))
+            article_root = article_root and body is not None
+        except ET.ParseError as exc:
+            parse_error = "xml_parse:%s" % exc
+        res = {"path": path, "route": "xml", "bytes": len(data),
+               "is_pdf": False, "complete": article_root, "pages": 0,
+               "text_len": text_len, "error": parse_error,
+               "parse_error": parse_error, "pmcid": os.path.basename(path).rsplit(".xml", 1)[0]}
     else:
         pr = probe_file(path)
         pages = chars = 0
@@ -260,21 +277,33 @@ def try_xml(doi, pmcid="", pol=None):
     p = _path(pmcid, ".xml")
     if os.path.exists(p) and os.path.getsize(p) > 1000:
         chk = inspect_file(p)
-        out.update(cached=True, path=p, bytes=chk["bytes"], complete=chk["complete"],
-                   pmcid=pmcid, text_len=chk["text_len"])
-        return out
+        if chk["verdict"] == "ok":
+            out.update(cached=True, path=p, bytes=chk["bytes"], complete=chk["complete"],
+                       pmcid=pmcid, text_len=chk["text_len"])
+            return out
     try:
         x = requests.get("%s/%s/fullTextXML" % (EPMC, pmcid), headers=C.UA,
                          timeout=(pol.connect_to, pol.read_to))
         out["http"] = x.status_code
-        if x.status_code != 200 or b"<article" not in x.content[:3000]:
+        if x.status_code != 200:
             out["error"] = "XML HTTP %s 或非 article 文档" % x.status_code
             return out
-        with open(p, "wb") as f:
+        fd, tmp = tempfile.mkstemp(prefix=os.path.basename(p) + ".", suffix=".part.xml",
+                                   dir=os.path.dirname(p))
+        os.close(fd)
+        with open(tmp, "wb") as f:
             f.write(x.content)
-        out.update(path=p, bytes=len(x.content), complete=True, pmcid=pmcid,
-                   text_len=len(_strip_xml(x.content.decode("utf-8", "ignore"))))
+        chk = inspect_file(tmp)
+        if chk["verdict"] != "ok":
+            _rm(tmp)
+            out.update(bytes=len(x.content), complete=False, text_len=chk["text_len"],
+                       parse_error=chk.get("parse_error", ""), error="Europe PMC 返回的 XML 不完整或正文不足")
+            return out
+        os.replace(tmp, p)
+        out.update(path=p, bytes=chk["bytes"], complete=True, pmcid=pmcid,
+                   text_len=chk["text_len"])
     except Exception as e:
+        _rm(locals().get("tmp", ""))
         out["error"] = "europepmc xml %s: %s" % (type(e).__name__, str(e)[:140])
     return out
 

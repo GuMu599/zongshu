@@ -9,6 +9,10 @@ from __future__ import annotations
 import json
 import os
 import re
+import threading
+import time
+import uuid
+from collections import OrderedDict
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
@@ -19,10 +23,78 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 MAX_BODY = 128_000
 MAX_RESULTS = 12
+_TASKS_LOCK = threading.Lock()
+_TASKS = {}
+_CANCELLED_BEFORE_START = OrderedDict()
+_CANCEL_TTL_SECONDS = 60
+_CANCEL_QUEUE_LIMIT = 256
 
 
 class TaskError(Exception):
     pass
+
+
+class TaskCancelled(Exception):
+    pass
+
+
+def _task_id(value):
+    if not isinstance(value, str):
+        return ""
+    try:
+        parsed = uuid.UUID(value)
+    except (ValueError, AttributeError, TypeError):
+        return ""
+    return str(parsed) if str(parsed) == value.lower() else ""
+
+
+def _register_task(task_id):
+    task_id = _task_id(task_id)
+    if not task_id:
+        return None
+    event = threading.Event()
+    with _TASKS_LOCK:
+        if task_id in _TASKS:
+            return None
+        now = time.monotonic()
+        while _CANCELLED_BEFORE_START:
+            first_id, requested_at = next(iter(_CANCELLED_BEFORE_START.items()))
+            if now - requested_at <= _CANCEL_TTL_SECONDS:
+                break
+            _CANCELLED_BEFORE_START.pop(first_id, None)
+        if task_id in _CANCELLED_BEFORE_START:
+            _CANCELLED_BEFORE_START.pop(task_id, None)
+            event.set()
+        _TASKS[task_id] = event
+    return event
+
+
+def _cancel_task(task_id):
+    task_id = _task_id(task_id)
+    if not task_id:
+        return False
+    with _TASKS_LOCK:
+        event = _TASKS.get(task_id)
+        if event is not None:
+            event.set()
+            return True
+        now = time.monotonic()
+        while _CANCELLED_BEFORE_START:
+            first_id, requested_at = next(iter(_CANCELLED_BEFORE_START.items()))
+            if now - requested_at <= _CANCEL_TTL_SECONDS:
+                break
+            _CANCELLED_BEFORE_START.pop(first_id, None)
+        if task_id not in _CANCELLED_BEFORE_START:
+            _CANCELLED_BEFORE_START[task_id] = now
+        while len(_CANCELLED_BEFORE_START) > _CANCEL_QUEUE_LIMIT:
+            _CANCELLED_BEFORE_START.popitem(last=False)
+    return True
+
+
+def _forget_task(task_id, event):
+    with _TASKS_LOCK:
+        if _TASKS.get(task_id) is event:
+            del _TASKS[task_id]
 
 
 def safe_endpoint(value: str, label: str) -> str:
@@ -152,7 +224,12 @@ def rewrite_text(payload, session=None):
     return output
 
 
-def run_research(payload, emit, session=None):
+def run_research(payload, emit, session=None, cancel_event=None):
+    def check_cancelled():
+        if cancel_event is not None and cancel_event.is_set():
+            raise TaskCancelled("任务已取消。")
+
+    check_cancelled()
     if not isinstance(payload, dict):
         raise TaskError("请求内容必须是 JSON 对象。")
     topic = str(payload.get("topic") or "").strip()
@@ -175,7 +252,9 @@ def run_research(payload, emit, session=None):
         raise TaskError("联系邮箱格式无效。")
 
     session = session or requests.Session()
+    check_cancelled()
     emit("stage", id="plan", status="running", title="拆解研究方向", detail="生成中英文检索词。")
+    check_cancelled()
     plan_content = model_text(session, {"ai_url": ai_url, "ai_key": ai_key, "model": model}, [
         {"role": "system", "content": (
             "你是学术检索规划助手。将用户研究方向改写成适用于 OpenAlex works search 的中英短查询，"
@@ -183,6 +262,7 @@ def run_research(payload, emit, session=None):
             '{"english_query":"...","chinese_query":"..."}。')},
         {"role": "user", "content": topic},
     ], 400)
+    check_cancelled()
     plan = parse_json_content(plan_content)
     english = str(plan.get("english_query") or "").strip()
     chinese = str(plan.get("chinese_query") or "").strip()
@@ -201,9 +281,12 @@ def run_research(payload, emit, session=None):
         params_base["mailto"] = mailto
     works_by_id = {}
     for step_id, title, query in (("search-en", "检索英文文献", english), ("search-zh", "检索中文文献", chinese)):
+        check_cancelled()
         emit("stage", id=step_id, status="running", title=title, detail="检索词：" + query)
+        check_cancelled()
         params = dict(params_base, search=query)
         response = session.get(api_root + "/works", params=params, timeout=(15, 45), allow_redirects=False)
+        check_cancelled()
         if not response.ok:
             raise TaskError("文献库请求失败（HTTP %d）；请检查 key、网络和接口地址。" % response.status_code)
         try:
@@ -234,7 +317,9 @@ def run_research(payload, emit, session=None):
     if not works:
         raise TaskError("两组检索都没有返回含摘要的论文；没有生成案例替代结果。请缩窄或改写方向。")
 
+    check_cancelled()
     emit("stage", id="analysis", status="running", title="分析论文摘要", detail="共 %d 篇，仅分析摘要并核对引用来源。" % len(works))
+    check_cancelled()
     model_works = [{"id": work["id"], "title": work["title"], "year": work["year"],
                     "authors": work["authors"], "cited_by": work["cited_by"],
                     "abstract": work["abstract"][:2400]} for work in works[:16]]
@@ -249,6 +334,7 @@ def run_research(payload, emit, session=None):
             '"limitations":"摘要级分析的限制"}。至少给出一条 findings。')},
         {"role": "user", "content": json.dumps({"request": topic, "works": model_works}, ensure_ascii=False)},
     ], 1800)
+    check_cancelled()
     analysis = parse_json_content(analysis_content)
     if not isinstance(analysis.get("summary"), str) or not isinstance(analysis.get("findings"), list):
         raise TaskError("模型返回缺少概述或发现字段；任务已停止。")
@@ -265,9 +351,11 @@ def run_research(payload, emit, session=None):
     if not findings:
         raise TaskError("模型没有用本次检索论文 ID 支持发现；任务已停止，不展示无来源结论。")
 
+    check_cancelled()
     emit("stage", id="analysis", status="done", title="分析论文摘要",
          detail="已完成 %d 条发现，引用本次检索中的 %d 篇论文。" % (len(findings), len(used_ids)))
 
+    check_cancelled()
     emit("result", result={
         "query": {"english": english, "chinese": chinese},
         "search_count": len(works), "analysis_count": len(model_works),
@@ -306,7 +394,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_POST(self):
-        if self.path not in ("/api/research", "/api/models", "/api/rewrite"):
+        if self.path not in ("/api/research", "/api/models", "/api/rewrite", "/api/cancel"):
             self.send_error(404)
             return
         origin = self.headers.get("Origin")
@@ -329,6 +417,12 @@ class Handler(SimpleHTTPRequestHandler):
         except (ValueError, UnicodeDecodeError):
             self.send_error(400)
             return
+        if self.path == "/api/cancel":
+            if not isinstance(payload, dict) or not _task_id(payload.get("task_id")):
+                self._json(400, {"error": "任务编号无效。"})
+                return
+            self._json(200, {"cancelled": _cancel_task(payload["task_id"])})
+            return
         if self.path in ("/api/models", "/api/rewrite"):
             try:
                 result = {"models": discover_models(payload)} if self.path == "/api/models" else {"text": rewrite_text(payload)}
@@ -341,13 +435,27 @@ class Handler(SimpleHTTPRequestHandler):
             else:
                 self._json(200, result)
             return
+        if not isinstance(payload, dict) or not _task_id(payload.get("task_id")):
+            self.send_error(400, "有效的任务编号是必需的")
+            return
+        task_id = payload["task_id"]
+        task_id = _task_id(task_id)
+        cancel_event = _register_task(task_id)
+        if cancel_event is None:
+            self.send_error(409, "任务编号无效或已在使用")
+            return
         self.send_response(200)
         self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         try:
-            run_research(payload, self._emit)
+            run_research(payload, self._emit, cancel_event=cancel_event)
+        except TaskCancelled as exc:
+            try:
+                self._line({"type": "error", "message": str(exc), "cancelled": True})
+            except (BrokenPipeError, ConnectionResetError):
+                return
         except TaskError as exc:
             self._line({"type": "error", "message": str(exc)})
         except requests.RequestException:
@@ -356,6 +464,8 @@ class Handler(SimpleHTTPRequestHandler):
             return
         except Exception:
             self._line({"type": "error", "message": "任务内部出错并已停止。请检查服务控制台；密钥不会写入日志。"})
+        finally:
+            _forget_task(task_id, cancel_event)
 
 
 def main():

@@ -2,6 +2,7 @@
 
 import unittest
 import threading
+import uuid
 from unittest.mock import Mock, patch
 
 import requests
@@ -97,6 +98,51 @@ class ResearchServiceTests(unittest.TestCase):
 
     def test_abstract_inverted_index_is_rebuilt_in_order(self):
         self.assertEqual(service.abstract_text({"text": [1], "A": [0]}), "A text")
+
+    def test_cancelled_task_stops_before_first_upstream_call(self):
+        session = FakeSession([], [])
+        cancelled = threading.Event()
+        cancelled.set()
+        with self.assertRaises(service.TaskCancelled):
+            service.run_research({"topic": "样本研究", "config": self.config},
+                                 lambda *_a, **_k: None, session, cancelled)
+        self.assertEqual(session.post_count, 0)
+        self.assertEqual(session.get_count, 0)
+
+    def test_cancellation_after_planning_stops_before_any_search_call(self):
+        cancelled = threading.Event()
+
+        class CancelsAfterPlan(FakeSession):
+            def post(self, *args, **kwargs):
+                result = super().post(*args, **kwargs)
+                cancelled.set()
+                return result
+
+        session = CancelsAfterPlan(
+            ['{"english_query":"sample research","chinese_query":"样本研究"}'], [],
+        )
+        with self.assertRaises(service.TaskCancelled):
+            service.run_research({"topic": "样本研究", "config": self.config},
+                                 lambda *_a, **_k: None, session, cancelled)
+        self.assertEqual(session.post_count, 1)
+        self.assertEqual(session.get_count, 0)
+
+    def test_cancel_during_plan_prevents_following_search(self):
+        cancelled = threading.Event()
+
+        class CancellingSession(FakeSession):
+            def post(self, *args, **kwargs):
+                reply = super().post(*args, **kwargs)
+                cancelled.set()
+                return reply
+
+        session = CancellingSession(
+            ['{"english_query":"sample research","chinese_query":"样本研究"}'], [])
+        with self.assertRaises(service.TaskCancelled):
+            service.run_research({"topic": "样本研究", "config": self.config},
+                                 lambda *_a, **_k: None, session, cancelled)
+        self.assertEqual(session.post_count, 1)
+        self.assertEqual(session.get_count, 0)
 
 
 class ModelDiscoveryTests(unittest.TestCase):
@@ -230,6 +276,34 @@ class ModelEndpointTests(unittest.TestCase):
             response = requests.post(self.url.replace("models", "rewrite"), json={}, timeout=3)
         self.assertEqual(response.status_code, 502)
         self.assertNotIn("private-test-key", response.text)
+
+    def test_cancel_endpoint_signals_only_the_named_active_task(self):
+        task_id = str(uuid.uuid4())
+        event = service._register_task(task_id)
+        self.assertIsNotNone(event)
+        try:
+            response = requests.post(self.url.replace("/api/models", "/api/cancel"),
+                                     json={"task_id": task_id}, timeout=3)
+            self.assertEqual(response.status_code, 200)
+            self.assertTrue(response.json()["cancelled"])
+            self.assertTrue(event.is_set())
+            missing = requests.post(self.url.replace("/api/models", "/api/cancel"),
+                                    json={"task_id": str(uuid.uuid4())}, timeout=3)
+            self.assertEqual(missing.status_code, 200)
+            self.assertTrue(missing.json()["cancelled"])
+            invalid = requests.post(self.url.replace("/api/models", "/api/cancel"),
+                                    json={"task_id": "not-a-uuid"}, timeout=3)
+            self.assertEqual(invalid.status_code, 400)
+        finally:
+            service._forget_task(task_id, event)
+
+    def test_cancel_arriving_before_task_registration_is_not_lost(self):
+        task_id = str(uuid.uuid4())
+        self.assertTrue(service._cancel_task(task_id))
+        event = service._register_task(task_id)
+        self.assertIsNotNone(event)
+        self.assertTrue(event.is_set())
+        service._forget_task(task_id, event)
 
 
 if __name__ == "__main__":

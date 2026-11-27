@@ -528,6 +528,7 @@
 
     const newChat = q("#new-chat");
     const chat = q("#chat");
+    const cancelTaskButton = q("#cancel-task");
 
     function bubble(role, html) {
       return '<div class="msg ' + role + '">' + html + "</div>";
@@ -706,6 +707,44 @@
     }
 
     let taskRunning = false;
+    let activeTaskId = "";
+    let taskController = null;
+    let cancelRequested = false;
+
+    async function cancelEndpoint(taskId) {
+      if (!taskId) return Promise.resolve();
+      const response = await fetch("/api/cancel", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ task_id: taskId }),
+        keepalive: true,
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!response.ok) throw new Error("取消请求未被服务接受，请重试。");
+    }
+
+    if (cancelTaskButton) {
+      cancelTaskButton.addEventListener("click", async () => {
+        if (!activeTaskId || !taskController || cancelRequested) return;
+        cancelTaskButton.disabled = true;
+        cancelTaskButton.textContent = "正在停止…";
+        const controller = taskController;
+        try {
+          await cancelEndpoint(activeTaskId);
+          if (taskController !== controller) return;
+          cancelRequested = true;
+          controller.abort();
+        } catch (_error) {
+          if (taskController !== controller) return;
+          cancelTaskButton.disabled = false;
+          cancelTaskButton.textContent = "取消失败，点击重试";
+        }
+      });
+    }
+    window.addEventListener("pagehide", () => {
+      if (activeTaskId) void cancelEndpoint(activeTaskId).catch(() => {});
+    });
+
     async function send() {
       if (!chat || taskRunning) return;
       const text = (ask && ask.value || "").trim();
@@ -728,8 +767,16 @@
       }
 
       taskRunning = true;
+      activeTaskId = crypto.randomUUID();
+      taskController = new AbortController();
+      cancelRequested = false;
       if (run) run.disabled = true;
       if (newChat) newChat.disabled = true;
+      if (cancelTaskButton) {
+        cancelTaskButton.hidden = false;
+        cancelTaskButton.disabled = true;
+        cancelTaskButton.textContent = "正在启动…";
+      }
       const output = addMessage("bot");
       const progress = document.createElement("details");
       progress.className = "run-steps";
@@ -752,10 +799,15 @@
               ai_url: SESSION_CONFIG.aiUrl,
               model: SESSION_CONFIG.model,
             },
+            task_id: activeTaskId,
           }),
-          signal: AbortSignal.timeout(420000),
+          signal: AbortSignal.any([taskController.signal, AbortSignal.timeout(420000)]),
         });
         if (!response.ok || !response.body) throw new Error("本机任务服务未就绪，请重启综枢服务后重试。");
+        if (cancelTaskButton) {
+          cancelTaskButton.disabled = false;
+          cancelTaskButton.textContent = "取消任务";
+        }
         const reader = response.body.getReader();
         const decoder = new TextDecoder();
         let pending = "";
@@ -784,13 +836,22 @@
         renderAnalysis(output, result, result.works || [], result.query || { english: "", chinese: "" });
         finishProgress(progress, false);
       } catch (error) {
+        void cancelEndpoint(activeTaskId).catch(() => {});
         finishProgress(progress, true);
-        addText(output, "p", "本次任务已停止，没有使用固定案例替代。", "say st");
-        addText(output, "p", error && error.message ? error.message : "请求失败。请检查设置、网络或服务商兼容性后重试。", "fact");
+        addText(output, "p", cancelRequested ? "已请求停止任务；当前正在等待中的服务请求结束后，不会继续后续步骤。" : "本次任务已停止，没有使用固定案例替代。", "say st");
+        if (!cancelRequested) addText(output, "p", error && error.message ? error.message : "请求失败。请检查设置、网络或服务商兼容性后重试。", "fact");
       } finally {
         taskRunning = false;
+        activeTaskId = "";
+        taskController = null;
+        cancelRequested = false;
         if (run) run.disabled = false;
         if (newChat) newChat.disabled = false;
+        if (cancelTaskButton) {
+          cancelTaskButton.hidden = true;
+          cancelTaskButton.disabled = false;
+          cancelTaskButton.textContent = "取消任务";
+        }
         chat.scrollTop = chat.scrollHeight;
       }
     }
@@ -815,7 +876,7 @@
   /* ================================================================ 产出页 */
   const READ = {};
 
-  function readInit() {
+  async function readInit() {
     READ.draft = jsonOf("pkg-draft");
     READ.frags = jsonOf("pkg-anchors") || [];
     READ.article = textOf("pkg-article");
@@ -831,25 +892,77 @@
       });
     });
     READ.edits = [];
-    READ.lsKey = "zongshu.read.edits";
+    const routeKey = location.pathname + location.search;
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(READ.article));
+    const version = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+    READ.lsKey = "zongshu.read.edits." + encodeURIComponent(routeKey) + "." + version;
+    READ.storageNotice = "";
+    const validEdits = (edits) => {
+      if (!Array.isArray(edits)) return false;
+      const seen = new Set();
+      return edits.every((edit) => {
+        if (!edit || !Number.isInteger(edit.n) || seen.has(edit.n)) return false;
+        seen.add(edit.n);
+        const row = READ.rows.find((item) => item.n === edit.n);
+        return row && typeof edit.from === "string" && edit.from.length > 0
+          && row.s.s.includes(edit.from) && typeof edit.to === "string"
+          && (edit.batch === undefined || typeof edit.batch === "string")
+          && (edit.sourceRows === undefined || (Array.isArray(edit.sourceRows)
+            && edit.sourceRows.length > 0 && edit.sourceRows.every((n) => Number.isInteger(n)
+              && READ.rows.some((item) => item.n === n))));
+      });
+    };
     try {
       const raw = localStorage.getItem(READ.lsKey);
-      if (raw) READ.edits = JSON.parse(raw) || [];
-    } catch (e) {
-      READ.edits = [];
-    }
-    if (!Array.isArray(READ.edits)) READ.edits = [];
-    READ.undo = READ.edits.length ? [[]] : [];
-    READ.redo = [];
-    try {
-      const history = JSON.parse(localStorage.getItem(READ.lsKey + ".history"));
-      if (history && history.article === READ.article && JSON.stringify(history.current) === JSON.stringify(READ.edits)
-          && Array.isArray(history.undo) && history.undo.every(Array.isArray)
-          && Array.isArray(history.redo) && history.redo.every(Array.isArray)) {
-        READ.undo = history.undo;
-        READ.redo = history.redo;
+      let saved = raw ? JSON.parse(raw) : null;
+      if (!saved) saved = JSON.parse(localStorage.getItem("zongshu.read.edits." + encodeURIComponent(routeKey)) || "null");
+      // Migrate only the old default-paper record when its stored article matches exactly.
+      if (!saved && location.pathname.endsWith("/read.html") && !location.search) {
+        const legacy = JSON.parse(localStorage.getItem("zongshu.read.edits.history") || "null");
+        const oldEdits = JSON.parse(localStorage.getItem("zongshu.read.edits") || "null");
+        if (legacy && legacy.article === READ.article && Array.isArray(oldEdits)
+            && JSON.stringify(legacy.current) === JSON.stringify(oldEdits)) {
+          saved = { article: legacy.article, edits: oldEdits, undo: legacy.undo, redo: legacy.redo };
+        }
       }
-    } catch (_error) { /* 旧改动仍可整体撤销，新修改按保存顺序记录。 */ }
+      if (saved && saved.article === READ.article && validEdits(saved.edits)) {
+        READ.edits = saved.edits;
+        READ.undo = Array.isArray(saved.undo) && saved.undo.every(validEdits)
+          ? saved.undo : (READ.edits.length ? [[]] : []);
+        READ.redo = Array.isArray(saved.redo) && saved.redo.every(validEdits) ? saved.redo : [];
+        if (!Array.isArray(saved.undo) || !saved.undo.every(validEdits)
+            || !Array.isArray(saved.redo) || !saved.redo.every(validEdits)) {
+          READ.storageNotice = "部分修改历史无效，已保留有效正文；旧存储记录仍保留。";
+        }
+      } else {
+        READ.undo = [];
+        READ.redo = [];
+        if (saved) READ.storageNotice = "本地修改与当前文章不匹配或记录损坏，未应用；旧存储记录仍保留。";
+      }
+    } catch (_error) {
+      READ.edits = [];
+      READ.undo = [];
+      READ.redo = [];
+      READ.storageNotice = "无法读取本地修改，已显示原文；请检查浏览器存储设置，旧记录未删除。";
+    }
+    READ.articleRanges = new Map();
+    let offset = 0;
+    let sectionRows = [];
+    marked.lexer(READ.article || "").forEach((token) => {
+      if (token.type === "heading") {
+        sectionRows = READ.rows.filter((row) => row.sec.title === token.text.trim());
+      } else if (token.type === "paragraph") {
+        let cursor = 0;
+        sectionRows.forEach((row) => {
+          if (READ.articleRanges.has(row.n)) return;
+          const start = token.raw.indexOf(row.s.s, cursor);
+          if (start < 0) return;
+          READ.articleRanges.set(row.n, { start: offset + start, end: offset + start + row.s.s.length });
+          cursor = start + row.s.s.length;
+        });
+      }
+      offset += token.raw.length;
+    });
     return true;
   }
 
@@ -869,27 +982,33 @@
     return tiers.every((t) => t === "abstract") ? "weak" : "full";
   }
 
-  function saveEdits() {
+  function saveEdits(edits, undo, redo) {
     try {
-      localStorage.setItem(READ.lsKey, JSON.stringify(READ.edits));
-      localStorage.setItem(READ.lsKey + ".history", JSON.stringify({
-        article: READ.article, current: READ.edits, undo: READ.undo, redo: READ.redo,
+      localStorage.setItem(READ.lsKey, JSON.stringify({
+        article: READ.article, edits, undo, redo,
       }));
-    } catch (e) {}
-  }
-
-  function recordEdit() {
-    READ.undo.push(JSON.parse(JSON.stringify(READ.edits)));
-    READ.redo = [];
+      return true;
+    } catch (_error) {
+      return false;
+    }
   }
 
   function restoreEdit(direction) {
     const source = direction === "undo" ? READ.undo : READ.redo;
     const target = direction === "undo" ? READ.redo : READ.undo;
     if (!source.length) return;
-    target.push(JSON.parse(JSON.stringify(READ.edits)));
-    READ.edits = source.pop();
-    saveEdits();
+    const nextEdits = source[source.length - 1];
+    const nextSource = source.slice(0, -1);
+    const nextTarget = target.concat([JSON.parse(JSON.stringify(READ.edits))]);
+    const nextUndo = direction === "undo" ? nextSource : nextTarget;
+    const nextRedo = direction === "undo" ? nextTarget : nextSource;
+    if (!saveEdits(nextEdits, nextUndo, nextRedo)) {
+      q("#edit-state").textContent = "无法保存撤销/重做状态；当前内容未改变，请检查浏览器存储空间。";
+      return;
+    }
+    READ.edits = nextEdits;
+    READ.undo = nextUndo;
+    READ.redo = nextRedo;
     buildPaper();
     updateBar();
     q("#selection-edit").hidden = true;
@@ -1007,6 +1126,7 @@
     h1.textContent = READ.draft.title || "";
     host.appendChild(h1);
 
+    const contentBySection = new Map();
     let currentTop = null;
     READ.draft.sections.forEach((sec) => {
       const title = sec.title || "";
@@ -1022,6 +1142,7 @@
       h.appendChild(titleText);
       const content = document.createElement("div");
       content.className = "read-section-content";
+      contentBySection.set(sec.id, content);
       section.appendChild(h);
       section.appendChild(content);
       if (!isSub) {
@@ -1073,6 +1194,43 @@
         });
         content.appendChild(p);
       }
+    });
+
+    // Keep the editable, evidence-marked sentences from draft.json, and restore
+    // non-sentence article blocks (currently tables) from the canonical Markdown.
+    let activeSectionId = null;
+    let tableIndex = 0;
+    let previousToken = null;
+    marked.lexer(READ.article || "").forEach((token) => {
+      if (token.type === "heading") {
+        const section = (READ.draft.sections || []).find((item) => item.title === token.text.trim());
+        activeSectionId = section ? section.id : null;
+        previousToken = token;
+        return;
+      }
+      if (token.type !== "table" || !activeSectionId) {
+        if (token.type !== "space") previousToken = token;
+        return;
+      }
+      const content = contentBySection.get(activeSectionId);
+      if (!content) return;
+      const rendered = document.createElement("div");
+      rendered.className = "markdown-body article-table";
+      rendered.dataset.articleTable = String(++tableIndex);
+      rendered.innerHTML = DOMPurify.sanitize(marked.parse(token.raw), {
+        ALLOWED_TAGS: ["table", "thead", "tbody", "tr", "th", "td"],
+        ALLOWED_ATTR: ["align"],
+      });
+      const nextSection = content.querySelector(":scope > .read-section");
+      if (previousToken && previousToken.type === "paragraph" && /^\s*(?:表\s*\d|Table\s+\d)/i.test(previousToken.text)
+          && !READ.rows.some((row) => row.sec.id === activeSectionId && previousToken.text.includes(row.s.s))) {
+        const caption = document.createElement("p");
+        caption.className = "article-table-caption";
+        caption.textContent = previousToken.text;
+        content.insertBefore(caption, nextSection);
+      }
+      content.insertBefore(rendered, nextSection);
+      previousToken = token;
     });
   }
 
@@ -1241,11 +1399,21 @@
     let out = art;
     let hit = 0;
     let miss = 0;
+    const replacements = [];
     READ.edits.forEach((e) => {
-      const k = out.indexOf(e.from);
-      if (k < 0) { miss += 1; return; }
-      out = out.slice(0, k) + e.to + out.slice(k + e.from.length);
+      const range = READ.articleRanges.get(e.n);
+      const row = READ.rows.find((item) => item.n === e.n);
+      const within = row ? row.s.s.indexOf(e.from) : -1;
+      if (!range || within < 0) { miss += 1; return; }
+      replacements.push({ start: range.start + within, end: range.start + within + e.from.length, text: e.to });
       hit += 1;
+    });
+    if (miss) {
+      q("#edit-state").textContent = "导出已停止：有修改无法定位到原文，请先备份改写内容。";
+      return;
+    }
+    replacements.sort((a, b) => b.start - a.start).forEach((replacement) => {
+      out = out.slice(0, replacement.start) + replacement.text + out.slice(replacement.end);
     });
     const title = String((READ.draft && READ.draft.title) || "综述").replace(/[\\/:*?"<>|]+/g, "").slice(0, 60);
     const latex = format === "latex";
@@ -1270,9 +1438,9 @@
       + (miss ? "，另有 " + miss + " 处没找到原文" : "") + "）";
   }
 
-  function bootRead() {
+  async function bootRead() {
     bootPaperPicker();
-    if (!readInit()) {
+    if (!await readInit()) {
       sayFallback();
       return;
     }
@@ -1280,6 +1448,13 @@
     buildPaper();
     buildRefs();
     updateBar();
+    if (READ.storageNotice) {
+      const notice = document.createElement("p");
+      notice.className = "read-storage-notice";
+      notice.setAttribute("role", "status");
+      notice.textContent = READ.storageNotice;
+      q("#body").before(notice);
+    }
 
     const body = q("#body");
     if (body) {
@@ -1403,16 +1578,23 @@
         // 保留逐段输出；合并/增删段落时，将替换内容放在选区起点，末尾未选文字留在原处。
         const paragraphs = to.split(/\n\s*\n/);
         const splitByRow = paragraphs.length === parts.length;
-        recordEdit();
-        READ.edits = READ.edits.filter((edit) => !selectedRows.has(edit.n));
-        READ.edits.forEach((edit) => { if (batches.has(edit.batch)) edit.batch = batch; });
+        const nextEdits = READ.edits.filter((edit) => !selectedRows.has(edit.n)).map((edit) => ({ ...edit }));
+        nextEdits.forEach((edit) => { if (batches.has(edit.batch)) edit.batch = batch; });
         parts.forEach((part, index) => {
           const content = splitByRow ? paragraphs[index] : index === 0 ? to : "";
           const replacement = part.before.slice(0, part.start) + content + part.before.slice(part.start + part.text.length);
           const from = String(part.row.s.s || "");
-          if (replacement !== from) READ.edits.push({ n: part.row.n, from, to: replacement, batch, sourceRows });
+          if (replacement !== from) nextEdits.push({ n: part.row.n, from, to: replacement, batch, sourceRows });
         });
-        saveEdits();
+        const nextUndo = READ.undo.concat([JSON.parse(JSON.stringify(READ.edits))]);
+        if (!saveEdits(nextEdits, nextUndo, [])) {
+          if (st) st.textContent = "保存失败，改动尚未应用。请检查浏览器存储空间后重试。";
+          q("#edit-text").focus({ preventScroll: true });
+          return;
+        }
+        READ.edits = nextEdits;
+        READ.undo = nextUndo;
+        READ.redo = [];
         closeEdit();
         buildPaper();
         updateBar();
@@ -1426,9 +1608,15 @@
         if (!EDIT) return;
         const selected = new Set(EDIT.parts.map((part) => part.row.n));
         const batches = new Set(READ.edits.filter((edit) => selected.has(edit.n)).map((edit) => edit.batch).filter(Boolean));
-        recordEdit();
-        READ.edits = READ.edits.filter((edit) => !selected.has(edit.n) && !batches.has(edit.batch));
-        saveEdits();
+        const nextEdits = READ.edits.filter((edit) => !selected.has(edit.n) && !batches.has(edit.batch));
+        const nextUndo = READ.undo.concat([JSON.parse(JSON.stringify(READ.edits))]);
+        if (!saveEdits(nextEdits, nextUndo, [])) {
+          q("#edit-state2").textContent = "还原未保存，当前修改仍保留。请检查浏览器存储空间后重试。";
+          return;
+        }
+        READ.edits = nextEdits;
+        READ.undo = nextUndo;
+        READ.redo = [];
         closeEdit();
         buildPaper();
         updateBar();

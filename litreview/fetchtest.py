@@ -6,6 +6,7 @@
 """
 
 import os
+from unittest.mock import patch
 
 from . import config as C
 from . import fetch as F
@@ -16,6 +17,8 @@ OK_MIN = 400  # 与 fetch.MIN_TEXT 同义，断言里要用它造"刚好达标"�
 LABEL_EXPECT = {
     "ok": "ok", "partial": "partial", "not_pdf": "not_pdf",
     "scanned": "scanned", "partial_tiny": "partial", "scanned_real": "scanned",
+    "xml_ok": "ok", "xml_truncated": "error",
+    "xml_metadata_only": "not_pdf", "xml_short_body": "not_pdf", "xml_wrong_root": "not_pdf",
 }
 
 
@@ -99,6 +102,23 @@ def build(outdir=None):
     open(tiny, "wb").write(b"%PDF-1.4\n% stub\n")
     cases["partial_tiny"] = tiny
 
+    xml_ok = os.path.join(outdir, "case_xml_ok.xml")
+    body = b"Evidence paragraph " + (b"verified text " * 50)
+    open(xml_ok, "wb").write(b"<article><body><sec><p>" + body + b"</p></sec></body></article>")
+    cases["xml_ok"] = xml_ok
+
+    xml_truncated = os.path.join(outdir, "case_xml_truncated.xml")
+    open(xml_truncated, "wb").write(b"<article><body><sec><p>" + body)
+    cases["xml_truncated"] = xml_truncated
+    for name, raw in (
+        ("xml_metadata_only", b"<article><front><abstract>" + body + b"</abstract></front></article>"),
+        ("xml_short_body", b"<article><front><abstract>" + body + b"</abstract></front><body><p>tiny</p></body></article>"),
+        ("xml_wrong_root", b"<html><body><p>" + body + b"</p></body></html>"),
+    ):
+        path = os.path.join(outdir, "case_" + name + ".xml")
+        open(path, "wb").write(raw)
+        cases[name] = path
+
     rp = scanned_from_real_page(outdir)
     if rp:
         cases["scanned_real"] = rp
@@ -112,6 +132,23 @@ def _synth_res(**kw):
     return base
 
 
+class _XmlResponse:
+    status_code = 200
+
+    def __init__(self, content):
+        self.content = content
+
+
+def _try_xml_case(outdir, name, content):
+    target = os.path.join(outdir, name + ".xml")
+    F._rm(target)
+    response = _XmlResponse(content)
+    with patch.object(F, "_path", return_value=target), \
+            patch.object(F.requests, "get", return_value=response):
+        result = F.try_xml("10.1234/synthetic", "PMC-SYNTHETIC")
+    return result, target
+
+
 # 网络侧形态用合成 res 验证：这些在真实 sweep 里出现与否不由我们决定，
 # 但判定必须与文件侧同构，否则同一份 sweep 里两类标签会互相污染。
 NET_CASES = [
@@ -123,6 +160,14 @@ NET_CASES = [
                 "text_len": 42000}, "ok"),
     ("xml_being_html", {"route": "xml", "pmcid": "PMC123", "bytes": 8000,
                         "complete": False, "text_len": 40}, "not_pdf"),
+    ("xml_truncated", {"route": "xml", "pmcid": "PMC123", "bytes": 900,
+                        "complete": False, "text_len": 850,
+                        "parse_error": "xml_parse:unclosed token"}, "error"),
+    ("xml_well_formed", {"route": "xml", "pmcid": "PMC123", "bytes": 900,
+                          "complete": True, "text_len": 850}, "ok"),
+    ("xml_malformed", {"route": "xml", "pmcid": "PMC123", "bytes": 900,
+                        "complete": False, "text_len": 850,
+                        "parse_error": "xml_parse:unclosed token"}, "error"),
 ]
 
 
@@ -138,7 +183,24 @@ def run():
         rows.append((name, "synthetic", F.classify(res), {"expected": want}))
         expect[name] = want
 
-    bad = [r for r in rows if r[2] != expect.get(r[0])]
+    xml_text = b"Verified full-text paragraph " + b"source evidence " * 50
+    for name, content, want in (
+        ("xml_download_ok", b"<article><body><p>" + xml_text + b"</p></body></article>", "ok"),
+        ("xml_download_truncated", b"<article><body><p>" + xml_text, "error"),
+        ("xml_download_metadata_only", b"<article><front><abstract>" + xml_text + b"</abstract></front></article>", "not_pdf"),
+    ):
+        result, target = _try_xml_case(outdir, name, content)
+        got = F.classify(result)
+        if name == "xml_download_ok":
+            valid = got == want and result.get("complete") and os.path.isfile(target)
+        else:
+            valid = got == want and not result.get("complete") and not os.path.exists(target)
+        rows.append((name, "download", got, {"expected": want, "valid": valid,
+                                             "cached": os.path.exists(target)}))
+        expect[name] = want
+
+    bad = [r for r in rows if r[2] != expect.get(r[0]) or
+           (r[0].startswith("xml_download_") and not r[3].get("valid"))]
     distinct = {r[0]: r[2] for r in rows if r[0] in ("ok", "partial", "not_pdf", "scanned")}
     merged = len(distinct) != len(set(distinct.values()))
 

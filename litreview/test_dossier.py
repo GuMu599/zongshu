@@ -439,6 +439,19 @@ def author_sections_need_no_anchors_but_evidence_sections_do():
             ("证据节不引锚点仍报 no_evidence", "no_evidence" in _codes(miss))]
 
 
+@case
+def audit_scope_does_not_claim_semantic_entailment():
+    """契约检查字面定位/结构，不得把它描述成自动证明主张受引文支持。"""
+    ct, anchors = _env()
+    draft = _good(ct, anchors)
+    draft["sections"][0]["sentences"][0]["s"] = "该干预必然治愈所有患者并且没有任何风险。"
+    structurally_clean = dossier.audit_draft(draft, ct)["clean"]
+    notice = dossier.SEMANTIC_SCOPE_NOTICE
+    return [("极端改写仍只说明结构校验不检查语义蕴含", structurally_clean),
+            ("契约审计输出明确要求作者核对语义支持",
+             "不判断引文在语义上是否支持整句主张" in notice and "逐条核对原文" in notice)]
+
+
 def run(quiet=False):
     rows = []
     for fn in list(globals().values()):

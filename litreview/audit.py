@@ -61,7 +61,8 @@ def check_fourfold(st):
         if s.get("route") == "xml" or p.endswith(".xml"):
             xml_tot += 1
             try:
-                n_sec = evidence.load_xml(p).n_pages
+                doc = evidence.load_xml(p)
+                n_sec = doc.n_pages
             except Exception as e:
                 n_sec = 0
                 worst.append("%s XML 解析失败 %s" % (key, type(e).__name__))

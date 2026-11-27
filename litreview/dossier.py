@@ -14,6 +14,7 @@ import re
 from . import analysis, config as C, evidence, extract, review, verify
 
 RULES = "2026-11-20c"
+SEMANTIC_SCOPE_NOTICE = "- 本检查不判断引文在语义上是否支持整句主张；作者仍须逐条核对原文。"
 STRENGTHS = ("detail", "conclusion")          # 正文句子只允许这两档；reference 档不进正文
 SECTION_KINDS = ("theme", "comparison", "gap", "corpus")
 DRAFT_CODES = ("stale_contract", "section_missing", "section_empty", "no_evidence",
@@ -468,7 +469,8 @@ def check(draft_path, out_dir=""):
         for x in rep["violations"]:
             lines.append("- `%s` ｜ %s ｜ %s" % (x["code"], x["where"], x["detail"]))
     else:
-        lines.append("- 引用结构全部对得上：档位、数字回读、分节覆盖、缺口声明都没有问题。")
+        lines.append("- 结构检查通过：档位、数字回读、分节覆盖、缺口声明均符合契约。")
+    lines.append(SEMANTIC_SCOPE_NOTICE)
     txt = "\n".join(lines) + "\n"
     path = os.path.join(os.path.dirname(os.path.abspath(draft_path)), "draft_audit.md")
     with open(path, "w", encoding="utf-8") as f:
