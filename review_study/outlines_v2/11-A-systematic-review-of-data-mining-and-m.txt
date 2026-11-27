@@ -1,7 +1,0 @@
-# [11] A systematic review of data mining and machine learning for air pollution epidemiology
-    venue=bmcpublichealth.biomedcentral.com | year=2017 | pages=19 | body=9.8pt | 中文=否 | 来源=综述样本
-    counts L1=3 L2=2 L3=3 L4=0
-    L1(3): A systematic review of data mining and | machine learning for air pollution | epidemiology
-    L2(2): RESEARCH ARTICLE | Open Access
-    L3(3): Colin Bellinger1*† | Submit your next manuscript to BioMed Central | and we will help you at every step:
-    section-words: —

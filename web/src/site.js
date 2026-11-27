@@ -335,7 +335,7 @@
     });
 
     /* 设置入口：统一打开完整设置页；兼容带具体分区的数据入口 */
-    const sections = { lib: "#set-lib", ai: "#set-ai", dir: "#set-dir" };
+    const sections = { lib: "#set-lib", ai: "#set-ai" };
     qa("[data-settings]").forEach((btn) => {
       btn.addEventListener("click", () => {
         openModal("lib-modal");
@@ -351,22 +351,6 @@
     const libSkip = q("#lib-skip");
     const libHelp = q("#lib-help");
     const libClose = q("#lib-close");
-    const paperDir = q("#paperdir");
-    const paperDirPicker = q("#paperdir-picker");
-    const paperDirBrowse = q("#paperdir-browse");
-
-    if (paperDir && paperDirPicker && paperDirBrowse) {
-      paperDirPicker.addEventListener("change", () => {
-        const first = paperDirPicker.files[0];
-        if (first) {
-          // 仅回填目录名称；不读取、上传或保存所选文件内容。
-          paperDir.value = first.webkitRelativePath.split("/")[0];
-          paperDir.dispatchEvent(new Event("input", { bubbles: true }));
-        }
-        paperDirPicker.value = "";
-      });
-      paperDirBrowse.addEventListener("click", () => paperDirPicker.click());
-    }
 
     function val(sel) {
       const el = q(sel);

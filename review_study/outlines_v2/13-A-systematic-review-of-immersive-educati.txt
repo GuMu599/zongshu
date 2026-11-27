@@ -1,6 +1,0 @@
-# [13] A systematic review of immersive educational technologies in medical physics and radiation physics
-    venue=www.frontiersin.org | year=2024 | pages=18 | body=9.0pt | 中文=否 | 来源=综述样本
-    counts L1=7 L2=15 L3=0 L4=0
-    L1(7): 1 Introduction | 2 Methodology | 3 Results and discussions | 4 Comparison with previous literature | 5 Limitations and restrictions | 6 Conclusion | Acknowledgments
-    L2(15): 2.1 Identification stage | 2.2 Screening stage | 2.3 Eligibility stage | 2.4 Included stage | 3.1 Summary of search results | 3.2 Summary of interventions | 3.3 Observed variables | 3.4 Observed effects | 3.5 Stage of immersive technology | 3.6 Type of immersive technology used | 3.7 Number of participants in analyzed | 3.8 Study design used | 3.9 Participant demographics | 6.1 Key findings | 6.2 Implications
-    section-words: introduction,method,result,discussion,conclusion,limitation

@@ -1,6 +1,0 @@
-# [10] A systematic review and meta-analysis of acceptance- and mindfulness-based interventions for DSM-5 anxiety disorders
-    venue=Scientific Reports | year=2021 | pages=13 | body=9.0pt | 中文=否 | 来源=review_study
-    counts L1=6 L2=10 L3=0 L4=0
-    L1(6): Methods | Results | Discussion | Conclusions | Data availability | Code availability
-    L2(10): Study selection | Data sources | Data extraction | Data synthesis | Literature search | Study characteristics | Risk of bias of individual studies | Pooling of effects | Safety | Summary of evidence
-    section-words: method,result,discussion,conclusion

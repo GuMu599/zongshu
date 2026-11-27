@@ -1,6 +1,0 @@
-# [29] The Effectiveness of The Problem-Based Learning Model in Improving Conceptual Understanding in Physics Education: A Systematic Literature Review
-    venue=journal.publication-center.com | year=2023 | pages=9 | body=12.0pt | 中文=否 | 来源=综述样本
-    counts L1=11 L2=57 L3=0 L4=0
-    L1(11): THE EFFECTIVENESS OF THE PROBLEM-BASED LEARNING MODEL IN | IMPROVING CONCEPTUAL UNDERSTANDING IN PHYSICS | EDUCATION: A SYSTEMATIC LITERATURE REVIEW | ABSTRACT | METODE | HASIL DAN PEMBAHASAN | UCAPAN TERIMA KASIH | DAFTAR PUSTAKA | SIMPULAN | ORBITA: | STEM
-    L2(57): memahami konsep secara mendalam | dan komunikatif dalam menyelesaikan permasalahan autentik | dengan pendekatan PRISMA masih terbatas | pembelajaran fisika yang lebih efektif | manual via Microsoft Excel untuk menghapus duplikasi | ketentuan tersebut dan desain PTK tanpa kelompok kontrol | Gambar 1 Diagram Alur PRISMA Proses Seleksi Artikel | kesimpulan dapat dipertanggungjawabkan | Hasil | Tabel 1 | Tabel 1 Daftar 15 Rujukan dengan Fokus dan Temuan Utama | Efektivitas Model PBL terhadap Pemahaman Konsep Fisika | dari Uganda dengan sampel besar (N=239 dari 19 sekolah) | Variasi Penerapan PBL dan Integrasi Teknologi | meningkatkan kemampuan pemecahan masalah (Suastra et al., 2019) | Faktor-Faktor yang Memengaruhi Efektivitas PBL
-    section-words: —

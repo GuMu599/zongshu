@@ -1,7 +1,0 @@
-# [08] Antibiotic Resistance in Bacteria—A Review
-    venue=Antibiotics | year=2022 | pages=40 | body=9.0pt | 中文=否 | 来源=review_study
-    counts L1=4 L2=7 L3=28 L4=0
-    L1(4): 1. Introduction | 2. Mechanisms of Acquisition of Drug Resistance among Bacteria | 3. Mechanisms of Transfer of Resistance Based on Examples of Var | 4. Conclusions
-    L2(7): 3.1. Campylobacter spp | 3.2. Enterococcus spp | 3.3. Escherichia coli | 3.4. Listeria spp | 3.5. Resistance to β-Lactams | 3.6. Salmonella spp | 3.7. Staphylococcus spp
-    L3(28): 3.1.1. Resistance to Fluoroquinolones | 3.1.2. Resistance to Macrolides | 3.1.3. Resistance to Tetracyclines | 3.1.4. Resistance to β-Lactams | 3.2.1. Resistance to β-Lactam Antibiotics | 3.2.3. Resistance to Aminoglycosides | 3.2.4. Resistance to Tetracyclines | 3.2.7. Resistance to Fluoroquinolones | 3.3.1. Resistance to β-Lactams | 3.3.2. Resistance to Fluoroquinolones | 3.3.3. Resistance to Aminoglycosides | 3.3.4. Resistance to Tetracyclines
-    section-words: introduction,conclusion

@@ -4,39 +4,28 @@
 *.pem
 *.key
 
-# 可再生的大体量产物：四重校验通过的全文缓存（实测 1,095,883,602 B ≈ 1.02 GB / 603 个文件）
-# 与检索原始切片（实测 88 份 / 45,877,869 B ≈ 43.8 MiB）
+# 站点构建产物（源在 web/，产物不入库）
+web/dist/
+
+# Sites 本地描述符（工具生成，含账号侧标识）
+*.qoder.site
+
+# 可再生的大体量产物与本地缓存
 litreview_cache/
 litreview_out/rows/
 litreview_out/fetchtest/
-
-# 使用者自备文献：PDF 与边车元数据一律不入库，只保留说明文件
-litreview_inbox/*
-!litreview_inbox/README.md
-
-# 站点构建产物（公开交付物，源在 web/，产物不入库）
-web/dist/
-
-# Sites 本地描述符（工具生成，含账号侧标识；既不入库，也绝不进 web/dist 与发布包）
-*.qoder.site
-
-# 上游技能仓库解压副本（69 MB，技能已移植进 .qoder/skills/）与早期探测实验（120 MB）
-_vendor/
-probe/
-
-# 抽取调参中间样本、日志、评分探针与构建对照输出（全部可再生，不入库）
-review_study/_scratch/
 litreview_out/_scratch/
-*.log
-sweep_full*.txt
+tmp/
+exports/
+vibe_videos/
+probe/
+_backup/
 
 # Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Word 占用产生的临时文件
+# 日志与临时文件
+*.log
 ~$*
-
-# 品牌改名前的原文备份（仅用于回滚，不入库）
-_backup/

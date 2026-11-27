@@ -1,6 +1,0 @@
-# [07] Systematic Review of Gut Microbiota and Major Depression
-    venue=Frontiers in Psychiatry | year=2019 | pages=17 | body=9.5pt | 中文=否 | 来源=review_study
-    counts L1=6 L2=16 L3=0 L4=0
-    L1(6): INTRODUCTION | METHODS | RESULTS | DISCUSSION | CONCLUSIONS | AUTHOR CONTRIBUTIONS
-    L2(16): Literature Search for Gut Microbiome | Studies in MDD | Literature Search to Identify Human | Case-Controlled Studies | Characteristics of the Studies | Main Findings | Sources of Bias | Mechanisms Through Which the | Microbiota may be Associated With | Psychopathology | Human Brain Imaging Supporting Gut | Microbiome-Brain Communication | The Role of Diet | Current Analytic Tools | Limitations | Developing Standards for Future Studies
-    section-words: introduction,method,result,discussion,conclusion,future,limitation

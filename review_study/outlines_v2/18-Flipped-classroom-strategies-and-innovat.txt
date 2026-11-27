@@ -1,5 +1,0 @@
-# [18] Flipped classroom strategies and innovative teaching approaches in physics education: A systematic review
-    venue=www.ejmste.com | year=2023 | pages=12 | body=10.0pt | 中文=否 | 来源=综述样本
-    counts L1=12 L2=0 L3=0 L4=0
-    L1(12): INTRODUCTION | LITERATURE REVIEW | 1. What flipped learning activities are used in | 2. What is the effect of FC instruction on | 3. What is the trend of FC research on physics | 4. What teaching methods are integrated with FC | 5. Which online media and platforms are usually | METHOD | 30 studies | RESULTS | DISCUSSION | CONCLUDING REMARKS
-    section-words: introduction,method,result,discussion

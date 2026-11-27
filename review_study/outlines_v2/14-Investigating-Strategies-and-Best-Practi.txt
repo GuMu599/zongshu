@@ -1,5 +1,0 @@
-# [14] Investigating Strategies and Best Practices in Teaching Heat and Temperature: a Systematic Review in Science and Physics Education
-    venue=jppipa.unram.ac.id | year=2023 | pages=7 | body=10.0pt | 中文=否 | 来源=综述样本
-    counts L1=4 L2=0 L3=0 L4=0
-    L1(4): Introduction | Method | Result and Discussion | Conclusion
-    section-words: introduction,method,result,discussion,conclusion

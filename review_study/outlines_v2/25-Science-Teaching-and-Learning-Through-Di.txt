@@ -1,6 +1,0 @@
-# [25] Science Teaching and Learning Through Digital Education: A Systematic Literature Review
-    venue=hrmars.com | year=2023 | pages=20 | body=12.0pt | 中文=否 | 来源=综述样本
-    counts L1=2 L2=1 L3=0 L4=0
-    L1(2): Science Teaching and Learning Through Digital | Education: A Systematic Literature Review
-    L2(1): Norlia Mat Nor and Lilia Halim
-    section-words: —

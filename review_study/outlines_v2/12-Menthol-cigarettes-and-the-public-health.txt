@@ -1,7 +1,0 @@
-# [12] Menthol cigarettes and the public health standard: a systematic review
-    venue=bmcpublichealth.biomedcentral.com | year=2017 | pages=13 | body=9.8pt | 中文=否 | 来源=综述样本
-    counts L1=2 L2=2 L3=2 L4=0
-    L1(2): Menthol cigarettes and the public health | standard: a systematic review
-    L2(2): RESEARCH ARTICLE | Open Access
-    L3(2): Submit your next manuscript to BioMed Central | and we will help you at every step:
-    section-words: —

@@ -1,6 +1,0 @@
-# [30] A Systematic Literature Review of Technology-Based Physics Instruction in Pre-University or Matriculation College
-    venue=hrmars.com | year=2026 | pages=19 | body=12.0pt | 中文=否 | 来源=综述样本
-    counts L1=3 L2=3 L3=0 L4=0
-    L1(3): A Systematic Literature Review of Technology- | Based Physics Instruction in Pre-University or | Matriculation College
-    L2(3): Shariza Shahari | Siti Nurqualbiah Mat Karim | Fatin Azimah Saad
-    section-words: —

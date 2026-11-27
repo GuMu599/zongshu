@@ -1,8 +1,1 @@
-# litreview 的第三方依赖只有这三件（其余 import 全是标准库或仓内模块）。
-# 版本下限按今日作者机实测可用的那版写，不写死上限：管线只用 requests 的会话与
-# PyMuPDF 的 get_text，都不用实验性 API。
 requests>=2.31
-PyMuPDF>=1.24
-# python-docx 只有「最终文献文章另存 Word」那条可选路径用到（review_study/md2docx.py）。
-# 今日实测作者机 `import docx` 仍 ModuleNotFoundError —— 不装不影响综述管线本身跑通与全部自检。
-python-docx>=1.1

@@ -1,7 +1,0 @@
-# [27] Machine and deep learning in facial expression recognition: a survey based on facial action units
-    venue=www.nature.com | year=2026 | pages=39 | body=10.0pt | 中文=否 | 来源=综述样本
-    counts L1=22 L2=7 L3=5 L4=0
-    L1(22): ABSTRACT | ARTICLE IN PRESS | 1 Background | 2 The facial expression recognition through facial action unit d | BN, ANN | CNN, MLP | DLN, DLN | CNN, LSTM, ML-CE | MMIB-SF, LDA | CNN, RNN | HLBP, CNN | LSTM, CAM, CNN | LAM, GCN, MLP | DNN, GCN | CTE, FPN, MLP | AL, SVM | HOG, CECLM | MTAA65 ATF66 | 3 Comparisons | FER IFA F2F FAUD | 4 Discussion and conclusion | 5 Future directions
-    L2(7): 1.1 Related literature reviews | 2.1 The challenges of FER and FAUD | 2.2 The challenge of datasets | 2.3 Most relevant research on FER and AUs from 2019 to 2024 | 3.1 Comparison based on the algorithm’s purpose | 3.2 Comparison based on the proposal final scope | 3.3 Other comparisons
-    L3(5): Marco Pe´rez-Cisneros1,++ | Introduction | Appendix A: Supplementary Tables | Appendix B: Acronyms | Compliance with ethical standards statements
-    section-words: introduction,background,discussion,conclusion,challenge,future

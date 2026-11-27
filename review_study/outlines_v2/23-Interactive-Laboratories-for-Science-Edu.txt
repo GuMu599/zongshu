@@ -1,7 +1,0 @@
-# [23] Interactive Laboratories for Science Education: A Subjective Study and Systematic Literature Review
-    venue=www.mdpi.com | year=2022 | pages=34 | body=10.0pt | 中文=否 | 来源=综述样本
-    counts L1=7 L2=25 L3=6 L4=0
-    L1(7): 1. Introduction | 2. Research Methodology | 3. Existing Interactive Labs in Science Education | 4. Challenges in Existing Interactive Labs | 5. Field Survey and Research Signiﬁcance | 6. Discussion and Future Directions | 7. Conclusions
-    L2(25): 1.1. Purpose and Objective of the Study | 1.2. Computer in Education | 1.3. Analytical Reasoning | 1.4. Computer in Science Education | 1.5. Virtual Science Laboratories | 1.6. Computer Simulation-Based Experiments | 1.7. General Beneﬁts of Interactive Labs | 1.8. Issues of Interactive Labs | 1.9. Related Surveys | 2.1. Research Questions | 2.2. Search Strategy for Articles | 2.3. Inclusion and Exclusion Criteria | 2.4. Quality Assessments of Articles | 2.5. Data Extraction | 3.1. Interactive Chemistry Laboratories | 3.2. Interactive Biological Laboratories
-    L3(6): 3.1.1. Interactive Chemistry Laboratories in 2D | 3.1.2. Interactive Chemistry Laboratories in 3D | 3.2.1. Interactive Biological Laboratories in 2D | 3.2.2. Interactive Biological Laboratories in 3D | 3.3.1. Interactive Physics Laboratories in 2D | 3.3.2. Interactive Physics Laboratories in 3D
-    section-words: introduction,background,method,discussion,conclusion,challenge,future,limitation
