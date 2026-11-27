@@ -2,12 +2,13 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from docx import Document
 from pypdf import PdfWriter
 
 import extract_papers
+import prepare_review
 import search_openalex
 
 
@@ -99,10 +100,85 @@ class OpenAlexSearchTests(unittest.TestCase):
         session = Mock()
         session.get.return_value = Mock(ok=False, status_code=429, text="private response")
 
-        with self.assertRaisesRegex(RuntimeError, "HTTP 429") as error:
+        with self.assertRaisesRegex(RuntimeError, "HTTP 429.*OPENALEX_API_KEY") as error:
             search_openalex.search("example topic", 5, session=session)
 
         self.assertNotIn("private response", str(error.exception))
+
+
+class ReviewPreparationTests(unittest.TestCase):
+    def test_prepares_local_and_deduplicated_online_sources_from_one_request(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            papers = root / "papers"
+            papers.mkdir()
+            (papers / "local.md").write_text("A local finding.", encoding="utf-8")
+            output = root / "review"
+            results = [
+                {"source": "OpenAlex", "query": query, "searched_at": "2026-01-01T00:00:00Z",
+                 "returned_count": 1, "papers": [{"id": "https://openalex.org/W1",
+                 "doi": "https://doi.org/10.1000/example", "title": "Online paper", "abstract": "Evidence."}]}
+                for query in ("gut microbiome", "depression")
+            ]
+
+            with patch.object(prepare_review.search_openalex, "search", side_effect=results) as search:
+                package = prepare_review.prepare_review(
+                    "Review gut microbiome and depression", papers, output,
+                    ["gut microbiome", "depression"], api_key="test-key",
+                )
+
+            self.assertEqual(search.call_count, 2)
+            self.assertEqual(package["local_paper_count"], 1)
+            self.assertEqual(package["online_unique_paper_count"], 1)
+            online = json.loads((output / "online_papers.json").read_text(encoding="utf-8"))
+            self.assertEqual(online[0]["matched_queries"], ["gut microbiome", "depression"])
+            manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+            self.assertTrue((output / manifest["papers"][0]["text_file"]).is_file())
+            self.assertTrue((output / "search_log.json").is_file())
+            self.assertTrue((output / "review_input.json").is_file())
+
+    def test_refuses_to_write_review_materials_into_the_input_folder(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            papers = root / "papers"
+            papers.mkdir()
+            (papers / "local.md").write_text("A local finding.", encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "outside the input paper folder"):
+                prepare_review.prepare_review("Review this topic", papers, papers / "review")
+
+    def test_uses_the_configured_folder_or_conventional_project_folder(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            papers = root / "papers"
+            papers.mkdir()
+            with patch.dict("os.environ", {}, clear=True), patch("pathlib.Path.cwd", return_value=root):
+                self.assertEqual(prepare_review.resolve_papers_folder(None), papers.resolve())
+                with patch.dict("os.environ", {"LITERATURE_REVIEW_PAPERS": str(papers)}):
+                    self.assertEqual(prepare_review.resolve_papers_folder(None), papers.resolve())
+
+    def test_records_a_failed_query_and_uses_successful_query_results(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            papers = root / "papers"
+            papers.mkdir()
+            (papers / "local.md").write_text("A local finding.", encoding="utf-8")
+            successful_result = {
+                "source": "OpenAlex", "query": "second query", "searched_at": "2026-01-01T00:00:00Z",
+                "returned_count": 1, "papers": [{"id": "https://openalex.org/W1",
+                "doi": "https://doi.org/10.1000/example", "title": "Online paper", "abstract": "Evidence."}],
+            }
+
+            with patch.object(prepare_review.search_openalex, "search",
+                              side_effect=[RuntimeError("HTTP 429"), successful_result]):
+                package = prepare_review.prepare_review(
+                    "Review this topic", papers, root / "review", ["first query", "second query"]
+                )
+
+            log = json.loads((root / "review" / "search_log.json").read_text(encoding="utf-8"))
+            self.assertEqual(package["online_unique_paper_count"], 1)
+            self.assertEqual(log[0]["status"], "failed")
+            self.assertEqual(log[1]["status"], "completed")
 
 
 if __name__ == "__main__":

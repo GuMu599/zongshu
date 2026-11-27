@@ -12,6 +12,7 @@ web/dist/
 
 # 可再生的大体量产物与本地缓存
 litreview_cache/
+review_workspace/
 litreview_out/rows/
 litreview_out/fetchtest/
 litreview_out/_scratch/

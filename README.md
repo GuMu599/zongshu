@@ -6,17 +6,16 @@
 
 ## 本地 Agent
 
-从 GitHub 克隆项目后，在兼容 Agent Skills 的 Agent 中打开项目根目录。项目级 Skill 位于 `.agents/skills/literature-review/`。安装依赖后，Agent 可以调用其中的文件抽取和 OpenAlex 检索脚本，并在当前项目的 `review_workspace/` 中保留抽取文本、检索记录、证据矩阵和综述 Markdown。
+从 GitHub 克隆项目后，在兼容 Agent Skills 的 Agent 中打开项目根目录。项目级 Skill 位于 `.agents/skills/literature-review/`。把论文目录放在项目的 `papers/` 下，或设置 `LITERATURE_REVIEW_PAPERS`，之后可直接用一句话提出综述主题。Agent 会抽取本地论文、检索 OpenAlex，并在 `review_workspace/` 中保存文献材料、证据矩阵、检索记录和综述 Markdown。也可以在请求中直接给出论文目录路径。
 
 ```bash
 git clone https://github.com/GuMu599/zongshu.git
 cd zongshu
 python -m pip install -r requirements.txt
-python .agents/skills/literature-review/scripts/extract_papers.py "<本地论文文件夹>" --output review_workspace
-python .agents/skills/literature-review/scripts/search_openalex.py --query "<研究主题>" --max-results 20
+python .agents/skills/literature-review/scripts/prepare_review.py --request "综述肠道菌群与抑郁的研究进展" --papers "<本地论文文件夹>"
 ```
 
-支持 PDF、DOCX、TXT 和 Markdown 文件，递归读取子文件夹。扫描版 PDF 需要先做 OCR。抽取失败会单独记录，不计入已读论文。OpenAlex API key 可通过环境变量 `OPENALEX_API_KEY` 提供；本地论文只用于当前 Agent 的文献分析，不发送到 OpenAlex。
+支持 PDF、DOCX、TXT 和 Markdown 文件，递归读取子文件夹。扫描版 PDF 需要先做 OCR。抽取失败会单独记录，不计入已读论文。OpenAlex API key 可通过环境变量 `OPENALEX_API_KEY` 提供。无 key 请求使用共享额度，可能触发 HTTP 429；配置个人 key 可获得独立额度。本地论文只用于当前 Agent 的文献分析，不发送到 OpenAlex。
 
 ## 运行
 

@@ -49,8 +49,15 @@ def search(query: str, limit: int, api_key: str = "", session=None) -> dict:
     }
     if api_key:
         params["api_key"] = api_key
-    response = session.get(API_URL, params=params, timeout=(15, 45), allow_redirects=False)
+    try:
+        response = session.get(API_URL, params=params, timeout=(15, 45), allow_redirects=False)
+    except requests.RequestException:
+        raise RuntimeError("OpenAlex request failed due to a network error") from None
     if not response.ok:
+        if response.status_code == 429:
+            raise RuntimeError(
+                "OpenAlex request failed (HTTP 429); set OPENALEX_API_KEY or try again later"
+            )
         raise RuntimeError("OpenAlex request failed (HTTP %d)" % response.status_code)
     payload = response.json()
     papers = []
