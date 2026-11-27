@@ -1,8 +1,22 @@
 # 综枢
 
-给一个研究方向，检索公开题录与摘要，生成带来源链接的摘要级概览，并在样例论文页里阅读、改写、导出。
+综枢提供一个本地 Agent Skill，帮助 Agent 读取指定文件夹中的论文、检索 OpenAlex 公开研究，并在本地项目中撰写有来源依据的文献综述。仓库也保留三页网页演示，用于公开文献摘要级检索和样例文章阅读、改写。
 
-本仓库只保留在线检索与站点展示所需的内容：网页端不读取本地文件夹，也不上传本地论文；分析对象只有 OpenAlex 返回的公开题录与摘要，并在页面上明确标注这一边界。
+网页端仍只读取公开题录与摘要，不读取本地文件夹。读取本地文件的能力由 Agent Skill 提供，抽取脚本不上传文件；论文文本会进入当前 Agent 的上下文，实际模型服务的数据处理方式取决于所用 Agent 和模型配置。
+
+## 本地 Agent
+
+从 GitHub 克隆项目后，在兼容 Agent Skills 的 Agent 中打开项目根目录。项目级 Skill 位于 `.agents/skills/literature-review/`。安装依赖后，Agent 可以调用其中的文件抽取和 OpenAlex 检索脚本，并在当前项目的 `review_workspace/` 中保留抽取文本、检索记录、证据矩阵和综述 Markdown。
+
+```bash
+git clone https://github.com/GuMu599/zongshu.git
+cd zongshu
+python -m pip install -r requirements.txt
+python .agents/skills/literature-review/scripts/extract_papers.py "<本地论文文件夹>" --output review_workspace
+python .agents/skills/literature-review/scripts/search_openalex.py --query "<研究主题>" --max-results 20
+```
+
+支持 PDF、DOCX、TXT 和 Markdown 文件，递归读取子文件夹。扫描版 PDF 需要先做 OCR。抽取失败会单独记录，不计入已读论文。OpenAlex API key 可通过环境变量 `OPENALEX_API_KEY` 提供；本地论文只用于当前 Agent 的文献分析，不发送到 OpenAlex。
 
 ## 运行
 
@@ -39,10 +53,13 @@ python web/test_dev_server.py
 - `web/build_manifest.json`：样例发布集的字节清单；
 - `review_study/build_site.py`：把样例发布集与模板装配成 `web/dist`；
 - `review_study/release_gate.py`、`review_study/qa_rules.py`：发布前检查与词表；
+- `.agents/skills/literature-review/SKILL.md`：本地 Agent 的文献综述工作流与写作规范；
+- `.agents/skills/literature-review/scripts/`：本地论文抽取和 OpenAlex 搜索入口；
 - `litreview_out/dossier-主题-肠道菌群抑郁/`、`extract-主题-肠道菌群抑郁/`、`review-主题-肠道菌群抑郁/`：样例文章、锚点、抽取表与账本。
 
 ## 说明
 
 - 在线检索结果只是摘要级概览，不是可直接投稿的完整综述；页面会保留这一声明。
+- Agent 生成的综述仍需研究者核对文献纳入范围、原文事实和引文支持；Skill 会记录可用证据层级，不会把摘要检索描述成全文阅读。
 - 样例论文页展示的是已完成的演示稿，不是你当前输入的结果。
 - 部署到 Qoder Sites 时，发布目录应指向 `web/dist`，不要指向仓库根；纯静态托管下写作页的本机 API 不可用，页面会提示需要本机服务。
