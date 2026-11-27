@@ -17,6 +17,8 @@ python .agents/skills/literature-review/scripts/prepare_review.py --request "综
 
 支持 PDF、DOCX、TXT 和 Markdown 文件，递归读取子文件夹。扫描版 PDF 需要先做 OCR。抽取失败会单独记录，不计入已读论文。OpenAlex API key 可通过环境变量 `OPENALEX_API_KEY` 提供。无 key 请求使用共享额度，可能触发 HTTP 429；配置个人 key 可获得独立额度。本地论文只用于当前 Agent 的文献分析，不发送到 OpenAlex。
 
+项目附带六个按职责拆分的 Skills：`literature-review` 负责一句话综述编排，`paper-library` 负责本地论文读取，`literature-search` 负责 OpenAlex 检索，`evidence-synthesis` 负责跨文献分析，`review-writing` 负责综述行文，`citation-audit` 负责引文审校。
+
 ## 运行
 
 要求 Python 3.10+。
@@ -54,6 +56,7 @@ python web/test_dev_server.py
 - `review_study/release_gate.py`、`review_study/qa_rules.py`：发布前检查与词表；
 - `.agents/skills/literature-review/SKILL.md`：本地 Agent 的文献综述工作流与写作规范；
 - `.agents/skills/literature-review/scripts/`：本地论文抽取和 OpenAlex 搜索入口；
+- `.agents/skills/paper-library/`、`literature-search/`、`evidence-synthesis/`、`review-writing/`、`citation-audit/`：按功能独立调用的 Skills；
 - `litreview_out/dossier-主题-肠道菌群抑郁/`、`extract-主题-肠道菌群抑郁/`、`review-主题-肠道菌群抑郁/`：样例文章、锚点、抽取表与账本。
 
 ## 说明
