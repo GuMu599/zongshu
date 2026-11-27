@@ -739,6 +739,7 @@
 
     const ask = q("#ask");
     const run = q("#run");
+    let askWidth = 0;
 
     function autosize() {
       if (!ask) return;
@@ -993,6 +994,16 @@
         }
       });
       autosize();
+      const composer = q(".ds-box");
+      if (composer && "ResizeObserver" in window) {
+        new ResizeObserver((entries) => {
+          const width = Math.round(entries[0].contentRect.width);
+          if (!width || width === askWidth) return;
+          askWidth = width;
+          autosize();
+        }).observe(composer);
+      }
+      window.addEventListener("resize", autosize);
     }
 
     renderGreeting();
