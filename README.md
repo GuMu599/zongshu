@@ -1,5 +1,7 @@
 # 综枢
 
+![综枢 · Literature Synthesis Engine](.github/assets/zongshu-readme-banner.png)
+
 综枢帮助本地 Agent 根据一句研究需求，结合用户论文文件夹和 OpenAlex 检索结果，分析证据并撰写文献综述。项目还包含一个三页网页演示，用于公开文献摘要级检索、样例阅读与改写。
 
 ## 能力概览
