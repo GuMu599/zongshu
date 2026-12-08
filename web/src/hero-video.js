@@ -1,4 +1,4 @@
-/* Homepage video: serve the smaller loop on mobile and honor motion/data preferences. */
+/* Play the homepage video once and honor motion/data preferences. */
 (function () {
   "use strict";
   if (document.body.dataset.page !== "index") return;
@@ -8,30 +8,33 @@
   const mobile = window.matchMedia("(max-width: 45rem)");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  let activeSource = "";
+  let finished = false;
 
   function stop() {
+    if (!video.hasAttribute("src")) return;
     video.pause();
     video.removeAttribute("src");
-    activeSource = "";
     video.load();
   }
 
   function sync() {
-    if (reduced.matches || (connection && connection.saveData) || document.visibilityState === "hidden") {
+    if (reduced.matches || (connection && connection.saveData)) {
       stop();
       return;
     }
-    const source = mobile.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
-    if (!source || source === activeSource) return;
-    activeSource = source;
-    video.src = source;
-    video.load();
+    if (finished) return;
+    if (document.visibilityState === "hidden") {
+      video.pause();
+      return;
+    }
+    if (!video.hasAttribute("src")) {
+      video.src = mobile.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+    }
     const playback = video.play();
     if (playback && typeof playback.catch === "function") playback.catch(function () {});
   }
 
-  mobile.addEventListener("change", sync);
+  video.addEventListener("ended", () => { finished = true; });
   reduced.addEventListener("change", sync);
   if (connection && typeof connection.addEventListener === "function") connection.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);

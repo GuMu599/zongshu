@@ -9,16 +9,19 @@
 ```bash
 git clone https://github.com/GuMu599/zongshu.git
 cd zongshu
+```
+
+在支持项目级 Agent Skills 的 Agent 中打开项目根目录并提出研究需求。Agent 会检查依赖，在缺少依赖时安装项目要求，然后启动本机服务并自动打开首页。完成综述后，Agent 会在同一阅读器中打开文章。
+
+首次运行也可以由 Agent 在终端执行依赖安装：
+
+```bash
 python -m pip install -r requirements.txt
 ```
 
-在支持项目级 Agent Skills 的 Agent 中打开项目根目录。将论文放入 `papers/`，或在请求中指定论文文件夹。也可以设置环境变量 `LITERATURE_REVIEW_PAPERS`。没有本地论文时，Agent 可以直接检索 OpenAlex。
+将论文放入 `papers/`，或在请求中指定论文文件夹。也可以设置环境变量 `LITERATURE_REVIEW_PAPERS`。没有本地论文时，Agent 可以直接检索 OpenAlex。
 
-然后用自然语言提出研究需求，例如：
-
-> 请综述中学物理教材评价的研究进展，重点讨论教材如何支持学生理解物理概念和开展科学探究。
-
-Agent 会根据需求推断常规读者、篇幅和引用格式。只有缺失信息会实质改变研究问题、证据范围或中心论点时，才会集中追问。
+然后用自然语言提出研究需求。Agent 会根据需求推断常规读者、篇幅和引用格式。只有缺失信息会实质改变研究问题、证据范围或中心论点时，才会集中追问。
 
 ## 一次综述会完成什么
 
@@ -54,19 +57,7 @@ Agent 会根据需求推断常规读者、篇幅和引用格式。只有缺失�
 
 ## 浏览、修改与导出
 
-Agent 会为完成的综述打开本地浏览器阅读器。也可以手动打开指定文章：
-
-```bash
-python web/open_review.py --review "review_workspace/<任务目录>/review.md"
-```
-
-运行本地服务并从工作区选择文章：
-
-```bash
-python web/dev_server.py
-```
-
-阅读器直接修改 Markdown 源文件，支持目录导航、来源核对、选区改写，以及 Markdown、LaTeX 和 Word 导出。项目网页还提供首页和 OpenAlex API key 图文教程，不承担综述写作。
+Agent 会启动本地服务并打开浏览器阅读器。阅读器支持目录导航、来源核对、选区改写，以及 Markdown、LaTeX 和 Word 导出。项目网页提供首页和 OpenAlex API key 图文教程，不承担综述写作。
 
 ## 检索与隐私说明
 

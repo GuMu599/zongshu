@@ -29,17 +29,17 @@ def default_output(request: str) -> Path:
     return Path("review_workspace") / (timestamp + ("-" + slug if slug else ""))
 
 
-def resolve_papers_folder(explicit: Path | None) -> Path:
+def resolve_papers_folder(explicit: Path | None) -> Path | None:
     configured = explicit or (Path(os.environ["LITERATURE_REVIEW_PAPERS"])
                               if os.environ.get("LITERATURE_REVIEW_PAPERS") else None)
-    candidate = configured or (Path.cwd() / "papers")
-    resolved = candidate.resolve()
-    if not resolved.is_dir():
-        raise ValueError(
-            "paper folder not found; pass --papers, set LITERATURE_REVIEW_PAPERS, "
-            "or add a papers/ folder to the project"
-        )
-    return resolved
+    if configured is not None:
+        resolved = configured.resolve()
+        if not resolved.is_dir():
+            raise ValueError("the specified paper folder does not exist or is not a directory")
+        return resolved
+
+    conventional = Path.cwd() / "papers"
+    return conventional.resolve() if conventional.is_dir() else None
 
 
 def _doi_key(paper: dict) -> str:
@@ -64,21 +64,28 @@ def prepare_review(
 
     source_root = resolve_papers_folder(papers_folder)
     output_root = output_folder.resolve()
-    try:
-        output_root.relative_to(source_root)
-    except ValueError:
-        pass
-    else:
-        raise ValueError("output folder must be outside the input paper folder")
+    manifest = None
+    if source_root is not None:
+        try:
+            output_root.relative_to(source_root)
+        except ValueError:
+            pass
+        else:
+            raise ValueError("output folder must be outside the input paper folder")
+        manifest = extract_papers.extract_folder(source_root, output_root)
 
-    manifest = extract_papers.extract_folder(source_root, output_root)
-    if manifest["paper_count"] == 0:
-        raise ValueError(
-            "no readable local papers were extracted; see "
-            + str(output_root / "manifest.json")
-        )
-
-    search_queries = [query.strip() for query in (queries or []) if query.strip()] or [request]
+    search_queries = []
+    seen_queries = set()
+    for raw_query in queries or []:
+        query = " ".join(raw_query.split())
+        query_key = query.casefold()
+        if query and query_key not in seen_queries:
+            search_queries.append(query)
+            seen_queries.add(query_key)
+    if not search_queries:
+        if len(request) > 500:
+            raise ValueError("provide a focused --query when the complete request exceeds 500 characters")
+        search_queries = [request]
     if len(search_queries) > 6 or any(len(query) > 500 for query in search_queries):
         raise ValueError("provide at most 6 search queries, each no longer than 500 characters")
 
@@ -104,17 +111,20 @@ def prepare_review(
             else:
                 online_papers[key] = {**paper, "matched_queries": [query]}
 
+    local_paper_count = manifest["paper_count"] if manifest else 0
+    local_failure_count = manifest["failure_count"] if manifest else 0
     package = {
         "request": request,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "paper_folder": source_root.name,
-        "local_manifest": "manifest.json",
-        "local_paper_count": manifest["paper_count"],
-        "local_failure_count": manifest["failure_count"],
+        "paper_folder": source_root.name if source_root else None,
+        "local_manifest": "manifest.json" if manifest else None,
+        "local_paper_count": local_paper_count,
+        "local_failure_count": local_failure_count,
         "search_queries": search_log,
         "online_unique_paper_count": len(online_papers),
         "online_papers_file": "online_papers.json",
     }
+    output_root.mkdir(parents=True, exist_ok=True)
     (output_root / "online_papers.json").write_text(
         json.dumps(list(online_papers.values()), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -126,7 +136,7 @@ def prepare_review(
         json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     package["output_folder"] = str(output_root)
-    package["local_manifest_path"] = str(output_root / "manifest.json")
+    package["local_manifest_path"] = str(output_root / "manifest.json") if manifest else None
     package["online_papers_path"] = str(output_root / "online_papers.json")
     package["search_log_path"] = str(output_root / "search_log.json")
     return package

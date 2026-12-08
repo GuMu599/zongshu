@@ -5,7 +5,18 @@ description: Search OpenAlex for academic works and inspect public bibliographic
 
 # Literature Search
 
-Preserve the user's topic and constraints while forming a small set of focused queries with relevant synonyms. Search each query with the bundled OpenAlex client:
+Preserve the user's topic and constraints while forming focused queries with synonyms used by authors in the field. When the domain is unfamiliar, first use `review-logic` to make a provisional domain map and a source-driven search plan. Search should test the map as well as find papers that directly match the prompt.
+
+Plan for distinct evidentiary functions where they matter:
+
+- Direct studies that address the research question, including competing explanations and negative findings.
+- Foundational work that defines central concepts, theories, methods or evaluation criteria.
+- Historical or policy sources when chronology, origin, institutional authority or country significance is part of the argument.
+- Contextual and adjacent work that defines practical constraints, applications or a useful method comparison.
+
+Use the words authors use, including historical terminology, related disciplines and local-language terms. For key papers, trace references forward and backward. Check whether one database, one language, one journal family or accessible abstracts dominate the evidence. This informs targeted follow-up or a narrower claim, not artificial balancing. Do not substitute prestige, citation counts, search position or the number of retrieved results for relevance and study quality.
+
+Search each query with the bundled OpenAlex client:
 
 ```bash
 python .agents/skills/literature-review/scripts/search_openalex.py --query "<focused query>" --max-results 20

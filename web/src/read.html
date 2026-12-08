@@ -18,8 +18,7 @@
     </a>
     <nav class="nav" aria-label="页面导航">
       <a href="index.html"><span>首页</span></a>
-      <a href="use.html"><span>写作</span></a>
-      <a href="read.html" aria-current="page"><span>论文</span></a>
+      <a href="index.html"><span>首页</span></a>
     </nav>
   </div>
 </header>
@@ -42,22 +41,14 @@
     <div class="paperbar" id="paperbar">
       <div class="pb-heading">
         <span class="pb-title" id="paper-title">@@V:title@@</span>
-        <button class="pb-switch" id="paper-switch" type="button" aria-label="切换论文" aria-expanded="false" aria-controls="paper-picker" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" width="1.125rem" height="1.125rem" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
       </div>
       <div class="pb-actions">
         <button class="btn mini" id="export-open" type="button" popovertarget="export-menu" aria-expanded="false" aria-controls="export-menu">导出</button>
         <div class="export-menu" id="export-menu" popover role="group" aria-label="导出格式">
           <button id="export-md" type="button" data-export="markdown">Markdown <span>.md</span></button>
           <button id="export-latex" type="button" data-export="latex">LaTeX <span>.tex</span></button>
+          <button id="export-docx" type="button" data-export="word" hidden>Word <span>.docx</span></button>
         </div>
-        <button class="edit-history-action" id="undo-edit" type="button" aria-label="撤销" title="撤销" disabled>
-          <svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" aria-hidden="true"><path d="M9 4 4 9l5 5M4 9h9a7 7 0 0 1 7 7v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button class="edit-history-action" id="redo-edit" type="button" aria-label="重做" title="重做" disabled>
-          <svg viewBox="0 0 24 24" width="1.25rem" height="1.25rem" aria-hidden="true"><path d="m15 4 5 5-5 5m5-5h-9a7 7 0 0 0-7 7v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
       </div>
     </div>
 
@@ -87,14 +78,7 @@
 </main>
 <span class="sr-only" id="edit-state" role="status" aria-live="polite"></span>
 
-<aside class="paper-picker" id="paper-picker" role="dialog" aria-labelledby="paper-picker-title" hidden>
-  <header>
-    <h2 id="paper-picker-title">切换论文</h2>
-    <button class="x" id="paper-picker-close" type="button" aria-label="关闭论文列表">关闭 Esc</button>
-  </header>
-  <ul class="paper-picker-list" id="paper-picker-list"></ul>
-</aside>
-<p class="paper-switch-notice" id="paper-switch-notice" role="status" hidden></p>
+<p class="read-status" id="read-status" role="status" hidden></p>
 
 <aside class="drawer" id="drawer" data-open="0" aria-hidden="true" role="complementary" aria-labelledby="drawer-title">
   <header>
@@ -139,7 +123,6 @@
     <div class="modal-row">
       <button class="btn" id="edit-save" type="button">保存改动</button>
       <button class="btn ghost" id="edit-cancel" type="button">取消</button>
-      <button class="lnk" id="edit-revert" type="button" hidden>还原这次修改</button>
     </div>
   </div>
 </div>
@@ -156,9 +139,6 @@
   <!-- 打包于 @@V:build_at@@ -->
 </footer>
 
-<script type="application/json" id="read-stats"
-  data-sentences="@@V:sentences@@" data-anchored="@@V:anchored@@"
-  data-fields="@@V:fields@@" data-fields-ok="@@V:fields_ok@@">{}</script>
 <script type="application/octet-stream" id="pkg-draft">@@TOKEN_DRAFT@@</script>
 <script type="application/octet-stream" id="pkg-anchors">@@TOKEN_ANCHORS@@</script>
 <script type="application/octet-stream" id="pkg-run">@@TOKEN_RUN@@</script>

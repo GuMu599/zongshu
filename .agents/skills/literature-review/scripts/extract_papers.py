@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -50,6 +51,12 @@ def read_paper(path: Path) -> str:
 def source_id(relative_path: str) -> str:
     digest = hashlib.sha256(relative_path.encode("utf-8")).hexdigest()[:10].upper()
     return "LOCAL-" + digest
+
+
+def default_output(folder: Path) -> Path:
+    slug = re.sub(r"[^\w-]+", "-", folder.name.lower(), flags=re.UNICODE).strip("-")[:32]
+    timestamp = datetime.now().astimezone().strftime("%Y%m%d-%H%M%S-%f")
+    return Path("review_workspace") / ("paper-library-" + timestamp + ("-" + slug if slug else ""))
 
 
 def extract_folder(folder: Path, output: Path) -> dict:
@@ -114,19 +121,20 @@ def main(argv: list[str] | None = None) -> int:
     configure_utf8_output()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path, help="folder containing papers, scanned recursively")
-    parser.add_argument("--output", type=Path, default=Path("review_workspace"),
-                        help="output folder, default: ./review_workspace")
+    parser.add_argument("--output", type=Path,
+                        help="output folder, default: a unique folder under ./review_workspace")
     args = parser.parse_args(argv)
+    output = args.output or default_output(args.folder)
     try:
-        manifest = extract_folder(args.folder, args.output)
+        manifest = extract_folder(args.folder, output)
     except (OSError, ValueError) as exc:
         print(json.dumps({"error": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 2
     print(json.dumps({
-        "output_folder": str(args.output.resolve()),
+        "output_folder": str(output.resolve()),
         "paper_count": manifest["paper_count"],
         "failure_count": manifest["failure_count"],
-        "manifest": str((args.output.resolve() / "manifest.json")),
+        "manifest": str((output.resolve() / "manifest.json")),
     }, ensure_ascii=False, indent=2))
     return 0
 

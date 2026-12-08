@@ -157,6 +157,54 @@ class ReviewPreparationTests(unittest.TestCase):
                 with patch.dict("os.environ", {"LITERATURE_REVIEW_PAPERS": str(papers)}):
                     self.assertEqual(prepare_review.resolve_papers_folder(None), papers.resolve())
 
+    def test_allows_online_only_review_when_no_local_folder_is_configured(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output = root / "review"
+            result = {
+                "source": "OpenAlex", "query": "focused query", "searched_at": "2026-01-01T00:00:00Z",
+                "returned_count": 1, "papers": [{"id": "https://openalex.org/W1",
+                "doi": "https://doi.org/10.1000/example", "title": "Online paper", "abstract": "Evidence."}],
+            }
+
+            with patch("pathlib.Path.cwd", return_value=root), patch.dict("os.environ", {}, clear=True), \
+                    patch.object(prepare_review.search_openalex, "search", return_value=result):
+                package = prepare_review.prepare_review(
+                    "Review this topic", None, output, ["focused query"]
+                )
+
+            self.assertEqual(package["local_paper_count"], 0)
+            self.assertIsNone(package["local_manifest"])
+            self.assertIsNone(package["local_manifest_path"])
+            self.assertEqual(package["online_unique_paper_count"], 1)
+            self.assertFalse((output / "manifest.json").exists())
+            self.assertTrue((output / "online_papers.json").is_file())
+
+    def test_deduplicates_search_queries_before_requesting_openalex(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            papers = root / "papers"
+            papers.mkdir()
+            (papers / "local.md").write_text("A local finding.", encoding="utf-8")
+            result = {
+                "source": "OpenAlex", "query": "focused query", "searched_at": "2026-01-01T00:00:00Z",
+                "returned_count": 0, "papers": [],
+            }
+
+            with patch.object(prepare_review.search_openalex, "search", return_value=result) as search:
+                prepare_review.prepare_review(
+                    "Review this topic", papers, root / "review",
+                    [" focused   query ", "FOCUSED QUERY"],
+                )
+
+            self.assertEqual(search.call_count, 1)
+
+    def test_resolves_no_local_folder_when_project_has_no_papers_directory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with patch("pathlib.Path.cwd", return_value=root), patch.dict("os.environ", {}, clear=True):
+                self.assertIsNone(prepare_review.resolve_papers_folder(None))
+
     def test_records_a_failed_query_and_uses_successful_query_results(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

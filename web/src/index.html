@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>综枢 · 从一个具体的方向到一篇完整的综述</title>
-<meta name="description" content="综枢：给一个具体方向，交付一篇每句结论都真实可查的综述。">
+<meta name="description" content="综枢：结合本地文献与学术检索，协助 Agent 撰写文献综述。">
 <style>@@TOKEN_CSS@@</style>
 </head>
 <body data-page="index">
-<a class="skip" href="#how">跳到使用方法</a>
+<a class="skip" href="#key">跳到 API key 教程</a>
 
 <header class="top">
   <div class="top-in">
@@ -17,9 +17,7 @@
       <b>综枢</b><span class="brand-tag">从一个具体的方向到一篇完整的综述</span>
     </a>
     <nav class="nav" aria-label="页面导航">
-      <a href="index.html" aria-current="page"><span>首页</span></a>
-      <a href="use.html"><span>写作</span></a>
-      <a href="read.html"><span>论文</span></a>
+      <a href="review.html"><span>我的综述</span></a>
     </nav>
   </div>
 </header>
@@ -27,7 +25,7 @@
 <section class="hero-full" id="home">
   <div class="hero-ui">
     <div class="hero-media" aria-hidden="true">
-      <video id="hero-video" class="hero-video" muted playsinline loop preload="none"
+      <video id="hero-video" class="hero-video" muted playsinline preload="none"
         poster="assets/dataflow-loop-poster.webp"
         data-desktop-src="assets/dataflow-loop.mp4"
         data-mobile-src="assets/dataflow-loop-720.mp4"></video>
@@ -47,13 +45,9 @@
       <p class="eyebrow hero-kicker">EVIDENCE, IN CONTEXT</p>
       <h1>综枢</h1>
       <p class="hero-sub">从一个具体的方向，到一篇完整的综述</p>
-      <div class="hero-cta">
-        <a class="hero-write-btn" href="use.html">点击此处开始写作</a>
-        <a class="hero-sample-btn" href="read.html">查看一个样例 <span aria-hidden="true">↗</span></a>
-      </div>
     </div>
 
-    <a class="scroll-hint" href="#how" aria-label="往下看使用方法">
+    <a class="scroll-hint" href="#key" aria-label="往下看 API key 教程">
       <svg viewBox="0 0 40 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="0.125rem" stroke-linecap="round" stroke-linejoin="round">
         <circle class="scroll-trail trail-dot" cx="20" cy="8" r="1" fill="currentColor" stroke="none"/>
         <path class="scroll-trail trail-short" d="M20 17v3"/>
@@ -69,40 +63,55 @@
 
 <main id="main">
 
-  <section id="how" class="how-band">
-    <div class="how-in">
-      <p class="overline">怎么用</p>
-      <h2>从一个方向到一篇综述</h2>
-      <div class="steps">
-        <div class="card step">
-          <p class="step-n">01</p>
-          <b class="step-t">说清方向</b>
-          <p class="step-b">××领域的××方向就能开跑，有额外需求请一并写入其中（例如：多讲××，少讲××）。这会影响后面综述所选取的论文范围。</p>
-        </div>
-        <div class="card step">
-          <p class="step-n">02</p>
-          <b class="step-t">配好检索与模型密钥</b>
-          <p class="step-b">在「写作」页填入文献库 API key、AI 服务商 API key、baseURL 与模型名称；密钥只在本机内存中使用，不会上传云端。</p>
-        </div>
-        <div class="card step">
-          <p class="step-n">03</p>
-          <b class="step-t">阅读、改写、导出</b>
-          <p class="step-b">拿到综述后，在预览页进行阅读。哪句是引用、哪句不太对、哪句要自己改，都可以在此处进行修正；有不满意的句子，框选它，AI 会按照你的要求进行修改。改完后一键导出，每一条参考文献都有对应论文链接进行跳转，保证真实。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="key">
-    <p class="kicker">前提条件</p>
-    <h2>获取一个文献库的 API key（约两分钟）</h2>
-    <a class="jump-card card" href="use.html#tutorial">
+    <p class="kicker">文献库连接</p>
+    <h2>获取 OpenAlex API key</h2>
+    <details class="guide-accordion">
+      <summary class="jump-card card">
       <span class="jc-ico" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="1.375rem" height="1.375rem"><path fill="currentColor" d="M7 2h7l5 5v15H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V8h4.5L14 3.5ZM9 11h8v1.6H9V11Zm0 4h8v1.6H9V15Z"/></svg>
       </span>
       <span class="jc-text"><b>打开图文教学</b></span>
-      <span class="jc-arrow" aria-hidden="true">→</span>
-    </a>
+      <span class="jc-arrow" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="guide-content">
+        <p class="lead">按图示完成注册或登录，并在账户设置中创建文献库 API key。</p>
+        <ol class="tut">
+          <li>
+            <b>第一步　打开 openalex.org，点右上角的 Log in</b>
+            <p>首页右上角一排导航，靠右是 <b>Log in</b> 与 <b>Get started</b>；登录走 Log in，第一次注册走 Get started。</p>
+            <figure class="tut-shot"><img src="assets/openalex-step-1.png" alt="OpenAlex 首页，右上角是 Log in 与 Get started"><figcaption>官网首页：右上角 Log in / Get started</figcaption></figure>
+          </li>
+          <li>
+            <b>第二步　选登录方式；没有账号就点底部的 Sign up</b>
+            <p>登录页可以点 <b>Log in with ORCID</b> 直接用 ORCID 登录，也可以在下面填邮箱点 <b>Send login link</b>。第一次用就点页面底部的 <b>Sign up</b>，进注册页。</p>
+            <figure class="tut-shot"><img src="assets/openalex-step-2.png" alt="OpenAlex 登录页：ORCID 登录或邮箱发登录链接"><figcaption>登录页：ORCID 登录，或邮箱发一条登录链接</figcaption></figure>
+          </li>
+          <li>
+            <b>第三步　注册页填姓名与邮箱，点 Send signup link</b>
+            <p>注册页只要姓名和邮箱，也可以直接 <b>Sign up with ORCID</b>。点 <b>Send signup link</b> 之后去查收邮件。</p>
+            <figure class="tut-shot"><img src="assets/openalex-step-3.png" alt="OpenAlex 注册页：姓名、邮箱、Send signup link"><figcaption>注册页：填姓名与邮箱，点 Send signup link</figcaption></figure>
+          </li>
+          <li>
+            <b>第四步　去邮箱点那条链接</b>
+            <p>邮件主题里带 OpenAlex，正文里有一条确认/登录按钮。点了会回到官网并显示已登录；没收到就看垃圾邮件，或者回登录页重新发一次。</p>
+          </li>
+          <li>
+            <b>第五步　进 Settings → API keys，复制 key</b>
+            <p>登录后右上角是头像，点头像进 Settings，左侧选 API keys，页面上有一串密钥，点旁边的复制。</p>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar"><span>openalex.org / settings</span></div>
+              <div class="mock-body"><span class="mock-nav">Profile · <b>API keys ←</b> · Billing</span><span class="mock-key">sk-… 复制</span></div>
+            </div>
+            <p class="mock-note">示意图：左侧选 API keys，右侧那串就是你要复制的 key（这一页要登录后才看得到）。</p>
+          </li>
+          <li>
+            <b>第六步　配置给本地 Agent 使用</b>
+            <p>将 key 配置到运行 Agent 的本地环境中，供文献检索脚本使用；无需粘贴到网页表单。</p>
+          </li>
+        </ol>
+      </div>
+    </details>
   </section>
 
 </main>

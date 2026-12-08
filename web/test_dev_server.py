@@ -1,13 +1,16 @@
-"""离线测试本机文献检索与摘要分析 API；所有服务端响应均为合成数据。"""
+"""离线测试本机阅读服务的模型检测与改写 API。"""
 
 import unittest
+import io
 import threading
-import uuid
+import tempfile
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 import requests
 
 import dev_server as service
+import open_review
 
 
 class FakeResponse:
@@ -18,131 +21,6 @@ class FakeResponse:
 
     def json(self):
         return self.payload
-
-
-class FakeSession:
-    def __init__(self, model_replies, search_replies):
-        self.model_replies = list(model_replies)
-        self.search_replies = list(search_replies)
-        self.post_count = 0
-        self.get_count = 0
-
-    def post(self, *args, **kwargs):
-        self.post_count += 1
-        return FakeResponse({"choices": [{"message": {"content": self.model_replies.pop(0)}}]})
-
-    def get(self, *args, **kwargs):
-        self.get_count += 1
-        return FakeResponse({"results": self.search_replies.pop(0)})
-
-
-def work(work_id="https://openalex.org/W123", title="Sample study"):
-    return {
-        "id": work_id,
-        "title": title,
-        "publication_year": 2024,
-        "doi": "https://doi.org/10.0000/sample",
-        "authorships": [{"author": {"display_name": "A. Author"}}],
-        "cited_by_count": 3,
-        "abstract_inverted_index": {"Abstract": [0], "evidence.": [1]},
-    }
-
-
-class ResearchServiceTests(unittest.TestCase):
-    def setUp(self):
-        self.config = {
-            "openalex_key": "test-only-openalex-key",
-            "openalex_url": "https://api.openalex.org",
-            "ai_key": "test-only-model-key",
-            "ai_url": "https://provider.example/v1",
-            "model": "mock-model",
-        }
-
-    def test_research_returns_only_linked_results_and_real_stages(self):
-        wid = "https://openalex.org/W123"
-        session = FakeSession(
-            [
-                '{"english_query":"sample research","chinese_query":"样本研究"}',
-                '{"summary":"本次检索主题概述。","findings":[{"text":"摘要报告了研究结果。","work_ids":["' + wid + '"]}],"limitations":"仅基于摘要。"}',
-            ],
-            [[work()], [work()]],
-        )
-        events = []
-        service.run_research({"topic": "样本研究", "config": self.config},
-                             lambda kind, **fields: events.append((kind, fields)), session)
-        self.assertEqual(session.post_count, 2)
-        self.assertEqual(session.get_count, 2)
-        self.assertEqual([kind for kind, _ in events], ["stage"] * 8 + ["result"])
-        self.assertEqual([fields["status"] for kind, fields in events if kind == "stage"],
-                         ["running", "done"] * 4)
-        result = events[-1][1]["result"]
-        self.assertEqual(result["search_count"], 1)
-        self.assertEqual(result["analysis_count"], 1)
-        self.assertEqual(result["works"][0]["id"], wid)
-        self.assertEqual(result["findings"][0]["work_ids"], [wid])
-
-    def test_rejects_model_claim_without_matching_source(self):
-        session = FakeSession(
-            [
-                '{"english_query":"sample research","chinese_query":"样本研究"}',
-                '{"summary":"概述。","findings":[{"text":"无来源的结论。","work_ids":["https://openalex.org/W999"]}]}',
-            ],
-            [[work()], []],
-        )
-        with self.assertRaisesRegex(service.TaskError, "没有用本次检索论文 ID"):
-            service.run_research({"topic": "样本研究", "config": self.config}, lambda *_a, **_k: None, session)
-
-    def test_rejects_non_https_provider_endpoint(self):
-        with self.assertRaisesRegex(service.TaskError, "必须使用 HTTPS"):
-            service.safe_endpoint("http://provider.example/v1", "AI 服务地址")
-
-    def test_abstract_inverted_index_is_rebuilt_in_order(self):
-        self.assertEqual(service.abstract_text({"text": [1], "A": [0]}), "A text")
-
-    def test_cancelled_task_stops_before_first_upstream_call(self):
-        session = FakeSession([], [])
-        cancelled = threading.Event()
-        cancelled.set()
-        with self.assertRaises(service.TaskCancelled):
-            service.run_research({"topic": "样本研究", "config": self.config},
-                                 lambda *_a, **_k: None, session, cancelled)
-        self.assertEqual(session.post_count, 0)
-        self.assertEqual(session.get_count, 0)
-
-    def test_cancellation_after_planning_stops_before_any_search_call(self):
-        cancelled = threading.Event()
-
-        class CancelsAfterPlan(FakeSession):
-            def post(self, *args, **kwargs):
-                result = super().post(*args, **kwargs)
-                cancelled.set()
-                return result
-
-        session = CancelsAfterPlan(
-            ['{"english_query":"sample research","chinese_query":"样本研究"}'], [],
-        )
-        with self.assertRaises(service.TaskCancelled):
-            service.run_research({"topic": "样本研究", "config": self.config},
-                                 lambda *_a, **_k: None, session, cancelled)
-        self.assertEqual(session.post_count, 1)
-        self.assertEqual(session.get_count, 0)
-
-    def test_cancel_during_plan_prevents_following_search(self):
-        cancelled = threading.Event()
-
-        class CancellingSession(FakeSession):
-            def post(self, *args, **kwargs):
-                reply = super().post(*args, **kwargs)
-                cancelled.set()
-                return reply
-
-        session = CancellingSession(
-            ['{"english_query":"sample research","chinese_query":"样本研究"}'], [])
-        with self.assertRaises(service.TaskCancelled):
-            service.run_research({"topic": "样本研究", "config": self.config},
-                                 lambda *_a, **_k: None, session, cancelled)
-        self.assertEqual(session.post_count, 1)
-        self.assertEqual(session.get_count, 0)
 
 
 class ModelDiscoveryTests(unittest.TestCase):
@@ -244,6 +122,142 @@ class ModelEndpointTests(unittest.TestCase):
         cls.server.server_close()
         cls.thread.join(timeout=2)
 
+    def test_legacy_research_endpoint_is_removed(self):
+        response = requests.post(self.url.replace("/api/models", "/api/research"), json={}, timeout=3)
+        self.assertEqual(response.status_code, 404)
+
+    def test_reader_is_served_and_writer_page_is_absent(self):
+        reader = requests.get(self.url.replace("/api/models", "/read.html"), timeout=3)
+        workspace = requests.get(self.url.replace("/api/models", "/review.html"), timeout=3)
+        writer = requests.get(self.url.replace("/api/models", "/use.html"), timeout=3)
+        home_root = requests.get(self.url.replace("/api/models", "/"), timeout=3)
+        home = requests.get(self.url.replace("/api/models", "/index.html"), timeout=3)
+        old_guide = requests.get(self.url.replace("/api/models", "/key-guide.html"), timeout=3)
+        image = requests.get(self.url.replace("/api/models", "/assets/openalex-step-1.png"), timeout=3)
+        self.assertEqual(reader.status_code, 404)
+        self.assertEqual(workspace.status_code, 200)
+        self.assertIn('data-page="read"', workspace.text)
+        self.assertIn('id="pkg-article"></script>', workspace.content.decode("utf-8"))
+        for control in ('id="toc-side"', 'id="edit-modal"', 'id="export-menu"'):
+            self.assertIn(control, workspace.text)
+        homepage = home.content.decode("utf-8")
+        for control in ('class="guide-accordion"', '<b>打开图文教学</b>', 'assets/openalex-step-1.png'):
+            self.assertIn(control, homepage)
+        self.assertEqual(writer.status_code, 404)
+        self.assertEqual(old_guide.status_code, 404)
+        self.assertEqual(home_root.status_code, 200)
+        self.assertEqual(home_root.content, home.content)
+        self.assertEqual(image.status_code, 200)
+        self.assertTrue(image.content.startswith(b"\x89PNG\r\n\x1a\n"))
+
+    def test_review_endpoints_list_read_save_and_export(self):
+        with tempfile.TemporaryDirectory() as folder:
+            previous = service.REVIEW_ROOT
+            service.REVIEW_ROOT = folder
+            path = Path(folder) / "demo" / "review.md"
+            path.parent.mkdir()
+            path.write_text("# Demo\n\n原文。\n", encoding="utf-8")
+            (path.parent / "reader_evidence.json").write_text(
+                '{"sources":[{"id":"sample","tier":"abstract"}],"sentences":{"原文。":["sample"]}}',
+                encoding="utf-8",
+            )
+            try:
+                base = self.url.replace("/api/models", "")
+                listed = requests.get(base + "/api/reviews", timeout=3)
+                self.assertEqual(listed.status_code, 200)
+                relative = "demo/review.md"
+                info = requests.get(base + "/api/review?path=" + relative, timeout=3).json()
+                self.assertEqual(info["content"], "# Demo\n\n原文。\n")
+                self.assertEqual(info["evidence"]["sentences"], {"原文。": ["sample"]})
+                saved = requests.post(base + "/api/review", json={
+                    "path": relative, "version": info["version"], "content": "# Demo\n\n修改后。\n",
+                }, timeout=3)
+                self.assertEqual(saved.status_code, 200)
+                conflict = requests.post(base + "/api/review", json={
+                    "path": relative, "version": info["version"], "content": "覆盖。",
+                }, timeout=3)
+                self.assertEqual(conflict.status_code, 409)
+                docx = requests.get(base + "/api/review.docx?path=" + relative, timeout=3)
+                self.assertEqual(docx.status_code, 200)
+                self.assertIn("wordprocessingml.document", docx.headers["Content-Type"])
+                self.assertTrue(docx.content.startswith(b"PK"))
+                stale_docx = requests.get(base + "/api/review.docx", params={
+                    "path": relative, "version": info["version"],
+                }, timeout=3)
+                self.assertEqual(stale_docx.status_code, 409)
+                self.assertEqual(path.read_text(encoding="utf-8"), "# Demo\n\n修改后。\n")
+            finally:
+                service.REVIEW_ROOT = previous
+
+    def test_review_save_accepts_articles_larger_than_the_old_request_limit(self):
+        with tempfile.TemporaryDirectory() as folder:
+            previous = service.REVIEW_ROOT
+            service.REVIEW_ROOT = folder
+            path = Path(folder) / "demo" / "review.md"
+            path.parent.mkdir()
+            path.write_text("# Demo\n", encoding="utf-8")
+            try:
+                base = self.url.replace("/api/models", "")
+                info = requests.get(base + "/api/review?path=demo/review.md", timeout=3).json()
+                content = "# Demo\n\n" + "综述正文。" * 25_000
+                self.assertGreater(len(content.encode("utf-8")), 128_000)
+                saved = requests.post(base + "/api/review", json={
+                    "path": info["path"], "version": info["version"], "content": content,
+                }, timeout=5)
+                self.assertEqual(saved.status_code, 200, saved.text)
+                self.assertEqual(path.stat().st_size, len(content.encode("utf-8")))
+            finally:
+                service.REVIEW_ROOT = previous
+
+    def test_review_api_rejects_paths_outside_workspace_and_symlinks(self):
+        with tempfile.TemporaryDirectory() as folder:
+            previous = service.REVIEW_ROOT
+            service.REVIEW_ROOT = folder
+            link = Path(folder) / "link" / "review.md"
+            link.parent.mkdir()
+            link.write_text("# Private\n", encoding="utf-8")
+            try:
+                base = self.url.replace("/api/models", "")
+                response = requests.get(base + "/api/review?path=" + requests.utils.quote("../review.md"), timeout=3)
+                self.assertEqual(response.status_code, 400)
+                with patch.object(Path, "is_symlink", autospec=True,
+                                  side_effect=lambda path: path.name == "link"):
+                    response = requests.get(base + "/api/review?path=link/review.md", timeout=3)
+                self.assertEqual(response.status_code, 400)
+            finally:
+                service.REVIEW_ROOT = previous
+
+    def test_concurrent_saves_with_same_version_allow_only_one_writer(self):
+        with tempfile.TemporaryDirectory() as folder:
+            previous = service.REVIEW_ROOT
+            service.REVIEW_ROOT = folder
+            path = Path(folder) / "demo" / "review.md"
+            path.parent.mkdir()
+            path.write_text("# Demo\n", encoding="utf-8")
+            version = service.review_info(path)["version"]
+            barrier = threading.Barrier(3)
+            results = []
+
+            def save(content):
+                barrier.wait()
+                results.append(service.save_review({"path": "demo/review.md", "version": version,
+                                                    "content": content}))
+
+            first = threading.Thread(target=save, args=("# First\n",))
+            second = threading.Thread(target=save, args=("# Second\n",))
+            try:
+                first.start()
+                second.start()
+                barrier.wait()
+                first.join(timeout=3)
+                second.join(timeout=3)
+                self.assertFalse(first.is_alive())
+                self.assertFalse(second.is_alive())
+                self.assertEqual(sum(result is not None for result in results), 1)
+                self.assertEqual(sum(result is None for result in results), 1)
+            finally:
+                service.REVIEW_ROOT = previous
+
     def test_json_contract_and_no_store(self):
         with patch.object(service, "discover_models", return_value=["model-a", "model-b"]):
             response = requests.post(self.url, json={"ai_key": "test-key", "ai_url": "https://provider.example/v1"}, timeout=3)
@@ -277,33 +291,136 @@ class ModelEndpointTests(unittest.TestCase):
         self.assertEqual(response.status_code, 502)
         self.assertNotIn("private-test-key", response.text)
 
-    def test_cancel_endpoint_signals_only_the_named_active_task(self):
-        task_id = str(uuid.uuid4())
-        event = service._register_task(task_id)
-        self.assertIsNotNone(event)
-        try:
-            response = requests.post(self.url.replace("/api/models", "/api/cancel"),
-                                     json={"task_id": task_id}, timeout=3)
-            self.assertEqual(response.status_code, 200)
-            self.assertTrue(response.json()["cancelled"])
-            self.assertTrue(event.is_set())
-            missing = requests.post(self.url.replace("/api/models", "/api/cancel"),
-                                    json={"task_id": str(uuid.uuid4())}, timeout=3)
-            self.assertEqual(missing.status_code, 200)
-            self.assertTrue(missing.json()["cancelled"])
-            invalid = requests.post(self.url.replace("/api/models", "/api/cancel"),
-                                    json={"task_id": "not-a-uuid"}, timeout=3)
-            self.assertEqual(invalid.status_code, 400)
-        finally:
-            service._forget_task(task_id, event)
 
-    def test_cancel_arriving_before_task_registration_is_not_lost(self):
-        task_id = str(uuid.uuid4())
-        self.assertTrue(service._cancel_task(task_id))
-        event = service._register_task(task_id)
-        self.assertIsNotNone(event)
-        self.assertTrue(event.is_set())
-        service._forget_task(task_id, event)
+class ServerStartupTests(unittest.TestCase):
+    def test_markdown_docx_preserves_emphasis_and_links(self):
+        from docx import Document
+
+        content = (
+            "# Heading *italic*\n\n"
+            "A **strong** and *italic* phrase with [DOI](https://doi.org/10.1/example).\n"
+        )
+        document = Document(io.BytesIO(service.markdown_docx(content)))
+        paragraph = document.paragraphs[1]
+        self.assertEqual(paragraph.text, "A strong and italic phrase with DOI.")
+        runs = {run.text: run for run in paragraph.runs}
+        self.assertTrue(runs["strong"].bold)
+        self.assertTrue(runs["italic"].italic)
+        self.assertTrue(any(rel.reltype == service.RELATIONSHIP_TYPE.HYPERLINK and
+                            rel.target_ref == "https://doi.org/10.1/example"
+                            for rel in paragraph.part.rels.values()))
+
+    def test_main_starts_service_before_opening_reader(self):
+        events = []
+        server = Mock()
+        worker = Mock()
+        worker.start.side_effect = lambda: events.append("start")
+        worker.join.side_effect = lambda: events.append("join")
+        browser_open = Mock(side_effect=lambda _url: events.append("browser"))
+        site_build = Mock(side_effect=lambda: events.append("build"))
+
+        with patch.object(service, "ensure_site", site_build), \
+             patch.object(service, "ThreadingHTTPServer", return_value=server), \
+             patch.object(service.threading, "Thread", return_value=worker), \
+             patch.object(service.webbrowser, "open", browser_open):
+            service.main()
+
+        self.assertEqual(events, ["build", "start", "browser", "join"])
+        site_build.assert_called_once_with()
+        browser_open.assert_called_once_with("http://127.0.0.1:8781/")
+        server.server_close.assert_called_once_with()
+
+    def test_first_start_builds_site_when_homepage_is_missing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "web").mkdir()
+            (root / "review_study").mkdir()
+            result = Mock(returncode=0, stdout="", stderr="")
+            with patch.object(service, "DIST", str(root / "web" / "dist")), \
+                 patch.object(service, "PROJECT_ROOT", str(root)), \
+                 patch.object(service.subprocess, "run", return_value=result) as run:
+                service.ensure_site()
+            run.assert_called_once_with(
+                [service.sys.executable, str(root / "review_study" / "build_site.py"),
+                 "--out", "web/dist"],
+                cwd=str(root), capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+    def test_open_review_builds_missing_static_pages(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "web").mkdir()
+            (root / "review_study").mkdir()
+            previous = open_review.PROJECT_ROOT
+            open_review.PROJECT_ROOT = root
+            result = Mock(returncode=0, stdout="", stderr="")
+            try:
+                with patch.object(open_review.subprocess, "run", return_value=result) as run:
+                    open_review.ensure_dist()
+                run.assert_called_once_with(
+                    [open_review.sys.executable, str(root / "review_study" / "build_site.py"),
+                     "--out", "web/dist"],
+                    cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            finally:
+                open_review.PROJECT_ROOT = previous
+
+    def test_open_home_starts_the_service_and_opens_homepage(self):
+        with patch.object(open_review.sys, "argv", ["open_review.py", "--home"]), \
+             patch.object(open_review, "service_ready", return_value=False), \
+             patch.object(open_review, "ensure_dist") as ensure_dist, \
+             patch.object(open_review, "start_service") as start_service, \
+             patch.object(open_review.webbrowser, "open", return_value=True) as browser_open:
+            self.assertEqual(open_review.main(), 0)
+        ensure_dist.assert_called_once_with()
+        start_service.assert_called_once_with()
+        browser_open.assert_called_once_with(open_review.SERVER_URL + "/")
+
+    def test_open_home_keeps_current_page_when_service_is_already_running(self):
+        with patch.object(open_review.sys, "argv", ["open_review.py", "--home"]), \
+             patch.object(open_review, "service_ready", return_value=True), \
+             patch.object(open_review, "ensure_dist") as ensure_dist, \
+             patch.object(open_review, "start_service") as start_service, \
+             patch.object(open_review.webbrowser, "open") as browser_open:
+            self.assertEqual(open_review.main(), 0)
+        ensure_dist.assert_not_called()
+        start_service.assert_not_called()
+        browser_open.assert_not_called()
+
+    def test_open_review_does_not_rebuild_when_pages_exist(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "web" / "dist").mkdir(parents=True)
+            (root / "web" / "dist" / "index.html").touch()
+            (root / "web" / "dist" / "review.html").touch()
+            for number in range(1, 4):
+                (root / "web" / "dist" / "assets").mkdir(exist_ok=True)
+                (root / "web" / "dist" / "assets" / ("openalex-step-%d.png" % number)).touch()
+            previous = open_review.PROJECT_ROOT
+            open_review.PROJECT_ROOT = root
+            try:
+                with patch.object(open_review.subprocess, "run", return_value=Mock(returncode=0)) as run:
+                    open_review.ensure_dist()
+                run.assert_not_called()
+            finally:
+                open_review.PROJECT_ROOT = previous
+
+    def test_open_review_rebuilds_when_legacy_article_page_exists(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            dist = root / "web" / "dist"
+            (dist / "assets").mkdir(parents=True)
+            (dist / "index.html").touch()
+            (dist / "review.html").touch()
+            (dist / "read.html").touch()
+            for number in range(1, 4):
+                (dist / "assets" / ("openalex-step-%d.png" % number)).touch()
+            previous = open_review.PROJECT_ROOT
+            open_review.PROJECT_ROOT = root
+            try:
+                with patch.object(open_review.subprocess, "run", return_value=Mock(returncode=0)) as run:
+                    open_review.ensure_dist()
+                run.assert_called_once()
+            finally:
+                open_review.PROJECT_ROOT = previous
 
 
 if __name__ == "__main__":

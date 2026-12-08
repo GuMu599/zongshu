@@ -59,12 +59,12 @@ test('reference numbers at the start of a table row cannot become TeX row spacin
   assert.ok(out.includes('[33] & 2026 \\\\[0pt]\n[34] & 2023'));
 });
 
-test('converts the published article including the complete reference list', () => {
-  const source = fs.readFileSync(path.join(__dirname, '../litreview_out/dossier-主题-肠道菌群抑郁/article.md'), 'utf8');
+test('converts a complete review with its reference list', () => {
+  const source = '# 示例综述\n\n## 参考文献\n\n| 编号 | 文献 |\n|---|---|\n| [1] | Paper A |\n| [2] | Paper B |';
   const out = latex(source);
   assert.ok(out.includes('\\section*{参考文献}'));
-  assert.ok(out.includes('[81]'));
-  assert.ok(out.includes('肠道菌群与抑郁的证据版图'));
+  assert.ok(out.includes('[2]'));
+  assert.ok(out.includes('示例综述'));
   assert.ok(out.includes('\\end{longtable}'));
   assert.ok(!out.includes('undefined'));
 });

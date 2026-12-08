@@ -1,4 +1,4 @@
-"""本机写作页服务：静态页面 + 不落盘的检索/摘要分析 API。
+"""本机阅读服务：静态文章页面 + 不落盘的 AI 改写 API。
 
 仅绑定 loopback。API 密钥随单次 POST 进入内存，经 HTTPS 发给用户选择的服务商；
 服务不写日志、不写环境变量，也不把密钥写入 litreview_out。
@@ -7,94 +7,40 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import io
 import os
 import re
+import subprocess
+import sys
+import tempfile
 import threading
-import time
-import uuid
-from collections import OrderedDict
+import webbrowser
+from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, quote, urlparse
 
 import requests
+from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.opc.constants import RELATIONSHIP_TYPE
+from docx.shared import Pt, RGBColor
 
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(ROOT)
 DIST = os.path.join(ROOT, "dist")
-MAX_BODY = 128_000
-MAX_RESULTS = 12
-_TASKS_LOCK = threading.Lock()
-_TASKS = {}
-_CANCELLED_BEFORE_START = OrderedDict()
-_CANCEL_TTL_SECONDS = 60
-_CANCEL_QUEUE_LIMIT = 256
+REVIEW_ROOT = os.path.join(PROJECT_ROOT, "review_workspace")
+MAX_REVIEW_BYTES = 4_000_000
+MAX_BODY = MAX_REVIEW_BYTES + 16_000
+REVIEW_SAVE_LOCK = threading.Lock()
 
 
 class TaskError(Exception):
     pass
 
-
-class TaskCancelled(Exception):
-    pass
-
-
-def _task_id(value):
-    if not isinstance(value, str):
-        return ""
-    try:
-        parsed = uuid.UUID(value)
-    except (ValueError, AttributeError, TypeError):
-        return ""
-    return str(parsed) if str(parsed) == value.lower() else ""
-
-
-def _register_task(task_id):
-    task_id = _task_id(task_id)
-    if not task_id:
-        return None
-    event = threading.Event()
-    with _TASKS_LOCK:
-        if task_id in _TASKS:
-            return None
-        now = time.monotonic()
-        while _CANCELLED_BEFORE_START:
-            first_id, requested_at = next(iter(_CANCELLED_BEFORE_START.items()))
-            if now - requested_at <= _CANCEL_TTL_SECONDS:
-                break
-            _CANCELLED_BEFORE_START.pop(first_id, None)
-        if task_id in _CANCELLED_BEFORE_START:
-            _CANCELLED_BEFORE_START.pop(task_id, None)
-            event.set()
-        _TASKS[task_id] = event
-    return event
-
-
-def _cancel_task(task_id):
-    task_id = _task_id(task_id)
-    if not task_id:
-        return False
-    with _TASKS_LOCK:
-        event = _TASKS.get(task_id)
-        if event is not None:
-            event.set()
-            return True
-        now = time.monotonic()
-        while _CANCELLED_BEFORE_START:
-            first_id, requested_at = next(iter(_CANCELLED_BEFORE_START.items()))
-            if now - requested_at <= _CANCEL_TTL_SECONDS:
-                break
-            _CANCELLED_BEFORE_START.pop(first_id, None)
-        if task_id not in _CANCELLED_BEFORE_START:
-            _CANCELLED_BEFORE_START[task_id] = now
-        while len(_CANCELLED_BEFORE_START) > _CANCEL_QUEUE_LIMIT:
-            _CANCELLED_BEFORE_START.popitem(last=False)
-    return True
-
-
-def _forget_task(task_id, event):
-    with _TASKS_LOCK:
-        if _TASKS.get(task_id) is event:
-            del _TASKS[task_id]
 
 
 def safe_endpoint(value: str, label: str) -> str:
@@ -141,22 +87,6 @@ def discover_models(payload, session=None):
     if not models:
         raise TaskError("未检测到可用模型，可继续手动填写模型名称。")
     return models
-
-
-def abstract_text(inverted_index) -> str:
-    if not isinstance(inverted_index, dict):
-        return ""
-    words = []
-    for word, positions in inverted_index.items():
-        if not isinstance(positions, list):
-            continue
-        for position in positions:
-            if isinstance(position, int) and 0 <= position < 100_000:
-                if position >= len(words):
-                    words.extend([""] * (position + 1 - len(words)))
-                words[position] = str(word)
-    return " ".join(word for word in words if word)
-
 
 def parse_json_content(content: str) -> dict:
     content = re.sub(r"^\s*\`\`\`(?:json)?\s*|\s*\`\`\`\s*$", "", content, flags=re.I)
@@ -224,146 +154,252 @@ def rewrite_text(payload, session=None):
     return output
 
 
-def run_research(payload, emit, session=None, cancel_event=None):
-    def check_cancelled():
-        if cancel_event is not None and cancel_event.is_set():
-            raise TaskCancelled("任务已取消。")
+def review_file(relative_path):
+    root = Path(REVIEW_ROOT)
+    raw_candidate = root / relative_path
+    candidate = raw_candidate.resolve()
+    root = root.resolve()
+    try:
+        candidate.relative_to(root)
+    except ValueError:
+        raise TaskError("文章路径必须位于项目 review_workspace 目录中。") from None
+    current = raw_candidate
+    while current != root and current != current.parent:
+        if current.is_symlink():
+            raise TaskError("文章路径不能通过符号链接访问。")
+        current = current.parent
+    if root.is_symlink():
+        raise TaskError("文章目录不能是符号链接。")
+    if candidate.name != "review.md" or not candidate.is_file() or candidate.is_symlink():
+        raise TaskError("文章必须是 review_workspace 中已存在的 review.md 文件。")
+    if candidate.stat().st_size > MAX_REVIEW_BYTES:
+        raise TaskError("文章超过 4 MB，无法在阅读器中打开。")
+    return candidate
 
-    check_cancelled()
-    if not isinstance(payload, dict):
-        raise TaskError("请求内容必须是 JSON 对象。")
-    topic = str(payload.get("topic") or "").strip()
-    if not topic or len(topic) > 1200:
-        raise TaskError("请填写具体研究方向（最多 1200 个字符）。")
-    config = payload.get("config") or {}
-    if not isinstance(config, dict):
-        raise TaskError("设置内容无效；请重新配置服务。")
-    openalex_key = str(config.get("openalex_key") or "").strip()
-    ai_key = str(config.get("ai_key") or "").strip()
-    model = str(config.get("model") or "").strip()
-    if not openalex_key or not ai_key or not model:
-        raise TaskError("文献库 key、AI 服务 key 和模型名称都必须填写。")
-    if len(openalex_key) > 4096 or len(ai_key) > 4096 or len(model) > 160:
-        raise TaskError("设置内容超过允许长度。")
-    openalex_url = safe_endpoint(config.get("openalex_url") or "https://api.openalex.org", "文献库地址")
-    ai_url = safe_endpoint(config.get("ai_url") or "", "AI 服务地址")
-    mailto = str(config.get("mailto") or "").strip()
-    if len(mailto) > 320 or (mailto and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", mailto)):
-        raise TaskError("联系邮箱格式无效。")
 
-    session = session or requests.Session()
-    check_cancelled()
-    emit("stage", id="plan", status="running", title="拆解研究方向", detail="生成中英文检索词。")
-    check_cancelled()
-    plan_content = model_text(session, {"ai_url": ai_url, "ai_key": ai_key, "model": model}, [
-        {"role": "system", "content": (
-            "你是学术检索规划助手。将用户研究方向改写成适用于 OpenAlex works search 的中英短查询，"
-            "英文和中文各一条，不得扩展用户未提出的主题。只返回 JSON："
-            '{"english_query":"...","chinese_query":"..."}。')},
-        {"role": "user", "content": topic},
-    ], 400)
-    check_cancelled()
-    plan = parse_json_content(plan_content)
-    english = str(plan.get("english_query") or "").strip()
-    chinese = str(plan.get("chinese_query") or "").strip()
-    if not english or not chinese or len(english) > 240 or len(chinese) > 240:
-        raise TaskError("模型没有生成有效的中英文检索词；任务已停止。")
-
-    emit("stage", id="plan", status="done", title="拆解研究方向", detail="英文：%s；中文：%s" % (english, chinese))
-    api_root = openalex_url[:-6] if openalex_url.lower().endswith("/works") else openalex_url
-    params_base = {
-        "filter": "has_abstract:true", "per-page": MAX_RESULTS,
-        "sort": "relevance_score:desc",
-        "select": "id,doi,title,publication_year,authorships,cited_by_count,abstract_inverted_index",
-        "api_key": openalex_key,
+def review_info(path):
+    text = path.read_text(encoding="utf-8-sig")
+    return {
+        "path": path.relative_to(Path(REVIEW_ROOT).resolve()).as_posix(),
+        "title": next((line.lstrip("# ").strip() for line in text.splitlines()
+                       if line.startswith("#") and line.lstrip("# ").strip()), path.parent.name),
+        "content": text,
+        "version": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        "updated": int(path.stat().st_mtime),
     }
-    if mailto:
-        params_base["mailto"] = mailto
-    works_by_id = {}
-    for step_id, title, query in (("search-en", "检索英文文献", english), ("search-zh", "检索中文文献", chinese)):
-        check_cancelled()
-        emit("stage", id=step_id, status="running", title=title, detail="检索词：" + query)
-        check_cancelled()
-        params = dict(params_base, search=query)
-        response = session.get(api_root + "/works", params=params, timeout=(15, 45), allow_redirects=False)
-        check_cancelled()
-        if not response.ok:
-            raise TaskError("文献库请求失败（HTTP %d）；请检查 key、网络和接口地址。" % response.status_code)
+
+def review_evidence(path):
+    evidence = path.parent / "reader_evidence.json"
+    if not evidence.is_file() or evidence.is_symlink() or evidence.stat().st_size > MAX_REVIEW_BYTES:
+        return {}
+    try:
+        data = json.loads(evidence.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def list_reviews():
+    root = Path(REVIEW_ROOT)
+    if not root.is_dir():
+        return []
+    reviews = []
+    for path in root.rglob("review.md"):
         try:
-            results = response.json().get("results") or []
-        except (ValueError, AttributeError):
-            raise TaskError("文献库返回了无法解析的数据；任务已停止。") from None
-        for work in results:
-            wid = str(work.get("id") or "")
-            if urlparse(wid).hostname not in ("openalex.org", "www.openalex.org"):
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_REVIEW_BYTES:
                 continue
-            abstract = abstract_text(work.get("abstract_inverted_index"))
-            if not wid or not abstract:
-                continue
-            authorships = work.get("authorships") or []
-            authors = [str((item.get("author") or {}).get("display_name") or "")
-                       for item in authorships[:3]]
-            works_by_id.setdefault(wid, {
-                "id": wid, "title": str(work.get("title") or "未命名论文"),
-                "year": work.get("publication_year") or "年份未知",
-                "doi": str(work.get("doi") or ""),
-                "authors": [author for author in authors if author],
-                "cited_by": int(work.get("cited_by_count") or 0),
-                "abstract": abstract,
-            })
-        emit("stage", id=step_id, status="done", title=title,
-             detail="本次返回 %d 条记录，合并后累计 %d 篇含摘要论文。" % (len(results), len(works_by_id)))
-    works = list(works_by_id.values())
-    if not works:
-        raise TaskError("两组检索都没有返回含摘要的论文；没有生成案例替代结果。请缩窄或改写方向。")
-
-    check_cancelled()
-    emit("stage", id="analysis", status="running", title="分析论文摘要", detail="共 %d 篇，仅分析摘要并核对引用来源。" % len(works))
-    check_cancelled()
-    model_works = [{"id": work["id"], "title": work["title"], "year": work["year"],
-                    "authors": work["authors"], "cited_by": work["cited_by"],
-                    "abstract": work["abstract"][:2400]} for work in works[:16]]
-    analysis_content = model_text(session, {"ai_url": ai_url, "ai_key": ai_key, "model": model}, [
-        {"role": "system", "content": (
-            "你是学术摘要综合助手。只能依据输入中的题录和摘要，不得编造外部事实、样本量或结果；"
-            "概述只说明本次结果范围，不写无来源的研究结论。每条发现都必须列出支持它的输入论文完整 id。"
-            "只返回 JSON：{"
-            '"summary":"检索范围与主题概述",'
-            '"findings":[{"text":"由摘要直接支持的发现",'
-            '"work_ids":["https://openalex.org/W..."]}],'
-            '"limitations":"摘要级分析的限制"}。至少给出一条 findings。')},
-        {"role": "user", "content": json.dumps({"request": topic, "works": model_works}, ensure_ascii=False)},
-    ], 1800)
-    check_cancelled()
-    analysis = parse_json_content(analysis_content)
-    if not isinstance(analysis.get("summary"), str) or not isinstance(analysis.get("findings"), list):
-        raise TaskError("模型返回缺少概述或发现字段；任务已停止。")
-    known = {work["id"] for work in model_works}
-    findings = []
-    used_ids = set()
-    for item in analysis["findings"]:
-        if not isinstance(item, dict) or not isinstance(item.get("text"), str):
+            info = review_info(review_file(path.relative_to(root).as_posix()))
+            reviews.append({key: info[key] for key in ("path", "title", "updated")})
+        except (OSError, TaskError, UnicodeError):
             continue
-        ids = [wid for wid in (item.get("work_ids") or []) if wid in known]
-        if ids:
-            findings.append({"text": item["text"][:3000], "work_ids": ids})
-            used_ids.update(ids)
-    if not findings:
-        raise TaskError("模型没有用本次检索论文 ID 支持发现；任务已停止，不展示无来源结论。")
+    return sorted(reviews, key=lambda item: item["updated"], reverse=True)
 
-    check_cancelled()
-    emit("stage", id="analysis", status="done", title="分析论文摘要",
-         detail="已完成 %d 条发现，引用本次检索中的 %d 篇论文。" % (len(findings), len(used_ids)))
 
-    check_cancelled()
-    emit("result", result={
-        "query": {"english": english, "chinese": chinese},
-        "search_count": len(works), "analysis_count": len(model_works),
-        "summary": analysis["summary"][:6000],
-        "findings": findings, "limitations": str(analysis.get("limitations") or "")[:2000],
-        "works": [work for work in works if work["id"] in used_ids],
-        "evidence_level": "abstract",
-    })
+def ensure_site():
+    if os.path.isfile(os.path.join(DIST, "index.html")):
+        return
+    command = [sys.executable, os.path.join(PROJECT_ROOT, "review_study", "build_site.py"),
+               "--out", "web/dist"]
+    result = subprocess.run(command, cwd=PROJECT_ROOT, capture_output=True, text=True,
+                            encoding="utf-8", errors="replace")
+    if result.returncode:
+        detail = (result.stderr or result.stdout).strip().splitlines()
+        message = detail[-1] if detail else "构建网页失败。"
+        raise SystemExit("首次启动时构建网页失败：" + message)
+
+
+def save_review(payload):
+    if not isinstance(payload, dict):
+        raise TaskError("保存内容格式无效。")
+    relative_path = payload.get("path")
+    content = payload.get("content")
+    version = payload.get("version")
+    if not isinstance(relative_path, str) or not isinstance(content, str) or len(content.encode("utf-8")) > MAX_REVIEW_BYTES:
+        raise TaskError("文章内容无效或超过 4 MB。")
+    path = review_file(relative_path)
+    with REVIEW_SAVE_LOCK:
+        current = path.read_text(encoding="utf-8-sig")
+        current_version = hashlib.sha256(current.encode("utf-8")).hexdigest()
+        if version != current_version:
+            return None
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="\n", dir=path.parent,
+                                        prefix=".review-", suffix=".tmp", delete=False) as stream:
+            temporary = stream.name
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        try:
+            latest = path.read_text(encoding="utf-8-sig")
+            if hashlib.sha256(latest.encode("utf-8")).hexdigest() != version:
+                return None
+            os.replace(temporary, path)
+        finally:
+            if os.path.exists(temporary):
+                os.remove(temporary)
+    return review_info(path)
+
+
+INLINE_MARKDOWN = re.compile(
+    r"\[([^\]]+)\]\((https?://[^)]+)\)|\*\*([^*]+)\*\*|(?<!\*)\*([^*]+)\*|\x60([^\x60]+)\x60"
+)
+
+
+def add_inline_markdown(paragraph, text):
+    position = 0
+    for match in INLINE_MARKDOWN.finditer(text):
+        if match.start() > position:
+            paragraph.add_run(text[position:match.start()])
+        label, url, strong, emphasis, code = match.groups()
+        if url:
+            relationship_id = paragraph.part.relate_to(
+                url, RELATIONSHIP_TYPE.HYPERLINK, is_external=True
+            )
+            hyperlink = OxmlElement("w:hyperlink")
+            hyperlink.set(qn("r:id"), relationship_id)
+            run = OxmlElement("w:r")
+            properties = OxmlElement("w:rPr")
+            color = OxmlElement("w:color")
+            color.set(qn("w:val"), "0563C1")
+            properties.append(color)
+            underline = OxmlElement("w:u")
+            underline.set(qn("w:val"), "single")
+            properties.append(underline)
+            run.append(properties)
+            content = OxmlElement("w:t")
+            content.text = label
+            run.append(content)
+            hyperlink.append(run)
+            paragraph._p.append(hyperlink)
+        else:
+            run = paragraph.add_run(strong or emphasis or code)
+            run.bold = bool(strong)
+            run.italic = bool(emphasis)
+            if code:
+                run.font.name = "Consolas"
+        position = match.end()
+    if position < len(text):
+        paragraph.add_run(text[position:])
+
+
+def markdown_docx(content):
+    document = Document()
+    normal_style = document.styles["Normal"]
+    normal_style.font.name = "Times New Roman"
+    normal_fonts = normal_style._element.get_or_add_rPr().get_or_add_rFonts()
+    normal_fonts.set(qn("w:eastAsia"), "宋体")
+    normal_style.font.size = Pt(11)
+    for style_name in ("Heading 1", "Heading 2", "Heading 3", "Heading 4"):
+        style = document.styles[style_name]
+        style.font.name = "Arial"
+        style_fonts = style._element.get_or_add_rPr().get_or_add_rFonts()
+        style_fonts.set(qn("w:eastAsia"), "微软雅黑")
+    fenced = False
+    code_lines = []
+    lines = content.splitlines()
+    index = 0
+    while index < len(lines):
+        line = lines[index].rstrip()
+        if line.startswith("```"):
+            if fenced:
+                paragraph = document.add_paragraph(style="No Spacing")
+                paragraph.add_run("\n".join(code_lines)).font.name = "Consolas"
+                code_lines = []
+            fenced = not fenced
+            index += 1
+            continue
+        if fenced:
+            code_lines.append(line)
+            index += 1
+            continue
+        if not line.strip():
+            index += 1
+            continue
+        if "|" in line and index + 1 < len(lines) and re.match(r"^\s*\|?\s*:?-{3,}", lines[index + 1]):
+            rows = [[cell.strip() for cell in row.strip().strip("|").split("|")] for row in [line]]
+            index += 2
+            while index < len(lines) and "|" in lines[index] and lines[index].strip():
+                rows.append([cell.strip() for cell in lines[index].strip().strip("|").split("|")])
+                index += 1
+            width = max(map(len, rows))
+            table = document.add_table(rows=len(rows), cols=width)
+            table.style = "Light Shading Accent 1"
+            for row_index, row in enumerate(rows):
+                for col_index, cell in enumerate(row):
+                    add_inline_markdown(table.cell(row_index, col_index).paragraphs[0], cell)
+            continue
+        heading = re.match(r"^(#{1,6})\s+(.+)$", line)
+        if heading:
+            level = len(heading.group(1))
+            is_document_title = level == 1 and not any(
+                item.text.strip() for item in document.paragraphs
+            )
+            paragraph = (
+                document.add_paragraph()
+                if is_document_title
+                else document.add_heading(level=min(level, 4))
+            )
+            paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            add_inline_markdown(paragraph, heading.group(2).strip())
+            if is_document_title:
+                paragraph.paragraph_format.space_after = Pt(18)
+                for run in paragraph.runs:
+                    run.bold = True
+                    run.font.size = Pt(20)
+                    run.font.color.rgb = RGBColor(0, 0, 0)
+        elif re.match(r"^\s*[-*+]\s+", line):
+            paragraph = document.add_paragraph(style="List Bullet")
+            add_inline_markdown(paragraph, re.sub(r"^\s*[-*+]\s+", "", line))
+        elif re.match(r"^\s*\d+[.)]\s+", line):
+            paragraph = document.add_paragraph(style="List Number")
+            add_inline_markdown(paragraph, re.sub(r"^\s*\d+[.)]\s+", "", line))
+        elif line.startswith("> "):
+            paragraph = document.add_paragraph(style="Quote")
+            add_inline_markdown(paragraph, line[2:])
+        elif line.startswith("---"):
+            document.add_paragraph("—" * 24)
+        else:
+            paragraph = document.add_paragraph()
+            add_inline_markdown(paragraph, line)
+        index += 1
+    if fenced and code_lines:
+        paragraph = document.add_paragraph(style="No Spacing")
+        paragraph.add_run("\n".join(code_lines)).font.name = "Consolas"
+    for paragraph in document.paragraphs:
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        for run in paragraph.runs:
+            run_fonts = run._element.get_or_add_rPr().get_or_add_rFonts()
+            run_fonts.set(qn("w:eastAsia"), "宋体")
+    for table in document.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                for paragraph in cell.paragraphs:
+                    paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                    for run in paragraph.runs:
+                        run_fonts = run._element.get_or_add_rPr().get_or_add_rFonts()
+                        run_fonts.set(qn("w:eastAsia"), "宋体")
+    output = io.BytesIO()
+    document.save(output)
+    return output.getvalue()
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -393,8 +429,52 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _review_path(self):
+        query = parse_qs(urlparse(self.path).query)
+        return (query.get("path") or [""])[0]
+
+    def do_GET(self):
+        route = urlparse(self.path).path
+        if route == "/api/reviews":
+            self._json(200, {"reviews": list_reviews()})
+            return
+        if route == "/api/review":
+            try:
+                path = review_file(self._review_path())
+                info = review_info(path)
+                info["evidence"] = review_evidence(path)
+            except (TaskError, OSError, UnicodeError) as exc:
+                self._json(400, {"error": str(exc)})
+            else:
+                self._json(200, info)
+            return
+        if route == "/api/review.docx":
+            try:
+                path = review_file(self._review_path())
+                info = review_info(path)
+                version = (parse_qs(urlparse(self.path).query).get("version") or [""])[0]
+                if version and version != info["version"]:
+                    self._json(409, {"error": "文章已在其他位置更新，请刷新后导出。"})
+                    return
+                data = markdown_docx(info["content"])
+            except (TaskError, OSError, UnicodeError) as exc:
+                self._json(400, {"error": str(exc)})
+                return
+            filename = re.sub(r"[\\/:*?\"<>|]+", "", info["title"])[:80] or "review"
+            self.send_response(200)
+            self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            self.send_header("Content-Disposition", "attachment; filename*=UTF-8''" + quote(filename + ".docx", safe=""))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        super().do_GET()
+
     def do_POST(self):
-        if self.path not in ("/api/research", "/api/models", "/api/rewrite", "/api/cancel"):
+        route = urlparse(self.path).path
+        if route not in ("/api/models", "/api/rewrite", "/api/review"):
             self.send_error(404)
             return
         origin = self.headers.get("Origin")
@@ -417,64 +497,48 @@ class Handler(SimpleHTTPRequestHandler):
         except (ValueError, UnicodeDecodeError):
             self.send_error(400)
             return
-        if self.path == "/api/cancel":
-            if not isinstance(payload, dict) or not _task_id(payload.get("task_id")):
-                self._json(400, {"error": "任务编号无效。"})
-                return
-            self._json(200, {"cancelled": _cancel_task(payload["task_id"])})
-            return
-        if self.path in ("/api/models", "/api/rewrite"):
-            try:
-                result = {"models": discover_models(payload)} if self.path == "/api/models" else {"text": rewrite_text(payload)}
-            except TaskError as exc:
-                self._json(400, {"error": str(exc)})
-            except requests.RequestException:
-                self._json(502, {"error": "连接模型服务失败，请检查网络和 baseURL。"})
-            except Exception:
-                self._json(500, {"error": "AI 服务请求失败，请稍后重试。"})
-            else:
-                self._json(200, result)
-            return
-        if not isinstance(payload, dict) or not _task_id(payload.get("task_id")):
-            self.send_error(400, "有效的任务编号是必需的")
-            return
-        task_id = payload["task_id"]
-        task_id = _task_id(task_id)
-        cancel_event = _register_task(task_id)
-        if cancel_event is None:
-            self.send_error(409, "任务编号无效或已在使用")
-            return
-        self.send_response(200)
-        self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.end_headers()
         try:
-            run_research(payload, self._emit, cancel_event=cancel_event)
-        except TaskCancelled as exc:
-            try:
-                self._line({"type": "error", "message": str(exc), "cancelled": True})
-            except (BrokenPipeError, ConnectionResetError):
-                return
+            if route == "/api/models":
+                result = {"models": discover_models(payload)}
+            elif route == "/api/rewrite":
+                result = {"text": rewrite_text(payload)}
+            else:
+                saved = save_review(payload)
+                if saved is None:
+                    self._json(409, {"error": "文章已在其他位置更新。请重新加载后合并修改。"})
+                    return
+                result = saved
         except TaskError as exc:
-            self._line({"type": "error", "message": str(exc)})
+            self._json(400, {"error": str(exc)})
         except requests.RequestException:
-            self._line({"type": "error", "message": "连接服务失败；请检查网络、服务地址与跨域代理配置。"})
-        except (BrokenPipeError, ConnectionResetError):
-            return
+            self._json(502, {"error": "连接模型服务失败，请检查网络和 baseURL。"})
         except Exception:
-            self._line({"type": "error", "message": "任务内部出错并已停止。请检查服务控制台；密钥不会写入日志。"})
-        finally:
-            _forget_task(task_id, cancel_event)
+            self._json(500, {"error": "AI 服务请求失败，请稍后重试。"})
+        else:
+            self._json(200, result)
+
 
 
 def main():
-    if not os.path.isdir(DIST):
-        raise SystemExit("缺少 web/dist；请先运行 review_study/build_site.py。")
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--no-browser", action="store_true", help="只启动服务，不打开浏览器")
+    args = parser.parse_args()
+    ensure_site()
     server = ThreadingHTTPServer(("127.0.0.1", 8781), Handler)
-    print("综枢本机服务已启动：http://127.0.0.1:8781/ （只监听本机；API 凭证仅随请求保存在内存）")
+    url = "http://127.0.0.1:8781/"
+    print("综枢本机阅读服务已启动：%s （只监听本机）" % url)
+    server_thread = threading.Thread(target=server.serve_forever, daemon=True)
+    server_thread.start()
     try:
-        server.serve_forever()
+        if not args.no_browser:
+            try:
+                if not webbrowser.open(url):
+                    print("未能自动打开浏览器，请手动访问：%s" % url)
+            except (OSError, webbrowser.Error):
+                print("未能自动打开浏览器，请手动访问：%s" % url)
+        server_thread.join()
     except KeyboardInterrupt:
         pass
     finally:

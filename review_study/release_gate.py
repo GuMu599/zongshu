@@ -2,14 +2,15 @@
 
 三个子命令（仓库根运行，需 PYTHONIOENCODING=utf-8 PYTHONPATH=.）：
 
-  record   --theme 肠道菌群抑郁    作者机：跑全量严格闸 verify.audit(..., strict=True)，
+  record   --theme <主题>         作者机：跑全量严格闸 verify.audit(..., strict=True)，
                                     把结论与参与判定的缓存文件哈希写进 gate_record.json
-  manifest --theme 肠道菌群抑郁    构建期：给发布集与构建输入算 sha256，写 web/build_manifest.json
-  check    --theme 肠道菌群抑郁    **两种环境都能跑**：只读字节与已落盘的闸门结论，
+  manifest --theme <主题>         构建期：给发布集与构建输入算 sha256，写 web/build_manifest.json
+  check    --theme <主题>         **两种环境都能跑**：只读字节与已落盘的闸门结论，
                                     不碰 PDF 缓存——干净克隆复算的就是这一条
+  check-site                     检查只含首页和空白阅读模板的静态发布站点
 
 为什么要拆成 record / check：全量 strict 需要 1.02 GB 原文缓存，换一台机器没有缓存时
-verify.audit 只能给 clean=30/170（其余 140 条报 cited_undownloaded）。所以作者机跑 record
+verify.audit 在没有原文缓存时会报告尚未下载的引文。所以作者机跑 record
 并随仓提交结论记录，克隆态跑 check 复算「记录自洽 + 发布集字节相符」，而不是重跑 170 条。
 
 退出码：0 = 全部断言成立；1 = 有断言不成立（拒绝发布）；3 = 输入缺失（区分"闸坏了"与"没数据"）。
@@ -325,7 +326,7 @@ DELIVERABLE_BAD_EXT = (".html", ".htm", ".doc", ".pptx", ".pdf", ".zip")
 # 技能自带的示例 PDF、以及不入库也不进发布集的过程探针目录 _scratch。
 DELIVERABLE_EXEMPT_DIRS = ("web", ".git", ".qoder", ".dsh", "node_modules", "__pycache__",
                            "litreview_cache", "litreview_inbox", "fetchtest", "_scratch", "rows")
-FINAL_DOCX_PREFIX = "litreview_out/dossier-主题-"   # 规则 1 的唯一例外：最终文献文章的 Word
+FINAL_DOCX_PREFIX = "litreview_out/dossier-主题-"
 
 
 def scan_deliverables(root):
@@ -348,13 +349,18 @@ def scan_deliverables(root):
                 bad.append("%s（%d B）：导出形态 %s，项目规则 1 禁止随交付物保留" % (p, os.path.getsize(
                     os.path.join(root, *p.split("/"))), ext))
             elif ext == ".docx" and not p.startswith(FINAL_DOCX_PREFIX):
-                bad.append("%s：Word 只允许是最终文献文章（%s*/）" % (p, FINAL_DOCX_PREFIX))
+                workspace_export = (
+                    p.startswith("review_workspace/") and nm == "review.docx"
+                    and os.path.isfile(os.path.join(dirpath, "review.md"))
+                )
+                if not workspace_export:
+                    bad.append("%s：Word 只允许是样例成稿或带 Markdown 源的综述成稿" % p)
     return n, bad
 
 
 # 清单的构建输入件（gate_record / review_qa / review_ledger）不进站点，但进版本库、评审会逐个读。
 # 本条不能套 §4.4-1 那句"禁一切盘符"：账本记下每份 PDF 落在缓存的哪个字节上，是证据链可复核的
-# 前提，而那条路径在作者机之外本来就是死的——实测肠道菌群账本里 70 条盘符全指 litreview_cache/。
+# 前提，而那条路径在作者机之外本来就是死的。
 # 所以判据要问"指向哪儿"而不是"有没有"：只许指向被 .gitignore 排除的取证目录，
 # 指到用户主目录或仓内别处即判红（后者意味着产物里躺着只在这台机器上存在的工作文件）。
 INPUT_ABS = (
@@ -566,16 +572,78 @@ def cmd_check(root, theme, args):
     return 0 if bad == 0 else 1
 
 
+def cmd_check_site(root, args):
+    """发布站点只能包含首页和不带文章内容的本地阅读器模板。"""
+    dist = os.path.join(root, args.dist)
+    checks = []
+    expected_files = {
+        "index.html", "review.html",
+        *("assets/" + name for name in (
+            "dataflow-loop.mp4", "dataflow-loop-720.mp4", "dataflow-loop-poster.webp",
+            "openalex-step-1.png", "openalex-step-2.png", "openalex-step-3.png",
+        )),
+    }
+    if not os.path.isdir(dist):
+        print("发布闸不过：找不到站点目录 %s。" % rel(root, dist))
+        return 3
+
+    actual_files = {
+        os.path.relpath(os.path.join(directory, name), dist).replace(os.sep, "/")
+        for directory, _subdirectories, names in os.walk(dist)
+        for name in names
+    }
+    checks.append(("发布目录只包含首页、阅读模板和必要静态资源",
+                   actual_files == expected_files,
+                   "多余文件 %s；缺失文件 %s" % (
+                       sorted(actual_files - expected_files), sorted(expected_files - actual_files))))
+
+    pages = {}
+    for name in ("index.html", "review.html"):
+        path = os.path.join(dist, name)
+        try:
+            pages[name] = open(path, encoding="utf-8").read()
+        except OSError:
+            pages[name] = ""
+    unresolved = [name for name, content in pages.items()
+                  if re.search(r"@@(?:V:|TOKEN_)[A-Za-z_]", content)]
+    checks.append(("发布页面没有未替换的模板标记", not unresolved,
+                   "未完成的页面：%s" % unresolved))
+
+    package_pattern = re.compile(
+        r'<script type="application/octet-stream" id="pkg-(?:draft|anchors|run|article)">(.*?)</script>',
+        re.DOTALL,
+    )
+    package_data = [match.group(1).strip() for match in package_pattern.finditer(pages.get("review.html", ""))]
+    empty_package = len(package_data) == 4 and not any(package_data)
+    checks.append(("阅读模板未嵌入综述或证据数据", empty_package,
+                   "发现正文数据" if not empty_package else "4 个数据槽均为空"))
+
+    old_article_page = os.path.join(dist, "read.html")
+    checks.append(("发布目录不含静态案例阅读页", not os.path.exists(old_article_page),
+                   "read.html 不存在" if not os.path.exists(old_article_page) else "发现 read.html"))
+
+    bad = 0
+    for name, ok, detail in checks:
+        print("%s %s　%s" % ("[PASS]" if ok else "[FAIL]", name, detail))
+        bad += 0 if ok else 1
+    print("发布闸 %s：%d 项判据，%d 项不成立。" % ("过" if bad == 0 else "不过", len(checks), bad))
+    return 0 if bad == 0 else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="release_gate.py", description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("record", "manifest", "check"))
-    ap.add_argument("--theme", default="肠道菌群抑郁")
+    ap.add_argument("cmd", choices=("record", "manifest", "check", "check-site"))
+    ap.add_argument("--theme", default=os.environ.get("LR_THEME"))
     ap.add_argument("--root", default=os.getcwd())
     ap.add_argument("--dist", default=os.path.join("web", "dist"))
     ap.add_argument("--allow-missing-aux", action="store_true",
                     help="没有 gate_record/QA 产物也出清单（check 会因此判不住，仅用于排错）")
     args = ap.parse_args(argv)
     root = os.path.abspath(args.root)
+    if args.cmd == "check-site":
+        return cmd_check_site(root, args)
+    if not args.theme:
+        ap.error("record、manifest 和 check 必须指定 --theme。")
     for name, cmd in (("record", cmd_record), ("manifest", cmd_manifest), ("check", cmd_check)):
         if args.cmd == name:
             return cmd(root, args.theme, args)
