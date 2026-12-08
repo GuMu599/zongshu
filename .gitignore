@@ -13,6 +13,11 @@ web/dist/
 # 可再生的大体量产物与本地缓存
 litreview_cache/
 review_workspace/
+样本论文/
+examples/
+web/promo-motion/
+综枢-参赛帖.md
+综枢宣传视频口播稿.md
 litreview_out/rows/
 litreview_out/fetchtest/
 litreview_out/_scratch/
