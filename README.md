@@ -77,3 +77,5 @@ python -m unittest discover -s .agents/skills/literature-review/scripts -p "test
 ```
 
 `web/dist/` 是可重建的站点产物。不要提交本地论文、`review_workspace/` 中的用户材料、缓存或凭据。
+
+如果安装了麻烦动一下发财的小手点一个star呗
