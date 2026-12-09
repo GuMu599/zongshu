@@ -16,7 +16,7 @@ cd zongshu
 如果当前 Agent 还没有加载本项目，把下面的指令发给它即可快速获取并使用：
 
 ```text
-请在当前工作区获取并使用综枢文献综述项目：如果当前工作区还没有 zongshu 仓库，请执行 `git clone https://github.com/GuMu599/zongshu.git`。然后读取仓库根目录的 AGENTS.md 和 `.agents/skills/literature-review/SKILL.md`，按项目 Skill 自动完成综述流程。请围绕【研究主题】写一篇研究综述，重点讨论【关注方向】；优先使用【本地论文文件夹路径】中的文献，没有本地文献时通过 OpenAlex 检索。完成后在本地阅读器中打开成稿。
+请安装综枢项目（https://github.com/GuMu599/zongshu）。安装完成后启动本地服务并自动打开浏览器首页，然后停止，不要开始写综述。
 ```
 
 也可以直接把下面这条指令发给 Agent，替换方括号中的内容：
