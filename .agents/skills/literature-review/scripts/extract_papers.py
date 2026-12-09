@@ -15,7 +15,7 @@ from docx import Document
 from pypdf import PdfReader
 
 
-SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}
+SUPPORTED_EXTENSIONS = {".pdf", ".caj", ".docx", ".txt", ".md"}
 
 
 def configure_utf8_output() -> None:
@@ -26,7 +26,14 @@ def configure_utf8_output() -> None:
 
 
 def read_paper(path: Path) -> str:
-    if path.suffix.lower() == ".pdf":
+    suffix = path.suffix.lower()
+    if suffix == ".caj":
+        with path.open("rb") as source:
+            header = source.read(1024)
+        if b"%PDF-" not in header:
+            raise ValueError("unsupported CAJ variant; only PDF-compatible CAJ files can be read")
+
+    if suffix in {".pdf", ".caj"}:
         reader = PdfReader(str(path))
         if reader.is_encrypted:
             raise ValueError("PDF is encrypted")

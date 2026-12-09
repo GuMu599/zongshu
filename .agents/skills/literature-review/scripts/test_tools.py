@@ -51,6 +51,39 @@ class PaperExtractionTests(unittest.TestCase):
             self.assertEqual(result["failures"][0]["relative_path"], "scan.pdf")
             self.assertIn("OCR", result["failures"][0]["error"])
 
+    def test_extracts_pdf_compatible_caj_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "library"
+            source.mkdir()
+            writer = PdfWriter()
+            writer.add_blank_page(width=72, height=72)
+            with (source / "article.caj").open("wb") as stream:
+                writer.write(stream)
+
+            page = Mock(extract_text=Mock(return_value="CAJ full text"))
+            reader = Mock(is_encrypted=False, pages=[page])
+            with patch("extract_papers.PdfReader", return_value=reader):
+                result = extract_papers.extract_folder(source, root / "output")
+
+            self.assertEqual(result["paper_count"], 1)
+            self.assertEqual(result["failure_count"], 0)
+            extracted = root / "output" / result["papers"][0]["text_file"]
+            self.assertIn("CAJ full text", extracted.read_text(encoding="utf-8"))
+
+    def test_reports_non_pdf_caj_variant_as_unsupported(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "library"
+            source.mkdir()
+            (source / "article.caj").write_bytes(b"KDH 2.00")
+
+            result = extract_papers.extract_folder(source, root / "output")
+
+            self.assertEqual(result["paper_count"], 0)
+            self.assertEqual(result["failure_count"], 1)
+            self.assertIn("unsupported CAJ variant", result["failures"][0]["error"])
+
     def test_extracts_docx_paragraphs_and_table_cells(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

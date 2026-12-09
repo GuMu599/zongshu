@@ -28,7 +28,7 @@ Guide the user from an initial research request through requirement clarificatio
 
 ## Local Paper Extraction
 
-The bundled preparation command reads PDF, DOCX, TXT and Markdown files recursively. It does not upload local files. Extracted text and a manifest are written to a unique output directory under `review_workspace/`. Scanned PDFs need OCR before they can be read. The finished Markdown is the single editable source used by both the Agent and the visual reader.
+The bundled preparation command reads PDF-compatible CAJ files, PDF, DOCX, TXT and Markdown files recursively. CAJ files in other variants are recorded as extraction failures. It does not upload local files. Extracted text and a manifest are written to a unique output directory under `review_workspace/`. Scanned documents need OCR before their text can be read. The finished Markdown is the single editable source used by both the Agent and the visual reader.
 
 ```bash
 python .agents/skills/literature-review/scripts/prepare_review.py --request "<the user's complete research request>" --papers "<paper-folder>" --query "<focused query 1>" --query "<focused query 2>"

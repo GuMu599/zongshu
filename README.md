@@ -25,7 +25,7 @@ python -m pip install -r requirements.txt
 
 ## 一次综述会完成什么
 
-1. 读取指定文件夹中的 PDF、DOCX、TXT 和 Markdown 文献，并记录无法读取的文件。
+1. 读取指定文件夹中的 PDF 型 CAJ、PDF、DOCX、TXT 和 Markdown 文献，并记录无法读取的文件。其他 CAJ 变体会在清单中标记为无法解析。
 2. 根据研究问题检索 OpenAlex，保存题录、摘要和检索记录。
 3. 区分全文和摘要证据，比较研究主题、方法、发现、分歧与适用边界。
 4. 依据研究问题和证据设计文章论证，解释关键研究的贡献及其局限。
