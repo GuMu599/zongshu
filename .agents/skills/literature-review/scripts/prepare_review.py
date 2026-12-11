@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import extract_papers
+import download_open_access
 import requests
 import search_openalex
 
@@ -55,12 +56,15 @@ def prepare_review(
     queries: list[str] | None = None,
     max_results: int = 20,
     api_key: str = "",
+    download_limit: int = 20,
 ) -> dict:
     request = request.strip()
     if not request or len(request) > 5000:
         raise ValueError("request must contain 1 to 5000 characters")
     if not 1 <= max_results <= 100:
         raise ValueError("max_results must be between 1 and 100")
+    if not 0 <= download_limit <= 100:
+        raise ValueError("download_limit must be between 0 and 100")
 
     source_root = resolve_papers_folder(papers_folder)
     output_root = output_folder.resolve()
@@ -111,6 +115,29 @@ def prepare_review(
             else:
                 online_papers[key] = {**paper, "matched_queries": [query]}
 
+    download_folder = output_root / "downloads"
+    download_manifest = download_open_access.download_papers(
+        list(online_papers.values()), download_folder, download_limit
+    )
+    download_open_access.write_manifest(download_manifest, output_root / "download_manifest.json")
+    download_by_id = {record["id"]: record for record in download_manifest["papers"]}
+    for paper in online_papers.values():
+        download_record = download_by_id.get(paper.get("id"), {})
+        paper["full_text_download"] = download_record.get("status", "not_attempted")
+        paper.pop("oa_pdf_urls", None)
+        if download_record.get("file"):
+            paper["downloaded_pdf"] = "downloads/" + download_record["file"]
+
+    downloaded_folder = output_root / "downloaded_fulltext"
+    downloaded_manifest = extract_papers.extract_folder(download_folder, downloaded_folder)
+    extracted_by_name = {Path(record["relative_path"]).stem: record
+                         for record in downloaded_manifest["papers"]}
+    for paper in online_papers.values():
+        record = extracted_by_name.get(download_open_access.work_filename(paper)[:-4])
+        if record:
+            paper["full_text_file"] = "downloaded_fulltext/" + record["text_file"]
+            paper["full_text_characters"] = record["characters"]
+
     local_paper_count = manifest["paper_count"] if manifest else 0
     local_failure_count = manifest["failure_count"] if manifest else 0
     package = {
@@ -123,6 +150,10 @@ def prepare_review(
         "search_queries": search_log,
         "online_unique_paper_count": len(online_papers),
         "online_papers_file": "online_papers.json",
+        "download_manifest": "download_manifest.json",
+        "downloaded_fulltext_manifest": "downloaded_fulltext/manifest.json",
+        "downloaded_fulltext_count": downloaded_manifest["paper_count"],
+        "downloaded_fulltext_failure_count": downloaded_manifest["failure_count"],
     }
     output_root.mkdir(parents=True, exist_ok=True)
     (output_root / "online_papers.json").write_text(
@@ -151,6 +182,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--query", action="append", help="focused OpenAlex query; repeat up to 6 times")
     parser.add_argument("--max-results", type=int, default=20,
                         help="results per query, from 1 to 100")
+    parser.add_argument("--download-limit", type=int, default=20,
+                        help="maximum open-access PDFs to download, from 0 to 100")
     args = parser.parse_args(argv)
     try:
         result = prepare_review(
@@ -160,6 +193,7 @@ def main(argv: list[str] | None = None) -> int:
             args.query,
             args.max_results,
             os.environ.get("OPENALEX_API_KEY", "").strip(),
+            args.download_limit,
         )
     except (OSError, ValueError, RuntimeError) as exc:
         print(json.dumps({"error": str(exc)}, ensure_ascii=False), file=sys.stderr)

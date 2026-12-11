@@ -7,12 +7,15 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 from docx import Document
 from pypdf import PdfReader
+
+import caj_converter
 
 
 SUPPORTED_EXTENSIONS = {".pdf", ".caj", ".docx", ".txt", ".md"}
@@ -25,16 +28,23 @@ def configure_utf8_output() -> None:
         sys.stderr.reconfigure(encoding="utf-8")
 
 
-def read_paper(path: Path) -> str:
+def read_paper(path: Path, converted_pdf: Path | None = None) -> str:
     suffix = path.suffix.lower()
+    reader_path = path
     if suffix == ".caj":
         with path.open("rb") as source:
             header = source.read(1024)
-        if b"%PDF-" not in header:
-            raise ValueError("unsupported CAJ variant; only PDF-compatible CAJ files can be read")
+        if converted_pdf is None:
+            raise ValueError("CAJ conversion requires a task output folder")
+        if b"%PDF-" in header:
+            converted_pdf.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, converted_pdf)
+        else:
+            caj_converter.convert_to_pdf(path, converted_pdf)
+        reader_path = converted_pdf
 
     if suffix in {".pdf", ".caj"}:
-        reader = PdfReader(str(path))
+        reader = PdfReader(str(reader_path))
         if reader.is_encrypted:
             raise ValueError("PDF is encrypted")
         pages = [page.extract_text() or "" for page in reader.pages]
@@ -88,8 +98,11 @@ def extract_folder(folder: Path, output: Path) -> dict:
 
         relative_path = path.relative_to(source_root).as_posix()
         paper_key = source_id(relative_path)
+        converted_pdf = None
+        if path.suffix.lower() == ".caj":
+            converted_pdf = output_root / "converted_caj" / (paper_key + ".pdf")
         try:
-            text = read_paper(path)
+            text = read_paper(path, converted_pdf)
             content_hash = hashlib.sha256(path.read_bytes()).hexdigest()
             extracted_path = papers_dir / (paper_key + ".md")
             extracted_path.write_text(
@@ -97,16 +110,22 @@ def extract_folder(folder: Path, output: Path) -> dict:
                 % (path.stem, paper_key, relative_path, content_hash, text),
                 encoding="utf-8",
             )
-            records.append({
+            record = {
                 "source_id": paper_key,
                 "relative_path": relative_path,
                 "title": path.stem,
                 "sha256": content_hash,
                 "text_file": extracted_path.relative_to(output_root).as_posix(),
                 "characters": len(text),
-            })
+            }
+            if converted_pdf is not None and converted_pdf.is_file():
+                record["converted_pdf"] = converted_pdf.relative_to(output_root).as_posix()
+            records.append(record)
         except Exception as exc:
-            failures.append({"relative_path": relative_path, "error": str(exc)})
+            failure = {"relative_path": relative_path, "error": str(exc)}
+            if converted_pdf is not None and converted_pdf.is_file():
+                failure["converted_pdf"] = converted_pdf.relative_to(output_root).as_posix()
+            failures.append(failure)
 
     manifest = {
         "input_folder": source_root.name,

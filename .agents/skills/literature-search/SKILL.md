@@ -22,6 +22,6 @@ Search each query with the bundled OpenAlex client:
 python .agents/skills/literature-review/scripts/search_openalex.py --query "<focused query>" --max-results 20
 ```
 
-Save query strings, times, and result counts when the user needs a reusable search record. Deduplicate overlapping results by DOI or OpenAlex work ID. Results contain public metadata and abstracts, not verified full text. A DOI match does not prove that a paper supports a claim. Do not describe a bounded OpenAlex search as exhaustive.
+Save query strings, times, and result counts when the user needs a reusable search record. Deduplicate overlapping results by DOI or OpenAlex work ID. Results contain public metadata, abstracts and, where available, openly accessible PDF locations. The full review preparation workflow downloads OA PDFs from those locations for local reading. OpenAlex does not provide every paper's full text, and an OA label does not prove that a file is downloadable or supports a claim. Do not bypass access controls or describe a bounded OpenAlex search as exhaustive.
 
 OpenAlex's no-key quota is shared by the network address and can return HTTP 429. `OPENALEX_API_KEY` may be set in the environment for a separate quota. Never expose the key in output, logs, or generated files.

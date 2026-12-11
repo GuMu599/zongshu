@@ -35,9 +35,9 @@ python -m pip install -r requirements.txt
 
 ## 一次综述会完成什么
 
-1. 读取指定文件夹中的 PDF 型 CAJ、PDF、DOCX、TXT 和 Markdown 文献，并记录无法读取的文件。其他 CAJ 变体会在清单中标记为无法解析。
-2. 根据研究问题检索 OpenAlex，保存题录、摘要和检索记录。
-3. 区分全文和摘要证据，比较研究主题、方法、发现、分歧与适用边界。
+1. 读取指定文件夹中的 CAJ、PDF、DOCX、TXT 和 Markdown 文献。PDF 型 CAJ 直接读取，其他支持的 CAJ/KDH 变体自动转换为 PDF，并记录无法解析的文件。
+2. 根据研究问题检索 OpenAlex，并尝试下载可直接访问的开放获取 PDF 到本次工作区。
+3. 抽取下载论文的全文，与本地全文、在线摘要区分证据层级，并保存下载状态和失败原因。
 4. 依据研究问题和证据设计文章论证，解释关键研究的贡献及其局限。
 5. 撰写综述并核对文内引用和参考文献，再打开本地阅读器。
 
@@ -49,7 +49,9 @@ python -m pip install -r requirements.txt
 - `evidence_matrix.md`，来源、证据、研究方法和论证作用。
 - `search_log.json`，检索词、时间、结果与失败记录。
 - `manifest.json` 和 `papers/`，本地文献抽取清单与文本。
+- `converted_caj/`，转换后可供阅读的 CAJ/KDH PDF。
 - `online_papers.json` 和 `review_input.json`，在线检索结果与任务需求。
+- `downloads/` 和 `downloaded_fulltext/`，开放获取 PDF 原文与抽取文本；`download_manifest.json` 记录下载结果。
 
 ## 项目 Skills
 
@@ -71,9 +73,11 @@ Agent 会启动本地服务并打开浏览器阅读器。阅读器支持目录�
 
 ## 检索与隐私说明
 
-本地文献由项目脚本读取，不会上传到 OpenAlex。抽取文本会进入当前 Agent 的上下文，是否发送给远程模型取决于 Agent 和模型服务的配置。扫描版 PDF 需要先进行 OCR。
+本地文献由项目脚本读取，不会上传到 OpenAlex。综述准备阶段会尝试下载 OpenAlex 标记为开放获取且提供直接 PDF 地址的论文；未开放、没有 PDF 地址或下载失败的论文不会被绕过访问限制。抽取文本会进入当前 Agent 的上下文，是否发送给远程模型取决于 Agent 和模型服务的配置。扫描版 PDF 需要先进行 OCR。
 
-OpenAlex 返回公开题录和摘要，不代表已经获取或阅读论文全文。综述会标明证据来自本地全文还是在线摘要。没有可读来源时，Agent 会说明具体限制，不补猜缺失的研究信息。
+OpenAlex 返回公开题录和摘要，并可提供部分开放获取版本的 PDF 来源。它不托管所有论文，全文下载取决于来源是否开放和链接是否可用。综述会标明证据来自本地全文、下载全文还是在线摘要。没有可读来源时，Agent 会说明具体限制，不补猜缺失的研究信息。
+
+遇到非 PDF 型 CAJ 时，项目会按需下载并校验 MIT 许可的 `caj2pdf-rust` v0.6.1 命令行工具，缓存于本地 `tmp/tools/`，将转换后的 PDF 保存在本次任务目录。首次转换需要网络连接。工具来源：[caj2pdf-rust](https://github.com/rwv/caj2pdf-rust)。
 
 OpenAlex 可不配置 key 使用共享额度，服务可能返回 HTTP 429。需要时可设置个人 `OPENALEX_API_KEY` 环境变量。不要将密钥写入 README、代码、命令历史或生成文件。
 

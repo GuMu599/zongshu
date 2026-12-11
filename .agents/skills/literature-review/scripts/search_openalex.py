@@ -15,7 +15,8 @@ import requests
 API_URL = "https://api.openalex.org/works"
 SELECT = ",".join((
     "id", "doi", "title", "publication_year", "authorships", "primary_location",
-    "type", "cited_by_count", "abstract_inverted_index",
+    "type", "cited_by_count", "abstract_inverted_index", "open_access",
+    "best_oa_location", "locations",
 ))
 
 
@@ -42,7 +43,6 @@ def search(query: str, limit: int, api_key: str = "", session=None) -> dict:
     session = session or requests.Session()
     params = {
         "search": query,
-        "filter": "has_abstract:true",
         "per-page": min(limit, 100),
         "sort": "relevance_score:desc",
         "select": SELECT,
@@ -70,6 +70,16 @@ def search(query: str, limit: int, api_key: str = "", session=None) -> dict:
         ]
         location = work.get("primary_location") or {}
         source = location.get("source") or {}
+        oa_locations = [work.get("best_oa_location")]
+        oa_locations.extend(work.get("locations") or [])
+        pdf_urls = []
+        for oa_location in oa_locations:
+            if not isinstance(oa_location, dict) or not oa_location.get("is_oa"):
+                continue
+            pdf_url = oa_location.get("pdf_url")
+            if isinstance(pdf_url, str) and pdf_url.startswith("https://") and pdf_url not in pdf_urls:
+                pdf_urls.append(pdf_url)
+        open_access = work.get("open_access") or {}
         papers.append({
             "id": work.get("id", ""),
             "doi": work.get("doi", ""),
@@ -80,6 +90,8 @@ def search(query: str, limit: int, api_key: str = "", session=None) -> dict:
             "type": work.get("type", ""),
             "cited_by_count": work.get("cited_by_count"),
             "abstract": abstract_text(work.get("abstract_inverted_index")),
+            "is_open_access": bool(open_access.get("is_oa")),
+            "oa_pdf_urls": pdf_urls,
         })
     return {
         "source": "OpenAlex",
